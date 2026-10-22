@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Compressor — Toolbench</title>
+<meta name="description" content="Shrink a photo with a visible size and quality trade-off.">
+<meta name="color-scheme" content="dark light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/tool.css">
+<script>
+  /* Dark is the default on every device. The reader can choose light or
+     dark, and the choice is remembered. Only the two known themes are
+     ever applied, so a stale or edited value cannot break the page. */
+  try {
+    var t = localStorage.getItem("tb-theme");
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'><rect width='22' height='22' rx='4' fill='%23111111'/><rect x='4' y='4' width='6' height='6' rx='1.5' fill='%23f77f00'/><rect x='12' y='4' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='4' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='12' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/></svg>">
+</head>
+<body data-root="../" data-tool="compress" data-cat="image">
+
+<a class="skip-link" href="#tool-root">Skip to tool</a>
+<header class="masthead" id="masthead"></header>
+
+<main class="tool-page" id="tool-page">
+  <div id="tool-root"></div>
+</main>
+
+<footer class="footer" id="footer"></footer>
+
+<noscript>
+  <div class="wrap" style="padding-block:40px;color:var(--ink-dim)">
+    This tool runs entirely in your browser, so it needs JavaScript enabled.
+  </div>
+</noscript>
+
+<script src="../assets/js/registry.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/toolkit.js"></script>
+<script src="../assets/js/tools/compress.js"></script>
+</body>
+</html>

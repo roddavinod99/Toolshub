@@ -1,0 +1,407 @@
+/* ==========================================================================
+   Toolbench — shared site behaviour
+   Masthead, footer, theme, and the global search index.
+   Loaded on every page after registry.js. Plain script, no modules, so the
+   site also works from the file system with no server.
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  var ROOT = document.body.getAttribute("data-root") || "";
+
+  /* -------------------------------------------------------------- helpers */
+
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function href(page) {
+    return ROOT + page;
+  }
+
+  function pad(n) {
+    return n < 10 ? "0" + n : String(n);
+  }
+
+  window.TB_esc = esc;
+
+  /* ------------------------------------------------------------- masthead */
+
+  var MARK =
+    '<svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true">' +
+    '<rect x="1" y="1" width="9" height="9" rx="1.5"/>' +
+    '<rect x="12" y="1" width="9" height="9" rx="1.5"/>' +
+    '<rect x="1" y="12" width="9" height="9" rx="1.5"/>' +
+    '<rect x="12" y="12" width="9" height="9" rx="1.5"/></svg>';
+
+  var ICON_SEARCH =
+    '<svg viewBox="0 0 16 16" fill="none" stroke-width="1.6" aria-hidden="true">' +
+    '<circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 14 14"/></svg>';
+
+  var ICON_SUN =
+    '<svg class="icon-sun" viewBox="0 0 16 16" aria-hidden="true">' +
+    '<circle cx="8" cy="8" r="3.2"/><path d="M8 .8v2M8 13.2v2M.8 8h2M13.2 8h2' +
+    'M2.9 2.9l1.4 1.4M11.7 11.7l1.4 1.4M13.1 2.9l-1.4 1.4M4.3 11.7l-1.4 1.4"/></svg>';
+
+  var ICON_MOON =
+    '<svg class="icon-moon" viewBox="0 0 16 16" aria-hidden="true">' +
+    '<path d="M13.4 9.6A5.8 5.8 0 0 1 6.4 2.6a5.9 5.9 0 1 0 7 7Z"/></svg>';
+
+  function searchMarkup(big) {
+    var placeholder = "Search " + TB.totals.tools + " tools";
+    return (
+      '<form class="search' + (big ? " search--big" : "") + '" id="search" role="search" data-open="false">' +
+      '<div class="search-field">' + ICON_SEARCH +
+      '<input id="q" type="text" role="combobox" autocomplete="off" spellcheck="false" ' +
+      'aria-expanded="false" aria-controls="results" aria-autocomplete="list" ' +
+      'aria-label="Search tools" placeholder="' + esc(placeholder) + '">' +
+      "<kbd>/</kbd>" +
+      '<button type="button" class="search-clear" aria-label="Clear search">esc</button>' +
+      "</div>" +
+      '<div class="results" id="results" role="listbox" aria-label="Search results"></div>' +
+      "</form>"
+    );
+  }
+
+  function mountSearch(el, big) {
+    if (!el || document.getElementById("search")) return;
+    el.innerHTML = searchMarkup(big);
+    wireSearch();
+  }
+
+  function buildMasthead() {
+    var host = document.getElementById("masthead");
+    if (!host) return;
+
+    host.innerHTML =
+      '<div class="wrap masthead-in">' +
+      '<a class="brand" href="' + href("index.html") + '">' + MARK +
+      '<span>Toolbench <em>/ ' + TB.totals.tools + "</em></span></a>" +
+      '<div id="head-search"></div>' +
+      '<button class="theme-btn" id="theme" type="button" aria-label="Switch colour theme">' +
+      ICON_SUN + ICON_MOON + "<span>theme</span></button>" +
+      "</div>";
+
+    wireTheme();
+
+    if (document.body.getAttribute("data-search") !== "hero") {
+      mountSearch(document.getElementById("head-search"), false);
+    }
+  }
+
+  /* -------------------------------------------------------------- footer */
+
+  function buildFooter() {
+    var host = document.getElementById("footer");
+    if (!host) return;
+
+    var html =
+      '<div class="wrap footer-in">' +
+      '<div class="footer-brand"><h3>Toolbench</h3>' +
+      "<p>Every tool runs in this browser tab. Nothing you paste, drop or type " +
+      "is uploaded, logged or stored on a server.</p></div>" +
+      '<div><h3>Benches</h3><ul class="footer-cols">';
+
+    TB.categories.forEach(function (c) {
+      html +=
+        '<li><a href="' + href("tools/" + c.id + ".html") + '">' + esc(c.name) +
+        ' <span class="muted mono">' + c.count + "</span></a></li>";
+    });
+
+    html +=
+      "</ul></div>" +
+      '<div><h3>Keys</h3><ul class="footer-keys">' +
+      "<li><kbd>/</kbd><span>jump to search</span></li>" +
+      "<li><kbd>Ctrl</kbd><kbd>K</kbd><span>search anywhere</span></li>" +
+      "<li><kbd>f</kbd><span>filter a bench</span></li>" +
+      "<li><kbd>esc</kbd><span>close results</span></li>" +
+      "</ul></div></div>";
+
+    html +=
+      '<div class="wrap footer-base">' +
+      "<span>" + TB.totals.tools + " tools &middot; " + TB.totals.categories +
+      " categories &middot; " + TB.totals.live + " live &middot; " +
+      TB.totals.wip + " in build &middot; " + TB.totals.planned + " queued</span>" +
+      '<span>nothing leaves your device</span>' +
+      "</div>";
+
+    host.innerHTML = html;
+  }
+
+  /* ---------------------------------------------------------------- theme */
+
+  /* Dark is the default, on every device, whatever the operating system
+     asks for. The reader can choose light or dark, and the choice is
+     remembered and followed on the next visit, and in every other tab.
+
+     The operating system's own preference is deliberately not consulted.
+     A site that follows the system can never be dark for everyone, and
+     this one is dark unless the reader says otherwise.
+
+     The head of every page carries the markup `data-theme="dark"`, so a
+     reader with no stored choice gets the dark theme before the first
+     paint, with no flash. The snippet in the head only ever replaces
+     that with "light" or "dark", so the attribute is always one of the
+     two and a stale or hand-edited value cannot break the page. */
+
+  var THEME_KEY = "tb-theme";
+  var THEMES = ["dark", "light"];
+
+  /* the theme in force, dark unless something says otherwise */
+  function currentTheme() {
+    var t = document.documentElement.getAttribute("data-theme");
+    return THEMES.indexOf(t) > -1 ? t : "dark";
+  }
+
+  /* put a theme on the page, and say what the button will do next */
+  function applyTheme(theme, remember) {
+    if (THEMES.indexOf(theme) < 0) theme = "dark";
+    document.documentElement.setAttribute("data-theme", theme);
+    if (remember) {
+      try {
+        localStorage.setItem(THEME_KEY, theme);
+      } catch (err) {}
+    }
+    labelTheme(theme);
+  }
+
+  /* the button has to say what it does, not just what it is */
+  function labelTheme(theme) {
+    var btn = document.getElementById("theme");
+    if (!btn) return;
+    var to = theme === "light" ? "dark" : "light";
+    btn.setAttribute("aria-label", "Switch to the " + to + " theme");
+    btn.setAttribute("title", "Switch to the " + to + " theme");
+  }
+
+  function wireTheme() {
+    var btn = document.getElementById("theme");
+    if (!btn) return;
+    labelTheme(currentTheme());
+    btn.addEventListener("click", function () {
+      applyTheme(currentTheme() === "light" ? "dark" : "light", true);
+    });
+
+    /* a choice made in another tab of this browser follows here too */
+    window.addEventListener("storage", function (e) {
+      if (e.key !== THEME_KEY) return;
+      applyTheme(e.newValue, false);
+    });
+  }
+
+  /* --------------------------------------------------------------- search */
+
+  var HAY = TB.tools.map(function (t) {
+    return {
+      tool: t,
+      cat: TB.catMap[t.cat],
+      name: t.name.toLowerCase(),
+      desc: t.desc.toLowerCase(),
+      keys: (t.keys || []).join(" ").toLowerCase(),
+      catName: TB.catMap[t.cat].name.toLowerCase(),
+      code: TB.catMap[t.cat].code.toLowerCase()
+    };
+  });
+
+  function score(entry, q) {
+    if (entry.name.indexOf(q) === 0) return 5;
+    if (entry.name.indexOf(q) > -1) return 4;
+    if (entry.keys.indexOf(q) > -1) return 3;
+    if (entry.catName.indexOf(q) > -1) return 2;
+    if (entry.code === q) return 2;
+    if (entry.desc.indexOf(q) > -1) return 1;
+    return 0;
+  }
+
+  function mark(text, q) {
+    var i = text.toLowerCase().indexOf(q);
+    if (i < 0) return esc(text);
+    return (
+      esc(text.slice(0, i)) +
+      "<mark>" + esc(text.slice(i, i + q.length)) + "</mark>" +
+      esc(text.slice(i + q.length))
+    );
+  }
+
+  function statusTag(t) {
+    if (t.status === "live") return '<span class="tag tag--live">live</span>';
+    if (t.status === "wip") return '<span class="tag tag--wip">in build</span>';
+    return '<span class="tag">queued</span>';
+  }
+
+  function wireSearch() {
+    var form = document.getElementById("search");
+    var input = document.getElementById("q");
+    var out = document.getElementById("results");
+    if (!form || !input || !out) return;
+
+    var active = -1;
+    var rows = [];
+
+    function open(state) {
+      form.setAttribute("data-open", state ? "true" : "false");
+      out.setAttribute("data-open", state ? "true" : "false");
+      input.setAttribute("aria-expanded", state ? "true" : "false");
+    }
+
+    function setActive(i) {
+      rows.forEach(function (r, idx) {
+        r.setAttribute("data-active", idx === i ? "true" : "false");
+      });
+      active = i;
+      if (rows[i]) rows[i].scrollIntoView({ block: "nearest" });
+    }
+
+    function go(cat, id) {
+      var t = id ? TB.byId[id] : null;
+      if (t && t.status === "live") {
+        location.href = href("tools/" + id + ".html");
+        return;
+      }
+      location.href = href("tools/" + cat + ".html") + (id ? "#" + id : "");
+    }
+
+    function render(q) {
+      var hits = HAY.map(function (e) {
+        return { e: e, s: score(e, q) };
+      })
+        .filter(function (r) {
+          return r.s > 0;
+        })
+        .sort(function (a, b) {
+          return b.s - a.s || a.e.name.localeCompare(b.e.name);
+        })
+        .slice(0, 12);
+
+      rows = [];
+
+      if (!hits.length) {
+        out.innerHTML =
+          '<div class="results-empty">No tool matches <b>' + esc(q) +
+          "</b>. Try a shorter word, or a category like security or color.</div>";
+        open(true);
+        return;
+      }
+
+      var lastCat = null;
+      var html = "";
+      hits.forEach(function (r) {
+        if (r.e.catName !== lastCat) {
+          html += '<div class="results-group">' + esc(r.e.cat.code) +
+            " " + esc(r.e.cat.name) + "</div>";
+          lastCat = r.e.catName;
+        }
+        html +=
+          '<div class="result" role="option" aria-selected="false" data-cat="' +
+          r.e.tool.cat + '" data-id="' + r.e.tool.id + '">' +
+          '<span class="result-main">' +
+          '<span class="result-name">' + mark(r.e.tool.name, q) + "</span>" +
+          '<span class="result-desc">' + mark(r.e.tool.desc, q) + "</span>" +
+          "</span>" +
+          '<span class="result-meta">' + statusTag(r.e.tool) + "</span></div>";
+      });
+
+      out.innerHTML = html;
+      rows = Array.prototype.slice.call(out.querySelectorAll(".result"));
+      rows.forEach(function (row) {
+        row.addEventListener("click", function () {
+          go(row.getAttribute("data-cat"), row.getAttribute("data-id"));
+        });
+        row.addEventListener("mousemove", function () {
+          setActive(rows.indexOf(row));
+        });
+      });
+
+      setActive(-1);
+      open(true);
+    }
+
+    input.addEventListener("input", function () {
+      var q = input.value.trim().toLowerCase();
+      if (!q) {
+        open(false);
+        out.innerHTML = "";
+        return;
+      }
+      render(q);
+    });
+
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (!rows.length) return;
+        setActive(active + 1 >= rows.length ? 0 : active + 1);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (!rows.length) return;
+        setActive(active - 1 < 0 ? rows.length - 1 : active - 1);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        var row = rows[active] || rows[0];
+        if (row) {
+          go(row.getAttribute("data-cat"), row.getAttribute("data-id"));
+        }
+      } else if (e.key === "Escape") {
+        if (input.value) {
+          input.value = "";
+          open(false);
+          out.innerHTML = "";
+        } else {
+          input.blur();
+        }
+      }
+    });
+
+    form.querySelector(".search-clear").addEventListener("click", function () {
+      input.value = "";
+      open(false);
+      out.innerHTML = "";
+      input.focus();
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!form.contains(e.target)) open(false);
+    });
+
+    document.addEventListener("keydown", function (e) {
+      var tag = (document.activeElement && document.activeElement.tagName) || "";
+      var typing = tag === "INPUT" || tag === "TEXTAREA";
+      if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        input.focus();
+        input.select();
+      }
+      if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        input.focus();
+      }
+    });
+
+    input.addEventListener("focus", function () {
+      if (input.value.trim()) render(input.value.trim().toLowerCase());
+    });
+  }
+
+  /* ----------------------------------------------------------------- boot */
+
+  function boot() {
+    buildMasthead();
+    buildFooter();
+    document.documentElement.setAttribute("data-tb-ready", "true");
+    document.body.dispatchEvent(new CustomEvent("tb:ready"));
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+
+  window.TB_pad = pad;
+  window.TB_mountSearch = mountSearch;
+})();

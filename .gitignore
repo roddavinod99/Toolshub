@@ -1,0 +1,17 @@
+# dependencies, installed with npm
+node_modules/
+
+# the screenshot output of the dev scripts, generated on demand
+shots/
+
+# logs and scratch
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# editors
+.vscode/
+.idea/
+*.swp

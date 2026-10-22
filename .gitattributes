@@ -1,0 +1,12 @@
+# keep the line endings as they are, everywhere
+* text=auto eol=lf
+
+# the vendored libraries and the generated Unicode data are machine output
+assets/js/vendor/** -text
+assets/js/data/** -text
+assets/js/vendor/licenses/** -text
+
+# binary
+*.png binary
+*.jpg binary
+*.ico binary

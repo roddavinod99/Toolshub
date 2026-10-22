@@ -1,0 +1,141 @@
+/* Dev only: emit tools/<id>.html for every tool that is built. */
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const root = path.resolve(__dirname, "..");
+const toolDir = path.join(root, "tools");
+const scriptDir = path.join(root, "assets", "js", "tools");
+
+const sandbox = { window: {} };
+vm.createContext(sandbox);
+vm.runInContext(
+  fs.readFileSync(path.join(root, "assets", "js", "registry.js"), "utf8"),
+  sandbox
+);
+
+const { tools, catMap } = sandbox.window.TB;
+/* A page is written for every tool that has a script, live or still in build.
+   The registry status decides whether the site links to it. */
+const built = tools.filter(
+  (t) => fs.existsSync(path.join(scriptDir, t.id + ".js"))
+);
+
+/* Shared bundles a tool can ask for with a `libs: [...]` entry in the
+   registry. Keeps every page as small as the tool actually needs. */
+const LIBS = {
+  color: ["vendor/colorjs.global.min.js", "lib/color.js"],
+  ramp: ["vendor/colorjs.global.min.js", "lib/color.js", "lib/ramp.js"],
+  dates: ["lib/dates.js"],
+  sha: [
+    "lib/hash.js",
+    "vendor/js-sha1.min.js",
+    "vendor/js-sha256.min.js",
+    "vendor/js-sha512.min.js",
+    "vendor/js-sha3.min.js"
+  ],
+  qr: ["vendor/qrcode.js"],
+  yaml: ["vendor/js-yaml.min.js"],
+  diff: ["vendor/diff.min.js"],
+  uni: ["data/unicode-blocks.js"],
+  emoji: ["data/emoji.js", "data/symbols.js"]
+};
+
+function libTags(t) {
+  const names = (t.libs || []).filter((n) => LIBS[n]);
+  if (!names.length) return "";
+  return (
+    names
+      .map(
+        (n) =>
+          LIBS[n]
+            .map((f) => `<script src="../assets/js/${f}"></script>`)
+            .join("\n")
+      )
+      .join("\n") + "\n"
+  );
+}
+
+const esc = (s) =>
+  String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+function page(t) {
+  return `<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(t.name)} — Toolbench</title>
+<meta name="description" content="${esc(t.desc)}">
+<meta name="color-scheme" content="dark light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/tool.css">
+<script>
+  /* Dark is the default on every device. The reader can choose light or
+     dark, and the choice is remembered. Only the two known themes are
+     ever applied, so a stale or edited value cannot break the page. */
+  try {
+    var t = localStorage.getItem("tb-theme");
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'><rect width='22' height='22' rx='4' fill='%23111111'/><rect x='4' y='4' width='6' height='6' rx='1.5' fill='%23f77f00'/><rect x='12' y='4' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='4' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='12' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/></svg>">
+</head>
+<body data-root="../" data-tool="${t.id}" data-cat="${t.cat}">
+
+<a class="skip-link" href="#tool-root">Skip to tool</a>
+<header class="masthead" id="masthead"></header>
+
+<main class="tool-page" id="tool-page">
+  <div id="tool-root"></div>
+</main>
+
+<footer class="footer" id="footer"></footer>
+
+<noscript>
+  <div class="wrap" style="padding-block:40px;color:var(--ink-dim)">
+    This tool runs entirely in your browser, so it needs JavaScript enabled.
+  </div>
+</noscript>
+
+<script src="../assets/js/registry.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/toolkit.js"></script>
+${libTags(t)}<script src="../assets/js/tools/${t.id}.js"></script>
+</body>
+</html>
+`;
+}
+
+let written = 0;
+for (const t of built) {
+  const file = path.join(toolDir, t.id + ".html");
+  const next = page(t);
+  const prev = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
+  if (prev !== next) {
+    fs.writeFileSync(file, next);
+    written++;
+  }
+}
+
+let removed = 0;
+for (const f of fs.readdirSync(toolDir)) {
+  if (!f.endsWith(".html")) continue;
+  const id = f.slice(0, -5);
+  if (catMap[id]) continue;
+  if (built.some((t) => t.id === id)) continue;
+  fs.unlinkSync(path.join(toolDir, f));
+  removed++;
+}
+
+console.log(
+  `tools: ${built.length} page(s) built, ${written} written, ${removed} removed`
+);
+if (built.length) console.log("  " + built.map((t) => t.id).join(", "));

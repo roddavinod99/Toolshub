@@ -1,0 +1,31 @@
+{
+  "name": "toolshub",
+  "version": "1.0.0",
+  "description": "A bench of free calculators, networking, security, text, character, image, developer and colour tools. Everything runs in the browser.",
+  "scripts": {
+    "dev": "node .shots/serve.js",
+    "test": "node .shots/verify.js",
+    "qa": "node .shots/qa.js",
+    "qa:tools": "node .shots/qa-tools.js",
+    "ship": "node .shots/ship-check.js",
+    "theme": "node .shots/light-theme-solve.js",
+    "theme:check": "node .shots/light-theme-solve.js --check",
+    "theme:write": "node .shots/light-theme-solve.js --write",
+    "theme:probe": "node .shots/theme-probe.js",
+    "audit": "node .shots/theme-audit.js",
+    "build": "node .shots/gen-pages.js"
+  },
+  "keywords": [
+    "calculators",
+    "converters",
+    "developer-tools",
+    "color-tools",
+    "offline"
+  ],
+  "author": "Vinod Rodda",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "playwright": "^1.64.1"
+  }
+}

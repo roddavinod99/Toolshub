@@ -1,0 +1,413 @@
+/* ==========================================================================
+   Toolbench — tool registry
+   Single source of truth. Drives the homepage category grid, the build-queue
+   list, every category page, and the search index. Adding a tool means
+   adding one entry here.
+
+   status: "live"   — built and working
+          "wip"    — actively being built
+          "planned"— queued, not yet built
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  var CATEGORIES = [
+    {
+      id: "calculators",
+      code: "CAL-01",
+      name: "Calculators",
+      blurb: "Numbers you would otherwise open a spreadsheet for.",
+      icon: "calc"
+    },
+    {
+      id: "networking",
+      code: "NET-02",
+      name: "Networking",
+      blurb: "Addressing, subnets, ports and packet-level lookups.",
+      icon: "net"
+    },
+    {
+      id: "security",
+      code: "SEC-01",
+      name: "Security",
+      blurb: "Hashes, secrets and credential hygiene, entirely on-device.",
+      icon: "shield"
+    },
+    {
+      id: "text",
+      code: "TXT-02",
+      name: "Text",
+      blurb: "Count, clean, convert and reshape blocks of text.",
+      icon: "text"
+    },
+    {
+      id: "character",
+      code: "CHR-03",
+      name: "Character",
+      blurb: "Unicode, code points, glyphs and invisible marks.",
+      icon: "char"
+    },
+    {
+      id: "image",
+      code: "IMG-04",
+      name: "Image",
+      blurb: "Resize, compress, strip and convert without uploading.",
+      icon: "image"
+    },
+    {
+      id: "developer",
+      code: "DEV-05",
+      name: "Developer",
+      blurb: "Regex, timestamps, tokens, queries and reference tables.",
+      icon: "code"
+    },
+    {
+      id: "color",
+      code: "CLR-06",
+      name: "Color",
+      blurb: "Conversions, WCAG contrast checks and palette work.",
+      icon: "palette"
+    }
+  ];
+
+  var TOOLS = [
+    /* ---------------------------------------------------------- calculators */
+    { id: "bmi", cat: "calculators", name: "BMI Calculator", status: "live",
+      desc: "Body mass index in metric or imperial, with the healthy range for your height.",
+      keys: ["health", "body", "mass", "weight", "fitness"] },
+    { id: "emi", cat: "calculators", name: "Loan & EMI Calculator", status: "live",
+      desc: "Monthly payment, total interest and full amortisation schedule.",
+      keys: ["finance", "mortgage", "interest", "rate", "bank"] },
+    { id: "percentage", cat: "calculators", name: "Percentage Calculator", status: "live",
+      desc: "What is 15% of a number, what percentage is A of B, and the rest.",
+      keys: ["percent", "math", "of"] },
+    { id: "pct-change", cat: "calculators", name: "Percentage Change", status: "live",
+      desc: "Growth or drop between two values, in either direction.",
+      keys: ["percent", "growth", "delta", "increase", "decrease"] },
+    { id: "age", cat: "calculators", name: "Age Calculator", status: "live",
+      libs: ["dates"],
+      desc: "Exact age in years, months and days, plus the next birthday.",
+      keys: ["date", "birthday", "years"] },
+    { id: "date-diff", cat: "calculators", name: "Date Difference", status: "live",
+      libs: ["dates"],
+      desc: "Days, weeks and working days between any two dates.",
+      keys: ["date", "duration", "between"] },
+    { id: "compound", cat: "calculators", name: "Compound Interest", status: "live",
+      desc: "Projected balance with monthly or annual compounding.",
+      keys: ["finance", "interest", "savings", "invest"] },
+    { id: "discount", cat: "calculators", name: "Discount & Tax", status: "live",
+      desc: "Stacked discounts and sales tax on a price.",
+      keys: ["sale", "tax", "vat", "gst", "price"] },
+    { id: "tip", cat: "calculators", name: "Tip Calculator", status: "live",
+      desc: "Split a bill by head count with a tip percentage.",
+      keys: ["restaurant", "split", "bill", "gratuity"] },
+    { id: "units", cat: "calculators", name: "Unit Converter", status: "live",
+      desc: "Length, mass, temperature, area, volume, speed and data size.",
+      keys: ["convert", "measurement", "metric", "imperial"] },
+    { id: "bmr", cat: "calculators", name: "BMR & Macro Calculator", status: "live",
+      desc: "Basal metabolic rate, activity multiplier and daily macro targets.",
+      keys: ["health", "calories", "protein", "fitness", "diet"] },
+    { id: "fuel", cat: "calculators", name: "Fuel Cost Calculator", status: "live",
+      desc: "Cost per trip across several vehicles against real-world economy.",
+      keys: ["petrol", "diesel", "mileage", "car"] },
+
+    /* ----------------------------------------------------------- networking */
+    { id: "subnet", cat: "networking", name: "Subnet & CIDR Calculator", status: "live",
+      desc: "Network, broadcast, host range and usable count from any prefix.",
+      keys: ["ip", "cidr", "mask", "vlan", "255.255.255.0"] },
+    { id: "ip-check", cat: "networking", name: "IP Address Validator", status: "live",
+      desc: "IPv4 and IPv6 syntax check, class, scope and reserved range.",
+      keys: ["ip", "address", "valid", "ipv6"] },
+    { id: "port-check", cat: "networking", name: "Port Checker", status: "live",
+      desc: "Test whether a TCP port on a host is reachable from your browser.",
+      keys: ["tcp", "open", "closed", "socket", "firewall"] },
+    { id: "mac", cat: "networking", name: "MAC Address Info", status: "live",
+      desc: "Vendor lookup, OUI split and oui.link for any hardware address.",
+      keys: ["hardware", "vendor", "oui", "ethernet"] },
+    { id: "dns", cat: "networking", name: "DNS Lookup", status: "live",
+      desc: "A, AAAA, MX, TXT and NS records for any hostname.",
+      keys: ["records", "nameserver", "mx", "domain"] },
+    { id: "whois", cat: "networking", name: "WHOIS Lookup", status: "live",
+      desc: "Registrar, creation date and contacts for any domain.",
+      keys: ["domain", "registrar", "owner", "nameserver"] },
+    { id: "bandwidth", cat: "networking", name: "Data Transfer Calculator", status: "live",
+      desc: "Time to move a given volume at a given throughput.",
+      keys: ["speed", "throughput", "mbps", "download", "upload"] },
+    { id: "traceroute", cat: "networking", name: "Traceroute Visualiser", status: "live",
+      desc: "Hop-by-hop path to a host, drawn as an ascending ladder of hops.",
+      keys: ["hops", "path", "latency", "ping", "ttl"] },
+    { id: "rssi", cat: "networking", name: "Signal Strength Guide", status: "live",
+      desc: "Convert dBm and RSSI to a quality score and expected throughput.",
+      keys: ["wifi", "dbm", "rssi", "signal", "wireless", "5ghz"] },
+
+    /* ------------------------------------------------------------ security */
+    { id: "pw-gen", cat: "security", name: "Password Generator", status: "live",
+      desc: "Random passwords with rules you control and entropy shown per character.",
+      keys: ["random", "generate", "passphrase", "secret"] },
+    { id: "pw-strength", cat: "security", name: "Password Strength Tester", status: "live",
+      desc: "Crack-time estimate from a real strength model, not a rule-of-thumb score.",
+      keys: ["weak", "leaked", "breach", "score", "check"] },
+    { id: "md5", cat: "security", name: "MD5 Hasher", status: "live",
+      libs: ["sha"],
+      desc: "MD5 digest of text or a file. Unsuitable for new systems.",
+      keys: ["hash", "checksum", "digest", "legacy"] },
+    { id: "sha256", cat: "security", name: "SHA-256 Hasher", status: "live",
+      libs: ["sha"],
+      desc: "SHA-256 and SHA-512 digests for text and files.",
+      keys: ["hash", "digest", "sha", "integrity"] },
+    { id: "b64", cat: "security", name: "Base64 Encode & Decode", status: "live",
+      desc: "Base64 and Base64URL in both directions, with URL-safe output.",
+      keys: ["encode", "decode", "atob", "btoa", "urlsafe"] },
+    { id: "uuid", cat: "security", name: "UUID & ULID Generator", status: "live",
+      desc: "Random UUIDs, ULIDs and nanoid-style identifiers in bulk.",
+      keys: ["guid", "ulid", "nanoid", "random", "id"] },
+    { id: "jwt", cat: "security", name: "JWT Decoder", status: "live",
+      libs: ["sha"],
+      desc: "Read header and payload of a token, check expiry, and spot alg:none.",
+      keys: ["token", "bearer", "claims", "auth", "session"] },
+    { id: "hash-id", cat: "security", name: "Hash Identifier", status: "live",
+      libs: ["sha"],
+      desc: "Name the algorithm behind an unknown-looking digest.",
+      keys: ["identify", "which", "algorithm", "fingerprint"] },
+    { id: "entropy", cat: "security", name: "Entropy & Randomness Meter", status: "live",
+      desc: "Shannon entropy and charset analysis of any string.",
+      keys: ["random", "quality", "shannon", "pattern"] },
+    { id: "totp", cat: "security", name: "TOTP Code Generator", status: "live",
+      libs: ["sha"],
+      desc: "Six-digit codes from your own secret. The secret never leaves this tab.",
+      keys: ["2fa", "mfa", "otp", "authenticator", "google"] },
+    { id: "auth-check", cat: "security", name: "Password Policy Builder", status: "live",
+      desc: "Turn a policy into something you can paste into your user-facing copy.",
+      keys: ["policy", "requirements", "signup", "rules"] },
+
+    /* ---------------------------------------------------------------- text */
+    { id: "word-count", cat: "text", name: "Word Counter", status: "live",
+      desc: "Words, characters, sentences, paragraphs and reading time.",
+      keys: ["words", "letters", "reading time", "essay", "blog"] },
+    { id: "case", cat: "text", name: "Case Converter", status: "live",
+      desc: "Upper, lower, title, camel, snake, kebab and sentence case.",
+      keys: ["uppercase", "lowercase", "title", "camelcase", "snake"] },
+    { id: "json-fmt", cat: "text", name: "JSON Formatter", status: "live",
+      desc: "Pretty-print, minify and validate JSON with the error line number.",
+      keys: ["validate", "pretty", "minify", "parse", "beautify"] },
+    { id: "diff", cat: "text", name: "Text Diff", status: "live",
+      libs: ["diff"],
+      desc: "Line-by-line difference between two blocks of text.",
+      keys: ["compare", "changes", "patch", "difference"] },
+    { id: "sort-dedupe", cat: "text", name: "Sort & Deduplicate Lines", status: "live",
+      desc: "Clean up a list: sort, trim, drop blanks and remove duplicates.",
+      keys: ["unique", "duplicate", "list", "sort", "cleanup"] },
+    { id: "csv-json", cat: "text", name: "CSV ↔ JSON", status: "live",
+      desc: "Convert both ways with delimiter and quoting controls.",
+      keys: ["spreadsheet", "table", "convert", "excel"] },
+    { id: "lorem", cat: "text", name: "Lorem Ipsum Generator", status: "live",
+      desc: "Placeholder paragraphs by sentence, word or paragraph count.",
+      keys: ["placeholder", "dummy", "filler", "mockup"] },
+    { id: "url-encode", cat: "text", name: "URL Encode & Decode", status: "live",
+      desc: "Percent-encoding plus query-string parsing into readable pairs.",
+      keys: ["percent", "uri", "query", "escape", "params"] },
+    { id: "text-stats", cat: "text", name: "Reading & Write Stats", status: "live",
+      desc: "Longest and shortest lines, average length and slowest-reading words.",
+      keys: ["statistics", "average", "lines", "longest"] },
+
+    /* ----------------------------------------------------------- character */
+    { id: "unicode", cat: "character", name: "Unicode Inspector", status: "live",
+      libs: ["uni"],
+      desc: "Code point, block, decimal and UTF-16 pair for any character.",
+      keys: ["codepoint", "hex", "emoji", "utf", "inspector"] },
+    { id: "ascii", cat: "character", name: "ASCII Table", status: "live",
+      desc: "Printable and control characters, decimal, hex and octal.",
+      keys: ["table", "codes", "control", "octal", "reference"] },
+    { id: "emoji", cat: "character", name: "Emoji & Symbol Picker", status: "live",
+      libs: ["emoji"],
+      desc: "Search by name across emoji, punctuation, arrows and symbols.",
+      keys: ["picker", "search", "symbols", "arrows", "copy"] },
+    { id: "entities", cat: "character", name: "HTML Entity Encoder", status: "live",
+      desc: "Escape text for HTML, XML, JS or a URL and back again.",
+      keys: ["escape", "ampersand", "nbsp", "entities", "encode"] },
+    { id: "invisible", cat: "character", name: "Invisible Character Detector", status: "live",
+      desc: "Find zero-width and direction marks hiding in pasted text.",
+      keys: ["zero width", "homoglyph", "hidden", "bom", "rtl", "spoof"] },
+    { id: "morse", cat: "character", name: "Morse Code Translator", status: "live",
+      desc: "Encode and decode Morse, with sound playback on each symbol.",
+      keys: ["dots", "dashes", "sos", "radio", "telegraph"] },
+    { id: "fonts", cat: "character", name: "Font & Glyph Tester", status: "live",
+      desc: "Preview a string across installed fonts and check glyph coverage.",
+      keys: ["typography", "coverage", "preview", "typeface"] },
+
+    /* --------------------------------------------------------------- image */
+    { id: "compress", cat: "image", name: "Image Compressor", status: "live",
+      desc: "Shrink a photo with a visible size and quality trade-off.",
+      keys: ["shrink", "optimise", "kb", "size", "quality"] },
+    { id: "resize", cat: "image", name: "Resize & Crop", status: "live",
+      desc: "Set exact dimensions, lock the aspect ratio or crop to a shape.",
+      keys: ["scale", "dimensions", "aspect", "crop"] },
+    { id: "convert", cat: "image", name: "Image Format Converter", status: "live",
+      desc: "Convert between PNG, JPEG, WebP, AVIF and GIF.",
+      keys: ["png", "jpeg", "webp", "avif", "gif"] },
+    { id: "exif", cat: "image", name: "EXIF Viewer & Stripper", status: "live",
+      desc: "Read camera, GPS and timestamp data, then remove it from a file.",
+      keys: ["metadata", "gps", "privacy", "camera", "remove"] },
+    { id: "picker", cat: "image", name: "Colour Picker from Image", status: "live",
+      desc: "Click any pixel to read its exact hex, RGB and HSL value.",
+      keys: ["eyedropper", "pixel", "hex", "sample"] },
+    { id: "palette", cat: "image", name: "Palette Extractor", status: "live",
+      desc: "Pull a dominant palette from a photo and export it as CSS.",
+      keys: ["colours", "dominant", "extract", "theme", "swatch"] },
+    { id: "favicon", cat: "image", name: "Favicon Generator", status: "live",
+      desc: "Every icon size plus the manifest snippet to paste in.",
+      keys: ["icon", "apple-touch", "pwa", "manifest", "site"] },
+    { id: "placeholder", cat: "image", name: "Placeholder Image Generator", status: "live",
+      desc: "Sized SVG or base64 placeholders with your own text and colour.",
+      keys: ["dummy", "mockup", "svg", "skeleton"] },
+
+    /* ----------------------------------------------------------- developer */
+    { id: "qr", cat: "developer", name: "QR Code Generator & Reader", status: "live",
+      libs: ["qr"],
+      desc: "Build a QR from text or a URL, or decode one from an image.",
+      keys: ["barcode", "scan", "decode", "qrcode"] },
+    { id: "timestamp", cat: "developer", name: "Timestamp Converter", status: "live",
+      libs: ["dates"],
+      desc: "Unix epoch, milliseconds and ISO 8601 in both directions.",
+      keys: ["epoch", "unix", "iso", "date", "time"] },
+    { id: "regex", cat: "developer", name: "Regex Tester", status: "live",
+      desc: "Test a pattern with capture groups and named groups explained.",
+      keys: ["regexp", "pattern", "match", "capture", "pcre"] },
+    { id: "cron", cat: "developer", name: "Cron Expression Parser", status: "live",
+      desc: "Plain-English reading of a cron string plus the next five run times.",
+      keys: ["schedule", "crontab", "job", "next run", "quartz"] },
+    { id: "json-xml", cat: "developer", name: "JSON ↔ XML & YAML", status: "live",
+      libs: ["yaml"],
+      desc: "Convert between structured formats without losing the key order.",
+      keys: ["convert", "yaml", "xml", "tree", "structure"] },
+    { id: "slug", cat: "developer", name: "Slug & Title Generator", status: "live",
+      desc: "Clean URL slugs, permalinks and title-case headings.",
+      keys: ["url", "permalink", "seo", "friendly"] },
+    { id: "gitignore", cat: "developer", name: "gitignore Generator", status: "live",
+      desc: "A sane ignore file for the language and stack you pick.",
+      keys: ["ignore", "git", "node", "python", "repository"] },
+    { id: "http-status", cat: "developer", name: "HTTP Status Reference", status: "live",
+      desc: "Every status code with what to actually do about it.",
+      keys: ["404", "status", "rest", "api", "codes"] },
+    { id: "markdown-table", cat: "developer", name: "Markdown Table Builder", status: "live",
+      desc: "Turn tab-separated data into a formatted Markdown table.",
+      keys: ["table", "spreadsheet", "gtd", "docs"] },
+
+    /* --------------------------------------------------------------- color */
+    { id: "hex-rgb", cat: "color", name: "HEX / RGB / HSL Converter", status: "live",
+      desc: "Convert between HEX, RGB, HSL, HSV and OKLCH in either direction.",
+      libs: ["color"],
+      keys: ["convert", "hex", "rgb", "hsl", "oklch", "picker"] },
+    { id: "contrast", cat: "color", name: "WCAG Contrast Checker", status: "live",
+      libs: ["color"],
+      desc: "Contrast ratio and AA/AAA pass marks for text on any background.",
+      keys: ["accessibility", "a11y", "ratio", "aa", "aaa"] },
+    { id: "palette-gen", cat: "color", name: "Palette Generator", status: "live",
+      libs: ["ramp"],
+      desc: "Build a balanced palette from one seed colour, export as CSS.",
+      keys: ["harmony", "analogous", "complementary", "shades", "tokens"] },
+    { id: "gradient", cat: "color", name: "Gradient Maker", status: "live",
+      libs: ["color"],
+      desc: "Linear, radial and conic gradients with the CSS to copy.",
+      keys: ["css", "linear", "radial", "mesh", "background"] },
+    { id: "cb-sim", cat: "color", name: "Colour Blindness Simulator", status: "live",
+      libs: ["color"],
+      desc: "Preview a design through protanopia, deuteranopia and tritanopia.",
+      keys: ["accessible", "protanopia", "deuteranopia", "simulate"] },
+    { id: "tints", cat: "color", name: "Tints & Shades", status: "live",
+      libs: ["color"],
+      desc: "A ladder of lighter and darker steps from one colour.",
+      keys: ["scale", "steps", "material", "design system", "tokens"] },
+    { id: "mix", cat: "color", name: "Colour Mixer", status: "live",
+      libs: ["color"],
+      desc: "Blend two colours and read the result in every notation.",
+      keys: ["blend", "mix", "average", "overlay", "merge"] },
+  ];
+
+  /* --------------------------------------------------------------- helpers */
+
+  var byCat = {};
+  CATEGORIES.forEach(function (c) {
+    byCat[c.id] = [];
+  });
+
+  var counts = {};
+  TOOLS.forEach(function (t) {
+    if (byCat[t.cat]) byCat[t.cat].push(t);
+    counts[t.cat] = (counts[t.cat] || 0) + 1;
+  });
+
+  var byId = {};
+  TOOLS.forEach(function (t) {
+    byId[t.id] = t;
+  });
+
+  var catMap = {};
+  CATEGORIES.forEach(function (c) {
+    catMap[c.id] = c;
+    c.count = counts[c.id] || 0;
+    c.wip = byCat[c.id].filter(function (t) {
+      return t.status === "wip";
+    }).length;
+    c.live = byCat[c.id].filter(function (t) {
+      return t.status === "live";
+    }).length;
+  });
+
+  /* The build queue is drawn round-robin across categories, so the next ten
+     are never ten calculators in a row. Work in progress first, then queued. */
+  function roundRobin(list) {
+    var pools = CATEGORIES.map(function (c) {
+      return list.filter(function (t) {
+        return t.cat === c.id;
+      });
+    });
+    var out = [];
+    var added = true;
+    while (added) {
+      added = false;
+      for (var i = 0; i < pools.length; i++) {
+        if (pools[i].length) {
+          out.push(pools[i].shift());
+          added = true;
+        }
+      }
+    }
+    return out;
+  }
+
+  var queue = roundRobin(
+    TOOLS.filter(function (t) {
+      return t.status === "wip";
+    })
+  ).concat(
+    roundRobin(
+      TOOLS.filter(function (t) {
+        return t.status === "planned";
+      })
+    )
+  );
+
+  window.TB = {
+    categories: CATEGORIES,
+    tools: TOOLS,
+    catMap: catMap,
+    byCat: byCat,
+    byId: byId,
+    queue: queue,
+    totals: {
+      tools: TOOLS.length,
+      categories: CATEGORIES.length,
+      live: TOOLS.filter(function (t) {
+        return t.status === "live";
+      }).length,
+      wip: TOOLS.filter(function (t) {
+        return t.status === "wip";
+      }).length,
+      planned: TOOLS.filter(function (t) {
+        return t.status === "planned";
+      }).length
+    }
+  };
+})();

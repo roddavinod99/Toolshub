@@ -1,0 +1,285 @@
+/* ==========================================================================
+   Toolbench — category and tool page shell
+   ========================================================================== */
+
+.cat-page {
+  padding-bottom: clamp(48px, 7vw, 88px);
+}
+
+.cat-head {
+  padding-block: clamp(40px, 5vw, 72px) 34px;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--ff-mono);
+  font-size: var(--step--2);
+  color: var(--ink-faint);
+  margin-bottom: 26px;
+}
+
+.crumb:hover {
+  color: var(--signal);
+}
+
+.cat-head-row {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
+}
+
+.cat-head-icon {
+  width: 40px;
+  height: 40px;
+  stroke: var(--ink-faint);
+  fill: none;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-top: 4px;
+}
+
+.cat-head h1 {
+  font-size: clamp(2rem, 4.6vw, 2.9rem);
+}
+
+.cat-head p {
+  margin-top: 14px;
+  font-size: var(--step-1);
+  color: var(--ink-mid);
+  max-width: 58ch;
+}
+
+.cat-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-top: 26px;
+  border-top: var(--hairline);
+}
+
+.cat-facts div {
+  padding: 12px 22px 12px 0;
+  margin-right: 22px;
+  border-right: var(--hairline);
+}
+
+.cat-facts div:last-child {
+  border-right: 0;
+}
+
+.cat-facts b {
+  display: block;
+  font-family: var(--ff-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--step-1);
+  font-weight: 500;
+}
+
+.cat-facts span {
+  font-size: var(--step--2);
+  color: var(--ink-faint);
+}
+
+/* ------------------------------------------------------------ filter bar */
+
+.tool-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-block: 18px;
+  border-bottom: var(--hairline);
+}
+
+.tool-filter {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--panel-2);
+  border: var(--hairline);
+  border-radius: var(--radius);
+  padding: 0 10px;
+  height: 36px;
+  flex: 1;
+  max-width: 340px;
+  min-width: 200px;
+}
+
+.tool-filter:focus-within {
+  border-color: var(--signal-line);
+}
+
+.tool-filter svg {
+  width: 14px;
+  height: 14px;
+  stroke: var(--ink-faint);
+  flex: none;
+}
+
+.tool-filter input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  outline: none;
+  font-size: var(--step--1);
+}
+
+.tool-bar .dat {
+  margin-left: auto;
+}
+
+/* ------------------------------------------------------------- tool list */
+
+.tool-group + .tool-group {
+  margin-top: 8px;
+}
+
+.tool-group-name {
+  padding: 26px 0 8px;
+  font-family: var(--ff-mono);
+  font-size: var(--step--2);
+  color: var(--ink-faint);
+  border-bottom: var(--hairline);
+  margin-bottom: 2px;
+}
+
+.tool {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 12px;
+  border-bottom: var(--hairline);
+  scroll-margin-top: 76px;
+}
+
+.tool:hover {
+  background: var(--panel-2);
+}
+
+a.tool {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.tool:hover .tool-name {
+  color: var(--signal);
+}
+
+a.tool:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: -2px;
+}
+
+.tool.is-target {
+  background: var(--signal-soft);
+  box-shadow: inset 2px 0 0 var(--signal);
+}
+
+.tool-name {
+  font-size: var(--step-0);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.tool-desc {
+  margin-top: 2px;
+  font-size: var(--step--1);
+  color: var(--ink-dim);
+  max-width: 72ch;
+}
+
+.tool-keys {
+  margin-top: 6px;
+  font-family: var(--ff-mono);
+  font-size: var(--step--2);
+  color: var(--ink-faint);
+  word-spacing: 6px;
+}
+
+.tool-keys i {
+  font-style: normal;
+  opacity: 0.55;
+  margin-inline: 3px;
+}
+
+.tool-empty {
+  padding: 44px 12px;
+  color: var(--ink-dim);
+  font-size: var(--step--1);
+}
+
+.tool-empty b {
+  color: var(--ink);
+}
+
+/* tool detail placeholder, used once a tool ships */
+
+.tool-stub {
+  margin-top: 40px;
+  border: var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--panel-2);
+  box-shadow: var(--display-inset);
+  padding: 28px;
+}
+
+.tool-stub h2 {
+  font-size: var(--step-2);
+}
+
+.tool-stub p {
+  margin-top: 12px;
+  color: var(--ink-dim);
+}
+
+.tool-stub ul {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: var(--hairline);
+}
+
+.tool-stub li {
+  font-size: var(--step--1);
+  color: var(--ink-mid);
+  padding: 5px 0 5px 18px;
+  position: relative;
+}
+
+.tool-stub li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 13px;
+  width: 6px;
+  height: 1px;
+  background: var(--signal);
+}
+
+/* ------------------------------------------------------------ responsive */
+
+@media (max-width: 640px) {
+  .cat-head-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .cat-head-icon {
+    margin-top: 0;
+  }
+
+  .tool {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .tool > .tag {
+    justify-self: start;
+  }
+}
