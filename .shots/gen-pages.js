@@ -38,7 +38,8 @@ const LIBS = {
   yaml: ["vendor/js-yaml.min.js"],
   diff: ["vendor/diff.min.js"],
   uni: ["data/unicode-blocks.js"],
-  emoji: ["data/emoji.js", "data/symbols.js"]
+  emoji: ["data/emoji.js", "data/symbols.js"],
+  mime: ["data/mime.js"]
 };
 
 function libTags(t) {
@@ -68,13 +69,12 @@ function page(t) {
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<script src="../assets/js/analytics.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(t.name)} — Toolbench</title>
 <meta name="description" content="${esc(t.desc)}">
 <meta name="color-scheme" content="dark light">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/tool.css">
 <script>

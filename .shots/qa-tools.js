@@ -33,7 +33,8 @@ const LIBS = {
   yaml: ["vendor/js-yaml.min.js"],
   diff: ["vendor/diff.min.js"],
   uni: ["data/unicode-blocks.js"],
-  emoji: ["data/emoji.js", "data/symbols.js"]
+  emoji: ["data/emoji.js", "data/symbols.js"],
+  mime: ["data/mime.js"]
 };
 
 const live = tools.filter((t) => t.status === "live");
@@ -177,6 +178,7 @@ const specDir = path.join(__dirname, "specs");
         if (n === "diff") globalsWanted.push("Diff");
         if (n === "uni") globalsWanted.push("TB_UNICODE_BLOCKS");
         if (n === "emoji") globalsWanted.push("TB_EMOJI", "TB_SYMBOLS");
+        if (n === "mime") globalsWanted.push("TB_MIME");
       });
       const missingGlobals = await page.evaluate((names) => {
         return names.filter((n) => typeof window[n] === "undefined");

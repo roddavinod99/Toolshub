@@ -12,6 +12,13 @@
     "units": "live",
     "bmr": "live",
     "fuel": "live",
+    "simple-interest": "live",
+    "profit-margin": "live",
+    "salary": "live",
+    "fees": "live",
+    "break-even": "live",
+    "time-duration": "live",
+    "electricity": "live",
     "subnet": "live",
     "ip-check": "live",
     "port-check": "live",
@@ -41,6 +48,8 @@
     "lorem": "live",
     "url-encode": "live",
     "text-stats": "live",
+    "find-replace": "live",
+    "whitespace": "live",
     "unicode": "live",
     "ascii": "live",
     "emoji": "live",
@@ -65,6 +74,9 @@
     "gitignore": "live",
     "http-status": "live",
     "markdown-table": "live",
+    "json-ts": "live",
+    "json-schema": "live",
+    "mime": "live",
     "hex-rgb": "live",
     "contrast": "live",
     "palette-gen": "live",
@@ -74,7 +86,7 @@
     "mix": "live"
   },
   "counts": {
-    "live": 72,
+    "live": 84,
     "wip": 0,
     "planned": 0
   }

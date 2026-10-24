@@ -34,6 +34,12 @@ Rules: evidence before edits; one hypothesis per run; if two runs disagree, susp
     broken internal links, and the site works from `file://`.
   - `node .shots/lib-test.js` — the shared libraries and the vendored libraries
     against known test vectors and Node's own crypto.
+  - `node .shots/font-check.js` — the 13 self-hosted woff2 subsets are the exact
+    files, every page preloads the local Latin face, and no shipped file asks a
+    remote font host for anything.
+  - `node .shots/analytics-check.js` — every page carries the local GA4 loader,
+    the loader only activates on the production host, the approved measurement
+    ID is the only analytics ID, and no AdSense tag is shipped.
   - `node .shots/color-oracle.js` — the colour library against `colord` (dev only).
   - `node .shots/light-theme-solve.js` — derive the theme tokens from the palette
     and print them. `--check` fails if `base.css` has drifted from the derivation,
@@ -242,12 +248,15 @@ it clears 4.5:1 everywhere. That moves one token, so run
 ## Layout
 
 ```
+TRACKER.md                  build tracker: done, pending, blocked and decisions
 index.html                  homepage
 tools/<category>.html       category index (hand written)
 tools/<id>.html             generated tool page (gen-pages.js)
 assets/css/                 base.css tokens + primitives, tool.css tool pages,
                             home.css, tools.css
+assets/fonts/               13 self-hosted woff2 subsets + OFL licences
 assets/js/registry.js       the registry
+assets/js/analytics.js      production-only GA4 loader
 assets/js/site.js           masthead, footer, theme, search
 assets/js/home.js           homepage
 assets/js/tools.js          category page
@@ -255,10 +264,30 @@ assets/js/toolkit.js        TK: shared runtime
 assets/js/lib/              shared helpers: color.js (TCL), ramp.js (TR), dates.js (TDA),
                             hash.js (THash)
 assets/js/vendor/           vendored MIT libraries
-assets/js/data/             generated Unicode data: blocks, emoji, symbols
+assets/js/data/             generated Unicode data: blocks, emoji, symbols;
+                            vendored mime-db data: mime.js
 assets/js/tools/<id>.js     one file per tool
 .shots/                     dev scripts, QA specs, screenshots
 ```
+
+## Self-hosted fonts
+
+Both families are served from `assets/fonts/`, never from Google Fonts. There
+are 13 woff2 subsets, 282.2 KiB in total, with the original unicode ranges and
+`font-display: swap`:
+
+| Family | Weights | Subsets |
+|---|---|---|
+| Inter Tight | `400 700` | cyrillic, cyrillic-ext, greek, greek-ext, latin, latin-ext, vietnamese |
+| JetBrains Mono | `400 500` | cyrillic, cyrillic-ext, greek, latin, latin-ext, vietnamese |
+
+Every page preloads `inter-tight-latin.woff2`; the rest are fetched only when a
+character needs them. The OFL licences are in `assets/fonts/licenses/`.
+`node .shots/font-check.js` holds the exact file names, sizes and SHA-256
+hashes, the 13 `@font-face` rules, the unicode ranges, the preloads on all 93
+pages and the absence of any remote font host. If a font is deliberately
+updated, update the hashes in that check; do not point the site back at a font
+CDN.
 
 ## Vendored libraries
 
@@ -282,6 +311,8 @@ from the file system with no network. Licences are in `assets/js/vendor/licenses
 is built on. The site theme is solved with it too, so the ramp a user gets from
 the tool and the ramp the site uses are the same ramp.
 `assets/js/lib/dates.js` is the date helper library (`TDA`), written for this project.
+`assets/js/data/mime.js` is mime-db 1.54.0 (MIT), vendored so the MIME lookup is
+local and instant.
 
 Regenerating the Unicode data: `node .shots/gen-data.js` reads
 `Blocks.txt`, `emoji-test.txt` and `UnicodeData.txt` from the Unicode site and
@@ -304,6 +335,7 @@ turns them into `<script>` tags, so no page carries a library it does not use.
 | `diff` | diff.min.js | `Diff` |
 | `uni` | data/unicode-blocks.js | `TB_UNICODE_BLOCKS` |
 | `emoji` | data/emoji.js, data/symbols.js | `TB_EMOJI`, `TB_SYMBOLS` |
+| `mime` | data/mime.js | `TB_MIME` |
 
 ## Building a tool
 
@@ -326,10 +358,47 @@ buttons, no links to nowhere.
 
 ## Privacy rule
 
-Everything runs in the browser and nothing is uploaded. The only exceptions are
-the three tools whose whole job is a network lookup (`dns`, `whois`, `port-check`).
-Those make the request opt-in, say so in the interface, and say so again in the
-about text. They never send the user's pasted content anywhere.
+Every tool runs in the browser. Nothing you paste, drop or type is uploaded,
+logged or stored on a server. The only network exceptions are:
+
+- `dns`, `whois` and `port-check`, whose whole job is a network lookup. They
+  make the request opt-in, say so in the interface, and say so again in the
+  about text. They never send the user's pasted content anywhere.
+- GA4 page analytics on the production host only. It records the page URL and
+  standard page-view metadata, never tool input. The loader returns immediately
+  on localhost and `file://`, so development and QA make no Google request.
+  Google signals and ad personalisation are switched off, and AdSense is not
+  loaded. The legal and consent pages are still deferred.
+
+## Analytics
+
+One GA4 property, measurement ID `G-TLJG5X1F8F`, loaded by
+`assets/js/analytics.js`. It is the only analytics ID in the project.
+
+The loader is in `<head>` before the stylesheets on all 93 pages, because
+Google's gtag.js guide says to put the tag as high as possible in the head on
+every page. It appends the async `gtag.js` script and queues `js` and `config`
+in `dataLayer`. It is skipped unless `location.hostname` is exactly
+`tools.devstackio.com`.
+
+The configuration follows the GA4 reference, not the retired Universal
+Analytics one:
+
+- `allow_google_signals: false`
+- `allow_ad_personalization_signals: false`
+- no `anonymize_ip`. GA4 does not log or store individual IP addresses, and
+  `anonymize_ip` is a Universal Analytics option.
+
+`node .shots/analytics-check.js` verifies the loader on every page, the
+production-only guard, the measurement ID, the privacy flags and the absence of
+AdSense. It simulates the production host with a host-resolver rule and fulfils
+the Google request locally, so the check itself never uses the network.
+
+Reference pages:
+
+- [Set up the Google tag with gtag.js](https://developers.google.com/tag-platform/gtagjs/install)
+- [GA4 configuration reference](https://developers.google.com/analytics/devguides/collection/ga4/reference/config)
+- [IP masking in Universal Analytics (GA4 note)](https://support.google.com/analytics/answer/2763052)
 
 ## Access internet
 
@@ -385,6 +454,12 @@ None of it shipped. The original is what the site has.
 
 ## Work state
 
+Progress, decisions and pending work are tracked in `TRACKER.md`.
+
+Release 1 is complete: 84 live tools across 8 categories, all with generated
+pages and QA specs. The 13 fonts are self-hosted and the production-only GA4
+loader covers all 93 pages. The full suite is green.
+
 <!-- TOOL INVENTORY -->
 
 ### Calculators (calculators) — everyday arithmetic and finance
@@ -403,6 +478,13 @@ None of it shipped. The original is what the site has.
 | `units` | Length, mass, temperature, area, volume, speed and data size. | — | spec |
 | `bmr` | Basal metabolic rate, activity multiplier and daily macro targets. | — | spec |
 | `fuel` | Cost per trip across several vehicles against real-world economy. | — | spec |
+| `simple-interest` | Interest and total from principal, annual rate and time, with a year-by-year breakdown. | — | spec |
+| `profit-margin` | Margin, markup, profit and the price that hits a target margin. | — | spec |
+| `salary` | Annual, monthly, weekly, daily and hourly pay in one view. | — | spec |
+| `fees` | Work out the fee on a payment, the net amount, or the gross needed to net a target. | — | spec |
+| `break-even` | Units and revenue needed to cover fixed costs, with profit at any volume. | — | spec |
+| `time-duration` | Hours and minutes between two times, across midnight, with a break deducted. | — | spec |
+| `electricity` | Daily, monthly and yearly kWh and cost for any appliance. | — | spec |
 
 ### Networking (networking) — addressing, reachability and radio
 
@@ -447,6 +529,8 @@ None of it shipped. The original is what the site has.
 | `lorem` | Placeholder paragraphs by sentence, word or paragraph count. | — | spec |
 | `url-encode` | Percent-encoding plus query-string parsing into readable pairs. | — | spec |
 | `text-stats` | Longest and shortest lines, average length and slowest-reading words. | — | spec |
+| `find-replace` | Replace text with literal or regex matches, case and whole-word controls. | — | spec |
+| `whitespace` | Trim lines, collapse spaces, remove blank lines and strip invisible whitespace. | — | spec |
 
 ### Character (character) — code points, glyphs and invisible marks
 
@@ -486,6 +570,9 @@ None of it shipped. The original is what the site has.
 | `gitignore` | A sane ignore file for the language and stack you pick. | — | spec |
 | `http-status` | Every status code with what to actually do about it. | — | spec |
 | `markdown-table` | Turn tab-separated data into a formatted Markdown table. | — | spec |
+| `json-ts` | Turn a JSON sample into TypeScript interfaces, with optional and readonly fields. | — | spec |
+| `json-schema` | Generate a draft 2020-12 schema from a JSON sample. | — | spec |
+| `mime` | Find the MIME type for an extension, or the extensions for a MIME type. | mime | spec |
 
 ### Color (color) — conversions, contrast and palette work
 
@@ -493,10 +580,10 @@ None of it shipped. The original is what the site has.
 |---|---|---|---|
 | `hex-rgb` | Convert between HEX, RGB, HSL, HSV and OKLCH in either direction. | color | spec |
 | `contrast` | Contrast ratio and AA/AAA pass marks for text on any background. | color | spec |
-| `palette-gen` | Build a balanced palette from one seed colour, export as CSS. | color | spec |
+| `palette-gen` | Build a balanced palette from one seed colour, export as CSS. | ramp | spec |
 | `gradient` | Linear, radial and conic gradients with the CSS to copy. | color | spec |
 | `cb-sim` | Preview a design through protanopia, deuteranopia and tritanopia. | color | spec |
 | `tints` | A ladder of lighter and darker steps from one colour. | color | spec |
 | `mix` | Blend two colours and read the result in every notation. | color | spec |
 
-Total tools in the registry: 72.
+Total tools in the registry: 84.

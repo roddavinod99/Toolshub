@@ -17,6 +17,8 @@ const BASE = "http://127.0.0.1:" + PORT;
 
 const steps = [
   ["shared libraries", "lib-test.js", []],
+  ["self-hosted fonts", "font-check.js", []],
+  ["GA4 analytics", "analytics-check.js", []],
   ["token contract", "token-contract.js", []],
   ["theme snippet", "theme-snippet.js", ["--check"]],
   ["theme behaviour", "theme-probe.js", []],

@@ -74,9 +74,4 @@ const specDir = path.join(root, ".shots/specs");
     );
   });
   console.log("\nlive " + counts.live + "  wip " + counts.wip + "  planned " + counts.planned);
-
-  fs.writeFileSync(
-    path.join(root, ".shots/build-state.json"),
-    JSON.stringify({ rows, counts }, null, 2)
-  );
 })();
