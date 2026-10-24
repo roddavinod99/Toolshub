@@ -82,6 +82,13 @@
       name: "Generators",
       blurb: "Data, codes, cards, CSS and page skeletons, built on demand.",
       icon: "generate"
+    },
+    {
+      id: "web",
+      code: "WEB-09",
+      name: "Web and SEO",
+      blurb: "Search snippets, meta tags, robots, sitemaps, schema and UTM links.",
+      icon: "web"
     }
   ];
 
@@ -430,6 +437,32 @@
     { id: "html-boilerplate", cat: "generators", name: "HTML Boilerplate", status: "live",
       desc: "A complete HTML5 starting page with meta, Open Graph, landmarks and starter styles.",
       keys: ["html", "boilerplate", "template", "starter", "meta", "open graph", "doctype"] },
+
+    /* --------------------------------------------------------------- web and seo */
+    { id: "serp-preview", cat: "web", name: "SERP Snippet Preview", status: "live",
+      desc: "See how a page title, URL and description will appear in search results.",
+      keys: ["serp", "search", "snippet", "google", "seo", "title", "description"] },
+    { id: "meta-tags", cat: "web", name: "Meta Tag Generator", status: "live",
+      desc: "Build standard HTML meta tags: charset, viewport, robots, description, author and more.",
+      keys: ["meta", "tags", "html", "head", "seo", "robots", "viewport"] },
+    { id: "open-graph", cat: "web", name: "Open Graph Preview", status: "live",
+      desc: "Generate Open Graph and Twitter card tags, with a preview of the shared link card.",
+      keys: ["open graph", "og", "twitter", "facebook", "linkedin", "social", "seo"] },
+    { id: "robots-gen", cat: "web", name: "robots.txt Generator", status: "live",
+      desc: "Write a robots.txt file: allow or disallow paths, set crawl delay and add sitemap links.",
+      keys: ["robots", "crawler", "spider", "disallow", "allow", "sitemap"] },
+    { id: "sitemap-gen", cat: "web", name: "Sitemap Generator", status: "live",
+      desc: "Build an XML sitemap from a list of URLs, with change frequency and priority.",
+      keys: ["sitemap", "xml", "crawler", "indexing", "urls"] },
+    { id: "schema-markup", cat: "web", name: "Schema Markup Generator", status: "live",
+      desc: "Generate JSON-LD structured data: organisation, person, product, article and breadcrumb.",
+      keys: ["schema", "json-ld", "structured data", "rich snippet", "seo"] },
+    { id: "utm-builder", cat: "web", name: "UTM Link Builder", status: "live",
+      desc: "Build campaign tracking URLs with source, medium, campaign, term and content parameters.",
+      keys: ["utm", "campaign", "tracking", "google analytics", "url", "parameters"] },
+    { id: "csp-gen", cat: "web", name: "CSP Header Generator", status: "live",
+      desc: "Build a Content Security Policy header with script, style, image and connect sources.",
+      keys: ["csp", "content security policy", "header", "xss", "security", "http"] },
   ];
 
   /* --------------------------------------------------------------- helpers */

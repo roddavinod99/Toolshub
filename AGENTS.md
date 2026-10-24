@@ -520,9 +520,9 @@ None of it shipped. The original is what the site has.
 
 Progress, decisions and pending work are tracked in `TRACKER.md`.
 
-Release 3 is complete: 100 live tools across 10 categories (92 from Release 2
-plus 8 new generators), all with generated pages and QA specs. The 13 fonts are
-self-hosted and the production-only GA4 loader covers all 111 pages. The full
+Release 4 is complete: 108 live tools across 11 categories (100 from Release 3
+plus 8 new Web and SEO tools), all with generated pages and QA specs. The 13 fonts
+are self-hosted and the production-only GA4 loader covers all 120 pages. The full
 suite is green.
 
 <!-- TOOL INVENTORY -->
@@ -677,4 +677,17 @@ suite is green.
 | `css-radius` | Uniform, per-corner and elliptical border-radius, px or % units. | — | spec |
 | `html-boilerplate` | Complete HTML5 document with meta, Open Graph, landmarks and a sandboxed preview. | — | spec |
 
-Total tools in the registry: 100.
+### Web and SEO (web) — search snippets, meta tags and SEO headers
+
+| Tool | What it does | Libs | QA |
+|---|---|---|---|
+| `serp-preview` | SERP snippet preview with character and pixel-width warnings. | — | spec |
+| `meta-tags` | Standard HTML meta tags: title, description, robots, theme color. | — | spec |
+| `open-graph` | Open Graph and Twitter card tags with a link-card preview. | — | spec |
+| `robots-gen` | robots.txt rules: allow/disallow paths, crawl delay, sitemap links. | — | spec |
+| `sitemap-gen` | XML sitemap from a list of URLs with change frequency and priority. | — | spec |
+| `schema-markup` | JSON-LD structured data: organisation, person, product, article, breadcrumb. | — | spec |
+| `utm-builder` | Campaign tracking URLs with source, medium, campaign, term and content. | — | spec |
+| `csp-gen` | Content Security Policy header with script, style, image and connect sources. | — | spec |
+
+Total tools in the registry: 108.
