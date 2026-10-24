@@ -91,18 +91,18 @@
       '<div class="pane-h"><b>Export</b></div>' +
       '<div class="pane-b">' +
       '<div class="field">' +
-      '<label class="lbl" for="palette-gen-css"><span>CSS custom properties</span>' +
-      '<button class="copy" type="button" id="palette-gen-copy-css">copy</button></label>' +
+      '<div class="lbl"><span>CSS custom properties</span>' +
+      '<button class="copy" type="button" id="palette-gen-copy-css">copy</button></div>' +
       '<div class="out" id="palette-gen-css">—</div>' +
       "</div>" +
       '<div class="field">' +
-      '<label class="lbl" for="palette-gen-json"><span>JSON</span>' +
-      '<button class="copy" type="button" id="palette-gen-copy-json">copy</button></label>' +
+      '<div class="lbl"><span>JSON</span>' +
+      '<button class="copy" type="button" id="palette-gen-copy-json">copy</button></div>' +
       '<div class="out" id="palette-gen-json">—</div>' +
       "</div>" +
       '<div class="field">' +
-      '<label class="lbl" for="palette-gen-tailwind"><span>Tailwind config</span>' +
-      '<button class="copy" type="button" id="palette-gen-copy-tailwind">copy</button></label>' +
+      '<div class="lbl"><span>Tailwind config</span>' +
+      '<button class="copy" type="button" id="palette-gen-copy-tailwind">copy</button></div>' +
       '<div class="out" id="palette-gen-tailwind">—</div>' +
       "</div>" +
       '<ul class="fb" id="palette-gen-messages" style="margin-top:14px"></ul>' +

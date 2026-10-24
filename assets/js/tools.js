@@ -134,8 +134,8 @@
           });
           if (!rows.length) return "";
           return (
-            '<div class="tool-group"><div class="tool-group-name">' + esc(g.label) +
-            " — " + rows.length + "</div>" + rows.map(row).join("") + "</div>"
+            '<div class="tool-group"><h2 class="tool-group-name">' + esc(g.label) +
+            " — " + rows.length + "</h2>" + rows.map(row).join("") + "</div>"
           );
         })
         .join("");

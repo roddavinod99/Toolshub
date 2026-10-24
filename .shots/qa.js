@@ -34,7 +34,7 @@ const pages = [
       queue: document.querySelectorAll(".queue-row").length,
       search: !!document.getElementById("q"),
       head: !!document.querySelector(".masthead"),
-      foot: document.querySelectorAll(".footer-in > div").length,
+      foot: document.querySelectorAll(".footer-in > div, .footer-in > nav").length,
       hrefs: Array.from(document.querySelectorAll("a[href]")).map(a => a.getAttribute("href")),
       emptyText: !document.body.innerText.trim()
     }));

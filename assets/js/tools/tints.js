@@ -132,18 +132,18 @@
       '<div class="pane-h"><b>Export</b></div>' +
       '<div class="pane-b">' +
       '<div class="field">' +
-      '<label class="lbl" for="tints-css"><span>CSS custom properties</span>' +
-      '<button class="copy" type="button" id="tints-copy-css">copy</button></label>' +
+      '<div class="lbl"><span>CSS custom properties</span>' +
+      '<button class="copy" type="button" id="tints-copy-css">copy</button></div>' +
       '<div class="out" id="tints-css">—</div>' +
       "</div>" +
       '<div class="field">' +
-      '<label class="lbl" for="tints-json"><span>JSON array</span>' +
-      '<button class="copy" type="button" id="tints-copy-json">copy</button></label>' +
+      '<div class="lbl"><span>JSON array</span>' +
+      '<button class="copy" type="button" id="tints-copy-json">copy</button></div>' +
       '<div class="out" id="tints-json">—</div>' +
       "</div>" +
       '<div class="field">' +
-      '<label class="lbl" for="tints-scss"><span>SCSS map</span>' +
-      '<button class="copy" type="button" id="tints-copy-scss">copy</button></label>' +
+      '<div class="lbl"><span>SCSS map</span>' +
+      '<button class="copy" type="button" id="tints-copy-scss">copy</button></div>' +
       '<div class="out" id="tints-scss">—</div>' +
       "</div>" +
       "</div>" +

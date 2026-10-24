@@ -103,11 +103,13 @@ const PAIRS = [
   ["bad on card", "--bad", "--panel-2", 4.5]
 ];
 
-/* a text colour on its own tinted background */
+/* a text colour on its own tinted background, and the surfaces that tint
+   can land on. A translucent tint is composited over whatever is behind
+   it, so each row names the surfaces its component actually sits on. */
 const TINTS = [
-  ["signal on its own tint", "--signal", "--signal-soft"],
-  ["accent-ink on its own tint", "--accent-ink", "--accent-soft"],
-  ["ok on its own tint", "--ok", "--ok-soft"]
+  ["signal on its own tint", "--signal", "--signal-soft", ["--panel", "--panel-2", "--panel-3"]],
+  ["accent-ink on its own tint", "--accent-ink", "--accent-soft", ["--panel-2", "--panel-3"]],
+  ["ok on its own tint", "--ok", "--ok-soft", ["--panel-2"]]
 ];
 
 /* a non-text element against a surface */
@@ -146,9 +148,18 @@ function check(label, fg, bg, target) {
   TINTS.forEach(function (p) {
     const fg = parseColour(t[p[1]]);
     const tint = parseColour(t[p[2]]);
-    const card = parseColour(t["--panel-2"]);
-    if (!fg || !tint || !card) { console.log("  ?? " + p[0] + " (missing token)"); return; }
-    check(p[0], fg, compositeOver(tint, card), 4.5);
+    const surfaces = p[3]
+      .map(function (key) { return parseColour(t[key]); })
+      .filter(Boolean);
+    if (!fg || !tint || !surfaces.length) { console.log("  ?? " + p[0] + " (missing token)"); return; }
+    /* The tint is translucent, so it takes the surface behind it. Measure
+       it on the surface that gives the least contrast, not on the card
+       alone: the light theme's page and raised strip are darker than its
+       card, and that is where the old check was blind. */
+    const worst = surfaces
+      .map(function (bg) { return compositeOver(tint, bg); })
+      .reduce(function (a, b) { return contrast(fg, b) < contrast(fg, a) ? b : a; });
+    check(p[0], fg, worst, 4.5);
   });
 
   NONTEXT.forEach(function (p) {

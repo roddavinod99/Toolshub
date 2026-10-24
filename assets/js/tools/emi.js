@@ -106,7 +106,7 @@
       "</div>" +
       '<div class="field">' +
       '<div class="lbl"><span>currency</span></div>' +
-      '<select class="sel" id="emi-currency">' +
+      '<select class="sel" id="emi-currency" aria-label="currency">' +
       CURRENCIES.map(function (c) {
         return (
           '<option value="' +

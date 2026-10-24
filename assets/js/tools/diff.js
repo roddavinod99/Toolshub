@@ -212,7 +212,7 @@
       '<button class="btn btn--quiet btn--sm" type="button" id="df-clear-a">clear</button></div>' +
       '<div class="pane-b">' +
       '<textarea class="tinp" id="df-a" rows="9" spellcheck="false" ' +
-      'placeholder="First block of text"></textarea>' +
+      'aria-label="first block of text" placeholder="First block of text"></textarea>' +
       "</div>" +
       "</div>" +
       '<div class="pane">' +
@@ -221,7 +221,7 @@
       '<button class="btn btn--quiet btn--sm" type="button" id="df-clear-b">clear</button></div>' +
       '<div class="pane-b">' +
       '<textarea class="tinp" id="df-b" rows="9" spellcheck="false" ' +
-      'placeholder="Second block of text"></textarea>' +
+      'aria-label="second block of text" placeholder="Second block of text"></textarea>' +
       "</div>" +
       "</div>" +
       "</div>" +

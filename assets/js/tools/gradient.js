@@ -87,7 +87,7 @@
       '<b id="gradient-pos-val">50% 50%</b></label>' +
       '<div class="grid2">' +
       '<input class="inp inp--sm" id="gradient-x" type="number" min="0" max="100" step="1" value="50">' +
-      '<input class="inp inp--sm" id="gradient-y" type="number" min="0" max="100" step="1" value="50">' +
+      '<input class="inp inp--sm" id="gradient-y" type="number" min="0" max="100" step="1" value="50" aria-label="vertical position">' +
       "</div>" +
       "</div>" +
       '<div class="field" id="gradient-f-conic" style="display:none">' +
@@ -98,7 +98,7 @@
       '<b id="gradient-cpos-val">50% 50%</b></label>' +
       '<div class="grid2">' +
       '<input class="inp inp--sm" id="gradient-cx" type="number" min="0" max="100" step="1" value="50">' +
-      '<input class="inp inp--sm" id="gradient-cy" type="number" min="0" max="100" step="1" value="50">' +
+      '<input class="inp inp--sm" id="gradient-cy" type="number" min="0" max="100" step="1" value="50" aria-label="centre vertical position">' +
       "</div>" +
       "</div>" +
       "</div>" +
@@ -120,18 +120,18 @@
       '<div class="pane-h"><b>CSS</b></div>' +
       '<div class="pane-b">' +
       '<div class="field">' +
-      '<label class="lbl" for="gradient-css"><span>gradient</span>' +
-      '<button class="copy" type="button" id="gradient-copy-css">copy</button></label>' +
+      '<div class="lbl"><span>gradient</span>' +
+      '<button class="copy" type="button" id="gradient-copy-css">copy</button></div>' +
       '<div class="out" id="gradient-css">—</div>' +
       "</div>" +
       '<div class="field">' +
-      '<label class="lbl" for="gradient-fallback"><span>fallback</span>' +
-      '<button class="copy" type="button" id="gradient-copy-fallback">copy</button></label>' +
+      '<div class="lbl"><span>fallback</span>' +
+      '<button class="copy" type="button" id="gradient-copy-fallback">copy</button></div>' +
       '<div class="out" id="gradient-fallback">—</div>' +
       "</div>" +
       '<div class="field">' +
-      '<label class="lbl" for="gradient-repeating"><span>repeating</span>' +
-      '<button class="copy" type="button" id="gradient-copy-repeating">copy</button></label>' +
+      '<div class="lbl"><span>repeating</span>' +
+      '<button class="copy" type="button" id="gradient-copy-repeating">copy</button></div>' +
       '<div class="out" id="gradient-repeating">—</div>' +
       "</div>" +
       "</div>" +
@@ -207,12 +207,15 @@
             '<div style="display:grid;grid-template-columns:34px minmax(0,1fr) 66px 26px;' +
             'gap:6px;align-items:center;margin-bottom:6px" data-idx="' + i + '">' +
             '<input type="color" id="gradient-stop-' + i + '-pick" data-field="pick" ' +
+            'aria-label="stop ' + (i + 1) + ' colour" ' +
             'value="' + TK.esc(hexOf(c)) + '" style="width:34px;height:30px;padding:2px;' +
             'border:var(--hairline);border-radius:var(--radius);background:var(--panel);cursor:pointer">' +
             '<input class="inp inp--sm" id="gradient-stop-' + i + '-hex" data-field="hex" ' +
+            'aria-label="stop ' + (i + 1) + ' colour value" ' +
             'value="' + TK.esc(s.colour) + '" spellcheck="false" autocomplete="off" ' +
             'style="margin:0;min-width:0">' +
             '<input class="inp inp--sm" id="gradient-stop-' + i + '-pos" data-field="pos" ' +
+            'aria-label="stop ' + (i + 1) + ' position" ' +
             'type="number" min="0" max="100" step="1" value="' + s.pos + '" ' +
             'style="margin:0;min-width:0">' +
             '<button class="btn btn--quiet btn--sm" type="button" data-action="remove" ' +

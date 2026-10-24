@@ -517,7 +517,7 @@
       '<div class="stat"><span>columns</span><b id="cj-cols">0</b></div>' +
       '<div class="stat"><span>output size</span><b id="cj-out-size">0 B</b></div>' +
       "</div>" +
-      '<textarea class="tinp" id="cj-out" rows="16" readonly spellcheck="false"></textarea>' +
+      '<textarea class="tinp" id="cj-out" rows="16" readonly spellcheck="false" aria-label="converted output"></textarea>' +
       '<div class="btn-row">' +
       '<button class="btn btn--sm" type="button" id="cj-copy">copy</button>' +
       '<button class="btn btn--sm" type="button" id="cj-download">download</button>' +

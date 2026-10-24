@@ -59,7 +59,7 @@
       '<label class="lbl" for="bmi-height-ft" style="margin-top:12px"><span>height</span><b>ft / in</b></label>' +
       '<div class="grid2">' +
       '<input class="inp" id="bmi-height-ft" type="number" inputmode="numeric" step="1" min="0" value="5">' +
-      '<input class="inp" id="bmi-height-in" type="number" inputmode="numeric" step="1" min="0" max="11" value="9">' +
+      '<input class="inp" id="bmi-height-in" type="number" inputmode="numeric" step="1" min="0" max="11" value="9" aria-label="height, inches">' +
       "</div>" +
       "</div>" +
       '<p class="hint" id="bmi-hint">BMI = weight in kilograms divided by height in ' +

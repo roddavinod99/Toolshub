@@ -239,9 +239,9 @@ html[data-theme="light"] {
      #F77F00 carries the mint label at only 2.5:1, so the light primary
      is deepened along its own hue until the label, the page and the
      primary's own tint all clear 4.5:1. */
-  --signal: #ac5300;
-  --signal-soft: rgba(172, 83, 0, 0.1);
-  --signal-line: rgba(172, 83, 0, 0.34);
+  --signal: #a24a00;
+  --signal-soft: rgba(162, 74, 0, 0.1);
+  --signal-line: rgba(162, 74, 0, 0.34);
   --on-signal: #f1faee;
 
   /* the secondary highlight: illustration and emphasis */
@@ -526,6 +526,9 @@ code {
   position: sticky;
   top: 0;
   z-index: 40;
+  /* site.js fills the masthead after first paint; reserve its height so the
+     page below cannot be pushed down later and register as layout shift. */
+  min-height: 61px;
   background: color-mix(in srgb, var(--panel) 88%, transparent);
   backdrop-filter: blur(14px) saturate(140%);
   border-bottom: var(--hairline);
@@ -878,6 +881,10 @@ html:not([data-theme="light"]) .icon-sun {
 /* ------------------------------------------------------------ responsive */
 
 @media (max-width: 900px) {
+  .masthead {
+    min-height: 108px;
+  }
+
   .masthead-in {
     grid-template-columns: auto 1fr auto;
     height: auto;

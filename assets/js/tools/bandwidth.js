@@ -124,7 +124,7 @@
       '<label class="lbl" for="bw-size"><span>volume</span><b id="bw-size-state">—</b></label>' +
       '<div class="grid2">' +
       '<input class="inp" id="bw-size" type="number" min="0" step="any" value="4.7">' +
-      '<select class="sel" id="bw-unit">' +
+      '<select class="sel" id="bw-unit" aria-label="volume unit">' +
       SIZE_UNITS.map(function (u) {
         return '<option value="' + u.name + '"' + (u.def ? " selected" : "") + ">" + u.name + "</option>";
       }).join("") +
@@ -134,7 +134,7 @@
       '<label class="lbl" for="bw-hours"><span>hours of video</span><b id="bw-hours-state">—</b></label>' +
       '<div class="grid2">' +
       '<input class="inp" id="bw-hours" type="number" min="0" step="any" value="2">' +
-      '<select class="sel" id="bw-rate">' +
+      '<select class="sel" id="bw-rate" aria-label="video bitrate">' +
       BITRATES.map(function (b) {
         return '<option value="' + TK.esc(b.name) + '">' + TK.esc(b.name) + "</option>";
       }).join("") +
@@ -145,7 +145,7 @@
       '<label class="lbl" for="bw-speed"><span>link speed</span><b id="bw-speed-state">—</b></label>' +
       '<div class="grid2">' +
       '<input class="inp" id="bw-speed" type="number" min="0" step="any" value="100">' +
-      '<select class="sel" id="bw-speed-unit">' +
+      '<select class="sel" id="bw-speed-unit" aria-label="link speed unit">' +
       SPEED_UNITS.map(function (u) {
         return '<option value="' + u.name + '"' + (u.def ? " selected" : "") + ">" + u.name + "</option>";
       }).join("") +

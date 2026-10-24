@@ -223,9 +223,12 @@ function build(roles, opts) {
        is a tint nobody can see. */
     var signalSoftA = t.signalSoftA;
     function signalOk(c) {
-      /* the tint is the candidate's own tint, so the test and the
-         printed number can never disagree */
-      var soft = tintOver(c, signalSoftA, card);
+      /* The tint is the candidate's own tint, so the test and the
+         printed number can never disagree. It is composited over the
+         worst surface, not the card: a translucent tint lands on the
+         page and the raised strip as well, and those are darker in the
+         light theme, so the card is not the worst place it can sit. */
+      var soft = tintOver(c, signalSoftA, worst);
       return (
         contrast(c, onSignal) >= 4.55 &&
         contrast(c, worst) >= 4.55 &&
@@ -246,7 +249,7 @@ function build(roles, opts) {
         signal = deepened;
       }
     }
-    var signalSoft = tintOver(signal, signalSoftA, card);
+    var signalSoft = tintOver(signal, signalSoftA, worst);
 
     /* The accent is for graphics, so it only needs 3:1 against the worst
        surface; accent-ink is the text safe version of the same hue.
@@ -262,7 +265,7 @@ function build(roles, opts) {
       if (graphicAccent) accent = graphicAccent;
     }
     var accentSoftA = t.accentSoftA;
-    var accentSoft = tintOver(accent, accentSoftA, card);
+    var accentSoft = tintOver(accent, accentSoftA, worst);
     var accentInk = accent;
     function accentOk(c) {
       return contrast(c, worst) >= 4.55 && contrast(c, accentSoft) >= 4.55;

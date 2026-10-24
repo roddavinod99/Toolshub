@@ -213,7 +213,7 @@
       '<div class="pg-panel" id="pg-panel-password">' +
       '<div class="field">' +
       '<div class="lbl"><span>length</span><b id="pg-len-out">20</b></div>' +
-      '<input class="rng" id="pg-len" type="range" min="4" max="128" step="1" value="20">' +
+      '<input class="rng" id="pg-len" type="range" min="4" max="128" step="1" value="20" aria-label="length">' +
       "</div>" +
       '<div class="grid2" style="margin-top:10px">' +
       '<label class="chk"><input type="checkbox" id="pg-upper"><span>Uppercase</span></label>' +
@@ -231,7 +231,7 @@
       "</div>" +
       '<div class="field">' +
       '<div class="lbl"><span>extra symbols</span><b class="faint">optional</b></div>' +
-      '<input class="inp" id="pg-custom" type="text" autocomplete="off" spellcheck="false" ' +
+      '<input class="inp" id="pg-custom" type="text" autocomplete="off" spellcheck="false" aria-label="extra symbols" ' +
       'placeholder="e.g. ~|\u00a7">' +
       '<p class="hint">Added to the symbol pool. Spaces are kept as characters.</p>' +
       "</div>" +
@@ -240,13 +240,13 @@
       '<div class="pg-panel" id="pg-panel-passphrase" hidden>' +
       '<div class="field">' +
       '<div class="lbl"><span>words</span><b id="pg-words-out">5</b></div>' +
-      '<input class="rng" id="pg-words" type="range" min="3" max="12" step="1" value="5">' +
+      '<input class="rng" id="pg-words" type="range" min="3" max="12" step="1" value="5" aria-label="words">' +
       '<p class="hint">Drawn from a built-in list of 256 words, 8 bits per word.</p>' +
       "</div>" +
       '<div class="grid2" style="margin-top:12px">' +
       '<div class="field" style="margin:0">' +
       '<div class="lbl"><span>separator</span></div>' +
-      '<select class="sel" id="pg-sep">' +
+      '<select class="sel" id="pg-sep" aria-label="separator">' +
       '<option value="-">hyphen -</option>' +
       '<option value=".">dot .</option>' +
       '<option value="_">underscore _</option>' +
@@ -264,7 +264,7 @@
       '<div class="pg-panel" id="pg-panel-pin" hidden>' +
       '<div class="field">' +
       '<div class="lbl"><span>digits</span><b id="pg-pin-out">6</b></div>' +
-      '<input class="rng" id="pg-pin" type="range" min="3" max="12" step="1" value="6">' +
+      '<input class="rng" id="pg-pin" type="range" min="3" max="12" step="1" value="6" aria-label="digits">' +
       "</div>" +
       '<div class="field">' +
       '<label class="chk"><input type="checkbox" id="pg-pinrepeat">' +
@@ -274,7 +274,7 @@
 
       '<div class="field" style="margin-top:14px">' +
       '<div class="lbl"><span>how many</span><b id="pg-qty-out">1</b></div>' +
-      '<input class="rng" id="pg-qty" type="range" min="1" max="50" step="1" value="1">' +
+      '<input class="rng" id="pg-qty" type="range" min="1" max="50" step="1" value="1" aria-label="how many">' +
       "</div>" +
 
       '<div class="btn-row">' +

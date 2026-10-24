@@ -1,0 +1,221 @@
+using the server already on http://127.0.0.1:8817
+
+=== shared libraries ===
+pass 113  fail 0
+
+=== self-hosted fonts ===
+ok   the font folder holds exactly the 13 expected subsets
+ok   every font is byte-for-byte the expected woff2
+ok   the font payload is still 282.2 KiB
+ok   Inter Tight ships its OFL licence
+ok   JetBrains Mono ships its OFL licence
+ok   base.css defines exactly 13 font faces
+ok   every face uses the exact family, weight, swap and local woff2
+ok   Inter Tight has seven subsets and JetBrains Mono six
+ok   the faces reference each of the 13 files once
+ok   the UI font token is Inter Tight
+ok   the code font token is JetBrains Mono
+ok   every page preloads the local Latin face
+ok   all 93 pages were checked
+ok   the generated-page template preloads the local Latin face
+ok   no shipped page, stylesheet or script asks a remote font host
+
+fonts: 13 files, 288992 bytes (282.2 KiB), 93 pages checked
+font check green
+
+=== GA4 analytics ===
+ok   every page carries the local analytics loader
+ok   all 93 pages were checked
+ok   the loader names the approved GA4 property
+ok   the loader is limited to the production host
+ok   the loader requests gtag asynchronously
+ok   the loader does not send the retired UA anonymize_ip flag
+ok   the loader turns Google signals and ad personalisation off
+ok   no AdSense tag is shipped
+ok   no analytics property other than the approved GA4 ID
+ok   the production host is the production host
+ok   the production page requests gtag once
+ok   the gtag request carries the approved ID
+ok   gtag is exposed on the production page
+ok   GA4 is configured with the approved ID
+ok   GA4 keeps Google signals off
+ok   GA4 keeps ad personalisation off
+ok   GA4 never sends the retired anonymize_ip flag
+ok   the local QA host does not request gtag
+ok   the local QA host leaves dataLayer untouched
+
+analytics check green
+
+=== token contract ===
+ok   every dark colour token is redefined in light (26 colour tokens)
+ok   both themes define the same colour token set
+ok   every var() reference resolves
+ok   both themes list the same colour tokens in the same order
+
+token contract clean
+
+=== theme snippet ===
+every page carries the same theme snippet
+
+=== theme behaviour ===
+=== the default is dark, decided by the markup ===
+  PASS  every page ships with data-theme="dark" on the html tag   93 pages checked
+
+=== the default is dark on every device ===
+  PASS  a device set to light gets the dark theme   data-theme=dark
+  PASS  and the colour scheme says dark   dark
+  PASS  and nothing was written to storage   tb-theme=null
+  PASS  a device set to dark gets the dark theme   data-theme=dark
+  PASS  and nothing was written to storage   tb-theme=null
+  PASS  a device with no preference gets the dark theme   data-theme=dark
+
+=== a stored choice is applied before the first paint ===
+  PASS  the theme was set by a script   {"value":"light","bodyExists":false,"readyState":"loading","scheme":"light"}
+  PASS  and the value passed to setAttribute was "light"   value=light
+  PASS  and it was set while document.body was still null, so no content had been laid out to flash   bodyExists=false readyState=loading
+  PASS  and the browser already knew the colour scheme was light   color-scheme=light
+  PASS  and the page ends up light   data-theme=light
+
+=== the reader's choice wins ===
+  PASS  a stored light choice is honoured on a dark device   data-theme=light
+  PASS  and the colour scheme says light   light
+  PASS  a stored light choice is honoured on a light device   data-theme=light
+  PASS  a stored dark choice is honoured on a light device   data-theme=dark
+  PASS  and the colour scheme says dark   dark
+
+=== rubbish in storage cannot break the page ===
+  PASS  an unknown stored theme leaves the page dark   data-theme=dark
+  PASS  and the colour scheme says dark   dark
+  PASS  and the page is still painted dark   rgb(17, 17, 17)
+
+=== the toggle ===
+  PASS  in the dark theme the button says it will offer light   aria-label=Switch to the light theme
+  PASS  the toggle switches to light   data-theme=light
+  PASS  and stores the choice   tb-theme=light
+  PASS  and the colour scheme says light   light
+  PASS  in the light theme the button says it will offer dark   aria-label=Switch to the dark theme
+  PASS  the choice survives a reload   data-theme=light
+  PASS  the toggle switches back to dark   data-theme=dark
+  PASS  and stores that too   tb-theme=dark
+
+=== two tabs, one choice ===
+  PASS  a choice in one tab reaches the other   data-theme=light
+
+every theme invariant holds
+
+=== shell pages ===
+index.html                 tools:0   cats:8   queue:84  search:y head:y foot:3 overflow:no ok
+tools/calculators.html     tools:19  cats:0   queue:0   search:y head:y foot:3 overflow:no ok
+tools/networking.html      tools:9   cats:0   queue:0   search:y head:y foot:3 overflow:no ok
+tools/security.html        tools:11  cats:0   queue:0   search:y head:y foot:3 overflow:no ok
+tools/text.html            tools:11  cats:0   queue:0   search:y head:y foot:3 overflow:no ok
+tools/character.html       tools:7   cats:0   queue:0   search:y head:y foot:3 overflow:no ok
+tools/image.html           tools:8   cats:0   queue:0   search:y head:y foot:3 overflow:no ok
+tools/developer.html       tools:12  cats:0   queue:0   search:y head:y foot:3 overflow:no ok
+tools/color.html           tools:7   cats:0   queue:0   search:y head:y foot:3 overflow:no ok
+links checked: 102 broken: 0
+filter 'hash' -> 3 rows, count label: 3 of 11 match
+deep link -> pw-gen
+slash -> q | results: 1 true | enter -> tools/subnet.html
+
+=== tool pages ===
+ok   bmi              pass 39  fail 0  
+ok   emi              pass 41  fail 0  
+ok   percentage       pass 39  fail 0  
+ok   pct-change       pass 44  fail 0  
+ok   age              pass 40  fail 0  
+ok   date-diff        pass 41  fail 0  
+ok   compound         pass 40  fail 0  
+ok   discount         pass 43  fail 0  
+ok   tip              pass 40  fail 0  
+ok   units            pass 36  fail 0  
+ok   bmr              pass 40  fail 0  
+ok   fuel             pass 42  fail 0  
+ok   simple-interest  pass 44  fail 0  
+ok   profit-margin    pass 43  fail 0  
+ok   salary           pass 40  fail 0  
+ok   fees             pass 43  fail 0  
+ok   break-even       pass 39  fail 0  
+ok   time-duration    pass 36  fail 0  
+ok   electricity      pass 42  fail 0  
+ok   subnet           pass 55  fail 0  
+ok   ip-check         pass 58  fail 0  
+ok   port-check       pass 49  fail 0  
+ok   mac              pass 61  fail 0  
+ok   dns              pass 41  fail 0  
+ok   whois            pass 49  fail 0  
+ok   bandwidth        pass 49  fail 0  
+ok   traceroute       pass 50  fail 0  
+ok   rssi             pass 60  fail 0  
+ok   pw-gen           pass 69  fail 0  
+ok   pw-strength      pass 44  fail 0  
+ok   md5              pass 40  fail 0  
+ok   sha256           pass 40  fail 0  
+ok   b64              pass 41  fail 0  
+ok   uuid             pass 38  fail 0  
+ok   jwt              pass 40  fail 0  
+ok   hash-id          pass 42  fail 0  
+ok   entropy          pass 46  fail 0  
+ok   totp             pass 47  fail 0  
+ok   auth-check       pass 55  fail 0  
+ok   word-count       pass 43  fail 0  
+ok   case             pass 41  fail 0  
+ok   json-fmt         pass 46  fail 0  
+ok   diff             pass 44  fail 0  
+ok   sort-dedupe      pass 43  fail 0  
+ok   csv-json         pass 46  fail 0  
+ok   lorem            pass 36  fail 0  
+ok   url-encode       pass 45  fail 0  
+ok   text-stats       pass 46  fail 0  
+ok   find-replace     pass 40  fail 0  
+ok   whitespace       pass 40  fail 0  
+ok   unicode          pass 40  fail 0  
+ok   ascii            pass 40  fail 0  
+ok   emoji            pass 40  fail 0  
+ok   entities         pass 40  fail 0  
+ok   invisible        pass 40  fail 0  
+ok   morse            pass 40  fail 0  
+ok   fonts            pass 37  fail 0  
+ok   compress         pass 39  fail 0  
+ok   resize           pass 47  fail 0  
+ok   convert          pass 35  fail 0  
+ok   exif             pass 56  fail 0  
+ok   picker           pass 39  fail 0  
+ok   palette          pass 47  fail 0  
+ok   favicon          pass 49  fail 0  
+ok   placeholder      pass 55  fail 0  
+ok   qr               pass 48  fail 0  
+ok   timestamp        pass 48  fail 0  
+ok   regex            pass 47  fail 0  
+ok   cron             pass 55  fail 0  
+ok   json-xml         pass 54  fail 0  
+ok   slug             pass 49  fail 0  
+ok   gitignore        pass 46  fail 0  
+ok   http-status      pass 45  fail 0  
+ok   markdown-table   pass 50  fail 0  
+ok   json-ts          pass 61  fail 0  
+ok   json-schema      pass 56  fail 0  
+ok   mime             pass 56  fail 0  
+ok   hex-rgb          pass 36  fail 0  
+ok   contrast         pass 48  fail 0  
+ok   palette-gen      pass 45  fail 0  
+ok   gradient         pass 41  fail 0  
+ok   cb-sim           pass 43  fail 0  
+ok   tints            pass 44  fail 0  
+ok   mix              pass 45  fail 0  
+
+TOTAL  pass 3777  fail 0
+
+=== shipping ===
+ok   every live tool has a script
+ok   every live tool has a page
+ok   no orphan tool pages
+ok   no shipped file points at dev folders
+ok   tool page works from file://
+ok   no errors from file://
+ok   home page works from file://
+ok   no broken internal links
+
+ship check clean
+
+all steps green

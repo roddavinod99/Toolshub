@@ -150,7 +150,7 @@
       '<tr><td colspan="4" class="faint">No file loaded yet.</td></tr>' +
       "</tbody></table></div>" +
       '<div class="btn-row">' +
-      '<select class="sel" id="convert-format" style="max-width:240px"></select>' +
+      '<select class="sel" id="convert-format" aria-label="download format" style="max-width:240px"></select>' +
       '<button class="btn btn--primary" type="button" id="convert-download">download</button>' +
       "</div>" +
       '<div id="convert-notes" class="fb" style="margin-top:12px"></div>' +

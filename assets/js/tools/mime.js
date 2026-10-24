@@ -362,9 +362,9 @@
               TK.esc(type) + '">' + TK.esc(type) + "</button></td>" +
               "<td>" + (item.extensions.length
                 ? item.extensions.map(function (e) { return "<code>." + TK.esc(e) + "</code>"; }).join(" ")
-                : '<span class="faint">none</span>') + "</td>" +
+                : "none") + "</td>" +
               '<td class="num">' + (item.compressible ? "yes" : "no") + "</td>" +
-              "<td>" + (item.charset || '<span class="faint">binary</span>') + "</td></tr>";
+              "<td>" + (item.charset || "binary") + "</td></tr>";
           }).join("")
         : '<tr><td colspan="4" class="faint">No type in mime-db matches this query.</td></tr>';
 

@@ -157,7 +157,7 @@
       '<div class="stat"><span>paragraphs</span><b id="lm-paras-out">0</b></div>' +
       '<div class="stat"><span>sentences</span><b id="lm-sentences">0</b></div>' +
       "</div>" +
-      '<textarea class="tinp" id="lm-out" rows="16" readonly spellcheck="false"></textarea>' +
+      '<textarea class="tinp" id="lm-out" rows="16" readonly spellcheck="false" aria-label="generated text"></textarea>' +
       "</div>" +
       "</div>" +
       "</div>";

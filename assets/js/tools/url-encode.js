@@ -366,6 +366,8 @@
                 i +
                 '" data-inc="' +
                 i +
+                '" aria-label="include ' +
+                TK.esc(p.key) +
                 '"' +
                 (p.include ? " checked" : "") +
                 '></td>' +

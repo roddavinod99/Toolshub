@@ -105,7 +105,7 @@
       '<div class="footer-brand"><h3>Toolbench</h3>' +
       "<p>Every tool runs in this browser tab. Nothing you paste, drop or type " +
       "is uploaded, logged or stored on a server.</p></div>" +
-      '<div><h3>Benches</h3><ul class="footer-cols">';
+      '<nav aria-labelledby="footer-benches"><h3 id="footer-benches">Benches</h3><ul class="footer-cols">';
 
     TB.categories.forEach(function (c) {
       html +=
@@ -114,7 +114,7 @@
     });
 
     html +=
-      "</ul></div>" +
+      "</ul></nav>" +
       '<div><h3>Keys</h3><ul class="footer-keys">' +
       "<li><kbd>/</kbd><span>jump to search</span></li>" +
       "<li><kbd>Ctrl</kbd><kbd>K</kbd><span>search anywhere</span></li>" +

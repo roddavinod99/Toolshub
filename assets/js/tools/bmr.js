@@ -81,7 +81,7 @@
       '<label class="lbl" for="bmr-height-ft" style="margin-top:12px"><span>height</span><b>ft / in</b></label>' +
       '<div class="grid2">' +
       '<input class="inp" id="bmr-height-ft" type="number" inputmode="numeric" step="1" min="0" value="5">' +
-      '<input class="inp" id="bmr-height-in" type="number" inputmode="numeric" step="1" min="0" max="11" value="11">' +
+      '<input class="inp" id="bmr-height-in" type="number" inputmode="numeric" step="1" min="0" max="11" value="11" aria-label="height, inches">' +
       "</div>" +
       "</div>" +
       '<div class="field">' +

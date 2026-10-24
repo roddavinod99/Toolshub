@@ -57,6 +57,10 @@ Rules: evidence before edits; one hypothesis per run; if two runs disagree, susp
     default whatever the operating system asks for, the reader's choice wins
     and survives a reload, a junk value in storage cannot break the page, and
     a choice in one tab reaches the others.
+  - `node .shots/audit/probe-all.js` — every shipped page at 1440px and 390px:
+    landmarks, heading order, unlabelled controls, invalid label targets,
+    duplicate ids, overflow, console, failed requests and HTTP status. Needs
+    the dev server running.
   - `node .shots/verify.js` — runs the whole suite in order.
 - Dev server: `node .shots/serve.js` then `http://127.0.0.1:8817/`.
 
@@ -113,8 +117,8 @@ Two roles cannot be used verbatim, and the solver says so out loud:
 
 - the light primary. The palette's `#F77F00` carries the mint label `#F1FAEE`
   at only 2.5:1, so the light primary is deepened along its own hue to
-  `#ac5300`, where the label, the page and the primary's own tint all clear
-  4.5:1.
+  `#a24a00`, where the label, the page and the primary's own tint on the worst
+  surface all clear 4.5:1.
 - the dark surface. `#111111` lifted toward the navy gives `#171a1e`.
 
 `node .shots/light-theme-solve.js --check` compares the tokens in `base.css`
@@ -186,6 +190,8 @@ the same colour.
 themes and checks the token contract: every colour token defined in one theme
 is defined in the other, every `var()` resolves, `color-scheme` matches the
 mode, the toggle persists, and the two themes really paint different surfaces.
+axe-core 4.10.2 is vendored under `.shots/vendor/axe-core/` with its MPL-2.0
+licences, so the audit runs offline with no install and no temp path.
 
 `node .shots/contrast-matrix.js` prints the contrast of every ink tier against
 every surface in both themes.
@@ -206,9 +212,9 @@ holds every text pairing to its target on the worst surface it can land on:
 | `--ink-faint` | 4.60:1 | 4.62:1 |
 | `--ink-dim` | 7.07:1 | 7.09:1 |
 | `--ink-mid` | 10.05:1 | 10.01:1 |
-| `--signal` on `--panel-3` | 6.00:1 | 4.63:1 |
-| `--signal` on its own tint | 5.78:1 | 4.58:1 |
-| `--signal` as its own label | 6.90:1 | 4.92:1 |
+| `--signal` on `--panel-3` | 6.00:1 | 5.25:1 |
+| `--signal` on its own tint | 5.18:1 | 4.57:1 |
+| `--signal` as its own label | 6.90:1 | 5.59:1 |
 | `--accent` on `--panel-3` | 10.17:1 | 7.45:1 |
 | `--ok` on `--panel-3` | 5.56:1 | 5.65:1 |
 | `--bad` on `--panel-3` | 4.61:1 | 4.62:1 |
@@ -223,27 +229,29 @@ because that is what the tool is for. They are drawn as an SVG rather than as
 text so the pixels stay the same while the chip counts as a picture of a
 colour pair rather than body copy.
 
-### Known issue: the light theme's signal on its own tint
+### Resolved: the light theme's signal on its own tint
 
-`node .shots/theme-audit.js` reports AA failures in the light theme on the
-segmented controls: `.seg button[aria-pressed="true"]` paints `--signal` on
+`node .shots/theme-audit.js` used to report AA failures in the light theme on
+the segmented controls: `.seg button[aria-pressed="true"]` paints `--signal` on
 `--signal-soft`, and in the light theme the tint lands on the mint page
 `#f1faee` or the raised strip `#eaf3e7`, not on the white card the solver
-measures it against.
+measured it against.
 
-| where the tint lands | contrast of `#ac5300` on it | |
+The fix is in the solver, not in the palette: the signal tint is now composited
+over the worst surface instead of over the card, and the light primary walks
+deeper along its own hue until it clears 4.5:1 everywhere. The dark theme is
+untouched. Three light tokens moved:
+
+| token | was | now |
 |---|---|---|
-| `--panel-2`, the white card | 4.58:1 | passes |
-| `--panel`, the mint page | 4.30:1 | fails AA |
-| `--panel-3`, the raised strip | 4.06:1 | fails AA |
+| `--signal` | `#ac5300` | `#a24a00` |
+| `--signal-soft` | `rgba(172, 83, 0, 0.1)` | `rgba(162, 74, 0, 0.1)` |
+| `--signal-line` | `rgba(172, 83, 0, 0.34)` | `rgba(162, 74, 0, 0.34)` |
 
-This is a defect in the shipped theme, not a regression: the solver
-composites the tint over the card, and the light theme's other surfaces are
-darker than white, so the real pair is the worst one. The fix is in the
-solver, not in the palette: composite the tint over the worst surface instead
-of over the card, and the light primary walks deeper along its own hue until
-it clears 4.5:1 everywhere. That moves one token, so run
-`node .shots/original-check.js` afterwards and note the change.
+`node .shots/original-check.js` records those three as the only differences
+from the original token set. `node .shots/verify-pairs.js` now composites each
+translucent tint over the surfaces its component actually sits on, so the same
+blind spot cannot come back.
 
 ## Layout
 
@@ -313,6 +321,10 @@ the tool and the ramp the site uses are the same ramp.
 `assets/js/lib/dates.js` is the date helper library (`TDA`), written for this project.
 `assets/js/data/mime.js` is mime-db 1.54.0 (MIT), vendored so the MIME lookup is
 local and instant.
+
+Dev only, never shipped: axe-core 4.10.2 (MPL-2.0) is vendored under
+`.shots/vendor/axe-core/` for `node .shots/theme-audit.js`. No page loads it,
+and `.shots` is dev-only and never deployed.
 
 Regenerating the Unicode data: `node .shots/gen-data.js` reads
 `Blocks.txt`, `emoji-test.txt` and `UnicodeData.txt` from the Unicode site and

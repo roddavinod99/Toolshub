@@ -2,10 +2,10 @@
 
 Single source of truth for what is done, in progress, pending, blocked or deferred.
 
-- **Last updated:** 2026-10-23
+- **Last updated:** 2026-10-24
 - **Baseline measured:** 72 live tools, 8 categories, 72 tool pages, 72 specs
 - **Current measured:** 84 live tools, 8 categories, 84 tool pages, 84 specs, 93 HTML pages
-- **Current QA:** `node .shots/verify.js` all green: 3777 tool assertions, 0 failures, 102 links checked, 93 pages theme-checked, fonts and GA4 checks green
+- **Current QA:** `node .shots/verify.js` all green: 3777 tool assertions, 0 failures, 102 links checked, 93 pages theme-checked, fonts and GA4 checks green; `node .shots/theme-audit.js` 0 WCAG AA failures in both themes; `node .shots/audit/probe-all.js` all 93 pages clean at 1440px and 390px
 - **Registry is still authoritative for live status.** This tracker is the work plan. When they disagree, run `node .shots/sync-status.js` and update both.
 - **Scope status:** D7 approved Release 1. R1 is complete; the 131-tool plan below remains the longer-term proposal, not approved.
 - **Proposed roadmap target:** 131 tools, 12 categories, 12 site pages, 131 specs
@@ -49,7 +49,7 @@ A page is **DONE** only when it has the theme snippet, one `h1`, a title and des
 | Tool specs | 84 | 131 | 47 | R1 complete |
 | Site HTML pages | 1 | 10 | 9 | Pending |
 | Sitemap + robots | 0 | 2 | 2 | Pending |
-| HTML pages theme-checked | 93 | 153 | 60 | Pending |
+| HTML pages theme-checked | 93 | 153 | 60 | 93/93 current pages done |
 | Guides | 0 | 6 to 10 | 6 to 10 | Optional |
 | Releases complete | 1 | 7 | 6 | R1 done |
 
@@ -62,6 +62,7 @@ A page is **DONE** only when it has the theme snippet, one `h1`, a title and des
 | **M2 Site pages** | All tools, search, about, contact, legal, disclosures, 404 | **PENDING**; legal and consent pages deferred |
 | **M3 Crawl layer** | Sitemap, robots, canonical, OG, JSON-LD, SEO checks | **PENDING**; D1 answered, work not started |
 | **R1 Quick wins** | 12 tools in existing categories | **DONE** 2026-10-23 |
+| **R1 audit** | 93-page MCP sweep, axe in both themes, CLS, labels, links | **DONE** 2026-10-24 |
 | **R2 Converters** | 8 tools + `units` extension + new category | **PENDING** |
 | **R3 Generators** | 8 tools + new category | **PENDING** |
 | **R4 Web and SEO** | 8 tools + new category | **PENDING** |
@@ -71,7 +72,7 @@ A page is **DONE** only when it has the theme snippet, one `h1`, a title and des
 | **R8 Guides** | 6 to 10 articles | **OPTIONAL** |
 | **Launch readiness** | Full verify, SEO, privacy audit, sitemap, link check | **PENDING** |
 
-**Next action:** R1, the self-hosted fonts and the production-only GA4 loader are complete. The next scheduled work is the M2 page shell and crawl layer, or R2 once its scope is approved. Legal and consent pages stay deferred. Run `node .shots/verify.js` after any shared change.
+**Next action:** R1, the self-hosted fonts, the production-only GA4 loader and the full 93-page audit are complete. The next scheduled work is the M2 page shell and M3 crawl layer, or R2 once its scope is approved. Legal and consent pages stay deferred. Run `node .shots/verify.js` after any shared change.
 
 ---
 
@@ -87,6 +88,8 @@ A page is **DONE** only when it has the theme snippet, one `h1`, a title and des
 | **D6** | Network policy for new tools: offline-only or opt-in public APIs | Web tools, privacy | **ANSWERED** | APIs allowed where a tool requires one; opt-in, disclosed, no browser-exposed secrets |
 | **D7** | Approve scope: Release 1 + Release 2 first, or a different set | Whole roadmap | **APPROVED** | Release 1, the 12 tools, approved and complete |
 | **D8** | Self-host fonts and remove Google Fonts | Privacy, performance | **APPROVED** | Self-host the exact 13 existing subsets and keep the families and weights |
+| **D9** | Reserve the masthead height in CSS to remove systemic CLS | Layout, Core Web Vitals | **APPROVED** | `min-height: 61px`, `108px` below 900px; layout unchanged, throttled 390px CLS 0.00 |
+| **D10** | Fix the light theme's signal contrast in the solver, never by hand | Theme, accessibility | **APPROVED** | Tint composited over the worst surface; `--signal` `#a24a00`; dark theme untouched |
 
 Recorded answers and consequences:
 
@@ -95,6 +98,8 @@ Recorded answers and consequences:
 - **D5:** GA4 is the only analytics, and it loads on the production host only. AdSense is not loaded and no publisher ID is in the code. The legal and consent pages are still deferred.
 - **D6:** the privacy rule now allows an opt-in API only when a tool genuinely needs one, the call is disclosed, and no secret is exposed in the browser. The three lookup tools and the production GA4 pageview are the current network exceptions.
 - **D8:** the exact 13 woff2 subsets are in `assets/fonts/`; `node .shots/font-check.js` pins their names, sizes, hashes, unicode ranges and licences.
+- **D9:** the masthead reserves its own height before `site.js` fills it, so the page below is not pushed down after first paint. The layout is unchanged; the fix is the reserved box, not a different header.
+- **D10:** the light primary moved from `#ac5300` to `#a24a00` in the solver, with `--signal-soft` and `--signal-line` following it. `node .shots/original-check.js` records those three as the only differences from the original token set, and the dark theme is untouched.
 
 ---
 
@@ -157,7 +162,7 @@ Recorded answers and consequences:
 - [ ] Add `seo-check.js` to test titles, descriptions, canonicals, OG and JSON-LD
 - [ ] Add `sitemap-check.js` to test XML, URLs, robots and noindex exclusions
 - [ ] Add `qa-pages`, `seo-check` and `sitemap-check` to `verify.js`
-- [ ] Make the theme audit portable: add `axe-core` as a dev dependency and stop using the temp path
+- [x] Make the theme audit portable: axe-core 4.10.2 vendored under `.shots/vendor/axe-core/` with its MPL-2.0 licences; no temp path
 - [ ] Update `package.json` scripts for the new checks
 - [ ] Update `BUILD-BRIEF.md` for the new bundles, page rules and privacy rule
 - [ ] Update `AGENTS.md` with new categories, pages, commands and tracker pointer
@@ -649,7 +654,8 @@ These are not new pages. They are improvements to existing tools that cover item
 | Page QA | `node .shots/qa-pages.js` | not written | — | **PENDING** |
 | SEO check | `node .shots/seo-check.js` | not written | — | **PENDING** |
 | Sitemap check | `node .shots/sitemap-check.js` | not written | — | **PENDING** |
-| Axe on new pages | `node .shots/theme-audit.js` | existing pages pass | not rerun for R1 | **PENDING** |
+| Axe on new pages | `node .shots/theme-audit.js` | existing pages pass | 93 pages, 0 AA failures in dark and light | **DONE** |
+| All-pages probe | `node .shots/audit/probe-all.js` | new | 93 pages clean at 1440px and 390px | **DONE** |
 | file:// on new pages | `ship-check.js` | existing pages pass | representative page + home | **PENDING** |
 | Privacy audit | manual | not done | GA4 disclosed in `AGENTS.md`; legal copy deferred | **PENDING** |
 | Final launch verify | `node .shots/verify.js` | baseline green | R1 green; launch checks not started | **PENDING** |
@@ -664,7 +670,8 @@ These are not new pages. They are improvements to existing tools that cover item
 - [ ] `node .shots/gen-sitemap.js`
 - [ ] `node .shots/seo-check.js`
 - [ ] `node .shots/sitemap-check.js`
-- [ ] `node .shots/theme-audit.js`
+- [x] `node .shots/theme-audit.js`
+- [x] `node .shots/audit/probe-all.js`
 - [x] `node .shots/ship-check.js`
 - [x] `node .shots/verify.js`
 - [x] Update `TRACKER.md`
@@ -684,6 +691,11 @@ These are not new pages. They are improvements to existing tools that cover item
 | 2026-10-23 | Completed Release 1: 12 new tools | 12 specs, 540 spec assertions, 0 failures; registry synced to 84 live |
 | 2026-10-23 | Added production-only GA4 `G-TLJG5X1F8F` to all 93 pages | `analytics-check.js` green, top-of-head loader, no AdSense, GA4 privacy flags; aligned with the official gtag.js install and GA4 configuration pages |
 | 2026-10-23 | Full suite green after R1, fonts and GA4 | 3777 tool assertions, 0 failures, 102 links, 93 theme-checked pages |
+| 2026-10-24 | Full MCP audit of all 93 pages | 1440px and true 390px; 0 broken internal links, 0 failed requests; evidence in `.shots/audit/` |
+| 2026-10-24 | Removed systemic CLS by reserving the masthead height | `min-height` 61px / 108px below 900px; throttled 390px CLS 0.00, home LCP 1349ms |
+| 2026-10-24 | Fixed the accessibility defects the audit found | 9 invalid output labels, 30 unlabelled controls, category group `h2`; Lighthouse 100/100/100/100 on calculators mobile |
+| 2026-10-24 | Fixed the light theme's signal contrast in the solver | `--signal` `#a24a00`; tint composited over the worst surface; axe 0 AA in both themes; dark theme untouched |
+| 2026-10-24 | Added the footer nav landmark and vendored axe-core | 93/93 pages have a labelled `nav`; theme audit runs offline; all-pages probe clean |
 
 Add one row per completed batch, page or tool. Keep the dashboard and milestone table in sync.
 

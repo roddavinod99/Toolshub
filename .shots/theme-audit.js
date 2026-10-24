@@ -18,7 +18,13 @@ const vm = require("vm");
 const { chromium } = require("playwright");
 
 const root = path.resolve(__dirname, "..");
-const AXE = "C:/Users/Vinod/AppData/Local/Temp/opencode/vendorlib/node_modules/axe-core/axe.min.js";
+/* axe-core is vendored for dev only, so the audit runs with no install and
+   no network. It is MPL-2.0; the licence sits next to the build. */
+const AXE = path.join(root, ".shots/vendor/axe-core/axe.min.js");
+if (!fs.existsSync(AXE)) {
+  console.error("axe-core is missing from .shots/vendor/axe-core/axe.min.js");
+  process.exit(1);
+}
 
 const sandbox = { window: {} };
 vm.createContext(sandbox);

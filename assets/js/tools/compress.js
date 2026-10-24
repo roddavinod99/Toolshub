@@ -105,7 +105,7 @@
       '<div class="field">' +
       '<label class="chk" for="compress-limit"><input type="checkbox" id="compress-limit">' +
       "<span>Limit the width</span></label>" +
-      '<input class="inp" id="compress-max" type="number" min="1" max="20000" step="1" value="1600" disabled>' +
+      '<input class="inp" id="compress-max" type="number" min="1" max="20000" step="1" value="1600" disabled aria-label="maximum width in pixels">' +
       '<p class="hint">Pixels are never enlarged. Leave the width above the source size to keep the original dimensions.</p>' +
       "</div>" +
       '<div class="btn-row">' +
