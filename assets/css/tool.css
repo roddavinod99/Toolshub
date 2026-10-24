@@ -172,6 +172,13 @@
   gap: 10px;
 }
 
+/* Fields stacked vertically get a 14px gap, but inside a grid they sit
+   side by side. Reset the margin so the two inputs align on the same row. */
+.grid2 > .field,
+.grid3 > .field {
+  margin-top: 0;
+}
+
 .inp,
 .tinp,
 .sel {
@@ -228,6 +235,14 @@
 .inp--sm {
   padding: 6px 9px;
   font-size: var(--step--2);
+}
+
+/* A native colour picker renders shorter than a text input even with the same
+   .inp padding, so it sits visibly lower next to other controls. Force it to
+   the standard input height everywhere. */
+.inp[type="color"] {
+  height: 38px;
+  padding: 3px 11px;
 }
 
 .rng {
@@ -410,7 +425,7 @@ html[data-theme="light"] .out--well {
 .out-line {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 12px;
   padding: 8px 10px;
   border: 1px solid var(--rule);
@@ -419,6 +434,21 @@ html[data-theme="light"] .out--well {
   font-family: var(--ff-mono);
   font-size: var(--step--1);
   min-width: 0;
+}
+
+.out-line > .mono,
+.out-line > b {
+  /* the value takes the remaining space and is right-aligned so every value
+     starts at the same horizontal position, before the copy button */
+  flex: 1;
+  text-align: right;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.out-line > .copy {
+  /* the copy button stays pinned to the right edge */
+  margin-left: auto;
 }
 
 .out-line span {

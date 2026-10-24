@@ -75,6 +75,13 @@
       name: "Converters",
       blurb: "Numbers, dates, units and formats, converted both ways.",
       icon: "convert"
+    },
+    {
+      id: "generators",
+      code: "GEN-08",
+      name: "Generators",
+      blurb: "Data, codes, cards, CSS and page skeletons, built on demand.",
+      icon: "generate"
     }
   ];
 
@@ -395,6 +402,34 @@
       libs: ["markdown"],
       desc: "Convert Markdown to HTML and back, with a live preview and a sanitised output.",
       keys: ["markdown", "html", "md", "preview", "convert"] },
+
+    /* ----------------------------------------------------------- generators */
+    { id: "random", cat: "generators", name: "Random Generator", status: "live",
+      desc: "Cryptographic random numbers, strings and bytes, with exact ranges and unbiased sampling.",
+      keys: ["random", "rng", "number", "string", "bytes", "dice", "entropy"] },
+    { id: "dummy-json", cat: "generators", name: "Dummy JSON Generator", status: "live",
+      desc: "Realistic fake records as JSON, CSV or NDJSON, repeatable from a seed.",
+      keys: ["dummy", "fake", "json", "csv", "seed", "test data", "mock"] },
+    { id: "vcard", cat: "generators", name: "vCard Generator", status: "live",
+      desc: "A vCard 4.0 or 3.0 contact card with correct escaping, folding and a .vcf download.",
+      keys: ["vcard", "vcf", "contact", "address book", "business card"] },
+    { id: "wifi-qr", cat: "generators", name: "Wi-Fi QR Code", status: "live",
+      libs: ["qr"],
+      desc: "A QR code that joins a Wi-Fi network, with the escaped payload shown.",
+      keys: ["wifi", "wi-fi", "qr", "network", "ssid", "password", "join"] },
+    { id: "barcode", cat: "generators", name: "Barcode Generator", status: "live",
+      libs: ["barcode"],
+      desc: "EAN, UPC, Code 128, Code 39, ITF-14, MSI and Pharmacode, as SVG or PNG.",
+      keys: ["barcode", "ean", "upc", "code128", "code39", "itf", "msi", "label"] },
+    { id: "css-shadow", cat: "generators", name: "CSS Box Shadow", status: "live",
+      desc: "Stack box shadows, tune every layer and copy the CSS.",
+      keys: ["css", "box-shadow", "shadow", "layer", "inset", "design"] },
+    { id: "css-radius", cat: "generators", name: "CSS Border Radius", status: "live",
+      desc: "Round any corner, with elliptical radii and the CSS to copy.",
+      keys: ["css", "border-radius", "rounded", "corner", "ellipse", "pill"] },
+    { id: "html-boilerplate", cat: "generators", name: "HTML Boilerplate", status: "live",
+      desc: "A complete HTML5 starting page with meta, Open Graph, landmarks and starter styles.",
+      keys: ["html", "boilerplate", "template", "starter", "meta", "open graph", "doctype"] },
   ];
 
   /* --------------------------------------------------------------- helpers */

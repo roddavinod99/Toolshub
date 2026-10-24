@@ -520,9 +520,10 @@ None of it shipped. The original is what the site has.
 
 Progress, decisions and pending work are tracked in `TRACKER.md`.
 
-Release 2 is complete: 92 live tools across 9 categories, all with generated
-pages and QA specs. The 13 fonts are self-hosted and the production-only GA4
-loader covers all 102 pages. The full suite is green.
+Release 3 is complete: 100 live tools across 10 categories (92 from Release 2
+plus 8 new generators), all with generated pages and QA specs. The 13 fonts are
+self-hosted and the production-only GA4 loader covers all 111 pages. The full
+suite is green.
 
 <!-- TOOL INVENTORY -->
 
@@ -663,4 +664,17 @@ loader covers all 102 pages. The full suite is green.
 | `image-base64` | Turn an image into a data URL or decode Base64 back into a downloadable image. | — | spec |
 | `markdown-html` | Convert Markdown to HTML and back, with a live preview and a sanitised output. | markdown | spec |
 
-Total tools in the registry: 92.
+### Generators (generators) — random data, fake records, vCards, QR codes and CSS
+
+| Tool | What it does | Libs | QA |
+|---|---|---|---|
+| `random` | Cryptographically random numbers, strings and bytes with rejection sampling. | — | spec |
+| `dummy-json` | Repeatable fake records from local word lists, as JSON, CSV or NDJSON. | — | spec |
+| `vcard` | vCard 4.0 or 3.0 contact cards with CRLF, escaping and 75-octet folding. | — | spec |
+| `wifi-qr` | Wi-Fi QR codes in the WIFI: payload format phones understand. | qr | spec |
+| `barcode` | Barcode symbols (EAN, UPC, ITF-14, Code 39/128, MSI, pharmacode) with JsBarcode. | barcode | spec |
+| `css-shadow` | Stacked CSS box-shadow layers, presets and a live preview. | — | spec |
+| `css-radius` | Uniform, per-corner and elliptical border-radius, px or % units. | — | spec |
+| `html-boilerplate` | Complete HTML5 document with meta, Open Graph, landmarks and a sandboxed preview. | — | spec |
+
+Total tools in the registry: 100.

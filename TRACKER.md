@@ -4,8 +4,8 @@ Single source of truth for what is done, in progress, pending, blocked or deferr
 
 - **Last updated:** 2026-10-24
 - **Baseline measured:** 72 live tools, 8 categories, 72 tool pages, 72 specs
-- **Current measured:** 92 live tools, 9 categories, 92 tool pages, 92 specs, 102 HTML pages
-- **Current QA:** `node .shots/verify.js` all green: 4341 tool assertions, 0 failures, 112 links checked, 102 pages theme-checked, fonts and GA4 checks green; `node .shots/theme-audit.js` 0 WCAG AA failures in both themes; `node .shots/audit/probe-all.js` all 102 pages clean at 1440px and 390px
+- **Current measured:** 100 live tools, 10 categories, 100 tool pages, 100 specs, 111 HTML pages
+- **Current QA:** `node .shots/verify.js` all green: 4957 tool assertions, 0 failures, 122 links checked, 111 pages theme-checked, fonts and GA4 checks green; `node .shots/theme-audit.js` 0 WCAG AA failures in both themes; `node .shots/audit/probe-all.js` all 111 pages clean at 1440px and 390px
 - **Registry is still authoritative for live status.** This tracker is the work plan. When they disagree, run `node .shots/sync-status.js` and update both.
 - **Scope status:** D7 approved Releases 1 and 2. R1 and R2 are complete; the 131-tool plan below remains the longer-term proposal, not approved.
 - **Proposed roadmap target:** 131 tools, 12 categories, 12 site pages, 131 specs
@@ -42,12 +42,12 @@ A page is **DONE** only when it has the theme snippet, one `h1`, a title and des
 
 | Area | Done | Target | Pending | Status |
 |---|---:|---:|---:|---|
-| Live tools | 92 | 131 | 39 | R2 complete |
-| Categories | 9 | 12 | 3 | R2 added converters |
-| Category pages | 9 | 12 | 3 | R2 added converters |
-| Tool pages | 92 | 131 | 39 | R2 complete |
-| Tool specs | 92 | 131 | 39 | R2 complete |
-| Site HTML pages | 1 | 10 | 9 | Pending |
+| Live tools | 100 | 131 | 31 | R3 complete |
+| Categories | 10 | 12 | 2 | R3 added generators |
+| Category pages | 10 | 12 | 2 | R3 added generators |
+| Tool pages | 100 | 131 | 31 | R3 complete |
+| Tool specs | 100 | 131 | 31 | R3 complete |
+| Site HTML pages | 2 | 10 | 8 | R3 added generators |
 | Sitemap + robots | 0 | 2 | 2 | Pending |
 | HTML pages theme-checked | 102 | 153 | 51 | 102/102 current pages done |
 | Guides | 0 | 6 to 10 | 6 to 10 | Optional |
@@ -464,24 +464,26 @@ All 92 tools below are **DONE**. Every one has a script, a spec and a generated 
 
 **Release 2 exit criteria — MET 2026-10-24:** 8 tools live, 8 specs, 8 pages, `qa-tools` green for each, `verify.js` green, tracker updated.
 
+**Release 3 exit criteria — MET:** 8 generator tools live, 8 specs, 8 pages, `tools/generators.html`, QR logo overlay mode added to `qr`, JsBarcode vendored and wired, `verify.js` green (4957 assertions), tracker updated.
+
 ### Release 3 — Generators
 
 | ID | Tool | Category | Dependencies | Status | Spec | Page |
 |---|---|---|---|---|---|---|
-| `random` | Random Number and String | generators | crypto | **PENDING** | — | — |
-| `dummy-json` | Dummy JSON and CSV | generators | local word lists | **PENDING** | — | — |
-| `vcard` | vCard Generator | generators | none | **PENDING** | — | — |
-| `wifi-qr` | Wi-Fi QR | generators | `qr` | **PENDING** | — | — |
-| `barcode` | Barcode Generator | generators | `bwip-js` or own encoder | **PENDING** | — | — |
-| `css-shadow` | CSS Box Shadow | generators | none | **PENDING** | — | — |
-| `css-radius` | CSS Border Radius | generators | none | **PENDING** | — | — |
-| `html-boilerplate` | HTML Boilerplate | generators | none | **PENDING** | — | — |
+| `random` | Random Number and String | generators | crypto | **DONE** | spec | page |
+| `dummy-json` | Dummy JSON and CSV | generators | local word lists | **DONE** | spec | page |
+| `vcard` | vCard Generator | generators | none | **DONE** | spec | page |
+| `wifi-qr` | Wi-Fi QR | generators | `qr` | **DONE** | spec | page |
+| `barcode` | Barcode Generator | generators | JsBarcode | **DONE** | spec | page |
+| `css-shadow` | CSS Box Shadow | generators | none | **DONE** | spec | page |
+| `css-radius` | CSS Border Radius | generators | none | **DONE** | spec | page |
+| `html-boilerplate` | HTML Boilerplate | generators | none | **DONE** | spec | page |
 
 **Extensions**
 
-- [ ] Add a logo overlay mode to `qr`
-- [ ] Add `tools/generators.html`
-- [ ] Add the barcode library to the shared library map and licence folder
+- [x] Add a logo overlay mode to `qr`
+- [x] Add `tools/generators.html`
+- [x] Add the barcode library to the shared library map and licence folder
 
 ### Release 4 — Web and SEO
 
@@ -648,14 +650,14 @@ These are not new pages. They are improvements to existing tools that cover item
 | Check | Command | Baseline | Current | Status |
 |---|---|---|---|---|
 | Shared libraries | `node .shots/lib-test.js` | green | 113 pass, 0 fail | **DONE** |
-| Self-hosted fonts | `node .shots/font-check.js` | new | green, 13 files, 102 pages | **DONE** |
-| GA4 analytics | `node .shots/analytics-check.js` | new | green, 102 pages, no AdSense | **DONE** |
+| Self-hosted fonts | `node .shots/font-check.js` | new | green, 13 files, 111 pages | **DONE** |
+| GA4 analytics | `node .shots/analytics-check.js` | new | green, 111 pages, no AdSense | **DONE** |
 | Token contract | `node .shots/token-contract.js` | green | clean, 26 colour tokens | **DONE** |
-| Theme snippet | `node .shots/theme-snippet.js --check` | green, 81 pages | green, 102 pages | **DONE** |
-| Theme behaviour | `node .shots/theme-probe.js` | green | green, 102 pages | **DONE** |
-| Shell pages | `node .shots/qa.js` | green | green, 112 links | **DONE** |
-| Tool pages | `node .shots/qa-tools.js` | 72 tools, 3237 checks, 0 fail | 92 tools, 4212 checks, 0 fail | **DONE** |
-| Shipping | `node .shots/ship-check.js` | clean, 90 links | clean, 112 links, file:// | **DONE** |
+| Theme snippet | `node .shots/theme-snippet.js --check` | green, 81 pages | green, 111 pages | **DONE** |
+| Theme behaviour | `node .shots/theme-probe.js` | green | green, 111 pages | **DONE** |
+| Shell pages | `node .shots/qa.js` | green | green, 122 links | **DONE** |
+| Tool pages | `node .shots/qa-tools.js` | 72 tools, 3237 checks, 0 fail | 100 tools, 4957 checks, 0 fail | **DONE** |
+| Shipping | `node .shots/ship-check.js` | clean, 90 links | clean, 122 links, file:// | **DONE** |
 | Full suite | `node .shots/verify.js` | all green | all green | **DONE** |
 | Page QA | `node .shots/qa-pages.js` | not written | — | **PENDING** |
 | SEO check | `node .shots/seo-check.js` | not written | — | **PENDING** |

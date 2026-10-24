@@ -35,6 +35,7 @@ const LIBS = {
     "vendor/js-sha3.min.js"
   ],
   qr: ["vendor/qrcode.js"],
+  barcode: ["vendor/jsbarcode.all.min.js"],
   yaml: ["vendor/js-yaml.min.js"],
   diff: ["vendor/diff.min.js"],
   uni: ["data/unicode-blocks.js"],

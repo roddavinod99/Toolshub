@@ -1,6 +1,7 @@
 /* ==========================================================================
    Toolbench — QR Code Generator & Reader
-   Build a QR from text, then read one back out of an image.
+   Build a QR from text, then read one back out of an image. An optional
+   centre logo is drawn into both the PNG and the SVG.
 
    The generator uses the vendored qrcode-generator library. The reader is
    written here: binarisation, finder pattern detection, module grid
@@ -336,7 +337,7 @@
     return qr;
   }
 
-  function paintCanvas(canvas, qr, size, quiet, fg, bg) {
+  function paintCanvas(canvas, qr, size, quiet, fg, bg, logo) {
     var n = qr.getModuleCount();
     var total = n + quiet * 2;
     var px = total * size;
@@ -351,10 +352,49 @@
         if (qr.isDark(r, c)) ctx.fillRect((c + quiet) * size, (r + quiet) * size, size, size);
       }
     }
+
+    if (logo && logo.img) {
+      var area = n * size;
+      var side = (area * logo.pct) / 100;
+      var x = quiet * size + (area - side) / 2;
+      var y = x;
+      if (logo.plate) {
+        var pad = Math.max(1, side * 0.12);
+        roundedRect(ctx, x - pad, y - pad, side + pad * 2, side + pad * 2, side * 0.15, bg);
+      }
+      var ratio = Math.min(side / logo.img.width, side / logo.img.height);
+      var w = logo.img.width * ratio;
+      var h = logo.img.height * ratio;
+      ctx.drawImage(logo.img, x + (side - w) / 2, y + (side - h) / 2, w, h);
+    }
     return px;
   }
 
-  function buildSvg(qr, size, quiet, fg, bg) {
+  function roundedRect(ctx, x, y, w, h, r, fill) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+  }
+
+  function svgAttr(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;");
+  }
+
+  function round3(n) {
+    return Math.round(n * 1000) / 1000;
+  }
+
+  function buildSvg(qr, size, quiet, fg, bg, logo) {
     var n = qr.getModuleCount();
     var total = n + quiet * 2;
     var d = "";
@@ -370,6 +410,26 @@
         }
       }
     }
+
+    var overlay = "";
+    if (logo && logo.href) {
+      var side = (n * logo.pct) / 100;
+      var pad = logo.plate ? Math.max(0.6, side * 0.12) : 0;
+      var plate = side + pad * 2;
+      var x = quiet + (n - side) / 2;
+      var y = x;
+      if (logo.plate) {
+        overlay +=
+          '<rect x="' + round3(x - pad) + '" y="' + round3(y - pad) +
+          '" width="' + round3(plate) + '" height="' + round3(plate) +
+          '" rx="' + round3(side * 0.15) + '" fill="' + svgAttr(bg) + '"/>';
+      }
+      overlay +=
+        '<image x="' + round3(x) + '" y="' + round3(y) +
+        '" width="' + round3(side) + '" height="' + round3(side) +
+        '" href="' + svgAttr(logo.href) + '" preserveAspectRatio="xMidYMid meet"/>';
+    }
+
     return (
       '<svg xmlns="http://www.w3.org/2000/svg" width="' +
       total * size +
@@ -390,7 +450,7 @@
       fg +
       '" d="' +
       d +
-      '"/></svg>'
+      '"/>' + overlay + '</svg>'
     );
   }
 
@@ -1166,6 +1226,27 @@
       '<label class="lbl" for="qr-bg" style="margin-top:10px"><span>background</span><b id="qr-bg-v">#ffffff</b></label>' +
       '<input class="inp" id="qr-bg" type="color" value="#ffffff">' +
       "</div>" +
+      '<div class="field">' +
+      '<div class="lbl"><span>centre logo</span><b id="qr-logo-v">none</b></div>' +
+      '<label class="drop" id="qr-logo-drop" style="padding:14px">' +
+      '<input type="file" id="qr-logo-file" accept="image/*">' +
+      "<b>Drop a logo</b><span>or click to choose an image</span></label>" +
+      '<div id="qr-logo-controls" hidden>' +
+      '<label class="lbl" for="qr-logo-size" style="margin-top:10px"><span>logo size</span>' +
+      '<b id="qr-logo-size-v">20%</b></label>' +
+      '<input class="rng" id="qr-logo-size" type="range" min="10" max="30" step="1" value="20">' +
+      '<label class="chk"><input type="checkbox" id="qr-logo-plate" checked> background plate</label>' +
+      '<div class="btn-row"><button class="btn btn--quiet btn--sm" type="button" ' +
+      'id="qr-logo-remove">remove logo</button></div>' +
+      "</div>" +
+      '<div class="callout" data-tone="bad" id="qr-logo-error" hidden>' +
+      '<span id="qr-logo-error-text"></span></div>' +
+      '<div class="callout" data-tone="warn" id="qr-logo-warn" hidden>' +
+      '<span id="qr-logo-warn-text"></span> ' +
+      '<button class="btn btn--quiet btn--sm" type="button" id="qr-logo-h">use level H</button>' +
+      "</div>" +
+      '<p class="hint">A logo covers modules, so keep it small and use level H.</p>' +
+      "</div>" +
       '<div class="btn-row">' +
       '<button class="btn btn--primary" type="button" id="qr-png">download PNG</button>' +
       '<button class="btn" type="button" id="qr-svg">copy SVG</button>' +
@@ -1215,6 +1296,19 @@
       fgV: root.querySelector("#qr-fg-v"),
       bg: root.querySelector("#qr-bg"),
       bgV: root.querySelector("#qr-bg-v"),
+      logoV: root.querySelector("#qr-logo-v"),
+      logoDrop: root.querySelector("#qr-logo-drop"),
+      logoFile: root.querySelector("#qr-logo-file"),
+      logoControls: root.querySelector("#qr-logo-controls"),
+      logoSize: root.querySelector("#qr-logo-size"),
+      logoSizeV: root.querySelector("#qr-logo-size-v"),
+      logoPlate: root.querySelector("#qr-logo-plate"),
+      logoRemove: root.querySelector("#qr-logo-remove"),
+      logoError: root.querySelector("#qr-logo-error"),
+      logoErrorText: root.querySelector("#qr-logo-error-text"),
+      logoWarn: root.querySelector("#qr-logo-warn"),
+      logoWarnText: root.querySelector("#qr-logo-warn-text"),
+      logoH: root.querySelector("#qr-logo-h"),
       canvas: root.querySelector("#qr-canvas"),
       ver: root.querySelector("#qr-ver"),
       modules: root.querySelector("#qr-modules"),
@@ -1230,7 +1324,83 @@
       drop: root.querySelector("#qr-drop")
     };
 
-    var state = { qr: null, svg: "", error: "" };
+    var state = { qr: null, svg: "", error: "", logo: null };
+
+    function logoFail(message) {
+      el.logoError.hidden = false;
+      el.logoErrorText.textContent = message;
+    }
+
+    function logoClear() {
+      el.logoError.hidden = true;
+    }
+
+    function updateLogoUi(hasCode) {
+      var has = !!state.logo;
+      el.logoControls.hidden = !has;
+      el.logoV.textContent = has ? state.logo.pct + "%" : "none";
+      if (has && hasCode && el.ecl.value !== "H") {
+        el.logoWarn.hidden = false;
+        el.logoWarnText.textContent = "A centre logo covers modules. Level H can recover " +
+          "30% of the code; switch to H before printing.";
+      } else {
+        el.logoWarn.hidden = true;
+      }
+    }
+
+    function setLogo(href, img) {
+      state.logo = {
+        href: href,
+        img: img,
+        pct: Number(el.logoSize.value) || 20,
+        plate: el.logoPlate.checked
+      };
+      logoClear();
+      paint();
+    }
+
+    function readLogo(file) {
+      if (!file) return;
+      if (!/^image\//.test(file.type) && !/\.(png|jpe?g|gif|webp|svg)$/i.test(file.name)) {
+        return logoFail("That file is not an image.");
+      }
+      if (file.size > 2 * 1024 * 1024) {
+        return logoFail("Keep the logo under 2 MB. A small PNG is plenty for a QR centre.");
+      }
+      logoClear();
+      TK.readFile(file, "dataurl").then(
+        function (url) {
+          var img = new Image();
+          img.onload = function () {
+            /* An SVG stays vector and is already small. A raster logo is
+               scaled to 512 px and re-encoded, so the copied SVG does not
+               carry a multi-megabyte photograph. */
+            if (/svg/i.test(file.type) || /\.svg$/i.test(file.name)) {
+              setLogo(url, img);
+              return;
+            }
+            var max = 512;
+            var scale = Math.min(1, max / Math.max(img.width, img.height));
+            var w = Math.max(1, Math.round(img.width * scale));
+            var h = Math.max(1, Math.round(img.height * scale));
+            var c = document.createElement("canvas");
+            c.width = w;
+            c.height = h;
+            c.getContext("2d").drawImage(img, 0, 0, w, h);
+            var png = c.toDataURL("image/png");
+            var small = new Image();
+            small.onload = function () { setLogo(png, small); };
+            small.onerror = function () { logoFail("That image could not be prepared."); };
+            small.src = png;
+          };
+          img.onerror = function () { logoFail("That image could not be read by the browser."); };
+          img.src = url;
+        },
+        function () {
+          logoFail("That file could not be read.");
+        }
+      );
+    }
 
     function paint() {
       var text = el.text.value;
@@ -1261,6 +1431,7 @@
         el.meter.setAttribute("data-tone", "warn");
         el.meter.firstChild.style.width = "0%";
         el.svgOut.textContent = "-";
+        updateLogoUi(false);
         return;
       }
 
@@ -1280,6 +1451,7 @@
         el.meter.setAttribute("data-tone", "bad");
         el.meter.firstChild.style.width = "100%";
         el.svgOut.textContent = "-";
+        updateLogoUi(false);
         return;
       }
 
@@ -1301,9 +1473,10 @@
       el.meter.setAttribute("data-tone", pct > 85 ? "warn" : "ok");
       el.meter.firstChild.style.width = pct + "%";
 
-      paintCanvas(el.canvas, qr, size, quiet, fg, bg);
-      state.svg = buildSvg(qr, size, quiet, fg, bg);
+      paintCanvas(el.canvas, qr, size, quiet, fg, bg, state.logo);
+      state.svg = buildSvg(qr, size, quiet, fg, bg, state.logo);
       el.svgOut.textContent = state.svg;
+      updateLogoUi(true);
     }
 
     function utf8Length(s) {
@@ -1328,6 +1501,33 @@
     el.quiet.addEventListener("input", paint);
     el.fg.addEventListener("input", paint);
     el.bg.addEventListener("input", paint);
+
+    el.logoSize.addEventListener("input", function () {
+      el.logoSizeV.textContent = el.logoSize.value + "%";
+      if (state.logo) {
+        state.logo.pct = Number(el.logoSize.value);
+        paint();
+      }
+    });
+
+    el.logoPlate.addEventListener("change", function () {
+      if (state.logo) {
+        state.logo.plate = el.logoPlate.checked;
+        paint();
+      }
+    });
+
+    el.logoRemove.addEventListener("click", function () {
+      state.logo = null;
+      el.logoFile.value = "";
+      logoClear();
+      paint();
+    });
+
+    el.logoH.addEventListener("click", function () {
+      el.ecl.value = "H";
+      paint();
+    });
 
     root.querySelector("#qr-copy-svg").addEventListener("click", function () {
       if (!state.svg) return TK.toast("Nothing to copy yet");
@@ -1360,6 +1560,31 @@
         .catch(function () {
           TK.toast("The browser refused to export the image");
         });
+    });
+
+    /* ------------------------------------------------------------ the logo */
+
+    el.logoFile.addEventListener("change", function () {
+      readLogo(el.logoFile.files && el.logoFile.files[0]);
+    });
+
+    ["dragenter", "dragover"].forEach(function (name) {
+      el.logoDrop.addEventListener(name, function (e) {
+        e.preventDefault();
+        el.logoDrop.setAttribute("data-over", "true");
+      });
+    });
+    ["dragleave", "drop"].forEach(function (name) {
+      el.logoDrop.addEventListener(name, function (e) {
+        e.preventDefault();
+        el.logoDrop.removeAttribute("data-over");
+      });
+    });
+    el.logoDrop.addEventListener("drop", function (e) {
+      e.preventDefault();
+      var dt = e.dataTransfer;
+      if (!dt || !dt.files || !dt.files.length) return;
+      readLogo(dt.files[0]);
     });
 
     /* ---------------------------------------------------------- the reader */
@@ -1488,6 +1713,15 @@
     "what proves the grid is right: a wrong grid will not produce a valid " +
     "BCH code. Perspective is handled approximately, so a photograph taken at a " +
     "sharp angle may read where a flat scan would not.</p>" +
+    "<p><b>A logo in the centre.</b> A logo covers modules, and the error " +
+    "correction has to rebuild them. Level H can recover 30% of the codewords, " +
+    "which is why the tool recommends it as soon as a logo is added. The logo " +
+    "is embedded in both exports: the canvas draws it into the PNG and the SVG " +
+    "carries it as an image element, so neither file needs the original. A " +
+    "raster logo is scaled to 512 px first, which keeps the copied SVG small; " +
+    "an SVG logo stays vector. Keep the plate on so the logo does not sit " +
+    "directly on dark modules, and scan the printed code with a phone before " +
+    "committing to a print run.</p>" +
     "<p><b>Privacy.</b> Both halves run in this tab. The image you drop is read " +
     "with the browser's own canvas and never leaves the page.</p>";
 

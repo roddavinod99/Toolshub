@@ -30,6 +30,7 @@ const LIBS = {
     "vendor/js-sha3.min.js"
   ],
   qr: ["vendor/qrcode.js"],
+  barcode: ["vendor/jsbarcode.all.min.js"],
   yaml: ["vendor/js-yaml.min.js"],
   diff: ["vendor/diff.min.js"],
   uni: ["data/unicode-blocks.js"],
@@ -182,6 +183,7 @@ const specDir = path.join(__dirname, "specs");
         if (n === "dates") globalsWanted.push("TDA");
         if (n === "sha") globalsWanted.push("THash", "sha256", "sha512", "sha3_256");
         if (n === "qr") globalsWanted.push("qrcode");
+        if (n === "barcode") globalsWanted.push("JsBarcode");
         if (n === "yaml") globalsWanted.push("jsyaml");
         if (n === "diff") globalsWanted.push("Diff");
         if (n === "uni") globalsWanted.push("TB_UNICODE_BLOCKS");

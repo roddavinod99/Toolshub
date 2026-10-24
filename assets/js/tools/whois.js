@@ -239,8 +239,8 @@
       "so does rdap.org. Nothing else is sent, and nothing is sent anywhere " +
       "else." +
       "</div>" +
-      '<div class="pane-h"><b>Read a copied record</b></div>' +
-      '<div class="pane-b">' +
+      '<div class="field" style="margin-top:18px">' +
+      '<div class="lbl"><span>read a copied record</span></div>' +
       '<p class="hint">Paste an RDAP document and the page reads it here. ' +
       "Nothing in the box is sent anywhere.</p>" +
       '<div class="field">' +
@@ -254,6 +254,7 @@
       "</div>" +
       "</div>" +
       "</div>" +
+      '</div>' +
       '<div class="pane">' +
       '<div class="pane-h"><b>Record</b><span id="who-status" class="dat">not looked up</span></div>' +
       '<div class="pane-b">' +
