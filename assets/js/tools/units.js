@@ -1,7 +1,8 @@
 /* ==========================================================================
    Toolbench — unit converter
-   Length, mass, temperature, area, volume, speed, data size and time, with
-   the value in every unit of the category.
+   Length, mass, temperature, area, volume, speed, data size, time, pressure,
+   energy, power, frequency, angle, fuel economy and data rate, with the
+   value in every unit of the category.
    ========================================================================== */
 
 (function () {
@@ -131,6 +132,112 @@
         { id: "mon", label: "month (365.25 / 12 days)", f: 2629800 },
         { id: "yr", label: "year (365.25 days)", f: 31557600 }
       ]
+    },
+    {
+      id: "pressure",
+      label: "Pressure",
+      def: ["bar", "psi"],
+      units: [
+        { id: "pa", label: "pascal (Pa)", f: 1 },
+        { id: "hpa", label: "hectopascal (hPa)", f: 100 },
+        { id: "kpa", label: "kilopascal (kPa)", f: 1000 },
+        { id: "mpa", label: "megapascal (MPa)", f: 1000000 },
+        { id: "bar", label: "bar", f: 100000 },
+        { id: "mbar", label: "millibar (mbar)", f: 100 },
+        { id: "psi", label: "pound per square inch (psi)", f: 6894.757293168 },
+        { id: "atm", label: "atmosphere (atm)", f: 101325 },
+        { id: "torr", label: "torr (mmHg)", f: 101325 / 760 },
+        { id: "inhg", label: "inch of mercury (inHg)", f: 3386.389 }
+      ]
+    },
+    {
+      id: "energy",
+      label: "Energy",
+      def: ["kwh", "mj"],
+      units: [
+        { id: "j", label: "joule (J)", f: 1 },
+        { id: "kj", label: "kilojoule (kJ)", f: 1000 },
+        { id: "mj", label: "megajoule (MJ)", f: 1000000 },
+        { id: "cal", label: "calorie (cal)", f: 4.184 },
+        { id: "kcal", label: "kilocalorie (kcal)", f: 4184 },
+        { id: "wh", label: "watt hour (Wh)", f: 3600 },
+        { id: "kwh", label: "kilowatt hour (kWh)", f: 3600000 },
+        { id: "ev", label: "electronvolt (eV)", f: 1.602176634e-19 },
+        { id: "btu", label: "British thermal unit (BTU)", f: 1055.05585262 },
+        { id: "ftlb", label: "foot pound (ft·lb)", f: 1.3558179483314004 }
+      ]
+    },
+    {
+      id: "power",
+      label: "Power",
+      def: ["kw", "hp"],
+      units: [
+        { id: "w", label: "watt (W)", f: 1 },
+        { id: "kw", label: "kilowatt (kW)", f: 1000 },
+        { id: "mw", label: "megawatt (MW)", f: 1000000 },
+        { id: "gw", label: "gigawatt (GW)", f: 1000000000 },
+        { id: "hp", label: "horsepower (mechanical)", f: 745.6998715822702 },
+        { id: "ps", label: "metric horsepower (PS)", f: 735.49875 },
+        { id: "btuh", label: "BTU per hour", f: 0.2930710701722222 },
+        { id: "cals", label: "calorie per second", f: 4.184 }
+      ]
+    },
+    {
+      id: "frequency",
+      label: "Frequency",
+      def: ["ghz", "mhz"],
+      units: [
+        { id: "hz", label: "hertz (Hz)", f: 1 },
+        { id: "khz", label: "kilohertz (kHz)", f: 1000 },
+        { id: "mhz", label: "megahertz (MHz)", f: 1000000 },
+        { id: "ghz", label: "gigahertz (GHz)", f: 1000000000 },
+        { id: "thz", label: "terahertz (THz)", f: 1000000000000 },
+        { id: "rpm", label: "revolutions per minute (rpm)", f: 1 / 60 }
+      ]
+    },
+    {
+      id: "angle",
+      label: "Angle",
+      def: ["deg", "rad"],
+      units: [
+        { id: "rad", label: "radian (rad)", f: 1 },
+        { id: "mrad", label: "milliradian (mrad)", f: 0.001 },
+        { id: "deg", label: "degree (°)", f: Math.PI / 180 },
+        { id: "grad", label: "gradian (grad)", f: Math.PI / 200 },
+        { id: "turn", label: "turn", f: Math.PI * 2 },
+        { id: "arcmin", label: "arcminute (′)", f: Math.PI / 10800 },
+        { id: "arcsec", label: "arcsecond (″)", f: Math.PI / 648000 }
+      ]
+    },
+    {
+      id: "fuel",
+      label: "Fuel economy",
+      def: ["l100", "mpgus"],
+      units: [
+        { id: "l100", label: "litres per 100 km (L/100km)" },
+        { id: "kmpl", label: "kilometres per litre (km/L)", f: 1 },
+        { id: "mpl", label: "miles per litre (mi/L)", f: 1.609344 },
+        { id: "mpgus", label: "miles per US gallon (mpg)", f: 0.4251437075 },
+        { id: "mpguk", label: "miles per imperial gallon (mpg)", f: 0.3540061899 }
+      ]
+    },
+    {
+      id: "datarate",
+      label: "Data rate",
+      def: ["mbps", "mbs"],
+      units: [
+        { id: "bps", label: "bit per second (bit/s)", f: 1 },
+        { id: "kbps", label: "kilobit per second (kbit/s)", f: 1000 },
+        { id: "mbps", label: "megabit per second (Mbit/s)", f: 1000000 },
+        { id: "gbps", label: "gigabit per second (Gbit/s)", f: 1000000000 },
+        { id: "tbps", label: "terabit per second (Tbit/s)", f: 1000000000000 },
+        { id: "kibs", label: "kibibyte per second (KiB/s)", f: 8192 },
+        { id: "mibs", label: "mebibyte per second (MiB/s)", f: 8388608 },
+        { id: "gibs", label: "gibibyte per second (GiB/s)", f: 8589934592 },
+        { id: "kbs", label: "kilobyte per second (kB/s)", f: 8000 },
+        { id: "mbs", label: "megabyte per second (MB/s)", f: 8000000 },
+        { id: "gbs", label: "gigabyte per second (GB/s)", f: 8000000000 }
+      ]
     }
   ];
 
@@ -162,9 +269,24 @@
     return v;
   }
 
+  /* Fuel economy is the other non-linear case: litres per 100 km is the
+     reciprocal of distance per volume, so it cannot use a plain factor. */
+  function toKmPerL(id, v) {
+    if (id === "l100") return v === 0 ? Infinity : 100 / v;
+    return v * unit(category("fuel"), id).f;
+  }
+
+  function fromKmPerL(id, v) {
+    if (id === "l100") return v === 0 ? Infinity : 100 / v;
+    return v / unit(category("fuel"), id).f;
+  }
+
   function convert(cat, fromId, toId, value) {
     if (cat.id === "temperature") {
       return fromCelsius(toId, toCelsius(fromId, value));
+    }
+    if (cat.id === "fuel") {
+      return fromKmPerL(toId, toKmPerL(fromId, value));
     }
     var f = unit(cat, fromId).f;
     var t = unit(cat, toId).f;
@@ -172,11 +294,26 @@
   }
 
   function fmtVal(n) {
+    if (n === Infinity) return "∞";
     if (!isFinite(n)) return "—";
     if (n === 0) return "0";
     var abs = Math.abs(n);
     if (abs >= 1e12 || abs < 1e-6) return n.toExponential(5);
     return String(Number(n.toPrecision(8)));
+  }
+
+  /* Fuel is the only family whose unit names are plural ("litres per
+     100 km"), so it is the only one where a count of one needs the
+     singular. The table header is "unit", so the table keeps the name.
+     The check uses the value as displayed, not the raw float: a
+     reciprocal can land on 0.9999999999999999 while the reader sees 1. */
+  var SINGULAR = { litres: "litre", kilometres: "kilometre", miles: "mile" };
+
+  function unitName(label, value) {
+    if (Math.abs(Number(fmtVal(value))) !== 1) return label;
+    return label.replace(/^(litres|kilometres|miles)\b/, function (word) {
+      return SINGULAR[word];
+    });
   }
 
   function render(root) {
@@ -276,11 +413,14 @@
       }
 
       var out = convert(cat, from.id, to.id, value);
-      el.result.textContent = fmtVal(value) + " " + from.label + " = " + fmtVal(out) + " " + to.label;
+      el.result.textContent =
+        fmtVal(value) + " " + unitName(from.label, value) +
+        " = " + fmtVal(out) + " " + unitName(to.label, out);
 
       var one = convert(cat, from.id, to.id, 1);
       el.oneline.textContent =
-        "1 " + from.label + " = " + fmtVal(one) + " " + to.label;
+        "1 " + unitName(from.label, 1) +
+        " = " + fmtVal(one) + " " + unitName(to.label, one);
 
       el.table.innerHTML = cat.units
         .map(function (u) {
@@ -336,11 +476,11 @@
       var text =
         fmtVal(last.value) +
         " " +
-        last.from.label +
+        unitName(last.from.label, last.value) +
         " = " +
         fmtVal(last.out) +
         " " +
-        last.to.label;
+        unitName(last.to.label, last.out);
       TK.copy(text).then(
         function () {
           TK.toast("Conversion copied");
@@ -358,15 +498,19 @@
     "<p><b>Factors, not guesses.</b> Every unit is defined by an exact factor " +
     "against a base unit, so a conversion is one multiplication and one " +
     "division. The imperial factors are the international ones: a foot is " +
-    "exactly 0.3048 metres and a pound is exactly 0.45359237 kilograms. The " +
-    "tables also keep decimal and binary data sizes apart, because a kilobyte " +
-    "of 1000 bytes and a kibibyte of 1024 bytes are different things that share " +
-    "a prefix.</p>" +
-    "<p><b>The awkward ones.</b> Temperature is the only category that does " +
-    "not scale, so it has its own formulas rather than a factor. The US liquid " +
-    "measures use the federal pint of 473.176 millilitres, not the imperial " +
-    "568 millilitres. A year is taken as 365.25 days and a month as a twelfth " +
-    "of that, which is an average, not a calendar.</p>" +
+    "exactly 0.3048 metres, a pound is exactly 0.45359237 kilograms and a " +
+    "mechanical horsepower is 745.6998715822702 watts. The tables also keep " +
+    "decimal and binary data sizes apart, because a kilobyte of 1000 bytes " +
+    "and a kibibyte of 1024 bytes are different things that share a prefix. " +
+    "The same split appears in data rate, where Mbit/s and MiB/s are both " +
+    "listed.</p>" +
+    "<p><b>The awkward ones.</b> Temperature and fuel economy do not scale " +
+    "linearly, so they have their own formulas rather than a factor. Litres " +
+    "per 100 km is the reciprocal of distance per volume: 5 L/100km is 20 km/L, " +
+    "and zero consumption is shown as infinity rather than as a division by " +
+    "zero. The US liquid measures use the federal pint of 473.176 millilitres, " +
+    "not the imperial 568 millilitres. A year is taken as 365.25 days and a " +
+    "month as a twelfth of that, which is an average, not a calendar.</p>" +
     "<p><b>Privacy.</b> Everything is computed in the page. Nothing is " +
     "uploaded or stored.</p>";
 

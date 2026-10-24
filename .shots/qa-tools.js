@@ -34,7 +34,8 @@ const LIBS = {
   diff: ["vendor/diff.min.js"],
   uni: ["data/unicode-blocks.js"],
   emoji: ["data/emoji.js", "data/symbols.js"],
-  mime: ["data/mime.js"]
+  mime: ["data/mime.js"],
+  markdown: ["vendor/marked.min.js", "vendor/turndown.browser.umd.js"]
 };
 
 const live = tools.filter((t) => t.status === "live");
@@ -117,6 +118,12 @@ const specDir = path.join(__dirname, "specs");
           panes: root ? root.querySelectorAll(".pane").length : 0,
           dupes: Array.from(new Set(dupes)),
           controlsWithoutId: controls.filter((c) => !c.id).length,
+          controlsUnlabelled: controls.filter((c) => {
+            if (c.type === "hidden") return false;
+            if (c.closest("label")) return false;
+            if (c.id && root.querySelector('label[for="' + CSS.escape(c.id) + '"]')) return false;
+            return !(c.getAttribute("aria-label") || c.getAttribute("aria-labelledby") || c.getAttribute("title"));
+          }).map((c) => c.tagName.toLowerCase() + "#" + (c.id || "?")),
           badCallout: Array.from(root.querySelectorAll('.callout[data-tone="bad"]'))
             .map((n) => n.textContent.trim().slice(0, 160))
             .filter((t) => /threw an error|no implementation registered/i.test(t)),
@@ -129,6 +136,7 @@ const specDir = path.join(__dirname, "specs");
       check("has panes", shape.panes >= 1, shape.panes);
       check("no duplicate ids", shape.dupes.length === 0, shape.dupes.join(","));
       check("all controls have ids", shape.controlsWithoutId === 0, shape.controlsWithoutId);
+      check("every control has a label", shape.controlsUnlabelled.length === 0, shape.controlsUnlabelled.join(", "));
       check("no toolkit error callout", shape.badCallout.length === 0, shape.badCallout.join(" | "));
       check("page has content", shape.bodyText > 300, shape.bodyText);
 
@@ -179,6 +187,7 @@ const specDir = path.join(__dirname, "specs");
         if (n === "uni") globalsWanted.push("TB_UNICODE_BLOCKS");
         if (n === "emoji") globalsWanted.push("TB_EMOJI", "TB_SYMBOLS");
         if (n === "mime") globalsWanted.push("TB_MIME");
+        if (n === "markdown") globalsWanted.push("marked", "TurndownService");
       });
       const missingGlobals = await page.evaluate((names) => {
         return names.filter((n) => typeof window[n] === "undefined");

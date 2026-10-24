@@ -1,9 +1,12 @@
 /* Spec: timestamp — Timestamp Converter */
-module.exports = async function (page, check) {
+module.exports = async function (page, check, ctx) {
   const read = () =>
     page.evaluate(() => {
       const get = (id) => (document.getElementById(id) || {}).textContent;
+      const ms = Number(get("ts-millis"));
+      const at = new Date(ms);
       return {
+        input: document.getElementById("ts-input").value,
         headline: get("ts-headline"),
         seconds: get("ts-seconds"),
         millis: get("ts-millis"),
@@ -17,13 +20,68 @@ module.exports = async function (page, check) {
         offset: get("ts-offset"),
         leap: get("ts-leap"),
         dim: get("ts-dim"),
-        unit: get("ts-unit-out")
+        unit: get("ts-unit-out"),
+        live: get("ts-live"),
+        liveSeconds: get("ts-live-seconds"),
+        liveMillis: get("ts-live-millis"),
+        liveDate: get("ts-live-date"),
+        now: Date.now(),
+        expected: isFinite(ms)
+          ? {
+              seconds: String(Math.floor(ms / 1000)),
+              iso: at.toISOString(),
+              dow: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][
+                at.getDay()
+              ]
+            }
+          : null
       };
     });
 
-  /* the default value is 1710000000 seconds */
-  await page.waitForTimeout(250);
+  /* ---------- Test A: initial load is a live clock ---------- */
+  await page.waitForTimeout(300);
   let v = await read();
+
+  check("the input starts empty", v.input === "", JSON.stringify(v.input));
+  check("an empty input is live mode", /live clock/.test(v.unit), v.unit);
+  check(
+    "live mode shows the current epoch",
+    Math.abs(Number(v.millis) - v.now) < 5000,
+    v.millis + " vs " + v.now
+  );
+  check("seconds derive from the same snapshot", v.seconds === v.expected.seconds,
+    v.seconds + " vs " + v.expected.seconds);
+  check("UTC ISO derives from the same snapshot", v.iso === v.expected.iso,
+    v.iso + " vs " + v.expected.iso);
+  check("day of week derives from the same snapshot", v.dow === v.expected.dow,
+    v.dow + " vs " + v.expected.dow);
+  check(
+    "the reference clock uses the same snapshot",
+    v.liveMillis === v.millis && v.liveSeconds === v.seconds,
+    v.liveMillis + " / " + v.millis + " / " + v.liveSeconds + " / " + v.seconds
+  );
+  check(
+    "every result row is filled",
+    [v.headline, v.seconds, v.millis, v.iso, v.isoLocal, v.rfc, v.local, v.dow,
+      v.week, v.doy, v.offset, v.leap, v.dim].every((x) => x && x !== "—"),
+    JSON.stringify([v.headline, v.week, v.leap, v.dim])
+  );
+
+  const firstMillis = v.millis;
+  const firstSeconds = v.seconds;
+  const firstLive = v.live;
+  await page.waitForTimeout(3200);
+  v = await read();
+  check("the live clock keeps moving", v.millis !== firstMillis, firstMillis + " / " + v.millis);
+  check("the epoch seconds move too", v.seconds !== firstSeconds, firstSeconds + " / " + v.seconds);
+  check("the reference clock moves too", v.live !== firstLive, firstLive + " / " + v.live);
+  check("the input stays empty while live", v.input === "", JSON.stringify(v.input));
+
+  /* ---------- Test B: a typed timestamp pins every result ---------- */
+  await page.locator("#ts-input").fill("1710000000");
+  await page.waitForTimeout(250);
+  v = await read();
+
   check("epoch seconds are read back", v.seconds === "1710000000", v.seconds);
   check("epoch millis are derived", v.millis === "1710000000000", v.millis);
   check("iso 8601 is in utc", v.iso === "2024-03-09T16:00:00.000Z", v.iso);
@@ -34,6 +92,25 @@ module.exports = async function (page, check) {
   check("leap year flag is right for 2024", v.leap === "yes", v.leap);
   check("days in month is right for March", v.dim === "31", v.dim);
   check("the unit is reported", /read as s/.test(v.unit), v.unit);
+
+  const fixed = {
+    headline: v.headline,
+    seconds: v.seconds,
+    millis: v.millis,
+    iso: v.iso,
+    week: v.week,
+    doy: v.doy,
+    offset: v.offset
+  };
+  await page.waitForTimeout(1600);
+  v = await read();
+  check(
+    "a typed timestamp stops the result clock",
+    v.headline === fixed.headline && v.seconds === fixed.seconds &&
+      v.millis === fixed.millis && v.iso === fixed.iso &&
+      v.week === fixed.week && v.doy === fixed.doy && v.offset === fixed.offset,
+    JSON.stringify({ was: fixed, now: v })
+  );
 
   /* milliseconds in, same instant out */
   await page.locator("#ts-input").fill("1710000000000");
@@ -81,35 +158,132 @@ module.exports = async function (page, check) {
   v = await read();
   check("forcing milliseconds changes the result", v.iso === "1970-01-20T19:00:00.000Z", v.iso);
 
-  /* rubbish in, a clear message out */
+  /* ---------- Test D: rubbish in, a clear message out ---------- */
   await page.locator("#ts-input").fill("not a date at all");
   await page.waitForTimeout(250);
-  const bad = await page.evaluate(() => document.getElementById("ts-headline").textContent);
-  check("rubbish is reported plainly", /neither a timestamp nor a date/i.test(bad), bad);
-  check("no NaN is shown", bad.indexOf("NaN") < 0, bad);
+  v = await read();
+  check("rubbish is reported plainly", /neither a timestamp nor a date/i.test(v.headline), v.headline);
+  check("no NaN is shown", v.headline.indexOf("NaN") < 0, v.headline);
+  check(
+    "invalid input does not fall back to the clock",
+    v.seconds === "—" && v.millis === "—" && v.iso === "—",
+    v.seconds + " / " + v.millis + " / " + v.iso
+  );
+  const badHeadline = v.headline;
+  await page.waitForTimeout(1500);
+  v = await read();
+  check(
+    "invalid input stays invalid while time passes",
+    v.headline === badHeadline && v.seconds === "—",
+    badHeadline + " / " + v.headline
+  );
+
+  /* whitespace is not a timestamp and is not a date either */
+  await page.locator("#ts-input").fill("   ");
+  await page.waitForTimeout(250);
+  v = await read();
+  check("whitespace-only input is treated as empty", /live clock/.test(v.unit), v.unit);
+  check(
+    "whitespace-only input shows the current time",
+    Math.abs(Number(v.millis) - v.now) < 5000,
+    v.millis + " vs " + v.now
+  );
+
+  /* ---------- Test C: clearing the field returns to live mode ---------- */
+  await page.locator("#ts-input").fill("");
+  await page.waitForTimeout(250);
+  v = await read();
+  check("clearing the input returns to live mode", /live clock/.test(v.unit) && v.input === "",
+    v.unit + " / " + JSON.stringify(v.input));
+  check(
+    "clearing shows the current time",
+    Math.abs(Number(v.millis) - v.now) < 5000,
+    v.millis + " vs " + v.now
+  );
+  const resumed = v.millis;
+  await page.waitForTimeout(1600);
+  v = await read();
+  check("the clock resumes ticking after clearing", v.millis !== resumed, resumed + " / " + v.millis);
 
   /* the epoch millis box drives the main input */
   await page.locator("#ts-epoch").fill("1710000000000");
   await page.waitForTimeout(300);
-  check("the millis box updates the input",
+  check(
+    "the millis box updates the input",
     (await page.locator("#ts-input").inputValue()) === "1710000000000",
-    await page.locator("#ts-input").inputValue());
+    await page.locator("#ts-input").inputValue()
+  );
+  v = await read();
+  check("the millis box pins the result", v.iso === "2024-03-09T16:00:00.000Z", v.iso);
 
-  /* now */
+  /* use now clears the manual value and resumes the live clock */
   await page.locator("#ts-now").click();
   await page.waitForTimeout(250);
-  const now = await page.evaluate(() => ({
-    seconds: document.getElementById("ts-seconds").textContent,
-    live: document.getElementById("ts-live-seconds").textContent
-  }));
-  check("use now fills in the current epoch", Math.abs(Number(now.seconds) - Date.now() / 1000) < 120,
-    now.seconds);
-  check("the live clock agrees with now", Math.abs(Number(now.live) - Number(now.seconds)) < 120,
-    now.live + " vs " + now.seconds);
+  v = await read();
+  check("use now clears the field", v.input === "", JSON.stringify(v.input));
+  check("use now goes live", /live clock/.test(v.unit), v.unit);
+  check(
+    "use now shows the current epoch",
+    Math.abs(Number(v.seconds) - Date.now() / 1000) < 120,
+    v.seconds
+  );
+  check("the reference clock agrees with now", v.liveSeconds === v.seconds,
+    v.liveSeconds + " vs " + v.seconds);
 
-  /* the live clock ticks */
-  const first = await page.evaluate(() => document.getElementById("ts-live").textContent);
-  await page.waitForTimeout(1400);
-  const second = await page.evaluate(() => document.getElementById("ts-live").textContent);
-  check("the live clock ticks", first !== second, first + " / " + second);
+  /* epoch now takes a fixed snapshot of the current millis */
+  await page.locator("#ts-epoch-now").click();
+  await page.waitForTimeout(250);
+  v = await read();
+  check("epoch now pins the current milliseconds", v.input === v.millis,
+    v.input + " vs " + v.millis);
+  check("epoch now stops the live mode", !/live clock/.test(v.unit), v.unit);
+
+  /* ---------- Test E: the same instant in two device time zones ---------- */
+  const url = page.url();
+  const browser = ctx.browser();
+
+  async function readZone(zone) {
+    const context = await browser.newContext({
+      timezoneId: zone,
+      viewport: { width: 1200, height: 900 }
+    });
+    try {
+      const zonePage = await context.newPage();
+      await zonePage.goto(url, { waitUntil: "networkidle", timeout: 20000 });
+      await zonePage.locator("#ts-input").fill("1710000000");
+      await zonePage.waitForTimeout(250);
+      return await zonePage.evaluate(() => ({
+        iso: document.getElementById("ts-iso").textContent,
+        isoLocal: document.getElementById("ts-isolocal").textContent,
+        offset: document.getElementById("ts-offset").textContent,
+        zone: document.getElementById("ts-zone").textContent
+      }));
+    } finally {
+      await context.close();
+    }
+  }
+
+  const newYork = await readZone("America/New_York");
+  const tokyo = await readZone("Asia/Tokyo");
+
+  check(
+    "UTC is the same instant in both zones",
+    newYork.iso === "2024-03-09T16:00:00.000Z" && tokyo.iso === newYork.iso,
+    newYork.iso + " / " + tokyo.iso
+  );
+  check(
+    "the local offset follows the device zone",
+    newYork.offset === "UTC-05:00" && tokyo.offset === "UTC+09:00",
+    newYork.offset + " / " + tokyo.offset
+  );
+  check(
+    "local time differs between the two zones",
+    newYork.isoLocal !== tokyo.isoLocal,
+    newYork.isoLocal + " / " + tokyo.isoLocal
+  );
+  check(
+    "the zone label follows the device zone",
+    newYork.zone === newYork.offset && tokyo.zone === tokyo.offset,
+    newYork.zone + " / " + tokyo.zone
+  );
 };

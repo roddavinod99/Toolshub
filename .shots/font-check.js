@@ -216,7 +216,7 @@ for (const file of allPages) {
   }
 }
 check("every page preloads the local Latin face", preloadProblems.length === 0, preloadProblems.slice(0, 3).join("; "));
-check("all 93 pages were checked", allPages.length === 93, allPages.length);
+check("all 102 pages were checked", allPages.length === 102, allPages.length);
 
 const template = path.join(root, ".shots/gen-pages.js");
 const tpl = fs.readFileSync(template, "utf8");

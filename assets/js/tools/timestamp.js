@@ -112,9 +112,9 @@
       '<div class="pane-b">' +
       '<div class="field">' +
       '<label class="lbl" for="ts-input"><span>timestamp or date</span></label>' +
-      '<input class="inp" id="ts-input" type="text" value="1710000000" spellcheck="false" ' +
+      '<input class="inp" id="ts-input" type="text" value="" spellcheck="false" ' +
       'autocomplete="off" placeholder="1710000000, 1710000000000 or 2024-03-09T16:00:00Z">' +
-      '<p class="hint">A whole number is read as a Unix timestamp. Anything else is read as a date.</p>' +
+      '<p class="hint">Leave it empty for a live clock. A whole number is read as a Unix timestamp; anything else is read as a date.</p>' +
       "</div>" +
       '<div class="field">' +
       '<label class="lbl" for="ts-unit"><span>read the number as</span></label>' +
@@ -220,8 +220,21 @@
       el.unitOut.textContent = "—";
     }
 
-    function paint() {
-      var res = readInput(el.input.value, el.unit.value);
+    function paint(snapshotMs) {
+      var raw = el.input.value;
+      var live = !String(raw).trim();
+      var res;
+
+      if (live) {
+        res = {
+          ok: true,
+          date: new Date(snapshotMs == null ? Date.now() : snapshotMs),
+          unit: "live"
+        };
+      } else {
+        res = readInput(raw, el.unit.value);
+      }
+
       if (!res.ok) {
         blank();
         el.headline.textContent = res.error;
@@ -235,9 +248,12 @@
       var ms = d.getTime();
       var secs = Math.floor(ms / 1000);
 
+      if (live) paintLive(d);
+
       el.headline.textContent = localLong(d);
       el.zone.textContent = offsetText(d);
-      el.unitOut.textContent = res.unit === "date" ? "read as a date" : "read as " + res.unit;
+      el.unitOut.textContent =
+        res.unit === "live" ? "live clock" : res.unit === "date" ? "read as a date" : "read as " + res.unit;
       el.seconds.textContent = String(secs);
       el.millis.textContent = String(ms);
       el.iso.textContent = d.toISOString();
@@ -253,10 +269,14 @@
       el.dim.textContent = String(TDA.daysInMonth(d.getFullYear(), d.getMonth()));
     }
 
-    var update = TK.debounce(paint, 90);
+    var update = TK.debounce(function () {
+      paint(Date.now());
+    }, 90);
 
     el.input.addEventListener("input", update);
-    el.unit.addEventListener("change", paint);
+    el.unit.addEventListener("change", function () {
+      paint(Date.now());
+    });
     el.epoch.addEventListener(
       "input",
       TK.debounce(function () {
@@ -268,9 +288,10 @@
       }, 120)
     );
     el.now.addEventListener("click", function () {
-      el.input.value = String(Math.floor(Date.now() / 1000));
-      el.unit.value = "s";
-      paint();
+      el.input.value = "";
+      el.epoch.value = "";
+      el.unit.value = "auto";
+      paint(Date.now());
     });
     el.epochNow.addEventListener("click", function () {
       el.input.value = String(Date.now());
@@ -289,9 +310,7 @@
       else if (what === "local") TK.copyFrom(btn, el.local.textContent);
     });
 
-    /* the live clock */
-    function tick() {
-      var d = new Date();
+    function paintLive(d) {
       el.live.textContent =
         d.getFullYear() +
         "-" +
@@ -310,10 +329,27 @@
       el.liveSeconds.textContent = String(Math.floor(d.getTime() / 1000));
       el.liveMillis.textContent = String(d.getTime());
     }
+
+    /* One snapshot per tick drives the reference clock and, when the input is
+       empty, every result row. Each tick reads the device clock instead of
+       counting intervals, so a throttled tab catches up when it returns. */
+    function tick() {
+      if (document.hidden) return;
+      var nowMs = Date.now();
+      if (!el.input.value.trim()) {
+        paint(nowMs);
+      } else {
+        paintLive(new Date(nowMs));
+      }
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) tick();
+    });
+
+    if (el.input.value.trim()) paint();
     tick();
     setInterval(tick, 1000);
-
-    paint();
   }
 
   render.about =
@@ -323,7 +359,10 @@
     "upper bound, so years past 2038 are ordinary numbers rather than a " +
     "special case. A millisecond timestamp is the same instant counted in " +
     "thousandths, which is what JavaScript's <code>Date</code> stores.</p>" +
-    "<p><b>Reading the input.</b> A whole number is read as a timestamp and " +
+    "<p><b>Reading the input.</b> Leave the field empty and the tool runs as a " +
+    "live clock, rebuilding every row from one snapshot of the device clock " +
+    "each second. Type a timestamp or a date to pin the result; clear the " +
+    "field to go live again. A whole number is read as a timestamp and " +
     "anything else is handed to the date parser. With auto detect on, a " +
     "number below one hundred billion is read as seconds and a larger one as " +
     "milliseconds, which separates the two for every date between 1973 and " +

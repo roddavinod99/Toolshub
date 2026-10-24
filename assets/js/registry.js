@@ -68,6 +68,13 @@
       name: "Color",
       blurb: "Conversions, WCAG contrast checks and palette work.",
       icon: "palette"
+    },
+    {
+      id: "converters",
+      code: "CNV-07",
+      name: "Converters",
+      blurb: "Numbers, dates, units and formats, converted both ways.",
+      icon: "convert"
     }
   ];
 
@@ -296,13 +303,13 @@
       keys: ["barcode", "scan", "decode", "qrcode"] },
     { id: "timestamp", cat: "developer", name: "Timestamp Converter", status: "live",
       libs: ["dates"],
-      desc: "Unix epoch, milliseconds and ISO 8601 in both directions.",
+      desc: "Unix epoch, milliseconds and ISO 8601 in both directions, live by default and fixed when you type a value.",
       keys: ["epoch", "unix", "iso", "date", "time"] },
     { id: "regex", cat: "developer", name: "Regex Tester", status: "live",
       desc: "Test a pattern with capture groups and named groups explained.",
       keys: ["regexp", "pattern", "match", "capture", "pcre"] },
     { id: "cron", cat: "developer", name: "Cron Expression Parser", status: "live",
-      desc: "Plain-English reading of a cron string plus the next five run times.",
+      desc: "Plain-English reading of a cron string plus the next ten run times.",
       keys: ["schedule", "crontab", "job", "next run", "quartz"] },
     { id: "json-xml", cat: "developer", name: "JSON ↔ XML & YAML", status: "live",
       libs: ["yaml"],
@@ -360,6 +367,34 @@
       libs: ["color"],
       desc: "Blend two colours and read the result in every notation.",
       keys: ["blend", "mix", "average", "overlay", "merge"] },
+
+    /* ----------------------------------------------------------- converters */
+    { id: "number-base", cat: "converters", name: "Number Base Converter", status: "live",
+      desc: "Convert integers and fractions between binary, octal, decimal, hex and any base from 2 to 36.",
+      keys: ["binary", "hex", "octal", "base", "radix", "bigint"] },
+    { id: "roman", cat: "converters", name: "Roman Numeral Converter", status: "live",
+      desc: "Read and write Roman numerals from 1 to 3999, with the symbol breakdown.",
+      keys: ["roman", "numeral", "latin", "convert"] },
+    { id: "fraction", cat: "converters", name: "Fraction and Decimal", status: "live",
+      desc: "Turn decimals into exact fractions and fractions into decimals, including repeating cycles.",
+      keys: ["fraction", "decimal", "ratio", "simplify", "repeating"] },
+    { id: "scientific", cat: "converters", name: "Scientific Notation", status: "live",
+      desc: "Scientific, engineering and plain notation with significant figures and SI prefixes.",
+      keys: ["exponent", "engineering", "sig fig", "si prefix", "notation"] },
+    { id: "date-format", cat: "converters", name: "Date Format Converter", status: "live",
+      libs: ["dates"],
+      desc: "Parse a date or the live clock as ISO, RFC, US, long, custom tokens and Unix time.",
+      keys: ["date", "time", "iso", "rfc", "format", "epoch"] },
+    { id: "timezone", cat: "converters", name: "Time Zone Converter", status: "live",
+      desc: "Compare one moment across time zones, with live clocks, offsets, abbreviations and day changes.",
+      keys: ["timezone", "utc", "gmt", "dst", "offset", "world clock"] },
+    { id: "image-base64", cat: "converters", name: "Image and Base64", status: "live",
+      desc: "Turn an image into a data URL or decode Base64 back into a downloadable image.",
+      keys: ["base64", "data url", "image", "encode", "decode"] },
+    { id: "markdown-html", cat: "converters", name: "Markdown and HTML", status: "live",
+      libs: ["markdown"],
+      desc: "Convert Markdown to HTML and back, with a live preview and a sanitised output.",
+      keys: ["markdown", "html", "md", "preview", "convert"] },
   ];
 
   /* --------------------------------------------------------------- helpers */

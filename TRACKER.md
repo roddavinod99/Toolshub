@@ -4,10 +4,10 @@ Single source of truth for what is done, in progress, pending, blocked or deferr
 
 - **Last updated:** 2026-10-24
 - **Baseline measured:** 72 live tools, 8 categories, 72 tool pages, 72 specs
-- **Current measured:** 84 live tools, 8 categories, 84 tool pages, 84 specs, 93 HTML pages
-- **Current QA:** `node .shots/verify.js` all green: 3777 tool assertions, 0 failures, 102 links checked, 93 pages theme-checked, fonts and GA4 checks green; `node .shots/theme-audit.js` 0 WCAG AA failures in both themes; `node .shots/audit/probe-all.js` all 93 pages clean at 1440px and 390px
+- **Current measured:** 92 live tools, 9 categories, 92 tool pages, 92 specs, 102 HTML pages
+- **Current QA:** `node .shots/verify.js` all green: 4341 tool assertions, 0 failures, 112 links checked, 102 pages theme-checked, fonts and GA4 checks green; `node .shots/theme-audit.js` 0 WCAG AA failures in both themes; `node .shots/audit/probe-all.js` all 102 pages clean at 1440px and 390px
 - **Registry is still authoritative for live status.** This tracker is the work plan. When they disagree, run `node .shots/sync-status.js` and update both.
-- **Scope status:** D7 approved Release 1. R1 is complete; the 131-tool plan below remains the longer-term proposal, not approved.
+- **Scope status:** D7 approved Releases 1 and 2. R1 and R2 are complete; the 131-tool plan below remains the longer-term proposal, not approved.
 - **Proposed roadmap target:** 131 tools, 12 categories, 12 site pages, 131 specs
 - **Research caveat:** the 131 target assumes all six R7 file/PDF tools pass their spike. If one is a no-go, subtract it from the target.
 - **Backlog source:** `new.md` is the full wishlist. This tracker schedules 59 of those ideas and records the notable deferred ones in section 9.
@@ -42,16 +42,16 @@ A page is **DONE** only when it has the theme snippet, one `h1`, a title and des
 
 | Area | Done | Target | Pending | Status |
 |---|---:|---:|---:|---|
-| Live tools | 84 | 131 | 47 | R1 complete |
-| Categories | 8 | 12 | 4 | Baseline done |
-| Category pages | 8 | 12 | 4 | Baseline done |
-| Tool pages | 84 | 131 | 47 | R1 complete |
-| Tool specs | 84 | 131 | 47 | R1 complete |
+| Live tools | 92 | 131 | 39 | R2 complete |
+| Categories | 9 | 12 | 3 | R2 added converters |
+| Category pages | 9 | 12 | 3 | R2 added converters |
+| Tool pages | 92 | 131 | 39 | R2 complete |
+| Tool specs | 92 | 131 | 39 | R2 complete |
 | Site HTML pages | 1 | 10 | 9 | Pending |
 | Sitemap + robots | 0 | 2 | 2 | Pending |
-| HTML pages theme-checked | 93 | 153 | 60 | 93/93 current pages done |
+| HTML pages theme-checked | 102 | 153 | 51 | 102/102 current pages done |
 | Guides | 0 | 6 to 10 | 6 to 10 | Optional |
-| Releases complete | 1 | 7 | 6 | R1 done |
+| Releases complete | 2 | 7 | 5 | R2 done |
 
 **Milestones**
 
@@ -63,7 +63,7 @@ A page is **DONE** only when it has the theme snippet, one `h1`, a title and des
 | **M3 Crawl layer** | Sitemap, robots, canonical, OG, JSON-LD, SEO checks | **PENDING**; D1 answered, work not started |
 | **R1 Quick wins** | 12 tools in existing categories | **DONE** 2026-10-23 |
 | **R1 audit** | 93-page MCP sweep, axe in both themes, CLS, labels, links | **DONE** 2026-10-24 |
-| **R2 Converters** | 8 tools + `units` extension + new category | **PENDING** |
+| **R2 Converters** | 8 tools + `units` extension + new category | **DONE** 2026-10-24 |
 | **R3 Generators** | 8 tools + new category | **PENDING** |
 | **R4 Web and SEO** | 8 tools + new category | **PENDING** |
 | **R5 Productivity** | 8 tools + new category | **PENDING** |
@@ -72,7 +72,7 @@ A page is **DONE** only when it has the theme snippet, one `h1`, a title and des
 | **R8 Guides** | 6 to 10 articles | **OPTIONAL** |
 | **Launch readiness** | Full verify, SEO, privacy audit, sitemap, link check | **PENDING** |
 
-**Next action:** R1, the self-hosted fonts, the production-only GA4 loader and the full 93-page audit are complete. The next scheduled work is the M2 page shell and M3 crawl layer, or R2 once its scope is approved. Legal and consent pages stay deferred. Run `node .shots/verify.js` after any shared change.
+**Next action:** R2 is complete: 92 live tools across 9 categories, 102 pages, the full suite green. The next scheduled work is the M2 page shell and M3 crawl layer, or R3 once its scope is approved. Legal and consent pages stay deferred. Run `node .shots/verify.js` after any shared change.
 
 ---
 
@@ -86,10 +86,11 @@ A page is **DONE** only when it has the theme snippet, one `h1`, a title and des
 | **D4** | Hosting provider and whether it keeps access logs | Privacy, 404 configuration, deployment | **ANSWERED** | Oracle OCI, nginx, access logs retained about two weeks |
 | **D5** | Monetisation: none, affiliate, or advertising | Disclosures, cookies, privacy, consent | **ANSWERED** | GA4 `G-TLJG5X1F8F` now; AdSense only after approval; publisher ID pending; legal and consent pages deferred |
 | **D6** | Network policy for new tools: offline-only or opt-in public APIs | Web tools, privacy | **ANSWERED** | APIs allowed where a tool requires one; opt-in, disclosed, no browser-exposed secrets |
-| **D7** | Approve scope: Release 1 + Release 2 first, or a different set | Whole roadmap | **APPROVED** | Release 1, the 12 tools, approved and complete |
+| **D7** | Approve scope: Release 1 + Release 2 first, or a different set | Whole roadmap | **APPROVED** | Releases 1 and 2 approved and complete |
 | **D8** | Self-host fonts and remove Google Fonts | Privacy, performance | **APPROVED** | Self-host the exact 13 existing subsets and keep the families and weights |
 | **D9** | Reserve the masthead height in CSS to remove systemic CLS | Layout, Core Web Vitals | **APPROVED** | `min-height: 61px`, `108px` below 900px; layout unchanged, throttled 390px CLS 0.00 |
 | **D10** | Fix the light theme's signal contrast in the solver, never by hand | Theme, accessibility | **APPROVED** | Tint composited over the worst surface; `--signal` `#a24a00`; dark theme untouched |
+| **D11** | Default method for every bug | All work | **APPROVED** | Bait debugging: probe the boundary, bisect one variable, fix the cause, keep the assertion; see `AGENTS.md` |
 
 Recorded answers and consequences:
 
@@ -100,6 +101,7 @@ Recorded answers and consequences:
 - **D8:** the exact 13 woff2 subsets are in `assets/fonts/`; `node .shots/font-check.js` pins their names, sizes, hashes, unicode ranges and licences.
 - **D9:** the masthead reserves its own height before `site.js` fills it, so the page below is not pushed down after first paint. The layout is unchanged; the fix is the reserved box, not a different header.
 - **D10:** the light primary moved from `#ac5300` to `#a24a00` in the solver, with `--signal-soft` and `--signal-line` following it. `node .shots/original-check.js` records those three as the only differences from the original token set, and the dark theme is untouched.
+- **D11:** every bug starts with a bait at the boundary that fails loudly, then one-variable bisection, then a fix to the cause. A probe that guards a real invariant becomes a permanent assertion; throwaway probes are deleted. The full method, the bait-placement table and a worked example are in `AGENTS.md`.
 
 ---
 
@@ -108,15 +110,16 @@ Recorded answers and consequences:
 ### 3.1 Registry, categories and navigation
 
 - [x] Registry exists and drives home, category pages and search
-- [x] 8 categories with codes, blurbs and counts
-- [x] 84 tools with status, description and search keys
-- [ ] Add 4 category records when their first wave lands: `converters`, `generators`, `web`, `productivity`
+- [x] 9 categories with codes, blurbs and counts
+- [x] 92 tools with status, description and search keys
+- [x] Add the `converters` category record (CNV-07)
+- [ ] Add 3 category records when their first wave lands: `generators`, `web`, `productivity`
 - [ ] Add category icons to one shared map, not duplicated in `home.js` and `tools.js`
 - [ ] Add a Site column to the footer: All tools, Search, About, Contact, Privacy, Terms, Cookies, Disclosures
 - [ ] Change the “All tools” crumb on tool and category pages to `all-tools.html`
 - [ ] Add “Browse all live tools” to the homepage
-- [ ] Replace the hard-coded “Eight benches” copy with a count-free line
-- [ ] Update the homepage meta description when the new categories land
+- [x] Replace the hard-coded “Eight benches” copy with a count-free line
+- [x] Update the homepage meta description when the new categories land
 - [ ] Make the global search index live-only, and change the placeholder to the live count
 - [ ] Update `AGENTS.md` with the tracker pointer, new categories and new page layout
 
@@ -127,7 +130,7 @@ Recorded answers and consequences:
 - [x] Add `@font-face` rules to `base.css` with `font-display: swap`
 - [x] Remove the Google Fonts `preconnect` and stylesheet links from every page and from `gen-pages.js`
 - [x] Verify no shipped page contains `fonts.googleapis.com` or `fonts.gstatic.com`
-- [x] Add `node .shots/font-check.js` for exact file hashes, 13 faces, unicode ranges, 93 preloads and licences
+- [x] Add `node .shots/font-check.js` for exact file hashes, 13 faces, unicode ranges, 102 preloads and licences
 - [x] Add the production-only GA4 loader to every page and to `gen-pages.js`
 - [x] Add `node .shots/analytics-check.js` for the loader, production guard, measurement ID and no AdSense
 - [ ] Update the footer privacy line: no uploads, but the three lookup tools say when they call the network, and GA4 pageviews are disclosed
@@ -175,10 +178,10 @@ Recorded answers and consequences:
 
 - [x] Page exists
 - [x] Hero stat, progress bar, category index and build queue render from the registry
-- [ ] Replace “Eight benches” with a line that does not go stale
-- [ ] Add “Browse all 84 live tools” link to `all-tools.html`
+- [x] Replace “Eight benches” with a line that does not go stale
+- [ ] Add “Browse all 92 live tools” link to `all-tools.html`
 - [ ] Add “Search all tools” link or make the search result count clear
-- [ ] Update the meta description when categories expand
+- [x] Update the meta description when categories expand
 - [ ] Add a canonical, OG and JSON-LD block
 - [ ] QA: 390px and 1440px, both themes, no console errors
 
@@ -212,7 +215,7 @@ Recorded answers and consequences:
 - [ ] Add footer link
 - [ ] QA: known query, empty query, no results, category filter, keyboard, 390px
 
-### 4.4 Category pages — 8 existing, 4 PENDING
+### 4.4 Category pages — 9 existing, 3 PENDING
 
 - [x] `tools/calculators.html`
 - [x] `tools/networking.html`
@@ -222,19 +225,19 @@ Recorded answers and consequences:
 - [x] `tools/image.html`
 - [x] `tools/developer.html`
 - [x] `tools/color.html`
+- [x] `tools/converters.html`
 - [ ] Generate category pages from the registry instead of hand-copying the shell
-- [ ] Add `tools/converters.html` with R2
 - [ ] Add `tools/generators.html` with R3
 - [ ] Add `tools/web.html` with R4
 - [ ] Add `tools/productivity.html` with R5
-- [ ] Add category icons for the four new categories
+- [ ] Add category icons for the three new categories
 - [ ] Add canonical, OG and JSON-LD `CollectionPage`
 - [ ] Keep the category filter, status groups and deep-link behaviour working
 - [ ] QA every category page at 390px and 1440px
 
-### 4.5 Tool pages — 84 existing, 47 PENDING
+### 4.5 Tool pages — 92 existing, 39 PENDING
 
-- [x] 84 generated pages
+- [x] 92 generated pages
 - [ ] Add canonical, OG and JSON-LD `SoftwareApplication` and `BreadcrumbList`
 - [ ] Add `noindex` to WIP and planned tool pages
 - [ ] Change the crumb “All tools” link to `all-tools.html`
@@ -377,11 +380,11 @@ Candidate topics:
 | Image | `image` | 8 | 4 | 12 | yes | **DONE** baseline |
 | Developer | `developer` | 12 | 1 | 13 | yes | **DONE** R1 |
 | Color | `color` | 7 | 0 | 7 | yes | **DONE** baseline |
-| Converters | `converters` (proposed) | 0 | 10 | 10 | no | **PENDING** R2 |
+| Converters | `converters` | 8 | 2 | 10 | yes | **DONE** R2 |
 | Generators | `generators` (proposed) | 0 | 8 | 8 | no | **PENDING** R3 |
 | Web and SEO | `web` (proposed) | 0 | 8 | 8 | no | **PENDING** R4 |
 | Productivity | `productivity` (proposed) | 0 | 8 | 8 | no | **PENDING** R5 |
-| **Total** | | **84** | **47** | **131** | **8 of 12** | |
+| **Total** | | **92** | **39** | **131** | **9 of 12** | |
 
 A `files` category is **DEFERRED**. Add it only if the PDF, Excel and archive tools grow past about six tools. Until then, file converters live in `converters` or `image`.
 
@@ -389,7 +392,7 @@ A `files` category is **DEFERRED**. Add it only if the PDF, Excel and archive to
 
 ## 6. Tool inventory
 
-All 84 tools below are **DONE**. Every one has a script, a spec and a generated page.
+All 92 tools below are **DONE**. Every one has a script, a spec and a generated page.
 
 | Category | Tools | Count |
 |---|---|---:|
@@ -401,17 +404,18 @@ All 84 tools below are **DONE**. Every one has a script, a spec and a generated 
 | Image | `compress`, `resize`, `convert`, `exif`, `picker`, `palette`, `favicon`, `placeholder` | 8 |
 | Developer | `qr`, `timestamp`, `regex`, `cron`, `json-xml`, `slug`, `gitignore`, `http-status`, `markdown-table`, `json-ts`, `json-schema`, `mime` | 12 |
 | Color | `hex-rgb`, `contrast`, `palette-gen`, `gradient`, `cb-sim`, `tints`, `mix` | 7 |
-| **Total** | | **84** |
+| Converters | `number-base`, `roman`, `fraction`, `scientific`, `date-format`, `timezone`, `image-base64`, `markdown-html` | 8 |
+| **Total** | | **92** |
 
-**Current QA evidence, 2026-10-23**
+**Current QA evidence, 2026-10-24**
 
 - `node .shots/verify.js` all green
-- 3777 tool assertions passed, 0 failed
-- 102 internal links checked, 0 broken
-- 93 pages checked for the dark theme default
-- 13 fonts, 93 preloads and 282.2 KiB payload checked
-- GA4 loader on 93 pages, production-only, no AdSense
-- 24 screenshots for the 12 new tools at 1440px and 390px, all clean
+- 4341 tool assertions passed, 0 failed
+- 112 internal links checked, 0 broken
+- 102 pages checked for the dark theme default
+- 13 fonts, 102 preloads and 282.2 KiB payload checked
+- GA4 loader on 102 pages, production-only, no AdSense
+- 16 screenshots for the 8 new tools at 1440px and 390px, all clean
 - `ship-check` clean
 - file:// operation clean
 
@@ -438,25 +442,27 @@ All 84 tools below are **DONE**. Every one has a script, a spec and a generated 
 
 **Release 1 exit criteria — MET 2026-10-23:** 12 tools live, 12 specs, 12 pages, `qa-tools` green for each, `verify.js` green, tracker updated.
 
-### Release 2 — Converters
+### Release 2 — Converters — DONE 2026-10-24
 
 | ID | Tool | Category | Dependencies | Status | Spec | Page |
 |---|---|---|---|---|---|---|
-| `number-base` | Number Base Converter | converters | `BigInt` | **PENDING** | — | — |
-| `roman` | Roman Numeral Converter | converters | none | **PENDING** | — | — |
-| `fraction` | Fraction and Decimal | converters | `BigInt` | **PENDING** | — | — |
-| `scientific` | Scientific Notation | converters | none | **PENDING** | — | — |
-| `date-format` | Date Format Converter | converters | `dates` | **PENDING** | — | — |
-| `timezone` | Time Zone Converter | converters | `Intl` | **PENDING** | — | — |
-| `image-base64` | Image and Base64 | converters | FileReader | **PENDING** | — | — |
-| `markdown-html` | Markdown and HTML | converters | `marked`, `turndown` | **PENDING** | — | — |
+| `number-base` | Number Base Converter | converters | `BigInt` | **DONE** | spec | page |
+| `roman` | Roman Numeral Converter | converters | none | **DONE** | spec | page |
+| `fraction` | Fraction and Decimal | converters | `BigInt` | **DONE** | spec | page |
+| `scientific` | Scientific Notation | converters | none | **DONE** | spec | page |
+| `date-format` | Date Format Converter | converters | `dates` | **DONE** | spec | page |
+| `timezone` | Time Zone Converter | converters | `Intl` | **DONE** | spec | page |
+| `image-base64` | Image and Base64 | converters | FileReader | **DONE** | spec | page |
+| `markdown-html` | Markdown and HTML | converters | `marked`, `turndown` | **DONE** | spec | page |
 
 **Extensions**
 
-- [ ] Add pressure, energy, power, frequency, angle, fuel economy and data rate to `units`
-- [ ] Add a release note and QA spec coverage for the new unit families
-- [ ] Add `tools/converters.html`
-- [ ] Add the `markdown` bundle to the shared library map
+- [x] Add pressure, energy, power, frequency, angle, fuel economy and data rate to `units`
+- [x] Add a release note and QA spec coverage for the new unit families
+- [x] Add `tools/converters.html`
+- [x] Add the `markdown` bundle to the shared library map
+
+**Release 2 exit criteria — MET 2026-10-24:** 8 tools live, 8 specs, 8 pages, `qa-tools` green for each, `verify.js` green, tracker updated.
 
 ### Release 3 — Generators
 
@@ -642,23 +648,23 @@ These are not new pages. They are improvements to existing tools that cover item
 | Check | Command | Baseline | Current | Status |
 |---|---|---|---|---|
 | Shared libraries | `node .shots/lib-test.js` | green | 113 pass, 0 fail | **DONE** |
-| Self-hosted fonts | `node .shots/font-check.js` | new | green, 13 files, 93 pages | **DONE** |
-| GA4 analytics | `node .shots/analytics-check.js` | new | green, 93 pages, no AdSense | **DONE** |
+| Self-hosted fonts | `node .shots/font-check.js` | new | green, 13 files, 102 pages | **DONE** |
+| GA4 analytics | `node .shots/analytics-check.js` | new | green, 102 pages, no AdSense | **DONE** |
 | Token contract | `node .shots/token-contract.js` | green | clean, 26 colour tokens | **DONE** |
-| Theme snippet | `node .shots/theme-snippet.js --check` | green, 81 pages | green, 93 pages | **DONE** |
-| Theme behaviour | `node .shots/theme-probe.js` | green | green, 93 pages | **DONE** |
-| Shell pages | `node .shots/qa.js` | green | green, 102 links | **DONE** |
-| Tool pages | `node .shots/qa-tools.js` | 72 tools, 3237 checks, 0 fail | 84 tools, 3777 checks, 0 fail | **DONE** |
-| Shipping | `node .shots/ship-check.js` | clean, 90 links | clean, 102 links, file:// | **DONE** |
+| Theme snippet | `node .shots/theme-snippet.js --check` | green, 81 pages | green, 102 pages | **DONE** |
+| Theme behaviour | `node .shots/theme-probe.js` | green | green, 102 pages | **DONE** |
+| Shell pages | `node .shots/qa.js` | green | green, 112 links | **DONE** |
+| Tool pages | `node .shots/qa-tools.js` | 72 tools, 3237 checks, 0 fail | 92 tools, 4212 checks, 0 fail | **DONE** |
+| Shipping | `node .shots/ship-check.js` | clean, 90 links | clean, 112 links, file:// | **DONE** |
 | Full suite | `node .shots/verify.js` | all green | all green | **DONE** |
 | Page QA | `node .shots/qa-pages.js` | not written | — | **PENDING** |
 | SEO check | `node .shots/seo-check.js` | not written | — | **PENDING** |
 | Sitemap check | `node .shots/sitemap-check.js` | not written | — | **PENDING** |
-| Axe on new pages | `node .shots/theme-audit.js` | existing pages pass | 93 pages, 0 AA failures in dark and light | **DONE** |
-| All-pages probe | `node .shots/audit/probe-all.js` | new | 93 pages clean at 1440px and 390px | **DONE** |
+| Axe on new pages | `node .shots/theme-audit.js` | existing pages pass | 102 pages, 0 AA failures in dark and light | **DONE** |
+| All-pages probe | `node .shots/audit/probe-all.js` | new | 102 pages clean at 1440px and 390px | **DONE** |
 | file:// on new pages | `ship-check.js` | existing pages pass | representative page + home | **PENDING** |
 | Privacy audit | manual | not done | GA4 disclosed in `AGENTS.md`; legal copy deferred | **PENDING** |
-| Final launch verify | `node .shots/verify.js` | baseline green | R1 green; launch checks not started | **PENDING** |
+| Final launch verify | `node .shots/verify.js` | baseline green | R2 green; launch checks not started | **PENDING** |
 
 **Release QA gate**
 
@@ -696,6 +702,10 @@ These are not new pages. They are improvements to existing tools that cover item
 | 2026-10-24 | Fixed the accessibility defects the audit found | 9 invalid output labels, 30 unlabelled controls, category group `h2`; Lighthouse 100/100/100/100 on calculators mobile |
 | 2026-10-24 | Fixed the light theme's signal contrast in the solver | `--signal` `#a24a00`; tint composited over the worst surface; axe 0 AA in both themes; dark theme untouched |
 | 2026-10-24 | Added the footer nav landmark and vendored axe-core | 93/93 pages have a labelled `nav`; theme audit runs offline; all-pages probe clean |
+| 2026-10-24 | Completed Release 2: 8 converter tools, the `units` extension and the `converters` category | 92 live tools, 9 categories, 102 pages; 4212 tool assertions, 0 failures; RFC 4648, NIST SP 811, EPA, CommonMark/GFM and timeanddate references checked |
+| 2026-10-24 | Adopted bait debugging as the default bug method | Full method, bait-placement table and worked example in `AGENTS.md`; short contract in `.shots/BUILD-BRIEF.md` and the global agent notes |
+| 2026-10-24 | Fixed the two unlabelled output textareas the all-pages probe found | Bait probe named `image-base64-output` and `markdown-html-output`; both now use `aria-labelledby`; the specs assert the accessible name (75 and 83 checks) |
+| 2026-10-24 | Made every clock-style tool tick live and put Timestamp Converter into live mode by default | Time Zone, Date Format and Cron follow now; Timestamp opens with an empty input, rebuilds every row from one snapshot each second, pins on typed input, shows validation for invalid input, and resumes live when cleared; timezone spec also checks the same instant in New York and Tokyo; full `verify.js` 4341 assertions, 0 failures |
 
 Add one row per completed batch, page or tool. Keep the dashboard and milestone table in sync.
 

@@ -39,7 +39,8 @@ const LIBS = {
   diff: ["vendor/diff.min.js"],
   uni: ["data/unicode-blocks.js"],
   emoji: ["data/emoji.js", "data/symbols.js"],
-  mime: ["data/mime.js"]
+  mime: ["data/mime.js"],
+  markdown: ["vendor/marked.min.js", "vendor/turndown.browser.umd.js"]
 };
 
 function libTags(t) {

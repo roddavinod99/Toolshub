@@ -264,7 +264,23 @@ A tool is not done when it renders. It is done when:
 7. **It works on a phone.** No horizontal scroll at 390px wide. Stat values
    must stay on at most two lines.
 8. **It is accessible.** `label` elements point at their inputs, buttons have
-   text, the colour swatches are not the only way to read a value.
+   text, the colour swatches are not the only way to read a value. Every input,
+   select and textarea needs a programmatic name: a `label for`, a wrapping
+   `label`, or `aria-label`/`aria-labelledby`. That includes read-only output
+   boxes, which still need a name the screen reader can announce.
+
+## Debugging a failing tool
+
+Use bait debugging (see `AGENTS.md`, "Bait debugging"). Do not patch the spec to
+match the output and do not "fix" a value you have not seen. Plant a probe at the
+boundary: print the input the handler received, the value the formatter returned,
+the computed style on the overflowing element. Run it with
+`node .shots/qa-tools.js <id>` and read the raw evidence.
+
+If the bug is in the tool, fix the tool and keep the assertion that caught it. If
+the bug is in the spec, say why the spec was wrong and fix the spec. If the bug
+does not reproduce under the probe, move the probe one step up the chain; do not
+guess.
 
 ## Verifying your work
 

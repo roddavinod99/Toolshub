@@ -71,6 +71,23 @@
     );
   }
 
+  /* The local wall clock without the offset, for the live from label. */
+  function stamp(d) {
+    return (
+      d.getFullYear() +
+      "-" +
+      pad(d.getMonth() + 1) +
+      "-" +
+      pad(d.getDate()) +
+      " " +
+      pad(d.getHours()) +
+      ":" +
+      pad(d.getMinutes()) +
+      ":" +
+      pad(d.getSeconds())
+    );
+  }
+
   /* ------------------------------------------------------------- the parser */
 
   function parseField(text, def) {
@@ -478,6 +495,8 @@
       from: root.querySelector("#cron-from")
     };
 
+    var lastKey = "";
+
     function paint() {
       var spec = parseCron(el.expr.value);
       if (!spec.ok) {
@@ -531,7 +550,10 @@
 
       var now = new Date();
       var runs = nextRuns(spec, now, 10);
-      el.from.textContent = "from " + now.toLocaleString();
+      lastKey = spec.hasSeconds
+        ? String(Math.floor(now.getTime() / 1000))
+        : String(Math.floor(now.getTime() / 60000));
+      el.from.textContent = "from " + stamp(now);
       el.runs.innerHTML = runs
         .map(function (d, i) {
           return (
@@ -549,8 +571,7 @@
     }
 
     var update = TK.debounce(paint, 120);
-    el.expr.addEventListener("input", update);
-    el.samples.addEventListener("click", function (e) {
+    el.expr.addEventListener("input", update);    el.samples.addEventListener("click", function (e) {
       var btn = e.target.closest("[data-cron]");
       if (!btn) return;
       el.expr.value = btn.getAttribute("data-cron");
@@ -575,6 +596,26 @@
     });
 
     paint();
+
+    function tick() {
+      if (document.hidden) return;
+      var now = new Date();
+      el.from.textContent = "from " + stamp(now);
+      if (document.activeElement === el.expr) return;
+      var spec = parseCron(el.expr.value);
+      var key = spec.ok && spec.hasSeconds
+        ? String(Math.floor(now.getTime() / 1000))
+        : String(Math.floor(now.getTime() / 60000));
+      if (key === lastKey) return;
+      lastKey = key;
+      paint();
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) tick();
+    });
+
+    setInterval(tick, 1000);
   }
 
   render.about =
@@ -596,6 +637,9 @@
     "expression, then testing every hour, minute and second the expression " +
     "allows. The times are shown in the browser's own zone and in UTC, which " +
     "differ when the machine is not set to Greenwich.</p>" +
+    "<p><b>The live clock.</b> The from clock ticks once a second. The ten-run " +
+    "list is recomputed when the minute changes, or every second when the " +
+    "expression has a seconds field.</p>" +
     "<p><b>Privacy.</b> Everything is computed in this tab.</p>";
 
   TK.mount("cron", render);

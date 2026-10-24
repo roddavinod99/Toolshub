@@ -101,7 +101,7 @@ check("no shipped file points at dev folders", offenders.length === 0, offenders
     rows: document.querySelectorAll(".queue-row").length,
     tools: document.querySelectorAll("#results .result").length
   }));
-  check("home page works from file://", homeState.cats === 8 && homeState.rows > 0,
+  check("home page works from file://", homeState.cats === sandbox.window.TB.categories.length && homeState.rows > 0,
     JSON.stringify(homeState));
 
   /* ------------------------------------------------------- 4. link check */

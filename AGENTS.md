@@ -2,15 +2,67 @@
 
 ## Bait debugging (default method for every bug)
 
-Root-cause first. Never patch a symptom from a screenshot or from reading code alone.
+**Bait debugging** is the default way to investigate any bug here. It means
+deliberately planting a diagnostic probe or controlled experiment at the point
+where the failure happens, so the evidence identifies the root cause. The goal
+is not to make the symptom disappear. It is to learn what is actually broken,
+where it originates and why. A change made without that evidence is a guess,
+and a guess that hides the symptom will let the bug return.
 
-1. **Bait the failure.** Plant the smallest probe that exposes the broken state at the exact boundary where it goes wrong: computed styles and box metrics, the value actually passed, the branch actually taken.
-2. **Make it fail loudly.** The probe prints `PASS`/`FAIL` plus the raw evidence (text, widths, computed values, line counts). If the bug will not reproduce under the probe, the bait is wrong — move the probe one step up the chain, do not guess.
-3. **Bisect with the bait.** Flip one variable per run (class, token, formatter, data). The flip that changes the evidence is the root cause.
-4. **Fix the cause, not the bait.** Keep the probe as a permanent assertion in `.shots/specs/<id>.js` when it guards a real invariant.
-5. **Remove scaffolding.** Delete throwaway probes; keep only assertions with user-visible value.
+The cause is often not in the file where the symptom appeared. A formatter can
+be fed the wrong value, a stylesheet can inherit the wrong token, a build step
+can emit the wrong markup, a vendored library can behave differently from its
+documentation, or a test can be exercising the wrong branch. Do not keep reading
+the same folder. Move the probe one step up the chain until the evidence
+changes.
 
-Rules: evidence before edits; one hypothesis per run; if two runs disagree, suspect the probe first.
+1. **Bait the failure.** Plant the smallest probe that exposes the broken state
+   at the exact boundary: the value actually passed, the branch actually taken,
+   the computed style and box metrics, the response actually received, the row
+   actually rendered. One probe, one question.
+2. **Make it fail loudly.** Print `PASS`/`FAIL` plus the raw evidence (the text,
+   widths, computed values, line count, actual argument). If the bug does not
+   reproduce under the probe, the bait is wrong — move the probe one step up the
+   chain. Do not guess and do not edit yet.
+3. **Bisect with the bait.** Flip one variable per run: the class, the token,
+   the formatter, the input, the library, the data. The flip that changes the
+   evidence is the root cause. Two flips at once tell you nothing.
+4. **Fix the cause, not the bait.** Change the code that produced the wrong
+   value. Never change the assertion to match the bug, and never special-case
+   the probe input.
+5. **Keep the guard, remove the scaffolding.** If the probe guards a real
+   invariant, promote it into `.shots/specs/<id>.js` or the relevant checker so
+   the bug cannot return. Delete throwaway probes and temporary files. Record
+   the root cause and the guard in `TRACKER.md`.
+
+**Where the bait goes in this project**
+
+| Symptom | Bait at the boundary |
+|---|---|
+| A tool shows the wrong number | The value passed into the formatter and the value returned, not the final label |
+| A layout breaks at one width | `getBoundingClientRect`, `scrollWidth` and the computed style on the element that overflows |
+| A date or zone is wrong | The parsed instant, the `Intl` offset and the DST boundary itself |
+| A page is missing a tag or script | The raw file on disk and the generated page, before the browser |
+| A library disagrees | A local Node probe against the vendored file and the reference vector |
+| QA fails only in the suite | The same step in isolation, with the raw DOM value printed |
+
+**Rules**
+
+- Evidence before edits. No fix without a probe that reproduces the failure.
+- One hypothesis per run. If two runs disagree, suspect the probe first.
+- A passing test that never exercised the broken path is not evidence.
+- The spec's evidence argument shows the raw value, not just `true`/`false`.
+- A bug is not closed until the cause is named and a permanent assertion guards
+  it. "It works now" is not a diagnosis.
+- Any new debugging guide, runbook or agent instruction links back to this
+  section, so the method is not re-invented in every file.
+
+**Worked example.** `1 mile per US gallon` rendered as `1 miles per US gallon`
+in `units`. The bait printed the raw conversion result next to the formatted
+one: the reciprocal was `0.9999999999999999`, which the formatter displayed as
+`1`, but the singular check used the raw float. The mismatch was the root
+cause. The fix reads the value as displayed, and `.shots/specs/units.js` now
+asserts the singular label.
 
 ## Project facts
 
@@ -292,7 +344,7 @@ are 13 woff2 subsets, 282.2 KiB in total, with the original unicode ranges and
 Every page preloads `inter-tight-latin.woff2`; the rest are fetched only when a
 character needs them. The OFL licences are in `assets/fonts/licenses/`.
 `node .shots/font-check.js` holds the exact file names, sizes and SHA-256
-hashes, the 13 `@font-face` rules, the unicode ranges, the preloads on all 93
+hashes, the 13 `@font-face` rules, the unicode ranges, the preloads on all 102
 pages and the absence of any remote font host. If a font is deliberately
 updated, update the hashes in that check; do not point the site back at a font
 CDN.
@@ -387,7 +439,7 @@ logged or stored on a server. The only network exceptions are:
 One GA4 property, measurement ID `G-TLJG5X1F8F`, loaded by
 `assets/js/analytics.js`. It is the only analytics ID in the project.
 
-The loader is in `<head>` before the stylesheets on all 93 pages, because
+The loader is in `<head>` before the stylesheets on all 102 pages, because
 Google's gtag.js guide says to put the tag as high as possible in the head on
 every page. It appends the async `gtag.js` script and queues `js` and `config`
 in `dataLayer`. It is skipped unless `location.hostname` is exactly
@@ -468,9 +520,9 @@ None of it shipped. The original is what the site has.
 
 Progress, decisions and pending work are tracked in `TRACKER.md`.
 
-Release 1 is complete: 84 live tools across 8 categories, all with generated
+Release 2 is complete: 92 live tools across 9 categories, all with generated
 pages and QA specs. The 13 fonts are self-hosted and the production-only GA4
-loader covers all 93 pages. The full suite is green.
+loader covers all 102 pages. The full suite is green.
 
 <!-- TOOL INVENTORY -->
 
@@ -487,7 +539,7 @@ loader covers all 93 pages. The full suite is green.
 | `compound` | Projected balance with monthly or annual compounding. | — | spec |
 | `discount` | Stacked discounts and sales tax on a price. | — | spec |
 | `tip` | Split a bill by head count with a tip percentage. | — | spec |
-| `units` | Length, mass, temperature, area, volume, speed and data size. | — | spec |
+| `units` | Length, mass, temperature, area, volume, speed, data size, pressure, energy, power, frequency, angle, fuel economy and data rate. | — | spec |
 | `bmr` | Basal metabolic rate, activity multiplier and daily macro targets. | — | spec |
 | `fuel` | Cost per trip across several vehicles against real-world economy. | — | spec |
 | `simple-interest` | Interest and total from principal, annual rate and time, with a year-by-year breakdown. | — | spec |
@@ -574,9 +626,9 @@ loader covers all 93 pages. The full suite is green.
 | Tool | What it does | Libs | QA |
 |---|---|---|---|
 | `qr` | Build a QR from text or a URL, or decode one from an image. | qr | spec |
-| `timestamp` | Unix epoch, milliseconds and ISO 8601 in both directions. | dates | spec |
+| `timestamp` | Unix epoch, milliseconds and ISO 8601 in both directions, live by default and fixed when you type a value. | dates | spec |
 | `regex` | Test a pattern with capture groups and named groups explained. | — | spec |
-| `cron` | Plain-English reading of a cron string plus the next five run times. | — | spec |
+| `cron` | Plain-English reading of a cron string plus the next ten run times, refreshed as the clock moves. | — | spec |
 | `json-xml` | Convert between structured formats without losing the key order. | yaml | spec |
 | `slug` | Clean URL slugs, permalinks and title-case headings. | — | spec |
 | `gitignore` | A sane ignore file for the language and stack you pick. | — | spec |
@@ -598,4 +650,17 @@ loader covers all 93 pages. The full suite is green.
 | `tints` | A ladder of lighter and darker steps from one colour. | color | spec |
 | `mix` | Blend two colours and read the result in every notation. | color | spec |
 
-Total tools in the registry: 84.
+### Converters (converters) — numbers, dates, units and formats
+
+| Tool | What it does | Libs | QA |
+|---|---|---|---|
+| `number-base` | Convert integers and fractions between binary, octal, decimal, hex and any base from 2 to 36. | — | spec |
+| `roman` | Read and write Roman numerals from 1 to 3999, with the symbol breakdown. | — | spec |
+| `fraction` | Turn decimals into exact fractions and fractions into decimals, including repeating cycles. | — | spec |
+| `scientific` | Scientific, engineering and plain notation with significant figures and SI prefixes. | — | spec |
+| `date-format` | Parse a date or the live clock as ISO, RFC, US, long, custom tokens and Unix time. | dates | spec |
+| `timezone` | Compare one moment across time zones, with live clocks, offsets, abbreviations and day changes. | — | spec |
+| `image-base64` | Turn an image into a data URL or decode Base64 back into a downloadable image. | — | spec |
+| `markdown-html` | Convert Markdown to HTML and back, with a live preview and a sanitised output. | markdown | spec |
+
+Total tools in the registry: 92.

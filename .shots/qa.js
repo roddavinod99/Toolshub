@@ -10,7 +10,8 @@ const pages = [
   "tools/character.html",
   "tools/image.html",
   "tools/developer.html",
-  "tools/color.html"
+  "tools/color.html",
+  "tools/converters.html"
 ];
 
 (async () => {

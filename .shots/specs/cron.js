@@ -10,6 +10,7 @@ module.exports = async function (page, check) {
       fields: Array.from(document.querySelectorAll("#cron-fields tr")).map((r) =>
         Array.from(r.querySelectorAll("td")).map((c) => c.textContent)
       ),
+      from: document.getElementById("cron-from").textContent,
       runs: Array.from(document.querySelectorAll("#cron-runs tr")).map((r) =>
         Array.from(r.querySelectorAll("td")).map((c) => c.textContent)
       )
@@ -47,6 +48,12 @@ module.exports = async function (page, check) {
     var m = new Date(local(r)).getMinutes();
     return m % 15 === 0;
   }), JSON.stringify(v.runs.map(local)));
+
+  const firstFrom = v.from;
+  await page.waitForTimeout(1400);
+  v = await state();
+  check("the from clock ticks", v.from !== firstFrom, firstFrom + " / " + v.from);
+  check("the from clock includes seconds", /\d{2}:\d{2}:\d{2}$/.test(v.from), v.from);
 
   /* six fields with seconds */
   await page.locator("#cron-expr").fill("*/15 * * * * *");

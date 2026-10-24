@@ -1,6 +1,6 @@
 /* Dev only: post-change regression probe over every shipped page.
 
-   Loads all 93 pages at 1440px and again at 390px, runs the reusable
+   Loads all 102 pages at 1440px and again at 390px, runs the reusable
    audit-page probe, and fails loudly on anything the audit fixes were meant
    to hold down: missing landmarks, heading skips, unlabelled controls,
    invalid label targets, horizontal overflow, console errors, failed
