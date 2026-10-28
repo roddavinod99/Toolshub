@@ -172,19 +172,20 @@
     window.addEventListener("online", setLive);
     window.addEventListener("offline", setLive);
 
-    if (reduce) return;
-
-    // one orchestrated reveal, then the readouts stay live
-    var cells = grid.querySelectorAll(".cell");
-    cells.forEach(function (cell, i) {
-      cell.style.opacity = "0";
-      cell.style.transform = "translateY(6px)";
-      cell.style.transition = "opacity 340ms var(--ease), transform 340ms var(--ease)";
-      setTimeout(function () {
-        cell.style.opacity = "1";
-        cell.style.transform = "none";
-      }, 70 + i * 45);
-    });
+    // one orchestrated reveal; reading motion preference must not stop the
+    // readouts below it, or a reduced-motion visitor gets a frozen bench
+    if (!reduce) {
+      var cells = grid.querySelectorAll(".cell");
+      cells.forEach(function (cell, i) {
+        cell.style.opacity = "0";
+        cell.style.transform = "translateY(6px)";
+        cell.style.transition = "opacity 340ms var(--ease), transform 340ms var(--ease)";
+        setTimeout(function () {
+          cell.style.opacity = "1";
+          cell.style.transform = "none";
+        }, 70 + i * 45);
+      });
+    }
 
     setInterval(function () {
       var v = readBench();

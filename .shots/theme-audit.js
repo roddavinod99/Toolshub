@@ -133,7 +133,12 @@ function tokenContract() {
   /* ------------------------------------------------------------ axe-core */
   console.log("\n=== axe-core, both themes ===");
   const browser = await chromium.launch();
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+  /* Reduced motion so a decorative entrance fade cannot be scanned mid-flight
+     and reported as a contrast failure; see the note in qa-pages.js. */
+  const ctx = await browser.newContext({
+    viewport: { width: 1440, height: 1000 },
+    reducedMotion: "reduce"
+  });
   const page = await ctx.newPage();
   const axeSource = fs.readFileSync(AXE, "utf8");
 

@@ -29,7 +29,13 @@ const check = (name, ok, detail) => {
 
 (async () => {
   const browser = await chromium.launch();
-  const ctx = await browser.newContext();
+  /* Reduced motion, deliberately. The homepage fades its bench cells in over
+     ~725ms; a scan that runs during that fade measures a half-transparent
+     colour and reports a contrast failure the settled page never has. Motion
+     is orthogonal to contrast, and the site already honours this preference
+     (base.css zeroes transitions, home.js skips the reveal), so the audit
+     measures the page as it actually reads once it has settled. */
+  const ctx = await browser.newContext({ reducedMotion: "reduce" });
   const page = await ctx.newPage();
 
   const errors = [];
@@ -127,6 +133,18 @@ const check = (name, ok, detail) => {
       .join(" ;; ");
     check(sp + " WCAG AA", results.violations.length === 0, detail);
   }
+
+  /* The bench must keep ticking for readers who ask for reduced motion. The
+     reveal used to `return` before the 1s refresh was installed, freezing the
+     clock and digest for exactly those readers. Raised by hand: the probe read
+     11:22:22 twice, a second apart. */
+  await page.goto(BASE + "/", { waitUntil: "domcontentloaded" });
+  await page.waitForTimeout(900);
+  const clockA = await page.textContent('[data-cell="clock"]');
+  await page.waitForTimeout(1300);
+  const clockB = await page.textContent('[data-cell="clock"]');
+  check("home bench refreshes under reduced motion", clockA !== clockB,
+    clockA + " then " + clockB);
 
   /* link check - sample internal links. Resolve each href against the
      page it was found on, not the site root: category pages link to
