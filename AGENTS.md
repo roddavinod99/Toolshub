@@ -533,7 +533,7 @@ Progress, decisions and pending work are tracked in `TRACKER.md`.
 
 Release 4 added the Web and SEO category; a fifth release added Productivity. The
 registry now holds 132 tools across 12 categories, all with generated pages and a
-place in the inventory below. Of those, 116 have a QA spec and 16 are script-only
+place in the inventory below. Of those, 117 have a QA spec and 15 are script-only
 until a spec lands, which is why `node .shots/build-state.js` reports them `wip`
 even though the registry still lists every entry as `live`. Run
 `node .shots/sync-status.js` to reconcile the registry with what is really built,
@@ -731,7 +731,7 @@ and `node .shots/agents-check.js` will fail if it has drifted.
 |---|---|---|---|
 | `pomodoro` | Work and break timer with configurable intervals, session tracking and optional audio. | — | spec |
 | `meeting-planner` | Find the hours that work for a team across every time zone, with the full country list. | tz | spec |
-| `invoice` | Create professional invoices with line items, tax, totals and a printable layout. | — | script only |
+| `invoice` | Build invoices, quotes and receipts with per-line tax, multi-currency totals and a print-ready page. | qr | spec |
 | `timesheet` | Track hours worked across days and projects, with totals and overtime. | — | spec |
 | `checklist` | Build checklists with items, status tracking and progress percentage. | — | spec |
 | `random-team` | Split a list of names into random teams of a chosen size. | — | spec |
