@@ -54,10 +54,15 @@ const orphanPages = fs
 check("no orphan tool pages", orphanPages.length === 0, orphanPages.join(","));
 
 /* ------------------------------------------------------ 2. no dev paths */
+/* Only files that actually ship are walked. `.agents` holds the committed
+   agent skills, which include third-party snippet packs under
+   `assets/snippets/`; those are dev tooling, never served, and this guard is
+   about what the browser downloads. Scanning them only lets someone else's
+   text decide whether this site ships. */
 const shipped = [];
 (function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === "node_modules" || entry.name === ".shots" || entry.name === "shots") continue;
+    if (entry.name === "node_modules" || entry.name === ".shots" || entry.name === "shots" || entry.name === ".agents") continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) walk(full);
     else if (/\.(html|js|css)$/.test(entry.name)) shipped.push(full);

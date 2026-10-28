@@ -9,7 +9,7 @@
 - [Layout](#layout) · [Self-hosted fonts](#self-hosted-fonts)
 - [Vendored libraries](#vendored-libraries) · [Library bundles](#library-bundles)
 - [Building a tool](#building-a-tool) · [Privacy rule](#privacy-rule) · [Analytics](#analytics)
-- [Internet use](#internet-use)
+- [Internet use](#internet-use) · [Agent skills](#agent-skills)
 - [Dev scripts](#dev-scripts) — every `.shots` script and what it does
 - [Work state](#work-state) — releases and the generated tool inventory
 
@@ -480,6 +480,56 @@ internet while building, not while shipping.
 
 Use the internet for current information, snippets, support and inspiration —
 then verify what you find against the vendored file and the reference vector.
+
+## Agent skills
+
+Committed in `.agents/skills/`, which OpenCode discovers as a project source.
+They are dev tooling, never served: every file walker in `.shots` skips
+`.agents`, exactly as it skips `.shots`, so a third-party snippet pack inside a
+skill can be neither mistaken for a page nor allowed to decide whether the site
+ships. `skills-lock.json` pins each skill's source path and hash.
+
+There are 23, in three groups:
+
+- **Build-time** (`mattpocock/skills`): `diagnosing-bugs`, `tdd`, `code-review`.
+  **Writing UI** (`vercel-labs/agent-skills`): `web-design-guidelines`.
+- **Browser work**: `agent-browser`. This one is a 12-line stub — the workflow
+  content is served by the CLI (`agent-browser skills get core`), so the
+  committed file cannot go stale. It needs `npm i -g agent-browser` and
+  `agent-browser install` (a ~199 MB Chrome build in `~/.agent-browser`), which
+  are machine-level and deliberately not in `package.json`.
+- **Growth and marketing** (`coreyhaines31/marketingskills`, 18): `product-marketing`,
+  `seo-audit`, `programmatic-seo`, `ai-seo`, `free-tools`, `site-architecture`,
+  `schema`, `link-building`, `directory-submissions`, `analytics`,
+  `conversion-tracking`, `cro`, `pricing`, `competitors`, `copywriting`,
+  `copy-editing`, `content-strategy`, `marketing-loops`.
+
+**The .shots scripts stay the QA gate.** The `agent-browser` description says to
+prefer it over built-in browser automation; that instruction is about ad-hoc
+work. Anything that must keep passing — accessibility, overflow, console errors,
+link integrity — belongs in `.shots/*.js`, where it runs with the suite. Use
+`agent-browser` for exploration, screenshots and one-off checks.
+
+Install one skill per `npx` call. A single `npx skills add … --skill a b c …`
+call was interrupted twice here after about two skills; one call per skill is
+resumable and each process is short. Re-running it is cheap and safe.
+
+### The lockfile hashes a folder, not a file
+
+`computedHash` is SHA-256 over the skill's **whole directory**: every file's
+forward-slash relative path followed by its raw bytes, paths sorted by
+`localeCompare`, with `.git` and `node_modules` skipped. Hashing `SKILL.md`
+alone will appear to disagree with every entry.
+
+Run that algorithm over the 23 installed skills and 21 match. Two do not:
+`agent-browser` and `web-design-guidelines`, both single-file, both from
+`vercel-labs`. Neither their bytes nor their upstream blobs reproduce the
+recorded hash, and neither `skills add` nor `skills update` rewrites them. The
+installed copies were compared byte-for-byte against `raw.githubusercontent.com`
+and are identical, so the recorded hash describes something the CLI hashed but
+did not install. Treat those two entries as unverifiable rather than as evidence
+of tampering, and do not hand-edit the lock. The practical effect is small:
+`skills update` sees a permanent mismatch and reinstalls those two.
 
 ## Dev scripts
 

@@ -127,11 +127,13 @@ check("every vendored file is documented", undocumentedVendor.length === 0,
   undocumentedVendor.join(","));
 
 /* --------------------------------------------------------- 5. page count */
+/* `.agents` holds committed agent skills, not pages this site serves; one of
+   them ships an HTML snippet, which is not a page. */
 const shippingPages = [];
 (function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.name === "node_modules" || entry.name === ".shots" ||
-        entry.name === ".git") continue;
+        entry.name === ".git" || entry.name === ".agents") continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) walk(full);
     else if (entry.name.endsWith(".html")) shippingPages.push(full);

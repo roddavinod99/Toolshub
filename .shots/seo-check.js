@@ -16,7 +16,10 @@ function collectPages() {
   const out = [];
   (function walk(dir) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (entry.name === "node_modules" || entry.name === ".shots" || entry.name === "shots") continue;
+      /* `.agents` holds committed agent skills; their HTML snippets are not
+         pages this site serves and must not be held to the page contract. */
+      if (entry.name === "node_modules" || entry.name === ".shots" ||
+          entry.name === "shots" || entry.name === ".agents") continue;
       const full = path.join(dir, entry.name);
       if (entry.isDirectory()) walk(full);
       else if (/\.html$/.test(entry.name)) out.push(full);
