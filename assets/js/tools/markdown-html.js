@@ -8,7 +8,7 @@
   "use strict";
 
   var MD_SAMPLE =
-    "# Release notes\n\n" +
+    "## Release notes\n\n" +
     "A **small** tool with *real* maths.\n\n" +
     "- [x] Markdown to HTML\n" +
     "- [ ] HTML back to Markdown\n\n" +
@@ -20,7 +20,7 @@
     "[Privacy](https://example.com/privacy)";
 
   var HTML_SAMPLE =
-    "<h1>Release notes</h1>" +
+    "<h2>Release notes</h2>" +
     "<p>A <strong>small</strong> tool with <em>real</em> maths.</p>" +
     "<ul><li>Markdown to HTML</li><li>HTML back to Markdown</li></ul>" +
     "<blockquote><p>Everything runs in this tab.</p></blockquote>" +

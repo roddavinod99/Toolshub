@@ -7,6 +7,10 @@ shots/
 # logs and scratch
 *.log
 npm-debug.log*
+serve.out
+serve.err
+.playwright-mcp/
+.shots/_*
 .DS_Store
 Thumbs.db
 desktop.ini
@@ -15,6 +19,9 @@ desktop.ini
 # and the full Lighthouse reports. The small JSON sweeps stay tracked.
 .shots/audit/*.gz
 .shots/audit/lighthouse/
+
+# local agent config: project MCP servers with API keys. Never commit.
+opencode.jsonc
 
 # editors
 .vscode/

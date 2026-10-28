@@ -1,0 +1,926 @@
+[
+  {
+    "id": "bmi",
+    "name": "BMI Calculator",
+    "cat": "Calculators",
+    "desc": "Body mass index in metric or imperial, with the healthy range for your height.",
+    "q": "bmi calculator"
+  },
+  {
+    "id": "emi",
+    "name": "Loan & EMI Calculator",
+    "cat": "Calculators",
+    "desc": "Monthly payment, total interest and full amortisation schedule.",
+    "q": "emi calculator"
+  },
+  {
+    "id": "percentage",
+    "name": "Percentage Calculator",
+    "cat": "Calculators",
+    "desc": "What is 15% of a number, what percentage is A of B, and the rest.",
+    "q": "percentage calculator"
+  },
+  {
+    "id": "pct-change",
+    "name": "Percentage Change",
+    "cat": "Calculators",
+    "desc": "Growth or drop between two values, in either direction.",
+    "q": "percentage change calculator"
+  },
+  {
+    "id": "age",
+    "name": "Age Calculator",
+    "cat": "Calculators",
+    "desc": "Exact age in years, months and days, plus the next birthday.",
+    "q": "age calculator"
+  },
+  {
+    "id": "date-diff",
+    "name": "Date Difference",
+    "cat": "Calculators",
+    "desc": "Days, weeks and working days between any two dates.",
+    "q": "date difference calculator"
+  },
+  {
+    "id": "compound",
+    "name": "Compound Interest",
+    "cat": "Calculators",
+    "desc": "Projected balance with monthly or annual compounding.",
+    "q": "compound interest calculator"
+  },
+  {
+    "id": "discount",
+    "name": "Discount & Tax",
+    "cat": "Calculators",
+    "desc": "Stacked discounts and sales tax on a price.",
+    "q": "discount calculator with tax"
+  },
+  {
+    "id": "tip",
+    "name": "Tip Calculator",
+    "cat": "Calculators",
+    "desc": "Split a bill by head count with a tip percentage.",
+    "q": "tip calculator"
+  },
+  {
+    "id": "units",
+    "name": "Unit Converter",
+    "cat": "Calculators",
+    "desc": "Length, mass, temperature, area, volume, speed and data size.",
+    "q": "unit converter"
+  },
+  {
+    "id": "bmr",
+    "name": "BMR & Macro Calculator",
+    "cat": "Calculators",
+    "desc": "Basal metabolic rate, activity multiplier and daily macro targets.",
+    "q": "bmr calculator"
+  },
+  {
+    "id": "fuel",
+    "name": "Fuel Cost Calculator",
+    "cat": "Calculators",
+    "desc": "Cost per trip across several vehicles against real-world economy.",
+    "q": "fuel cost calculator"
+  },
+  {
+    "id": "simple-interest",
+    "name": "Simple Interest Calculator",
+    "cat": "Calculators",
+    "desc": "Interest and total from principal, annual rate and time, with a year-by-year breakdown.",
+    "q": "simple interest calculator"
+  },
+  {
+    "id": "profit-margin",
+    "name": "Profit Margin Calculator",
+    "cat": "Calculators",
+    "desc": "Margin, markup, profit and the price that hits a target margin.",
+    "q": "profit margin calculator"
+  },
+  {
+    "id": "salary",
+    "name": "Salary Converter",
+    "cat": "Calculators",
+    "desc": "Annual, monthly, weekly, daily and hourly pay in one view.",
+    "q": "salary to hourly calculator"
+  },
+  {
+    "id": "fees",
+    "name": "Payment Fee Calculator",
+    "cat": "Calculators",
+    "desc": "Work out the fee on a payment, the net amount, or the gross needed to net a target.",
+    "q": "paypal fee calculator"
+  },
+  {
+    "id": "break-even",
+    "name": "Break-Even Calculator",
+    "cat": "Calculators",
+    "desc": "Units and revenue needed to cover fixed costs, with profit at any volume.",
+    "q": "break even calculator"
+  },
+  {
+    "id": "time-duration",
+    "name": "Time Duration Calculator",
+    "cat": "Calculators",
+    "desc": "Hours and minutes between two times, across midnight, with a break deducted.",
+    "q": "time duration calculator"
+  },
+  {
+    "id": "electricity",
+    "name": "Electricity Cost Calculator",
+    "cat": "Calculators",
+    "desc": "Daily, monthly and yearly kWh and cost for any appliance.",
+    "q": "electricity cost calculator"
+  },
+  {
+    "id": "subnet",
+    "name": "Subnet & CIDR Calculator",
+    "cat": "Networking",
+    "desc": "Network, broadcast, host range and usable count from any prefix.",
+    "q": "subnet calculator"
+  },
+  {
+    "id": "ip-check",
+    "name": "IP Address Validator",
+    "cat": "Networking",
+    "desc": "IPv4 and IPv6 syntax check, class, scope and reserved range.",
+    "q": "ip address validator"
+  },
+  {
+    "id": "port-check",
+    "name": "Port Checker",
+    "cat": "Networking",
+    "desc": "Test whether a TCP port on a host is reachable from your browser.",
+    "q": "open port checker"
+  },
+  {
+    "id": "mac",
+    "name": "MAC Address Info",
+    "cat": "Networking",
+    "desc": "Vendor lookup, OUI split and oui.link for any hardware address.",
+    "q": "mac address lookup"
+  },
+  {
+    "id": "dns",
+    "name": "DNS Lookup",
+    "cat": "Networking",
+    "desc": "A, AAAA, MX, TXT and NS records for any hostname.",
+    "q": "dns lookup"
+  },
+  {
+    "id": "whois",
+    "name": "WHOIS Lookup",
+    "cat": "Networking",
+    "desc": "Registrar, creation date and contacts for any domain.",
+    "q": "whois lookup"
+  },
+  {
+    "id": "bandwidth",
+    "name": "Data Transfer Calculator",
+    "cat": "Networking",
+    "desc": "Time to move a given volume at a given throughput.",
+    "q": "data transfer time calculator"
+  },
+  {
+    "id": "traceroute",
+    "name": "Traceroute Visualiser",
+    "cat": "Networking",
+    "desc": "Hop-by-hop path to a host, drawn as an ascending ladder of hops.",
+    "q": "visual traceroute"
+  },
+  {
+    "id": "rssi",
+    "name": "Signal Strength Guide",
+    "cat": "Networking",
+    "desc": "Convert dBm and RSSI to a quality score and expected throughput.",
+    "q": "wifi signal strength dbm"
+  },
+  {
+    "id": "ipv6",
+    "name": "IPv6 Calculator",
+    "cat": "Networking",
+    "desc": "Parse and manipulate IPv6 addresses with exact 128-bit BigInt maths.",
+    "q": "ipv6 calculator"
+  },
+  {
+    "id": "ip-convert",
+    "name": "IP Address Converter",
+    "cat": "Networking",
+    "desc": "Convert between IPv4 and IPv6 representations.",
+    "q": "ip address converter"
+  },
+  {
+    "id": "pw-gen",
+    "name": "Password Generator",
+    "cat": "Security",
+    "desc": "Random passwords with rules you control and entropy shown per character.",
+    "q": "password generator"
+  },
+  {
+    "id": "pw-strength",
+    "name": "Password Strength Tester",
+    "cat": "Security",
+    "desc": "Crack-time estimate from a real strength model, not a rule-of-thumb score.",
+    "q": "password strength tester"
+  },
+  {
+    "id": "md5",
+    "name": "MD5 Hasher",
+    "cat": "Security",
+    "desc": "MD5 digest of text or a file. Unsuitable for new systems.",
+    "q": "md5 hash generator"
+  },
+  {
+    "id": "sha256",
+    "name": "SHA-256 Hasher",
+    "cat": "Security",
+    "desc": "SHA-256 and SHA-512 digests for text and files.",
+    "q": "sha256 hash generator"
+  },
+  {
+    "id": "b64",
+    "name": "Base64 Encode & Decode",
+    "cat": "Security",
+    "desc": "Base64 and Base64URL in both directions, with URL-safe output.",
+    "q": "base64 encoder decoder"
+  },
+  {
+    "id": "uuid",
+    "name": "UUID & ULID Generator",
+    "cat": "Security",
+    "desc": "Random UUIDs, ULIDs and nanoid-style identifiers in bulk.",
+    "q": "uuid generator"
+  },
+  {
+    "id": "jwt",
+    "name": "JWT Decoder",
+    "cat": "Security",
+    "desc": "Read header and payload of a token, check expiry, and spot alg:none.",
+    "q": "jwt decoder"
+  },
+  {
+    "id": "hash-id",
+    "name": "Hash Identifier",
+    "cat": "Security",
+    "desc": "Name the algorithm behind an unknown-looking digest.",
+    "q": "hash identifier"
+  },
+  {
+    "id": "entropy",
+    "name": "Entropy & Randomness Meter",
+    "cat": "Security",
+    "desc": "Shannon entropy and charset analysis of any string.",
+    "q": "entropy calculator"
+  },
+  {
+    "id": "totp",
+    "name": "TOTP Code Generator",
+    "cat": "Security",
+    "desc": "Six-digit codes from your own secret. The secret never leaves this tab.",
+    "q": "totp generator"
+  },
+  {
+    "id": "auth-check",
+    "name": "Password Policy Builder",
+    "cat": "Security",
+    "desc": "Turn a policy into something you can paste into your user-facing copy.",
+    "q": "password policy generator"
+  },
+  {
+    "id": "word-count",
+    "name": "Word Counter",
+    "cat": "Text",
+    "desc": "Words, characters, sentences, paragraphs and reading time.",
+    "q": "word counter"
+  },
+  {
+    "id": "case",
+    "name": "Case Converter",
+    "cat": "Text",
+    "desc": "Upper, lower, title, camel, snake, kebab and sentence case.",
+    "q": "case converter"
+  },
+  {
+    "id": "json-fmt",
+    "name": "JSON Formatter",
+    "cat": "Text",
+    "desc": "Pretty-print, minify and validate JSON with the error line number.",
+    "q": "json formatter"
+  },
+  {
+    "id": "json-formatter-enhanced",
+    "name": "JSON Formatter Pro",
+    "cat": "Text",
+    "desc": "Tree view, JSONPath, diff, repair, schema validation, CSV export.",
+    "q": "json tree viewer"
+  },
+  {
+    "id": "diff",
+    "name": "Text Diff",
+    "cat": "Text",
+    "desc": "Line-by-line difference between two blocks of text.",
+    "q": "text diff checker"
+  },
+  {
+    "id": "sort-dedupe",
+    "name": "Sort & Deduplicate Lines",
+    "cat": "Text",
+    "desc": "Clean up a list: sort, trim, drop blanks and remove duplicates.",
+    "q": "sort and remove duplicate lines"
+  },
+  {
+    "id": "csv-json",
+    "name": "CSV ↔ JSON",
+    "cat": "Text",
+    "desc": "Convert both ways with delimiter and quoting controls.",
+    "q": "csv to json converter"
+  },
+  {
+    "id": "lorem",
+    "name": "Lorem Ipsum Generator",
+    "cat": "Text",
+    "desc": "Placeholder paragraphs by sentence, word or paragraph count.",
+    "q": "lorem ipsum generator"
+  },
+  {
+    "id": "url-encode",
+    "name": "URL Encode & Decode",
+    "cat": "Text",
+    "desc": "Percent-encoding plus query-string parsing into readable pairs.",
+    "q": "url encoder decoder"
+  },
+  {
+    "id": "text-stats",
+    "name": "Reading & Write Stats",
+    "cat": "Text",
+    "desc": "Longest and shortest lines, average length and slowest-reading words.",
+    "q": "reading time calculator"
+  },
+  {
+    "id": "find-replace",
+    "name": "Find & Replace",
+    "cat": "Text",
+    "desc": "Replace text with literal or regex matches, case and whole-word controls.",
+    "q": "find and replace online"
+  },
+  {
+    "id": "whitespace",
+    "name": "Whitespace Cleaner",
+    "cat": "Text",
+    "desc": "Trim lines, collapse spaces, remove blank lines and strip invisible whitespace.",
+    "q": "remove whitespace online"
+  },
+  {
+    "id": "text-reverse",
+    "name": "Text Reverser",
+    "cat": "Text",
+    "desc": "Reverse text by grapheme, word order, line order, or per word.",
+    "q": "reverse text generator"
+  },
+  {
+    "id": "csv-viewer",
+    "name": "CSV Viewer",
+    "cat": "Text",
+    "desc": "Parse CSV into a table with delimiter and quoting controls.",
+    "q": "csv viewer online"
+  },
+  {
+    "id": "extract",
+    "name": "Email & URL Extractor",
+    "cat": "Text",
+    "desc": "Extract email addresses and URLs from pasted text.",
+    "q": "extract emails from text"
+  },
+  {
+    "id": "text-binary",
+    "name": "Text & Binary",
+    "cat": "Text",
+    "desc": "Encode/decode text as hex, Base64, Base64URL or binary digits.",
+    "q": "text to binary converter"
+  },
+  {
+    "id": "unicode",
+    "name": "Unicode Inspector",
+    "cat": "Character",
+    "desc": "Code point, block, decimal and UTF-16 pair for any character.",
+    "q": "unicode character inspector"
+  },
+  {
+    "id": "ascii",
+    "name": "ASCII Table",
+    "cat": "Character",
+    "desc": "Printable and control characters, decimal, hex and octal.",
+    "q": "ascii table"
+  },
+  {
+    "id": "emoji",
+    "name": "Emoji & Symbol Picker",
+    "cat": "Character",
+    "desc": "Search by name across emoji, punctuation, arrows and symbols.",
+    "q": "emoji picker"
+  },
+  {
+    "id": "entities",
+    "name": "HTML Entity Encoder",
+    "cat": "Character",
+    "desc": "Escape text for HTML, XML, JS or a URL and back again.",
+    "q": "html entity encoder"
+  },
+  {
+    "id": "invisible",
+    "name": "Invisible Character Detector",
+    "cat": "Character",
+    "desc": "Find zero-width and direction marks hiding in pasted text.",
+    "q": "invisible character detector"
+  },
+  {
+    "id": "morse",
+    "name": "Morse Code Translator",
+    "cat": "Character",
+    "desc": "Encode and decode Morse, with sound playback on each symbol.",
+    "q": "morse code translator"
+  },
+  {
+    "id": "fonts",
+    "name": "Font & Glyph Tester",
+    "cat": "Character",
+    "desc": "Preview a string across installed fonts and check glyph coverage.",
+    "q": "font preview tool"
+  },
+  {
+    "id": "compress",
+    "name": "Image Compressor",
+    "cat": "Image",
+    "desc": "Shrink a photo with a visible size and quality trade-off.",
+    "q": "image compressor"
+  },
+  {
+    "id": "resize",
+    "name": "Resize & Crop",
+    "cat": "Image",
+    "desc": "Set exact dimensions, lock the aspect ratio or crop to a shape.",
+    "q": "image resizer"
+  },
+  {
+    "id": "convert",
+    "name": "Image Format Converter",
+    "cat": "Image",
+    "desc": "Convert between PNG, JPEG, WebP, AVIF and GIF.",
+    "q": "image format converter"
+  },
+  {
+    "id": "exif",
+    "name": "EXIF Viewer & Stripper",
+    "cat": "Image",
+    "desc": "Read camera, GPS and timestamp data, then remove it from a file.",
+    "q": "exif viewer"
+  },
+  {
+    "id": "picker",
+    "name": "Colour Picker from Image",
+    "cat": "Image",
+    "desc": "Click any pixel to read its exact hex, RGB and HSL value.",
+    "q": "color picker from image"
+  },
+  {
+    "id": "palette",
+    "name": "Palette Extractor",
+    "cat": "Image",
+    "desc": "Pull a dominant palette from a photo and export it as CSS.",
+    "q": "color palette extractor from image"
+  },
+  {
+    "id": "favicon",
+    "name": "Favicon Generator",
+    "cat": "Image",
+    "desc": "Every icon size plus the manifest snippet to paste in.",
+    "q": "favicon generator"
+  },
+  {
+    "id": "placeholder",
+    "name": "Placeholder Image Generator",
+    "cat": "Image",
+    "desc": "Sized SVG or base64 placeholders with your own text and colour.",
+    "q": "placeholder image generator"
+  },
+  {
+    "id": "svg-png",
+    "name": "SVG to PNG",
+    "cat": "Image",
+    "desc": "Rasterize an SVG file to PNG at any scale, with background colour.",
+    "q": "svg to png converter"
+  },
+  {
+    "id": "png-ico",
+    "name": "PNG to ICO",
+    "cat": "Image",
+    "desc": "Convert a PNG to a multi-resolution Windows icon (.ico).",
+    "q": "png to ico converter"
+  },
+  {
+    "id": "image-pdf",
+    "name": "Image to PDF",
+    "cat": "Image",
+    "desc": "Combine images into one PDF with page size, orientation and margins.",
+    "q": "image to pdf converter"
+  },
+  {
+    "id": "pdf-images",
+    "name": "PDF to Images",
+    "cat": "Image",
+    "desc": "Extract embedded images from a PDF file, one per image.",
+    "q": "pdf to images converter"
+  },
+  {
+    "id": "qr",
+    "name": "QR Code Generator & Reader",
+    "cat": "Developer",
+    "desc": "Build a QR from text or a URL, or decode one from an image.",
+    "q": "qr code generator"
+  },
+  {
+    "id": "timestamp",
+    "name": "Timestamp Converter",
+    "cat": "Developer",
+    "desc": "Unix epoch, milliseconds and ISO 8601 in both directions, live by default and fixed when you type a value.",
+    "q": "unix timestamp converter"
+  },
+  {
+    "id": "regex",
+    "name": "Regex Tester",
+    "cat": "Developer",
+    "desc": "Test a pattern with capture groups and named groups explained.",
+    "q": "regex tester"
+  },
+  {
+    "id": "code-format",
+    "name": "Code Formatter",
+    "cat": "Developer",
+    "desc": "Format JavaScript, CSS and HTML with consistent indentation.",
+    "q": "code formatter"
+  },
+  {
+    "id": "cron",
+    "name": "Cron Expression Parser",
+    "cat": "Developer",
+    "desc": "Plain-English reading of a cron string plus the next ten run times.",
+    "q": "cron expression parser"
+  },
+  {
+    "id": "json-xml",
+    "name": "JSON ↔ XML & YAML",
+    "cat": "Developer",
+    "desc": "Convert between structured formats without losing the key order.",
+    "q": "json to xml converter"
+  },
+  {
+    "id": "slug",
+    "name": "Slug & Title Generator",
+    "cat": "Developer",
+    "desc": "Clean URL slugs, permalinks and title-case headings.",
+    "q": "slug generator"
+  },
+  {
+    "id": "gitignore",
+    "name": "gitignore Generator",
+    "cat": "Developer",
+    "desc": "A sane ignore file for the language and stack you pick.",
+    "q": "gitignore generator"
+  },
+  {
+    "id": "http-status",
+    "name": "HTTP Status Reference",
+    "cat": "Developer",
+    "desc": "Every status code with what to actually do about it.",
+    "q": "http status codes"
+  },
+  {
+    "id": "markdown-table",
+    "name": "Markdown Table Builder",
+    "cat": "Developer",
+    "desc": "Turn tab-separated data into a formatted Markdown table.",
+    "q": "markdown table generator"
+  },
+  {
+    "id": "json-ts",
+    "name": "JSON to TypeScript",
+    "cat": "Developer",
+    "desc": "Turn a JSON sample into TypeScript interfaces, with optional and readonly fields.",
+    "q": "json to typescript"
+  },
+  {
+    "id": "json-schema",
+    "name": "JSON to JSON Schema",
+    "cat": "Developer",
+    "desc": "Generate a draft 2020-12 schema from a JSON sample.",
+    "q": "json to json schema"
+  },
+  {
+    "id": "mime",
+    "name": "MIME Type Lookup",
+    "cat": "Developer",
+    "desc": "Find the MIME type for an extension, or the extensions for a MIME type.",
+    "q": "mime type lookup"
+  },
+  {
+    "id": "hex-rgb",
+    "name": "HEX / RGB / HSL Converter",
+    "cat": "Color",
+    "desc": "Convert between HEX, RGB, HSL, HSV and OKLCH in either direction.",
+    "q": "hex to rgb converter"
+  },
+  {
+    "id": "contrast",
+    "name": "WCAG Contrast Checker",
+    "cat": "Color",
+    "desc": "Contrast ratio and AA/AAA pass marks for text on any background.",
+    "q": "wcag contrast checker"
+  },
+  {
+    "id": "palette-gen",
+    "name": "Palette Generator",
+    "cat": "Color",
+    "desc": "Build a balanced palette from one seed colour, export as CSS.",
+    "q": "color palette generator"
+  },
+  {
+    "id": "gradient",
+    "name": "Gradient Maker",
+    "cat": "Color",
+    "desc": "Linear, radial and conic gradients with the CSS to copy.",
+    "q": "css gradient generator"
+  },
+  {
+    "id": "cb-sim",
+    "name": "Colour Blindness Simulator",
+    "cat": "Color",
+    "desc": "Preview a design through protanopia, deuteranopia and tritanopia.",
+    "q": "color blindness simulator"
+  },
+  {
+    "id": "tints",
+    "name": "Tints & Shades",
+    "cat": "Color",
+    "desc": "A ladder of lighter and darker steps from one colour.",
+    "q": "tints and shades generator"
+  },
+  {
+    "id": "mix",
+    "name": "Colour Mixer",
+    "cat": "Color",
+    "desc": "Blend two colours and read the result in every notation.",
+    "q": "color mixer"
+  },
+  {
+    "id": "number-base",
+    "name": "Number Base Converter",
+    "cat": "Converters",
+    "desc": "Convert integers and fractions between binary, octal, decimal, hex and any base from 2 to 36.",
+    "q": "number base converter"
+  },
+  {
+    "id": "roman",
+    "name": "Roman Numeral Converter",
+    "cat": "Converters",
+    "desc": "Read and write Roman numerals from 1 to 3999, with the symbol breakdown.",
+    "q": "roman numeral converter"
+  },
+  {
+    "id": "fraction",
+    "name": "Fraction and Decimal",
+    "cat": "Converters",
+    "desc": "Turn decimals into exact fractions and fractions into decimals, including repeating cycles.",
+    "q": "fraction to decimal calculator"
+  },
+  {
+    "id": "scientific",
+    "name": "Scientific Notation",
+    "cat": "Converters",
+    "desc": "Scientific, engineering and plain notation with significant figures and SI prefixes.",
+    "q": "scientific notation converter"
+  },
+  {
+    "id": "date-format",
+    "name": "Date Format Converter",
+    "cat": "Converters",
+    "desc": "Parse a date or the live clock as ISO, RFC, US, long, custom tokens and Unix time.",
+    "q": "date format converter"
+  },
+  {
+    "id": "timezone",
+    "name": "Time Zone Converter",
+    "cat": "Converters",
+    "desc": "Compare one moment across time zones, with live clocks, offsets, abbreviations and day changes.",
+    "q": "time zone converter"
+  },
+  {
+    "id": "image-base64",
+    "name": "Image and Base64",
+    "cat": "Converters",
+    "desc": "Turn an image into a data URL or decode Base64 back into a downloadable image.",
+    "q": "image to base64 converter"
+  },
+  {
+    "id": "markdown-html",
+    "name": "Markdown and HTML",
+    "cat": "Converters",
+    "desc": "Convert Markdown to HTML and back, with a live preview and a sanitised output.",
+    "q": "markdown to html converter"
+  },
+  {
+    "id": "pdf-text",
+    "name": "PDF to Text",
+    "cat": "Converters",
+    "desc": "Extract text from a PDF file, one page at a time.",
+    "q": "pdf to text converter"
+  },
+  {
+    "id": "csv-excel",
+    "name": "CSV & Excel",
+    "cat": "Converters",
+    "desc": "Convert CSV text to an Excel (.xlsx) spreadsheet.",
+    "q": "csv to excel converter"
+  },
+  {
+    "id": "markdown-preview",
+    "name": "Markdown Preview",
+    "cat": "Text",
+    "desc": "Markdown to HTML with a sandboxed iframe preview.",
+    "q": "markdown preview online"
+  },
+  {
+    "id": "html-preview",
+    "name": "HTML Preview",
+    "cat": "Text",
+    "desc": "Render HTML in a sandboxed iframe preview.",
+    "q": "html preview online"
+  },
+  {
+    "id": "random",
+    "name": "Random Generator",
+    "cat": "Generators",
+    "desc": "Cryptographic random numbers, strings and bytes, with exact ranges and unbiased sampling.",
+    "q": "random number generator"
+  },
+  {
+    "id": "dummy-json",
+    "name": "Dummy JSON Generator",
+    "cat": "Generators",
+    "desc": "Realistic fake records as JSON, CSV or NDJSON, repeatable from a seed.",
+    "q": "dummy json generator"
+  },
+  {
+    "id": "vcard",
+    "name": "vCard Generator",
+    "cat": "Generators",
+    "desc": "A vCard 4.0 or 3.0 contact card with correct escaping, folding and a .vcf download.",
+    "q": "vcard generator"
+  },
+  {
+    "id": "wifi-qr",
+    "name": "Wi-Fi QR Code",
+    "cat": "Generators",
+    "desc": "A QR code that joins a Wi-Fi network, with the escaped payload shown.",
+    "q": "wifi qr code generator"
+  },
+  {
+    "id": "barcode",
+    "name": "Barcode Generator",
+    "cat": "Generators",
+    "desc": "EAN, UPC, Code 128, Code 39, ITF-14, MSI and Pharmacode, as SVG or PNG.",
+    "q": "barcode generator"
+  },
+  {
+    "id": "css-shadow",
+    "name": "CSS Box Shadow",
+    "cat": "Generators",
+    "desc": "Stack box shadows, tune every layer and copy the CSS.",
+    "q": "css box shadow generator"
+  },
+  {
+    "id": "css-radius",
+    "name": "CSS Border Radius",
+    "cat": "Generators",
+    "desc": "Round any corner, with elliptical radii and the CSS to copy.",
+    "q": "border radius generator"
+  },
+  {
+    "id": "html-boilerplate",
+    "name": "HTML Boilerplate",
+    "cat": "Generators",
+    "desc": "A complete HTML5 starting page with meta, Open Graph, landmarks and starter styles.",
+    "q": "html boilerplate generator"
+  },
+  {
+    "id": "serp-preview",
+    "name": "SERP Snippet Preview",
+    "cat": "Web and SEO",
+    "desc": "See how a page title, URL and description will appear in search results.",
+    "q": "serp preview tool"
+  },
+  {
+    "id": "meta-tags",
+    "name": "Meta Tag Generator",
+    "cat": "Web and SEO",
+    "desc": "Build standard HTML meta tags: charset, viewport, robots, description, author and more.",
+    "q": "meta tag generator"
+  },
+  {
+    "id": "open-graph",
+    "name": "Open Graph Preview",
+    "cat": "Web and SEO",
+    "desc": "Generate Open Graph and Twitter card tags, with a preview of the shared link card.",
+    "q": "open graph preview"
+  },
+  {
+    "id": "robots-gen",
+    "name": "robots.txt Generator",
+    "cat": "Web and SEO",
+    "desc": "Write a robots.txt file: allow or disallow paths, set crawl delay and add sitemap links.",
+    "q": "robots.txt generator"
+  },
+  {
+    "id": "sitemap-gen",
+    "name": "Sitemap Generator",
+    "cat": "Web and SEO",
+    "desc": "Build an XML sitemap from a list of URLs, with change frequency and priority.",
+    "q": "sitemap generator"
+  },
+  {
+    "id": "schema-markup",
+    "name": "Schema Markup Generator",
+    "cat": "Web and SEO",
+    "desc": "Generate JSON-LD structured data: organisation, person, product, article and breadcrumb.",
+    "q": "schema markup generator"
+  },
+  {
+    "id": "utm-builder",
+    "name": "UTM Link Builder",
+    "cat": "Web and SEO",
+    "desc": "Build campaign tracking URLs with source, medium, campaign, term and content parameters.",
+    "q": "utm builder"
+  },
+  {
+    "id": "csp-gen",
+    "name": "CSP Header Generator",
+    "cat": "Web and SEO",
+    "desc": "Build a Content Security Policy header with script, style, image and connect sources.",
+    "q": "content security policy generator"
+  },
+  {
+    "id": "pomodoro",
+    "name": "Pomodoro Timer",
+    "cat": "Productivity",
+    "desc": "Work and break timer with configurable intervals, session tracking and optional audio.",
+    "q": "pomodoro timer"
+  },
+  {
+    "id": "meeting-planner",
+    "name": "Meeting Time Planner",
+    "cat": "Productivity",
+    "desc": "Find the hours that work for a team across every time zone, with the full country list.",
+    "q": "meeting planner across time zones"
+  },
+  {
+    "id": "invoice",
+    "name": "Invoice Generator",
+    "cat": "Productivity",
+    "desc": "Create professional invoices with line items, tax, totals and a printable layout.",
+    "q": "invoice generator"
+  },
+  {
+    "id": "timesheet",
+    "name": "Timesheet Calculator",
+    "cat": "Productivity",
+    "desc": "Track hours worked across days and projects, with totals and overtime.",
+    "q": "timesheet calculator"
+  },
+  {
+    "id": "checklist",
+    "name": "Checklist Generator",
+    "cat": "Productivity",
+    "desc": "Build checklists with items, status tracking and progress percentage.",
+    "q": "checklist generator"
+  },
+  {
+    "id": "random-team",
+    "name": "Random Team Maker",
+    "cat": "Productivity",
+    "desc": "Split a list of names into random teams of a chosen size.",
+    "q": "random team generator"
+  },
+  {
+    "id": "typing-speed",
+    "name": "Typing Speed Test",
+    "cat": "Productivity",
+    "desc": "Measure your typing speed in words per minute with accuracy tracking.",
+    "q": "typing speed test"
+  },
+  {
+    "id": "wheel-of-names",
+    "name": "Wheel of Names",
+    "cat": "Productivity",
+    "desc": "Spin a wheel to pick a random name from a list. Great for giveaways and decisions.",
+    "q": "wheel of names"
+  }
+]

@@ -35,7 +35,7 @@ module.exports = async function (page, check) {
   /* ---------- the sample, Markdown to HTML ---------- */
   let s = await read();
   check("the sample is loaded on arrival", /Release notes/.test(s.input), s.input.slice(0, 40));
-  check("the heading becomes an h1", /<h1>Release notes<\/h1>/.test(s.preview), s.preview.slice(0, 80));
+  check("the heading becomes an h2", /<h2>Release notes<\/h2>/.test(s.preview), s.preview.slice(0, 80));
   check("bold and italic survive", /<strong>small<\/strong>/.test(s.preview) && /<em>real<\/em>/.test(s.preview), s.preview.slice(0, 160));
   check("the GFM table becomes a table", /<table>/.test(s.preview) && /<th>Input<\/th>/.test(s.preview), s.preview.slice(0, 200));
   check("the task list becomes checkboxes", s.checkboxes === 2, String(s.checkboxes));
@@ -74,21 +74,32 @@ module.exports = async function (page, check) {
   check("the output keeps the linked image URL", /src="https:\/\/example\.invalid\/x\.png"/.test(s.output), s.output.slice(0, 200));
 
   /* ---------- linked images: blocked by default, opt-in ---------- */
-  await setInput("![alt](http://127.0.0.1:8817/shots/break-even-1440.png)\n");
+  /* Playwright serves the fixture, so this check never depends on a
+     screenshot or another gitignored dev artifact. */
+  const remoteImage = "http://127.0.0.1:8817/__qa/linked-image.png";
+  const pixel = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=",
+    "base64"
+  );
+  await page.route(remoteImage, (route) =>
+    route.fulfill({ status: 200, contentType: "image/png", body: pixel })
+  );
+  await setInput("![alt](" + remoteImage + ")\n");
   s = await read();
   check("a linked image is blocked by default", !/<img/i.test(s.preview), s.preview);
   check("the preview says images are blocked", /blocked/.test(s.previewNote), s.previewNote);
   check("the blocked image is counted once", s.removed === "1", s.removed);
-  check("the output still carries the image URL", s.output.includes('src="http://127.0.0.1:8817/shots/break-even-1440.png"'), s.output);
+  check("the output still carries the image URL", s.output.includes('src="' + remoteImage + '"'), s.output);
 
   await page.locator("#markdown-html-remote-images").check();
   await page.waitForTimeout(350);
   s = await read();
-  check("the linked image renders when allowed", s.preview.includes('<img src="http://127.0.0.1:8817/shots/break-even-1440.png" alt="alt">'), s.preview);
+  check("the linked image renders when allowed", s.preview.includes('<img src="' + remoteImage + '" alt="alt">'), s.preview);
   check("the preview says images are on", /linked images on/.test(s.previewNote), s.previewNote);
   check("allowing the image clears the removal", s.removed === "0", s.removed);
   await page.locator("#markdown-html-remote-images").uncheck();
   await page.waitForTimeout(350);
+  await page.unroute(remoteImage);
 
   /* ---------- data URLs never need the opt-in ---------- */
   await setInput("![dot](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=)\n");
@@ -111,10 +122,10 @@ module.exports = async function (page, check) {
   await page.locator("#markdown-html-mode-html").click();
   await page.waitForTimeout(400);
   s = await read();
-  check("HTML mode loads the HTML sample", /<h1>Release notes<\/h1>/.test(s.input), s.input.slice(0, 60));
+  check("HTML mode loads the HTML sample", /<h2>Release notes<\/h2>/.test(s.input), s.input.slice(0, 60));
   check("the output is labelled Markdown", s.outputLabel === "Markdown", s.outputLabel);
   check("the output name follows the mode", s.outputAria === "Markdown", s.outputAria);
-  check("the heading becomes ATX by default", /^# Release notes/m.test(s.output), s.output.slice(0, 80));
+  check("the heading becomes ATX by default", /^## Release notes/m.test(s.output), s.output.slice(0, 80));
   check("strong and em use asterisks", /\*\*small\*\*/.test(s.output) && /\*real\*/.test(s.output), s.output.slice(0, 160));
   check("the bullet list uses dashes", /^-\s+Markdown to HTML$/m.test(s.output), s.output.slice(0, 200));
   check("the fenced code block survives", /```js/.test(s.output), s.output.slice(0, 300));

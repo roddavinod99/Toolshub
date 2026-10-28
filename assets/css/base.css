@@ -446,6 +446,72 @@ code {
   color: var(--ink-faint);
 }
 
+/* buttons. Defined once here because both the site pages and the tool pages
+   use them; page.css and tool.css each used to carry their own copy, which
+   drifted apart. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--panel-3);
+  color: var(--ink);
+  font-family: var(--ff-mono);
+  font-size: var(--step--2);
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.btn:hover {
+  border-color: var(--signal-line);
+  color: var(--signal);
+}
+
+.btn--primary {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--on-signal);
+  font-weight: 600;
+}
+
+.btn--primary:hover {
+  background: transparent;
+  color: var(--signal);
+}
+
+.btn--quiet {
+  background: transparent;
+  border-color: var(--rule);
+  color: var(--ink-dim);
+}
+
+.btn--quiet:hover {
+  color: var(--signal);
+  border-color: var(--signal-line);
+}
+
+.btn--sm {
+  padding: 5px 9px;
+  font-size: var(--step--2);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
 /* section header: label on the left, hairline running to the rule */
 .band {
   padding-block: clamp(46px, 5.5vw, 68px) clamp(48px, 7vw, 88px);
@@ -616,6 +682,35 @@ code {
   height: 14px;
   flex: none;
   stroke: var(--ink-faint);
+}
+
+/* the sized-up variant: the homepage hero and the search page both use it,
+   so it belongs with the component rather than in home.css */
+.search--big {
+  max-width: 620px;
+  margin-top: 34px;
+  justify-self: start;
+}
+
+.search--big .search-field {
+  height: 54px;
+  padding-inline: 16px;
+  gap: 12px;
+}
+
+.search--big .search-field svg {
+  width: 17px;
+  height: 17px;
+}
+
+.search--big input {
+  font-size: var(--step-1);
+}
+
+.search--big .results {
+  left: 0;
+  right: 0;
+  max-height: min(58vh, 420px);
 }
 
 .search input {
@@ -809,11 +904,11 @@ html:not([data-theme="light"]) .icon-sun {
 
 .footer-in {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
   gap: 36px;
 }
 
-.footer h3 {
+.footer h2 {
   font-family: var(--ff-mono);
   font-size: var(--step--2);
   font-weight: 400;
@@ -900,6 +995,15 @@ html:not([data-theme="light"]) .icon-sun {
 
   #head-search .search {
     max-width: none;
+  }
+
+  /* The search moves to its own row, which leaves the theme button alone in
+     the flexible middle track. Left to itself it stretches across the whole
+     gap, so pin it to the last track and to the right edge. */
+  .theme-btn {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
   }
 
   .footer-in {

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/js/analytics.js"></script>
+<title>Accessibility — Toolbench</title>
+<meta name="description" content="Toolbench's accessibility commitment: our WCAG 2.2 AA target, how the site is tested, known limits, and how to send feedback.">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://tools.devstackio.com/accessibility.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Accessibility — Toolbench">
+<meta property="og:description" content="Toolbench's accessibility commitment: our WCAG 2.2 AA target, how the site is tested, known limits, and how to send feedback.">
+<meta property="og:url" content="https://tools.devstackio.com/accessibility.html">
+<meta property="og:site_name" content="Toolbench">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Accessibility — Toolbench">
+<meta name="twitter:description" content="Toolbench's accessibility commitment: our WCAG 2.2 AA target, how the site is tested, known limits, and how to send feedback.">
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/page.css">
+<script>
+  /* Dark is the default on every device. The reader can choose light or
+     dark, and the choice is remembered. Only the two known themes are
+     ever applied, so a stale or edited value cannot break the page. */
+  try {
+    var t = localStorage.getItem("tb-theme");
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'><rect width='22' height='22' rx='4' fill='%23111111'/><rect x='4' y='4' width='6' height='6' rx='1.5' fill='%23f77f00'/><rect x='12' y='4' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='4' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='12' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/></svg>">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Accessibility — Toolbench",
+  "description": "Toolbench's accessibility commitment: our WCAG 2.2 AA target, how the site is tested, known limits, and how to send feedback.",
+  "url": "https://tools.devstackio.com/accessibility.html",
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "publisher": { "@type": "Organization", "name": "Toolbench", "url": "https://tools.devstackio.com/", "email": "contact@devstackio.com" },
+  "breadcrumbs": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "All tools", "item": "https://tools.devstackio.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Accessibility" }
+    ]
+  }
+}
+</script>
+</head>
+<body data-root="">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" class="page">
+
+  <div class="wrap page-head">
+    <div class="page-head-row">
+      <div>
+        <a class="page-crumb" href="index.html">&larr; all tools</a>
+        <h1>Accessibility</h1>
+        <p>How Toolbench aims to work for everyone, and how to tell us when it does not.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap page-body prose" id="main-content">
+    <p class="hint">Last updated: 26 October 2026.</p>
+
+    <h2>1. Our commitment</h2>
+    <p>Toolbench should be usable by as many people as possible, including people who use a
+    keyboard, a screen reader, a screen magnifier, or a colour scheme of their own. Accessibility
+    is part of how each tool is built and tested, not an afterthought.</p>
+
+    <h2>2. Conformance target</h2>
+    <p>We aim to meet the <b>Web Content Accessibility Guidelines (WCAG) 2.2, Level AA</b>, which is
+    also the basis of the European standard EN&nbsp;301&nbsp;549. We treat this as a target we keep
+    working towards, not a one-time badge.</p>
+
+    <h2>3. How the site is made accessible</h2>
+    <ul>
+      <li><b>One theme at a time, both accessible.</b> The site ships a dark theme and a light
+      theme, and every text and interface colour pair is checked against WCAG AA contrast in both.</li>
+      <li><b>Keyboard first.</b> Controls are reachable and usable with the keyboard, focus is
+      always visible, and there is a "skip to content" link on every page.</li>
+      <li><b>Named controls.</b> Every input, select, textarea and button has a programmatic name
+      for assistive technology.</li>
+      <li><b>Structure.</b> Pages have one main heading, a logical heading order, and proper
+      landmarks for navigation and main content.</li>
+      <li><b>Text that scales.</b> The layout reflows down to a 390&nbsp;px viewport with no
+      horizontal scrolling, and works with browser zoom.</li>
+      <li><b>Motion.</b> Animation and transitions are reduced when your device asks for reduced
+      motion.</li>
+      <li><b>Automated testing.</b> Every page is scanned with axe-core in both themes, and the
+      suite also checks heading order, landmark structure, duplicate ids, unlabelled controls and
+      overflow at phone and desktop widths.</li>
+    </ul>
+
+    <h2>4. Known limitations</h2>
+    <ul>
+      <li>Some tools return rich results, such as colour chips or generated images, whose content
+      is inherently visual. Where a value is also shown as text, the text carries the meaning.</li>
+      <li>Advertisements, if shown, are supplied by a third party. We label them, but we do not
+      control their internal markup or animation. If an ad causes a barrier, tell us.</li>
+      <li>A few tools depend on the browser's own features (for example, reading a file you choose
+      or your system time-zone database). Their behaviour can vary between browsers.</li>
+    </ul>
+    <p>We review these limitations as browsers and assistive technology change.</p>
+
+    <h2>5. Feedback and complaints</h2>
+    <p>If you meet a barrier, please tell us which page and tool you were using, what you tried to
+    do, and what happened: <a href="mailto:contact@devstackio.com">contact@devstackio.com</a>. We
+    will do our best to fix it and to offer the information or tool result in another way in the
+    meantime. If you are in the EU and are not satisfied with our response, you can contact the
+    national body that enforces accessibility rules in your country.</p>
+
+    <h2>6. Contact</h2>
+    <p>Accessibility questions:
+    <a href="mailto:contact@devstackio.com">contact@devstackio.com</a>. See also our
+    <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Use</a>.</p>
+
+    <div class="btn-row" style="margin-top:26px">
+      <a class="btn btn--quiet" href="privacy.html">Privacy Policy</a>
+      <a class="btn btn--quiet" href="terms.html">Terms of Use</a>
+      <a class="btn btn--quiet" href="contact.html">Contact</a>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer" id="footer"></footer>
+
+<noscript>
+  <div class="wrap" style="padding-block:40px;color:var(--ink-dim)">
+    Toolbench builds its tool index in the browser, so it needs JavaScript enabled.
+  </div>
+</noscript>
+
+<script src="assets/js/registry.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

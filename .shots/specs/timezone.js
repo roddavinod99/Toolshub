@@ -22,6 +22,15 @@ module.exports = async function (page, check) {
   await page.waitForTimeout(500);
   let s = await read();
 
+  const zoneOpts = await page.evaluate(() =>
+    Array.from(document.querySelectorAll("#timezone-source option")).map((o) => o.value));
+  check("the zone list is the full IANA set, not a stub",
+    zoneOpts.length > 300, zoneOpts.length);
+  check("the zone list carries the canonical modern names",
+    zoneOpts.includes("Asia/Kolkata") && zoneOpts.includes("Europe/Kyiv") &&
+    zoneOpts.includes("America/Argentina/Buenos_Aires") && zoneOpts.includes("UTC"),
+    zoneOpts.length + " zones");
+
   check("the source summary names UTC and the offset", /2024-03-15T13:45:30 UTC \(\+00:00\)/.test(s.summary), s.summary);
   check("UTC shows the same wall time", s.times[0] === "2024-03-15 13:45:30", s.times[0]);
   check("UTC is marked as the same day", /same day/.test(s.metas[0]), s.metas[0]);

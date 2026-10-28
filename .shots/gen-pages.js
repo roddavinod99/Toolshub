@@ -7,6 +7,8 @@ const root = path.resolve(__dirname, "..");
 const toolDir = path.join(root, "tools");
 const scriptDir = path.join(root, "assets", "js", "tools");
 
+const ORIGIN = "https://tools.devstackio.com";
+
 const sandbox = { window: {} };
 vm.createContext(sandbox);
 vm.runInContext(
@@ -41,6 +43,7 @@ const LIBS = {
   uni: ["data/unicode-blocks.js"],
   emoji: ["data/emoji.js", "data/symbols.js"],
   mime: ["data/mime.js"],
+  tz: ["data/tz-countries.js"],
   markdown: ["vendor/marked.min.js", "vendor/turndown.browser.umd.js"]
 };
 
@@ -66,16 +69,86 @@ const esc = (s) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
+const escAttr = (s) =>
+  String(s).replace(/"/g, "&quot;");
+
+function categoryChain(catId) {
+  /* Build the breadcrumb chain from home to this category. */
+  const cat = catMap[catId];
+  if (!cat) return [];
+  return [{ name: cat.name, url: `${ORIGIN}/tools/${cat.id}.html` }];
+}
+
+function jsonLdTool(t) {
+  const cat = catMap[t.cat];
+  const breadcrumbChain = categoryChain(t.cat);
+  const items = breadcrumbChain.map((b, i) => ({
+    "@type": "ListItem",
+    "position": i + 1,
+    "name": b.name,
+    "item": b.url
+  }));
+  items.push({
+    "@type": "ListItem",
+    "position": items.length + 1,
+    "name": t.name,
+    "item": `${ORIGIN}/tools/${t.id}.html`
+  });
+
+  return {
+    "@context": "https://schema.org",
+    "@type": ["WebPage", "SoftwareApplication", "WebApplication"],
+    "name": t.name,
+    "description": t.desc,
+    "url": `${ORIGIN}/tools/${t.id}.html`,
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": 0,
+      "priceCurrency": "USD"
+    },
+    "breadcrumbs": {
+      "@type": "BreadcrumbList",
+      "itemListElement": items
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Toolbench",
+      "url": ORIGIN
+    },
+    "inLanguage": "en-GB",
+    "isAccessibleForFree": true
+  };
+}
+
 function page(t) {
+  const cat = catMap[t.cat];
+  const canonical = `${ORIGIN}/tools/${t.id}.html`;
+  const ogTitle = `${t.name} — Toolbench`;
+  const ogDesc = t.desc;
+  const ogUrl = canonical;
+  const ld = JSON.stringify(jsonLdTool(t));
+
   return `<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<script src="../assets/js/analytics.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(t.name)} — Toolbench</title>
-<meta name="description" content="${esc(t.desc)}">
+<script src="../assets/js/analytics.js"></script>
+<title>${esc(ogTitle)}</title>
+<meta name="description" content="${esc(ogDesc)}">
 <meta name="color-scheme" content="dark light">
+<link rel="canonical" href="${escAttr(canonical)}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${escAttr(ogTitle)}">
+<meta property="og:description" content="${escAttr(ogDesc)}">
+<meta property="og:url" content="${escAttr(ogUrl)}">
+<meta property="og:site_name" content="Toolbench">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="${escAttr(ogTitle)}">
+<meta name="twitter:description" content="${escAttr(ogDesc)}">
 <link rel="preload" href="../assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/tool.css">
@@ -89,6 +162,7 @@ function page(t) {
   } catch (e) {}
 </script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'><rect width='22' height='22' rx='4' fill='%23111111'/><rect x='4' y='4' width='6' height='6' rx='1.5' fill='%23f77f00'/><rect x='12' y='4' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='4' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='12' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/></svg>">
+<script type="application/ld+json">${ld}</script>
 </head>
 <body data-root="../" data-tool="${t.id}" data-cat="${t.cat}">
 

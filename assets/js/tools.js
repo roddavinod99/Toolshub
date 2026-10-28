@@ -39,7 +39,11 @@
     web:
       '<circle cx="10" cy="10" r="7"/>' +
       '<path d="M10 4.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/>' +
-      '<path d="M10 10h-3v3l2 2 2-2v-3Z"/>'
+      '<path d="M10 10h-3v3l2 2 2-2v-3Z"/>',
+    clock:
+      '<circle cx="10" cy="10" r="7"/>' +
+      '<path d="M10 4.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/>' +
+      '<path d="M10 10v-4.5M10 10l3 3.5M10 10l-2.5 3M15 10a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"/>'
   };
 
   var ICON_SEARCH =
@@ -92,7 +96,7 @@
         "<div>" +
         '<div class="tool-name">' + esc(t.name) + "</div>" +
         '<div class="tool-desc">' + esc(t.desc) + "</div>" +
-        '<div class="tool-keys">' + t.keys.map(function (k) { return esc(k); }).join("<i>/</i>") + "</div>" +
+        '<div class="tool-keys">' + t.keys.map(function (k) { return esc(k); }).join(" <i>/</i> ") + "</div>" +
         "</div>" +
         tag(t);
 
@@ -174,8 +178,10 @@
     render("");
 
     /* deep link from search: highlight the tool we came for */
-    if (location.hash) {
-      var target = document.querySelector(location.hash);
+    if (location.hash.length > 1) {
+      /* getElementById, not querySelector: a hand-typed hash like "#2" is a
+         valid fragment but an invalid selector, and querySelector would throw */
+      var target = document.getElementById(location.hash.slice(1));
       if (target) {
         target.classList.add("is-target");
         target.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });

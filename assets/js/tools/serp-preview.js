@@ -111,9 +111,9 @@
       ' <span style="color:var(--ink-faint)">›</span> ' +
       '<span id="serp-preview-path" style="color:var(--ink-dim)">qr-code-guide</span>' +
       '</div>' +
-      '<h3 id="serp-preview-title" style="margin:8px 0 4px;font-size:20px;line-height:1.3;color:var(--signal);font-weight:600;overflow-wrap:break-word">' +
+      '<div id="serp-preview-title" style="margin:8px 0 4px;font-size:20px;line-height:1.3;color:var(--signal);font-weight:600;overflow-wrap:break-word">' +
       'How to build a QR code from scratch' +
-      '</h3>' +
+      '</div>' +
       '<div id="serp-preview-url" style="font-size:13px;color:var(--ink-dim);margin-bottom:8px">' +
       'https://example.com/qr-code-guide' +
       '</div>' +

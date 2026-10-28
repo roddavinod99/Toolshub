@@ -162,7 +162,9 @@
 
 .grid2 {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* minmax(0, 1fr), like .grid3: a select or a long value must not be able to
+     force its track wider than half the pane. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -294,10 +296,12 @@
   border-radius: var(--radius);
   background: var(--panel);
   padding: 2px;
+  flex-wrap: wrap;
 }
 
 .seg button {
-  flex: 1;
+  flex: 1 1 auto;
+  min-width: 0;
   padding: 6px 8px;
   border: 0;
   border-radius: 1px;
@@ -320,63 +324,166 @@
 }
 
 /* buttons */
+/* .btn, .btn--primary, .btn--quiet, .btn--sm and .btn-row live in base.css,
+   because page.css used to carry a second copy that drifted from this one. */
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 8px 14px;
-  border: 1px solid var(--rule-strong);
+/* ---------------------------------------------------------------- preview */
+
+/* The preview is a real page: the iframe keeps the paper's true width
+   (794px = 210mm at 96dpi) and is scaled down to fit this box, so the
+   preview and the print sheet are the same layout. */
+.preview-fit {
+  position: relative;
+  height: 560px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
   border-radius: var(--radius);
   background: var(--panel-3);
-  color: var(--ink);
-  font-family: var(--ff-mono);
-  font-size: var(--step--2);
-  line-height: 1.2;
-  cursor: pointer;
-  transition: background var(--t-fast) var(--ease),
-    border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
 
-.btn:hover {
-  border-color: var(--signal-line);
-  color: var(--signal);
+.preview-frame {
+  display: block;
+  width: 794px;
+  height: 1122px;
+  border: 0;
+  background: #fff;
+  transform-origin: top left;
 }
 
-.btn--primary {
-  background: var(--signal);
-  border-color: var(--signal);
-  color: var(--on-signal);
-  font-weight: 600;
-}
+/* --------------------------------------------------------- invoice editor */
 
-.btn--primary:hover {
-  background: transparent;
-  color: var(--signal);
-}
-
-.btn--quiet {
-  background: transparent;
-  border-color: var(--rule);
-  color: var(--ink-dim);
-}
-
-.btn--sm {
-  padding: 5px 9px;
-  font-size: var(--step--2);
-}
-
-.btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.btn-row {
+.inv-tabs {
   display: flex;
   flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+
+.inv-tabs button {
+  font-size: var(--step--2);
+  padding: 5px 9px;
+}
+
+.inv-panel {
+  margin-top: 2px;
+}
+
+.inv-sub {
+  margin: 18px 0 8px;
+  font-family: var(--ff-mono);
+  font-size: var(--step--2);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+}
+
+.inv-sub:first-child {
+  margin-top: 0;
+}
+
+/* the line editor scrolls sideways rather than squeezing the description to
+   nothing when the pane is narrow */
+.inv-table {
+  overflow-x: auto;
+  border: var(--hairline);
+  border-radius: var(--radius);
+}
+
+.inv-table-head,
+.inv-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) 52px 58px 68px 48px 46px 78px 24px;
+  gap: 6px;
+  align-items: center;
+  min-width: 512px;
+  padding: 6px 8px;
+}
+
+.inv-table-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--panel-3);
+  border-bottom: var(--hairline);
+  font-family: var(--ff-mono);
+  font-size: var(--step--2);
+  color: var(--ink-faint);
+}
+
+.inv-row + .inv-row {
+  border-top: var(--hairline);
+}
+
+.inv-row .inp {
+  width: 100%;
+  min-width: 0;
+}
+
+.inv-cell {
+  min-width: 0;
+}
+
+.inv-table-head .n,
+.inv-row .n {
+  text-align: right;
+}
+
+.inv-amt {
+  text-align: right;
+  font-family: var(--ff-mono);
+  font-size: var(--step--2);
+  color: var(--ink-mid);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.inv-fixed {
+  display: block;
+  text-align: right;
+  font-family: var(--ff-mono);
+  font-size: var(--step--2);
+  color: var(--ink-faint);
+}
+
+.inv-del {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink-faint);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.inv-del:hover {
+  background: var(--bad-soft, rgba(255, 0, 0, 0.12));
+  color: var(--bad);
+}
+
+.file-row {
+  display: flex;
   gap: 8px;
-  margin-top: 14px;
+  align-items: center;
+}
+
+.file-row .inp {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 8px;
+  font-size: var(--step--2);
+}
+
+.linkish {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--signal);
+  text-decoration: underline;
+  font: inherit;
+  cursor: pointer;
 }
 
 /* ----------------------------------------------------------------- output */
@@ -392,6 +499,7 @@
   line-height: 1.55;
   color: var(--ink);
   overflow-wrap: anywhere;
+  word-break: break-all;
   min-height: 42px;
   white-space: pre-wrap;
 }
@@ -508,6 +616,7 @@ html[data-theme="light"] .out--well {
   font-variant-numeric: tabular-nums;
   color: var(--ink);
   overflow-wrap: anywhere;
+  word-break: break-all;
 }
 
 .stat span {
@@ -945,7 +1054,9 @@ a.chip:hover {
   }
   .statgrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    /* The 1px gap is the rule colour showing through, so it has to stay 1px.
+       A wider gap paints thick rule-coloured bars between the cells. */
+    gap: 1px;
   }
   .stat b {
     font-size: 15px;

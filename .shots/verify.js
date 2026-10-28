@@ -19,10 +19,15 @@ const steps = [
   ["shared libraries", "lib-test.js", []],
   ["self-hosted fonts", "font-check.js", []],
   ["GA4 analytics", "analytics-check.js", []],
+  ["AGENTS.md docs", "agents-check.js", []],
   ["token contract", "token-contract.js", []],
   ["theme snippet", "theme-snippet.js", ["--check"]],
   ["theme behaviour", "theme-probe.js", []],
   ["shell pages", "qa.js", []],
+  ["static pages", "qa-pages.js", []],
+  ["SEO metadata", "seo-check.js", []],
+  ["category JSON-LD", "cat-jsonld-check.js", []],
+  ["sitemap and robots", "sitemap-check.js", []],
   ["tool pages", "qa-tools.js", []],
   ["shipping", "ship-check.js", []]
 ];

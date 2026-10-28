@@ -102,10 +102,10 @@
 
     var html =
       '<div class="wrap footer-in">' +
-      '<div class="footer-brand"><h3>Toolbench</h3>' +
+      '<div class="footer-brand"><h2>Toolbench</h2>' +
       "<p>Every tool runs in this browser tab. Nothing you paste, drop or type " +
       "is uploaded, logged or stored on a server.</p></div>" +
-      '<nav aria-labelledby="footer-benches"><h3 id="footer-benches">Benches</h3><ul class="footer-cols">';
+      '<nav aria-labelledby="footer-benches"><h2 id="footer-benches">Benches</h2><ul class="footer-cols">';
 
     TB.categories.forEach(function (c) {
       html +=
@@ -115,12 +115,21 @@
 
     html +=
       "</ul></nav>" +
-      '<div><h3>Keys</h3><ul class="footer-keys">' +
+      '<div><h2>Keys</h2><ul class="footer-keys">' +
       "<li><kbd>/</kbd><span>jump to search</span></li>" +
       "<li><kbd>Ctrl</kbd><kbd>K</kbd><span>search anywhere</span></li>" +
       "<li><kbd>f</kbd><span>filter a bench</span></li>" +
       "<li><kbd>esc</kbd><span>close results</span></li>" +
-      "</ul></div></div>";
+      "</ul></div>" +
+      '<nav aria-labelledby="footer-legal"><h2 id="footer-legal">Legal</h2><ul>' +
+      '<li><a href="' + href("privacy.html") + '">Privacy Policy</a></li>' +
+      '<li><a href="' + href("cookies.html") + '">Cookie Notice</a></li>' +
+      '<li><a href="' + href("terms.html") + '">Terms of Use</a></li>' +
+      '<li><a href="' + href("disclosures.html") + '">Disclosures</a></li>' +
+      '<li><a href="' + href("accessibility.html") + '">Accessibility</a></li>' +
+      '<li><a href="' + href("do-not-sell.html") + '">Do Not Sell or Share My Personal Information</a></li>' +
+      "</ul></nav>" +
+      "</div>";
 
     html +=
       '<div class="wrap footer-base">' +
@@ -234,6 +243,29 @@
     return '<span class="tag">queued</span>';
   }
 
+  /* One index and one ranking. The masthead dropdown and search.html both ask
+     this, so the two surfaces cannot disagree about what matches or in what
+     order. search.html used to carry its own copy of all of the above. */
+  function find(q, limit) {
+    return HAY.map(function (e) {
+      return { e: e, s: score(e, q) };
+    })
+      .filter(function (r) {
+        return r.s > 0;
+      })
+      .sort(function (a, b) {
+        return b.s - a.s || a.e.name.localeCompare(b.e.name);
+      })
+      .slice(0, limit);
+  }
+
+  window.TB_SEARCH = {
+    find: find,
+    mark: mark,
+    statusTag: statusTag,
+    esc: esc
+  };
+
   function wireSearch() {
     var form = document.getElementById("search");
     var input = document.getElementById("q");
@@ -267,16 +299,7 @@
     }
 
     function render(q) {
-      var hits = HAY.map(function (e) {
-        return { e: e, s: score(e, q) };
-      })
-        .filter(function (r) {
-          return r.s > 0;
-        })
-        .sort(function (a, b) {
-          return b.s - a.s || a.e.name.localeCompare(b.e.name);
-        })
-        .slice(0, 12);
+      var hits = find(q, 12);
 
       rows = [];
 

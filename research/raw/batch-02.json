@@ -1,0 +1,396 @@
+[
+  {
+    "id": "simple-interest",
+    "name": "Simple Interest Calculator",
+    "cat": "Calculators",
+    "desc": "Interest and total from principal, annual rate and time, with a year-by-year breakdown.",
+    "q": "simple interest calculator",
+    "title": "simple interest calculator - Google Search",
+    "captcha": false,
+    "paa": [
+      "How do I calculate simple interest?",
+      "What is 4% interest on $100,000?",
+      "What is the simple interest on a principal of $1000 at 5% annual interest rate over 3 years?",
+      "What is the simple interest on $10,000 at 5% for 2 years?"
+    ],
+    "peopleAlsoSearch": [
+      "Simple interest calculator in rupees",
+      "Simple interest calculator by date",
+      "Simple interest calculator monthly",
+      "Simple interest calculator inr",
+      "Simple interest calculator payment",
+      "How to calculate interest rate per month",
+      "Simple interest calculator daily",
+      "Simple interest calculator app"
+    ],
+    "related": [],
+    "top": [
+      "Simple Interest Calculator",
+      "Simple Daily Interest | Bureau of the Fiscal Service",
+      "Simple Interest Calculator A = P(1 + rt)",
+      "AI Mode replied:",
+      "Simple Interest | Finding Principal with a Calculator",
+      "Simple Interest Calculator"
+    ]
+  },
+  {
+    "id": "profit-margin",
+    "name": "Profit Margin Calculator",
+    "cat": "Calculators",
+    "desc": "Margin, markup, profit and the price that hits a target margin.",
+    "q": "profit margin calculator",
+    "title": "profit margin calculator - Google Search",
+    "captcha": false,
+    "paa": [
+      "How do you calculate profit margin?",
+      "How do you calculate gross profit margin?",
+      "What is a 30% margin on $100?",
+      "How do I calculate net profit margin?"
+    ],
+    "peopleAlsoSearch": [
+      "Profit margin formula",
+      "Profit margin calculator Excel",
+      "Profit margin calculator forex",
+      "Profit calculator",
+      "How to calculate profit percentage",
+      "Profit Margin Calculator app",
+      "How to calculate profit margin for a product",
+      "Net profit margin calculator"
+    ],
+    "related": [],
+    "top": [
+      "Margin Calculator",
+      "Profit Margin Calculator",
+      "Margin Calculator",
+      "AI Mode replied:",
+      "Profit Margin Calculator — Price Your Products for Real Profit",
+      "Profit Margin Calculators | Markup & Revenue-Based"
+    ]
+  },
+  {
+    "id": "salary",
+    "name": "Salary Converter",
+    "cat": "Calculators",
+    "desc": "Annual, monthly, weekly, daily and hourly pay in one view.",
+    "q": "salary to hourly calculator",
+    "title": "salary to hourly calculator - Google Search",
+    "captcha": false,
+    "paa": [
+      "How do I calculate my salary into hourly?",
+      "What is a $40,000 salary hourly?",
+      "What is $2000 a year hourly?",
+      "What is a $27 per hour salary?"
+    ],
+    "peopleAlsoSearch": [
+      "Monthly salary to hourly calculator",
+      "Salary to hourly calculator Indeed",
+      "Salary to hourly calculator after taxes",
+      "How to calculate hourly rate from weekly salary",
+      "Salary to hourly calculator with overtime",
+      "Salary to hourly calculator adp",
+      "How to calculate hourly rate from bi weekly salary",
+      "Salary to hourly calculator nc"
+    ],
+    "related": [],
+    "top": [
+      "Salary to Hourly Calculator",
+      "Salary to Hourly Calculator",
+      "Salary to Hourly Calculator: Convert Any Salary to Hourly Pay",
+      "Hourly to Salary Calculator for Employers",
+      "Hourly Paycheck Calculator - Calculate Hourly Pay",
+      "AI Mode replied:"
+    ]
+  },
+  {
+    "id": "fees",
+    "name": "Payment Fee Calculator",
+    "cat": "Calculators",
+    "desc": "Work out the fee on a payment, the net amount, or the gross needed to net a target.",
+    "q": "paypal fee calculator",
+    "title": "paypal fee calculator - Google Search",
+    "captcha": false,
+    "paa": [
+      "Is the PayPal fee 3%?",
+      "What is the PayPal fee for $1200?",
+      "How much is the PayPal fee for $5000?",
+      "How much does PayPal charge for a transaction fee?"
+    ],
+    "peopleAlsoSearch": [
+      "PayPal fee calculator: international",
+      "PayPal fee calculator euro",
+      "PayPal fee calculator 2026",
+      "PayPal fee calculator indy",
+      "Best PayPal fee calculator",
+      "PayPal fee calculator friends and Family",
+      "PayPal fee calculator for receiving money",
+      "PayPal fee calculator goods and services"
+    ],
+    "related": [],
+    "top": [
+      "PayPal Fee Calculator",
+      "PayPal Fee Calculator USA | Instantly Calculate PayPal Fees",
+      "PayPal Fee Calculator",
+      "PayPal Fee Calculator US",
+      "PayPal Fee Calculator UK",
+      "AI Mode replied:"
+    ]
+  },
+  {
+    "id": "break-even",
+    "name": "Break-Even Calculator",
+    "cat": "Calculators",
+    "desc": "Units and revenue needed to cover fixed costs, with profit at any volume.",
+    "q": "break even calculator",
+    "title": "break even calculator - Google Search",
+    "captcha": false,
+    "paa": [
+      "How do you calculate break-even?",
+      "How much will $50,000 be worth in 20 years?",
+      "Is there a break-even formula in Excel?",
+      "How to figure out how to break-even?"
+    ],
+    "peopleAlsoSearch": [
+      "Break even calculator online",
+      "Break-even calculation",
+      "Break-even calculator Excel",
+      "Break even calculator uk",
+      "Break-even calculator crypto",
+      "Break even calculator mortgage",
+      "Break even calculator forex",
+      "Break even calculator dropshipping"
+    ],
+    "related": [],
+    "top": [
+      "AI Mode replied:",
+      "Break-even point calculator - Small Business Administration",
+      "Break-even Calculator",
+      "Breakeven Analysis Calculator",
+      "Break-Even Point Calculator",
+      "Breakeven Analysis Calculator"
+    ]
+  },
+  {
+    "id": "time-duration",
+    "name": "Time Duration Calculator",
+    "cat": "Calculators",
+    "desc": "Hours and minutes between two times, across midnight, with a break deducted.",
+    "q": "time duration calculator",
+    "title": "time duration calculator - Google Search",
+    "captcha": false,
+    "paa": [],
+    "peopleAlsoSearch": [
+      "Time calculator",
+      "Time duration calculator - add",
+      "Time duration calculator hours",
+      "Time duration calculator hours and minutes",
+      "Time duration between two dates",
+      "Time calculator minutes",
+      "Time duration calculator in Excel",
+      "Time duration calculator on the clock"
+    ],
+    "related": [],
+    "top": [
+      "Time Duration Calculator",
+      "Time Calculator: Duration Between Two Times and Dates",
+      "Free Time Duration Calculator",
+      "Time Duration Calculator - How many hours and minutes ...",
+      "Time Duration Calculator | Convert Time to Decimal Easily",
+      "Free Time Duration Calculator – Hours Between Two Times"
+    ]
+  },
+  {
+    "id": "electricity",
+    "name": "Electricity Cost Calculator",
+    "cat": "Calculators",
+    "desc": "Daily, monthly and yearly kWh and cost for any appliance.",
+    "q": "electricity cost calculator",
+    "title": "electricity cost calculator - Google Search",
+    "captcha": false,
+    "paa": [
+      "How can I calculate the cost of electricity?",
+      "Is $400 for electricity a lot?",
+      "How much electricity should a 2000 sq ft house use?",
+      "How can we calculate the cost of electricity?"
+    ],
+    "peopleAlsoSearch": [
+      "Electricity cost calculator kWh",
+      "1 unit kWh calculator",
+      "Monthly electric bill calculator",
+      "How to calculate kWh cost per month",
+      "Electricity calculator for home",
+      "How to calculate electricity bill from meter reading",
+      "Electric bill Estimator by address",
+      "Power consumption calculator"
+    ],
+    "related": [],
+    "top": [
+      "Electricity Calculator",
+      "Electricity Cost Calculator",
+      "Usage/Cost Calculator",
+      "Energy Calculator - CMP",
+      "AI Mode replied:",
+      "Electric Appliance Calculator"
+    ]
+  },
+  {
+    "id": "subnet",
+    "name": "Subnet & CIDR Calculator",
+    "cat": "Networking",
+    "desc": "Network, broadcast, host range and usable count from any prefix.",
+    "q": "subnet calculator",
+    "title": "subnet calculator - Google Search",
+    "captcha": false,
+    "paa": [],
+    "peopleAlsoSearch": [
+      "Subnet calculator CIDR",
+      "Subnet calculator VLSM",
+      "Subnet calculator 24x7",
+      "Subnet calculator IPv4",
+      "Subnet calculator david",
+      "Subnet calculator tunnelsup",
+      "Visual subnet calculator",
+      "Subnet Calculator download"
+    ],
+    "related": [],
+    "top": [
+      "IP Subnet Calculator",
+      "Online IP Subnet Calculator and CIDR Calculator",
+      "Subnet Calculator - CIDR - IP ADDRESS CALCULATOR",
+      "Boson Subnet Calculator",
+      "AI Mode replied:",
+      "IP Calculator / IP Subnetting"
+    ]
+  },
+  {
+    "id": "ip-check",
+    "name": "IP Address Validator",
+    "cat": "Networking",
+    "desc": "IPv4 and IPv6 syntax check, class, scope and reserved range.",
+    "q": "ip address validator",
+    "title": "ip address validator - Google Search",
+    "captcha": false,
+    "paa": [
+      "How can I validate an IP address?",
+      "Can I check someone's IP address?",
+      "How do I check an IP address?",
+      "Is IP tracing illegal?"
+    ],
+    "peopleAlsoSearch": [
+      "Ip address validator google",
+      "Free ip address validator",
+      "Ip address validator pv4",
+      "IP address validation regex",
+      "Valid IP address checker",
+      "Validate IP address - leetcode",
+      "Validate IP address Python",
+      "Valid IPv4 address"
+    ],
+    "related": [],
+    "top": [
+      "Validate IP Address",
+      "IP Address Validator | IPv4 & IPv6 Validation Tool",
+      "Instant IP Address Lookup",
+      "AI Mode replied:",
+      "Program to Validate an IPv4 Address",
+      "Verify IP Address Validity"
+    ]
+  },
+  {
+    "id": "port-check",
+    "name": "Port Checker",
+    "cat": "Networking",
+    "desc": "Test whether a TCP port on a host is reachable from your browser.",
+    "q": "open port checker",
+    "title": "open port checker - Google Search",
+    "captcha": false,
+    "paa": [],
+    "peopleAlsoSearch": [
+      "Open port checker online",
+      "All open port checker",
+      "Open port checker UDP",
+      "Check open ports cmd",
+      "UDP port checker",
+      "Check all open ports on IP address",
+      "All port checker",
+      "TCP port checker"
+    ],
+    "related": [],
+    "top": [
+      "Open Port Check Tool - Test Port Forwarding on Your Router",
+      "Port Checker - Check Open Ports Online",
+      "Network Port Checker & Scanner Tool",
+      "Open Port Check Tool -- Verify Port Forwarding on Your Router",
+      "AI Mode replied:",
+      "Check Open Ports Online"
+    ]
+  },
+  {
+    "id": "mac",
+    "name": "MAC Address Info",
+    "cat": "Networking",
+    "desc": "Vendor lookup, OUI split and oui.link for any hardware address.",
+    "q": "mac address lookup",
+    "title": "mac address lookup - Google Search",
+    "captcha": false,
+    "paa": [
+      "Can I identify a device by its MAC address?",
+      "How do I lookup my MAC address?",
+      "How can I find out who owns a MAC address?",
+      "Is it possible to trace a MAC address?"
+    ],
+    "peopleAlsoSearch": [
+      "MAC address lookup Windows 10",
+      "MAC address lookup database",
+      "MAC address lookup command",
+      "MAC address lookup free",
+      "MAC address lookup iPhone",
+      "MAC address lookup Wireshark",
+      "MAC address Lookup Android",
+      "MAC address lookup pc"
+    ],
+    "related": [],
+    "top": [
+      "MAC Address Lookup: MAC Address Vendor Lookup",
+      "Search by MAC",
+      "OUI Lookup Tool",
+      "MAC Address Lookup - MAC OUI IAB IEEE Vendor Search",
+      "MAC Address Vendor & OUI Lookup Tool",
+      "AI Mode replied:"
+    ]
+  },
+  {
+    "id": "dns",
+    "name": "DNS Lookup",
+    "cat": "Networking",
+    "desc": "A, AAAA, MX, TXT and NS records for any hostname.",
+    "q": "dns lookup",
+    "title": "dns lookup - Google Search",
+    "captcha": false,
+    "paa": [
+      "What is the DNS lookup?",
+      "How to lookup DNS servers?",
+      "How do I use DNS lookup?",
+      "What is the best DNS lookup tool?",
+      "What is DNS Lookup?"
+    ],
+    "peopleAlsoSearch": [
+      "DNS lookup cmd",
+      "DNS lookup IP",
+      "DNS lookup WHOIS",
+      "DNS lookup Google",
+      "DNS Lookup Windows",
+      "DNS lookup command Windows",
+      "DNS lookup PowerShell",
+      "DNS lookup Linux"
+    ],
+    "related": [],
+    "top": [
+      "DNS Lookup Tool",
+      "DNS Lookup - Check All DNS Records for Any Domain",
+      "DNS Lookup Tool – Check DNS Records and Nameservers",
+      "AI Mode replied:",
+      "What is DNS Lookup?",
+      "Dig (DNS lookup) - ToolBox Google Apps"
+    ]
+  }
+]

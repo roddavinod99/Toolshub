@@ -45,9 +45,20 @@
       }
     });
     if (!seen.UTC) out.unshift("UTC");
-    /* Some browsers list an IANA alias (Asia/Calcutta) while the target
-       list uses the current name (Asia/Kolkata). Intl accepts both, so the
-       option list has to contain both. */
+    /* Intl.supportedValuesOf is not the whole IANA database: browsers can omit
+       the modern canonical names (Asia/Kolkata, Europe/Kyiv, America/Argentina/*)
+       and enumerate superseded aliases instead. The shipped zone-country table
+       holds the current names, so it is merged in to complete the list. */
+    var zoneCountry = typeof window !== "undefined" ? window.TB_TZ_ZONE_COUNTRY : null;
+    if (zoneCountry) {
+      Object.keys(zoneCountry).forEach(function (z) {
+        if (!seen[z]) {
+          seen[z] = true;
+          out.push(z);
+        }
+      });
+    }
+    /* Keep any target zone that is still missing (older browsers). */
     TARGETS.forEach(function (z) {
       if (!seen[z]) {
         seen[z] = true;

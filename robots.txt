@@ -1,0 +1,7 @@
+# Toolbench robots.txt
+# Production origin: https://tools.devstackio.com/
+
+User-agent: *
+Allow: /
+
+Sitemap: https://tools.devstackio.com/sitemap.xml

@@ -47,44 +47,66 @@ function pages() {
   return out.sort();
 }
 
-const check = process.argv.indexOf("--check") > -1;
-let bad = 0;
+function state(text) {
+  if (text.indexOf(NEW) > -1) return "ok";
+  if (text.indexOf(OLD) > -1) return "drift";
+  return "missing";
+}
 
-for (const file of pages()) {
-  const text = fs.readFileSync(file, "utf8");
-  if (text.indexOf(NEW) > -1) continue;
-  if (text.indexOf(OLD) < 0) {
-    console.log("  NO SNIPPET  " + path.relative(root, file));
+/* count the pages (and the generator template) that are not current */
+function checkAll() {
+  let bad = 0;
+  for (const file of pages()) {
+    const s = state(fs.readFileSync(file, "utf8"));
+    if (s === "ok") continue;
+    console.log((s === "missing" ? "  NO SNIPPET  " : "  DRIFT       ") + path.relative(root, file));
     bad++;
-    continue;
   }
-  if (check) {
-    console.log("  DRIFT       " + path.relative(root, file));
+
+  const tpl = path.join(root, ".shots/gen-pages.js");
+  if (fs.readFileSync(tpl, "utf8").indexOf(NEW) < 0) {
+    console.log("  DRIFT       .shots/gen-pages.js");
     bad++;
-  } else {
+  }
+  return bad;
+}
+
+/* replace the old snippet with the current one, in every page that has it */
+function writeAll() {
+  for (const file of pages()) {
+    const text = fs.readFileSync(file, "utf8");
+    const s = state(text);
+    if (s === "ok") continue;
+    if (s === "missing") {
+      console.log("  NO SNIPPET  " + path.relative(root, file));
+      continue;
+    }
     fs.writeFileSync(file, text.split(OLD).join(NEW));
     console.log("  written     " + path.relative(root, file));
   }
-}
 
-/* the template the tool pages are generated from */
-const tpl = path.join(root, ".shots/gen-pages.js");
-const tplText = fs.readFileSync(tpl, "utf8");
-if (tplText.indexOf(NEW) < 0) {
-  if (check) {
-    console.log("  DRIFT       .shots/gen-pages.js");
-    bad++;
-  } else {
+  const tpl = path.join(root, ".shots/gen-pages.js");
+  const tplText = fs.readFileSync(tpl, "utf8");
+  if (tplText.indexOf(NEW) < 0) {
     fs.writeFileSync(tpl, tplText.split(OLD).join(NEW));
     console.log("  written     .shots/gen-pages.js");
   }
 }
 
-console.log(
-  check
-    ? bad
-      ? bad + " page(s) have drifted from the snippet"
-      : "every page carries the same theme snippet"
-    : "the snippet is the same on every page"
-);
-process.exit(check && bad ? 1 : 0);
+if (require.main === module) {
+  const check = process.argv.indexOf("--check") > -1;
+  if (check) {
+    const bad = checkAll();
+    console.log(
+      bad
+        ? bad + " page(s) have drifted from the snippet"
+        : "every page carries the same theme snippet"
+    );
+    process.exit(bad ? 1 : 0);
+  } else {
+    writeAll();
+    console.log("the snippet is the same on every page");
+  }
+}
+
+module.exports = { pages, checkAll, writeAll, NEW };

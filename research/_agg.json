@@ -1,0 +1,4215 @@
+[
+  {
+    "id": "bmi",
+    "name": "BMI Calculator",
+    "cat": "Calculators",
+    "desc": "Body mass index in metric or imperial, with the healthy range for your height.",
+    "q": "bmi calculator",
+    "paa": [
+      "Is 140 pounds fat for a 5'4\" female?",
+      "What is a good BMI for a 70 year old?",
+      "What BMI for a tummy tuck?",
+      "What is a good BMI for my age and weight?"
+    ],
+    "pas": [
+      "BMI calculator female",
+      "BMI calculator kg",
+      "BMI calculator male",
+      "BMI calculator kg with age",
+      "BMI calculator kg and feet",
+      "BMI calculator free",
+      "BMI calculator Female kg",
+      "BMI calculator with age"
+    ],
+    "related": [],
+    "top": [
+      "Calculate Your BMI | NHLBI, NIH",
+      "BMI Calculator",
+      "Adult BMI Calculator",
+      "AI Mode replied:",
+      "Body Mass Index (BMI) Calculator",
+      "Child and Teen BMI Calculator"
+    ],
+    "hosts": [
+      "batch-01.json"
+    ]
+  },
+  {
+    "id": "emi",
+    "name": "Loan & EMI Calculator",
+    "cat": "Calculators",
+    "desc": "Monthly payment, total interest and full amortisation schedule.",
+    "q": "emi calculator",
+    "paa": [],
+    "pas": [
+      "EMI calculator car",
+      "EMI calculator in months",
+      "Personal loan EMI calculator",
+      "Home loan EMI calculator",
+      "EMI calculator bike",
+      "EMI Calculator SBI",
+      "EMI calculator with down payment",
+      "EMI Calculator Groww"
+    ],
+    "related": [],
+    "top": [
+      "EMI Calculator",
+      "Loan Calculator",
+      "Calculate EMI on Home, Car and Personal Loans",
+      "AI Mode replied:"
+    ],
+    "hosts": [
+      "batch-01.json"
+    ]
+  },
+  {
+    "id": "percentage",
+    "name": "Percentage Calculator",
+    "cat": "Calculators",
+    "desc": "What is 15% of a number, what percentage is A of B, and the rest.",
+    "q": "percentage calculator",
+    "paa": [
+      "How do I calculate my percentage?",
+      "How to calculate the%?",
+      "How do I calculate what percent a number is of another number?",
+      "How much is 20% out of 70?"
+    ],
+    "pas": [
+      "Percentage calculator of marks",
+      "Percentage calculator money",
+      "Percentage increase calculator",
+      "Percentage calculator difference",
+      "Percentage calculator grade",
+      "Percentage Calculator in Excel",
+      "Percentage calculator between two numbers",
+      "Add percentage calculator"
+    ],
+    "related": [],
+    "top": [
+      "Percentage Calculator",
+      "Visual Percentage Calculator",
+      "AI Mode replied:",
+      "Percentage of a Percentage Calculator — How to Find Percent ..."
+    ],
+    "hosts": [
+      "batch-01.json"
+    ]
+  },
+  {
+    "id": "pct-change",
+    "name": "Percentage Change",
+    "cat": "Calculators",
+    "desc": "Growth or drop between two values, in either direction.",
+    "q": "percentage change calculator",
+    "paa": [
+      "How do you calculate the percentage change?",
+      "How do you find the percentage difference between two numbers?",
+      "How do I calculate a reverse percentage?",
+      "What is the easiest way to calculate change?"
+    ],
+    "pas": [
+      "Percentage calculator",
+      "Percentage change formula Excel",
+      "Percentage change calculator between two numbers",
+      "Percentage formula",
+      "How to calculate percentage increase or decrease",
+      "How to calculate percentage of a number",
+      "Percentage change questions",
+      "Can percent change be negative"
+    ],
+    "related": [],
+    "top": [
+      "Percentage Change Calculator",
+      "Percentage Calculator",
+      "Percent Change Calculator by Percent-change.com",
+      "AI Mode replied:",
+      "How to Calculate Percentage Increase or Decrease"
+    ],
+    "hosts": [
+      "batch-01.json"
+    ]
+  },
+  {
+    "id": "age",
+    "name": "Age Calculator",
+    "cat": "Calculators",
+    "desc": "Exact age in years, months and days, plus the next birthday.",
+    "q": "age calculator",
+    "paa": [],
+    "pas": [
+      "Age calculator by date of birth",
+      "Age calculator year",
+      "Date of birth calculator",
+      "Age Calculator Nepali",
+      "Age Calculator google",
+      "Age calculator formula",
+      "Age calculator 2022",
+      "Age calculator by date of birth free"
+    ],
+    "related": [],
+    "top": [
+      "Age Calculator",
+      "AI Mode replied:",
+      "Age Calculator & Date of Birth - Apps on Google Play",
+      "Age from Date of Birth — Pediatric Critical Care Calculators",
+      "Chronological Age Calculator"
+    ],
+    "hosts": [
+      "batch-01.json"
+    ]
+  },
+  {
+    "id": "date-diff",
+    "name": "Date Difference",
+    "cat": "Calculators",
+    "desc": "Days, weeks and working days between any two dates.",
+    "q": "date difference calculator",
+    "paa": [],
+    "pas": [
+      "Date difference calculator in Excel",
+      "Date difference calculator year",
+      "Date difference calculator 2022",
+      "Date difference calculator birthday",
+      "Days calculator",
+      "Date difference calculator math",
+      "Date of birth calculator",
+      "Calculator date"
+    ],
+    "related": [],
+    "top": [
+      "Days Calculator: Days Between Two Dates",
+      "Date Calculator",
+      "Date Difference Calculator — DateDiff.com",
+      "Days Between Calculator",
+      "AI Mode replied:",
+      "Date Calculator - Calculate Duration Between Two Dates"
+    ],
+    "hosts": [
+      "batch-01.json"
+    ]
+  },
+  {
+    "id": "compound",
+    "name": "Compound Interest",
+    "cat": "Calculators",
+    "desc": "Projected balance with monthly or annual compounding.",
+    "q": "compound interest calculator",
+    "paa": [],
+    "pas": [
+      "Compound interest calculator SBI",
+      "Daily compound interest calculator",
+      "Monthly compound interest calculator",
+      "Compound interest calculator gov",
+      "Yearly compound interest calculator",
+      "Compound interest calculator - Ramsey",
+      "Compound interest calculator retirement",
+      "Compound interest calculator app"
+    ],
+    "related": [],
+    "top": [
+      "Compound Interest Calculator",
+      "Compound Interest Calculator - Daily, Monthly, Yearly ...",
+      "AI Mode replied:"
+    ],
+    "hosts": [
+      "batch-01.json"
+    ]
+  },
+  {
+    "id": "discount",
+    "name": "Discount & Tax",
+    "cat": "Calculators",
+    "desc": "Stacked discounts and sales tax on a price.",
+    "q": "discount calculator with tax",
+    "paa": [],
+    "pas": [
+      "Free discount calculator with tax",
+      "Percentage discount calculator",
+      "How to calculate discount percentage formula",
+      "Simple discount calculator",
+      "How to calculate 10 percent discount in calculator",
+      "10% discount calculator",
+      "Discount calculator app",
+      "Reverse discount calculator"
+    ],
+    "related": [],
+    "top": [
+      "Discount Calculator",
+      "Discount and Tax Calculator",
+      "Discount Calculator | % Off, $ Off, Stacked ... - Pearson",
+      "Discount Calculator with Tax"
+    ],
+    "hosts": [
+      "batch-01.json"
+    ]
+  },
+  {
+    "id": "tip",
+    "name": "Tip Calculator",
+    "cat": "Calculators",
+    "desc": "Split a bill by head count with a tip percentage.",
+    "q": "tip calculator",
+    "paa": [],
+    "pas": [
+      "Tip calculator free",
+      "Tip calculator Google",
+      "Restaurant tip calculator",
+      "Simple tip calculator",
+      "Tip calculator formula",
+      "Tip Calculator app",
+      "Best tip calculator Google",
+      "Free tip Calculator app"
+    ],
+    "related": [],
+    "top": [
+      "Tip Calculator",
+      "AI Mode replied:",
+      "How to Calculate a Tip and Split the Bill",
+      "Tip Calculator: How to calculate a tip?"
+    ],
+    "hosts": [
+      "batch-01.json"
+    ]
+  },
+  {
+    "id": "units",
+    "name": "Unit Converter",
+    "cat": "Calculators",
+    "desc": "Length, mass, temperature, area, volume, speed and data size.",
+    "q": "unit converter",
+    "paa": [],
+    "pas": [
+      "Unit converter money",
+      "Unit Converter download",
+      "Unit converter list",
+      "Unit converter calculator",
+      "Electricity unit converter",
+      "Unit converter app",
+      "Unit converter area",
+      "Unit Converter kg"
+    ],
+    "related": [],
+    "top": [
+      "Unit Converter",
+      "Convert Length - Unit Converter",
+      "Engineering Unit Converter",
+      "UnitsLab.com: Online conversion calculator for many types of ...",
+      "Conversion Calculator",
+      "Unit Converter & Calculator - Apps on Google Play"
+    ],
+    "hosts": [
+      "batch-01.json"
+    ]
+  },
+  {
+    "id": "bmr",
+    "name": "BMR & Macro Calculator",
+    "cat": "Calculators",
+    "desc": "Basal metabolic rate, activity multiplier and daily macro targets.",
+    "q": "bmr calculator",
+    "paa": [
+      "Should I just eat my BMR to lose weight?",
+      "What should be the BMR to lose weight?",
+      "How many calories should I eat if my BMR is 1500 to lose weight?",
+      "What is the most accurate BMR calculator?"
+    ],
+    "pas": [
+      "BMR calculator to lose weight",
+      "BMR calculator kg",
+      "TDEE BMR calculator",
+      "BMR calculator kg with age",
+      "BMR calculator calorie deficit",
+      "BMR calculator NHS",
+      "BMR calculator for kids",
+      "BMR calculator free"
+    ],
+    "related": [],
+    "top": [
+      "BMR Calculator",
+      "Basal Metabolic Rate Calculator",
+      "Fitness Calorie Calculator",
+      "BMR Calculator, Basal Metabolic Rate Calculator",
+      "AI Mode replied:"
+    ],
+    "hosts": [
+      "batch-01.json"
+    ]
+  },
+  {
+    "id": "fuel",
+    "name": "Fuel Cost Calculator",
+    "cat": "Calculators",
+    "desc": "Cost per trip across several vehicles against real-world economy.",
+    "q": "fuel cost calculator",
+    "paa": [],
+    "pas": [
+      "Fuel cost calculator Google",
+      "Fuel cost calculator km",
+      "Gas cost calculator trip",
+      "Fuel cost calculator Google Maps",
+      "Fuel cost calculator comparison",
+      "Fuel cost calculator formula",
+      "Fuel cost calculator Europe",
+      "Fuel cost calculator by car and mileage"
+    ],
+    "related": [],
+    "top": [
+      "Fuel Cost Calculator",
+      "Fuel Economy Trip Calculator (fueleconomy.gov)",
+      "AAA Gas Cost Calculator",
+      "Car fuel cost calculator | Instant, free, reliable estimates",
+      "AI Mode replied:",
+      "Fuel Cost Calculator for Semi-Trucks & Cars"
+    ],
+    "hosts": [
+      "batch-01.json"
+    ]
+  },
+  {
+    "id": "simple-interest",
+    "name": "Simple Interest Calculator",
+    "cat": "Calculators",
+    "desc": "Interest and total from principal, annual rate and time, with a year-by-year breakdown.",
+    "q": "simple interest calculator",
+    "paa": [
+      "How do I calculate simple interest?",
+      "What is 4% interest on $100,000?",
+      "What is the simple interest on a principal of $1000 at 5% annual interest rate over 3 years?",
+      "What is the simple interest on $10,000 at 5% for 2 years?"
+    ],
+    "pas": [
+      "Simple interest calculator in rupees",
+      "Simple interest calculator by date",
+      "Simple interest calculator monthly",
+      "Simple interest calculator inr",
+      "Simple interest calculator payment",
+      "How to calculate interest rate per month",
+      "Simple interest calculator daily",
+      "Simple interest calculator app"
+    ],
+    "related": [],
+    "top": [
+      "Simple Interest Calculator",
+      "Simple Daily Interest | Bureau of the Fiscal Service",
+      "Simple Interest Calculator A = P(1 + rt)",
+      "AI Mode replied:",
+      "Simple Interest | Finding Principal with a Calculator"
+    ],
+    "hosts": [
+      "batch-02.json"
+    ]
+  },
+  {
+    "id": "profit-margin",
+    "name": "Profit Margin Calculator",
+    "cat": "Calculators",
+    "desc": "Margin, markup, profit and the price that hits a target margin.",
+    "q": "profit margin calculator",
+    "paa": [
+      "How do you calculate profit margin?",
+      "How do you calculate gross profit margin?",
+      "What is a 30% margin on $100?",
+      "How do I calculate net profit margin?"
+    ],
+    "pas": [
+      "Profit margin formula",
+      "Profit margin calculator Excel",
+      "Profit margin calculator forex",
+      "Profit calculator",
+      "How to calculate profit percentage",
+      "Profit Margin Calculator app",
+      "How to calculate profit margin for a product",
+      "Net profit margin calculator"
+    ],
+    "related": [],
+    "top": [
+      "Margin Calculator",
+      "Profit Margin Calculator",
+      "AI Mode replied:",
+      "Profit Margin Calculator — Price Your Products for Real Profit",
+      "Profit Margin Calculators | Markup & Revenue-Based"
+    ],
+    "hosts": [
+      "batch-02.json"
+    ]
+  },
+  {
+    "id": "salary",
+    "name": "Salary Converter",
+    "cat": "Calculators",
+    "desc": "Annual, monthly, weekly, daily and hourly pay in one view.",
+    "q": "salary to hourly calculator",
+    "paa": [
+      "How do I calculate my salary into hourly?",
+      "What is a $40,000 salary hourly?",
+      "What is $2000 a year hourly?",
+      "What is a $27 per hour salary?"
+    ],
+    "pas": [
+      "Monthly salary to hourly calculator",
+      "Salary to hourly calculator Indeed",
+      "Salary to hourly calculator after taxes",
+      "How to calculate hourly rate from weekly salary",
+      "Salary to hourly calculator with overtime",
+      "Salary to hourly calculator adp",
+      "How to calculate hourly rate from bi weekly salary",
+      "Salary to hourly calculator nc"
+    ],
+    "related": [],
+    "top": [
+      "Salary to Hourly Calculator",
+      "Salary to Hourly Calculator: Convert Any Salary to Hourly Pay",
+      "Hourly to Salary Calculator for Employers",
+      "Hourly Paycheck Calculator - Calculate Hourly Pay",
+      "AI Mode replied:"
+    ],
+    "hosts": [
+      "batch-02.json"
+    ]
+  },
+  {
+    "id": "fees",
+    "name": "Payment Fee Calculator",
+    "cat": "Calculators",
+    "desc": "Work out the fee on a payment, the net amount, or the gross needed to net a target.",
+    "q": "paypal fee calculator",
+    "paa": [
+      "Is the PayPal fee 3%?",
+      "What is the PayPal fee for $1200?",
+      "How much is the PayPal fee for $5000?",
+      "How much does PayPal charge for a transaction fee?"
+    ],
+    "pas": [
+      "PayPal fee calculator: international",
+      "PayPal fee calculator euro",
+      "PayPal fee calculator 2026",
+      "PayPal fee calculator indy",
+      "Best PayPal fee calculator",
+      "PayPal fee calculator friends and Family",
+      "PayPal fee calculator for receiving money",
+      "PayPal fee calculator goods and services"
+    ],
+    "related": [],
+    "top": [
+      "PayPal Fee Calculator",
+      "PayPal Fee Calculator USA | Instantly Calculate PayPal Fees",
+      "PayPal Fee Calculator US",
+      "PayPal Fee Calculator UK",
+      "AI Mode replied:"
+    ],
+    "hosts": [
+      "batch-02.json"
+    ]
+  },
+  {
+    "id": "break-even",
+    "name": "Break-Even Calculator",
+    "cat": "Calculators",
+    "desc": "Units and revenue needed to cover fixed costs, with profit at any volume.",
+    "q": "break even calculator",
+    "paa": [
+      "How do you calculate break-even?",
+      "How much will $50,000 be worth in 20 years?",
+      "Is there a break-even formula in Excel?",
+      "How to figure out how to break-even?"
+    ],
+    "pas": [
+      "Break even calculator online",
+      "Break-even calculation",
+      "Break-even calculator Excel",
+      "Break even calculator uk",
+      "Break-even calculator crypto",
+      "Break even calculator mortgage",
+      "Break even calculator forex",
+      "Break even calculator dropshipping"
+    ],
+    "related": [],
+    "top": [
+      "AI Mode replied:",
+      "Break-even point calculator - Small Business Administration",
+      "Break-even Calculator",
+      "Breakeven Analysis Calculator",
+      "Break-Even Point Calculator"
+    ],
+    "hosts": [
+      "batch-02.json"
+    ]
+  },
+  {
+    "id": "time-duration",
+    "name": "Time Duration Calculator",
+    "cat": "Calculators",
+    "desc": "Hours and minutes between two times, across midnight, with a break deducted.",
+    "q": "time duration calculator",
+    "paa": [],
+    "pas": [
+      "Time calculator",
+      "Time duration calculator - add",
+      "Time duration calculator hours",
+      "Time duration calculator hours and minutes",
+      "Time duration between two dates",
+      "Time calculator minutes",
+      "Time duration calculator in Excel",
+      "Time duration calculator on the clock"
+    ],
+    "related": [],
+    "top": [
+      "Time Duration Calculator",
+      "Time Calculator: Duration Between Two Times and Dates",
+      "Free Time Duration Calculator",
+      "Time Duration Calculator - How many hours and minutes ...",
+      "Time Duration Calculator | Convert Time to Decimal Easily",
+      "Free Time Duration Calculator – Hours Between Two Times"
+    ],
+    "hosts": [
+      "batch-02.json"
+    ]
+  },
+  {
+    "id": "electricity",
+    "name": "Electricity Cost Calculator",
+    "cat": "Calculators",
+    "desc": "Daily, monthly and yearly kWh and cost for any appliance.",
+    "q": "electricity cost calculator",
+    "paa": [
+      "How can I calculate the cost of electricity?",
+      "Is $400 for electricity a lot?",
+      "How much electricity should a 2000 sq ft house use?",
+      "How can we calculate the cost of electricity?"
+    ],
+    "pas": [
+      "Electricity cost calculator kWh",
+      "1 unit kWh calculator",
+      "Monthly electric bill calculator",
+      "How to calculate kWh cost per month",
+      "Electricity calculator for home",
+      "How to calculate electricity bill from meter reading",
+      "Electric bill Estimator by address",
+      "Power consumption calculator"
+    ],
+    "related": [],
+    "top": [
+      "Electricity Calculator",
+      "Electricity Cost Calculator",
+      "Usage/Cost Calculator",
+      "Energy Calculator - CMP",
+      "AI Mode replied:",
+      "Electric Appliance Calculator"
+    ],
+    "hosts": [
+      "batch-02.json"
+    ]
+  },
+  {
+    "id": "subnet",
+    "name": "Subnet & CIDR Calculator",
+    "cat": "Networking",
+    "desc": "Network, broadcast, host range and usable count from any prefix.",
+    "q": "subnet calculator",
+    "paa": [],
+    "pas": [
+      "Subnet calculator CIDR",
+      "Subnet calculator VLSM",
+      "Subnet calculator 24x7",
+      "Subnet calculator IPv4",
+      "Subnet calculator david",
+      "Subnet calculator tunnelsup",
+      "Visual subnet calculator",
+      "Subnet Calculator download"
+    ],
+    "related": [],
+    "top": [
+      "IP Subnet Calculator",
+      "Online IP Subnet Calculator and CIDR Calculator",
+      "Subnet Calculator - CIDR - IP ADDRESS CALCULATOR",
+      "Boson Subnet Calculator",
+      "AI Mode replied:",
+      "IP Calculator / IP Subnetting"
+    ],
+    "hosts": [
+      "batch-02.json"
+    ]
+  },
+  {
+    "id": "ip-check",
+    "name": "IP Address Validator",
+    "cat": "Networking",
+    "desc": "IPv4 and IPv6 syntax check, class, scope and reserved range.",
+    "q": "ip address validator",
+    "paa": [
+      "How can I validate an IP address?",
+      "Can I check someone's IP address?",
+      "How do I check an IP address?",
+      "Is IP tracing illegal?"
+    ],
+    "pas": [
+      "Ip address validator google",
+      "Free ip address validator",
+      "Ip address validator pv4",
+      "IP address validation regex",
+      "Valid IP address checker",
+      "Validate IP address - leetcode",
+      "Validate IP address Python",
+      "Valid IPv4 address"
+    ],
+    "related": [],
+    "top": [
+      "Validate IP Address",
+      "IP Address Validator | IPv4 & IPv6 Validation Tool",
+      "Instant IP Address Lookup",
+      "AI Mode replied:",
+      "Program to Validate an IPv4 Address",
+      "Verify IP Address Validity"
+    ],
+    "hosts": [
+      "batch-02.json"
+    ]
+  },
+  {
+    "id": "port-check",
+    "name": "Port Checker",
+    "cat": "Networking",
+    "desc": "Test whether a TCP port on a host is reachable from your browser.",
+    "q": "open port checker",
+    "paa": [],
+    "pas": [
+      "Open port checker online",
+      "All open port checker",
+      "Open port checker UDP",
+      "Check open ports cmd",
+      "UDP port checker",
+      "Check all open ports on IP address",
+      "All port checker",
+      "TCP port checker"
+    ],
+    "related": [],
+    "top": [
+      "Open Port Check Tool - Test Port Forwarding on Your Router",
+      "Port Checker - Check Open Ports Online",
+      "Network Port Checker & Scanner Tool",
+      "Open Port Check Tool -- Verify Port Forwarding on Your Router",
+      "AI Mode replied:",
+      "Check Open Ports Online"
+    ],
+    "hosts": [
+      "batch-02.json"
+    ]
+  },
+  {
+    "id": "mac",
+    "name": "MAC Address Info",
+    "cat": "Networking",
+    "desc": "Vendor lookup, OUI split and oui.link for any hardware address.",
+    "q": "mac address lookup",
+    "paa": [
+      "Can I identify a device by its MAC address?",
+      "How do I lookup my MAC address?",
+      "How can I find out who owns a MAC address?",
+      "Is it possible to trace a MAC address?"
+    ],
+    "pas": [
+      "MAC address lookup Windows 10",
+      "MAC address lookup database",
+      "MAC address lookup command",
+      "MAC address lookup free",
+      "MAC address lookup iPhone",
+      "MAC address lookup Wireshark",
+      "MAC address Lookup Android",
+      "MAC address lookup pc"
+    ],
+    "related": [],
+    "top": [
+      "MAC Address Lookup: MAC Address Vendor Lookup",
+      "Search by MAC",
+      "OUI Lookup Tool",
+      "MAC Address Lookup - MAC OUI IAB IEEE Vendor Search",
+      "MAC Address Vendor & OUI Lookup Tool",
+      "AI Mode replied:"
+    ],
+    "hosts": [
+      "batch-02.json"
+    ]
+  },
+  {
+    "id": "dns",
+    "name": "DNS Lookup",
+    "cat": "Networking",
+    "desc": "A, AAAA, MX, TXT and NS records for any hostname.",
+    "q": "dns lookup",
+    "paa": [
+      "What is the DNS lookup?",
+      "How to lookup DNS servers?",
+      "How do I use DNS lookup?",
+      "What is the best DNS lookup tool?",
+      "What is DNS Lookup?"
+    ],
+    "pas": [
+      "DNS lookup cmd",
+      "DNS lookup IP",
+      "DNS lookup WHOIS",
+      "DNS lookup Google",
+      "DNS Lookup Windows",
+      "DNS lookup command Windows",
+      "DNS lookup PowerShell",
+      "DNS lookup Linux"
+    ],
+    "related": [],
+    "top": [
+      "DNS Lookup Tool",
+      "DNS Lookup - Check All DNS Records for Any Domain",
+      "DNS Lookup Tool – Check DNS Records and Nameservers",
+      "AI Mode replied:",
+      "What is DNS Lookup?",
+      "Dig (DNS lookup) - ToolBox Google Apps"
+    ],
+    "hosts": [
+      "batch-02.json"
+    ]
+  },
+  {
+    "id": "whois",
+    "name": "WHOIS Lookup",
+    "cat": "Networking",
+    "desc": "Registrar, creation date and contacts for any domain.",
+    "q": "whois lookup",
+    "paa": [],
+    "pas": [
+      "WHOIS lookup IP",
+      "WHOIS domain",
+      "Whois lookup domain tools",
+      "WHOIS lookup GoDaddy",
+      "ICANN Lookup",
+      "Reverse WHOIS lookup",
+      "Whois DomainTools",
+      "Whois Lookup Namecheap"
+    ],
+    "related": [],
+    "top": [
+      "ICANN Lookup",
+      "Whois IP Search & Whois Domain Lookup",
+      "Whois Lookup, Domain Availability & IP Search - DomainTools",
+      "AI Mode replied:",
+      "Whois",
+      "WHOIS Search, Domain Name, Website, and IP Tools - Who.is"
+    ],
+    "hosts": [
+      "batch-03.json"
+    ]
+  },
+  {
+    "id": "bandwidth",
+    "name": "Data Transfer Calculator",
+    "cat": "Networking",
+    "desc": "Time to move a given volume at a given throughput.",
+    "q": "data transfer time calculator",
+    "paa": [
+      "How long will a data transfer take?",
+      "How long does it take to transfer 100 GB of data?",
+      "How long would it take to transfer 1TB of data?",
+      "How long should a 500 MB file take to download?"
+    ],
+    "pas": [
+      "File transfer time calculator with latency",
+      "Data transfer time formula",
+      "Data transfer speed",
+      "Data transfer speed test",
+      "Data transfer rate formula",
+      "Data transfer Calculator AWS",
+      "Data transfer speed in pulses",
+      "Data speed calculator"
+    ],
+    "related": [],
+    "top": [
+      "Data Transfer Calculator",
+      "File Transfer Time Calculator",
+      "AI Mode replied:",
+      "File Transfer Time Calculator: Estimate Transfer Speed"
+    ],
+    "hosts": [
+      "batch-03.json"
+    ]
+  },
+  {
+    "id": "traceroute",
+    "name": "Traceroute Visualiser",
+    "cat": "Networking",
+    "desc": "Hop-by-hop path to a host, drawn as an ascending ladder of hops.",
+    "q": "visual traceroute",
+    "paa": [],
+    "pas": [
+      "Visual traceroute online",
+      "Visual traceroute online free",
+      "Visual traceroute free download",
+      "Visual traceroute download",
+      "Open Visual traceroute",
+      "Visual traceroute app",
+      "Visual traceroute Windows",
+      "Traceroute command"
+    ],
+    "related": [],
+    "top": [
+      "Traceroute Online with Network Map | Visual Network Testing",
+      "Geo Traceroute",
+      "Open Visual Traceroute",
+      "AI Mode replied:",
+      "Open Visual Traceroute download",
+      "Visual Traceroute Mapper Online: Latency & ASN | TraceMapper"
+    ],
+    "hosts": [
+      "batch-03.json"
+    ]
+  },
+  {
+    "id": "rssi",
+    "name": "Signal Strength Guide",
+    "cat": "Networking",
+    "desc": "Convert dBm and RSSI to a quality score and expected throughput.",
+    "q": "wifi signal strength dbm",
+    "paa": [
+      "What is a good dBm level for Wi-Fi?",
+      "How many dBm is a good signal?",
+      "What is the best Wi-Fi signal strength in dBm?",
+      "Is it better to have higher or lower dBm?"
+    ],
+    "pas": [
+      "Wifi dBm signal strength chart",
+      "WiFi dBm signal strength app",
+      "dBm signal strength test",
+      "What is a good WiFi signal strength in dBm",
+      "WiFi signal strength Analyzer",
+      "Wifi signal strength dbm reddit",
+      "What is a good WiFi signal strength in Mbps",
+      "How to increase dBm signal strength"
+    ],
+    "related": [],
+    "top": [
+      "AI Mode replied:",
+      "Wi-Fi Signal Strength Basics",
+      "Can someone explain dbm to me? : r/wifi",
+      "How Do You Measure Your Wi-Fi Signal Strength?",
+      "Wi-Fi Performance Metrics for Optimal Connectivity",
+      "Wi-Fi Signal Strength: Measuring Signal Loss and Gain"
+    ],
+    "hosts": [
+      "batch-03.json"
+    ]
+  },
+  {
+    "id": "ipv6",
+    "name": "IPv6 Calculator",
+    "cat": "Networking",
+    "desc": "Parse and manipulate IPv6 addresses with exact 128-bit BigInt maths.",
+    "q": "ipv6 calculator",
+    "paa": [],
+    "pas": [
+      "IPv6 subnet calculator",
+      "Ipv6 calculator online",
+      "Ipv6 calculator excel",
+      "IPv6 subnetting",
+      "IP calculator",
+      "IPv4 subnet calculator",
+      "IPv6 prefix Calculator",
+      "CIDR IPv6 Calculator"
+    ],
+    "related": [],
+    "top": [
+      "IPv6 Subnet Calculator",
+      "IP Subnet Calculator",
+      "IPv4/IPv6 – Subnet Calculator | CIDR ...",
+      "AI Mode replied:",
+      "IPv4/IPv6 subnet calculator and addressing planner"
+    ],
+    "hosts": [
+      "batch-03.json"
+    ]
+  },
+  {
+    "id": "ip-convert",
+    "name": "IP Address Converter",
+    "cat": "Networking",
+    "desc": "Convert between IPv4 and IPv6 representations.",
+    "q": "ip address converter",
+    "paa": [
+      "How to convert an IP to an address?",
+      "Is IP tracing illegal?",
+      "Can I locate a device by IP address?",
+      "How to convert number to IP address?"
+    ],
+    "pas": [
+      "Decimal to IP address converter",
+      "Free ip address converter",
+      "IP address Converter to binary",
+      "Home address to IP address converter",
+      "Hex to IP address Converter",
+      "Address to ip converter online",
+      "IPv6 to IPv4 converter",
+      "Username to IP address converter"
+    ],
+    "related": [],
+    "top": [
+      "IP Address Converter",
+      "AI Mode replied:",
+      "IPv4 to IPv6, Hex, Int Converter",
+      "IP Address Converter - Free Binary, Hex, Decimal & CIDR ...",
+      "IPv4 Address to IP Decimal Conversion",
+      "Domain To IP Converter - Convert a list of domain names into ..."
+    ],
+    "hosts": [
+      "batch-03.json"
+    ]
+  },
+  {
+    "id": "pw-gen",
+    "name": "Password Generator",
+    "cat": "Security",
+    "desc": "Random passwords with rules you control and entropy shown per character.",
+    "q": "password generator",
+    "paa": [],
+    "pas": [
+      "Password generator with name",
+      "Password generator free",
+      "Google password Generator",
+      "Password generator 18 characters",
+      "Strong password generator free",
+      "Word password generator",
+      "Password generator 25 characters",
+      "Password generator 16 characters free"
+    ],
+    "related": [],
+    "top": [
+      "Password Generator",
+      "Password Generator: Strong, Secure & Random",
+      "Generate Strong Passwords",
+      "AI Mode replied:",
+      "Free Unique Password Generator",
+      "Password generator - Create strong, random passwords"
+    ],
+    "hosts": [
+      "batch-03.json"
+    ]
+  },
+  {
+    "id": "pw-strength",
+    "name": "Password Strength Tester",
+    "cat": "Security",
+    "desc": "Crack-time estimate from a real strength model, not a rule-of-thumb score.",
+    "q": "password strength tester",
+    "paa": [],
+    "pas": [
+      "Best password strength checker",
+      "Password checker online free",
+      "Password monster",
+      "Password strength generator",
+      "My1Login password tester",
+      "Password strength calculator",
+      "Password Strength game",
+      "Pattern password strength checker"
+    ],
+    "related": [],
+    "top": [
+      "Password Tester | Test Your Password Strength",
+      "Password Strength Meter",
+      "Password strength test",
+      "How Secure Is My Password? | Password Strength Checker",
+      "AI Mode replied:",
+      "Test the Strength of Your Passwords"
+    ],
+    "hosts": [
+      "batch-03.json"
+    ]
+  },
+  {
+    "id": "md5",
+    "name": "MD5 Hasher",
+    "cat": "Security",
+    "desc": "MD5 digest of text or a file. Unsuitable for new systems.",
+    "q": "md5 hash generator",
+    "paa": [
+      "Why is MD5 no longer recommended for use?",
+      "Is it possible to decode MD5?",
+      "Is MD5 the fastest hash?",
+      "What is MD5 used for?"
+    ],
+    "pas": [
+      "MD5 hash generator decrypt",
+      "MD5 hash generator for file",
+      "MD5 hash generator image",
+      "MD5 hash generator with salt",
+      "MD5 hash value",
+      "MD5 hash generator Windows",
+      "Who created MD5",
+      "SHA256 hash generator"
+    ],
+    "related": [],
+    "top": [
+      "MD5 Hash Generator",
+      "md5 Hash Generator",
+      "MD5 hash: Online MD5 generator",
+      "AI Mode replied:",
+      "WASM File Hash Online Calculator",
+      "MD5 - Online generator md5 hash"
+    ],
+    "hosts": [
+      "batch-03.json"
+    ]
+  },
+  {
+    "id": "sha256",
+    "name": "SHA-256 Hasher",
+    "cat": "Security",
+    "desc": "SHA-256 and SHA-512 digests for text and files.",
+    "q": "sha256 hash generator",
+    "paa": [],
+    "pas": [
+      "SHA256 hash generator for file",
+      "SHA256 hash generator online",
+      "SHA256 hash calculator",
+      "SHA256 hash generator with salt",
+      "Sha256 hash to text",
+      "SHA256 hash checker",
+      "SHA256 algorithm",
+      "Https www miniwebtool com SHA256 Hash Generator"
+    ],
+    "related": [],
+    "top": [
+      "SHA256 - Online Tools",
+      "Generate SHA256 Hash",
+      "AI Mode replied:",
+      "Hash Generator - MD5, SHA-1, SHA-256, SHA-512",
+      "SHA-256 Hash Generator",
+      "SHA256 Hash Generator and Calculator Online Tool"
+    ],
+    "hosts": [
+      "batch-03.json"
+    ]
+  },
+  {
+    "id": "b64",
+    "name": "Base64 Encode & Decode",
+    "cat": "Security",
+    "desc": "Base64 and Base64URL in both directions, with URL-safe output.",
+    "q": "base64 encoder decoder",
+    "paa": [
+      "What is a Base64 encoder decoder?",
+      "Can chatgpt decode Base64?",
+      "How to decode Base64 manually?",
+      "How do I decode a Base64 file?"
+    ],
+    "pas": [
+      "Base64 encoder decoder online",
+      "Base64 decode",
+      "Base64 image decoder",
+      "Base64 to PDF",
+      "Base64 encoder decoder free",
+      "Base-64 decode online",
+      "Base64 encode online",
+      "Base64 guru decode"
+    ],
+    "related": [],
+    "top": [
+      "Base64 Decode and Encode - Online",
+      "Base64 Decode and Encode",
+      "Base64 Encoder/Decoder | Free, Open Source & Ad-free",
+      "AI Mode replied:",
+      "Base64 encoder/decoder",
+      "Base64 Encoder/Decoder"
+    ],
+    "hosts": [
+      "batch-03.json"
+    ]
+  },
+  {
+    "id": "uuid",
+    "name": "UUID & ULID Generator",
+    "cat": "Security",
+    "desc": "Random UUIDs, ULIDs and nanoid-style identifiers in bulk.",
+    "q": "uuid generator",
+    "paa": [
+      "What is a UUID generator?",
+      "How can I create a UUID?",
+      "Can you decode UUID?",
+      "What can someone do with an UUID?"
+    ],
+    "pas": [
+      "UUID generator java",
+      "UUID generator Python",
+      "UUID generator from string",
+      "UUID generator 4",
+      "UUID generator online",
+      "UUID generator JavaScript",
+      "UUID Generator 1",
+      "UUID generator API"
+    ],
+    "related": [],
+    "top": [
+      "Online UUID Generator Tool",
+      "Version 4 UUID",
+      "Version 7 UUID",
+      "Online UUID Generator",
+      "Free GUID / UUID Generator - UUID v4, v7, Bulk Online",
+      "AI Mode replied:"
+    ],
+    "hosts": [
+      "batch-03.json"
+    ]
+  },
+  {
+    "id": "jwt",
+    "name": "JWT Decoder",
+    "cat": "Security",
+    "desc": "Read header and payload of a token, check expiry, and spot alg:none.",
+    "q": "jwt decoder",
+    "paa": [
+      "What is a JWT decoder?",
+      "How can I decode a JWT token?",
+      "Can I decode a JWT locally?",
+      "Can I decode a JWT without the secret key?"
+    ],
+    "pas": [
+      "JWT online decoder",
+      "JWT encode",
+      "JWT Decoder Flutter",
+      "JWT Decoder Encoder",
+      "Jwt decoder npm",
+      "JWT decoder offline",
+      "JWT Editor",
+      "Jwt decoder github"
+    ],
+    "related": [],
+    "top": [
+      "JSON Web Tokens - jwt.io",
+      "JWT Decoder | FusionAuth Docs",
+      "jwt.ms: Welcome!",
+      "JWT Decoder",
+      "AI Mode replied:"
+    ],
+    "hosts": [
+      "batch-04.json"
+    ]
+  },
+  {
+    "id": "hash-id",
+    "name": "Hash Identifier",
+    "cat": "Security",
+    "desc": "Name the algorithm behind an unknown-looking digest.",
+    "q": "hash identifier",
+    "paa": [
+      "How to identify a hash?",
+      "How to find the hash id?",
+      "What is SHA1 and SHA-256?",
+      "How can I identify a hash type online?"
+    ],
+    "pas": [
+      "Hash identifier online",
+      "Hash identifier decode",
+      "Hash-identifier Kali",
+      "Hash-identifier github",
+      "Hash-identifier command",
+      "Hash identifier example",
+      "Hash identifier MD5",
+      "Hash-identifier Linux"
+    ],
+    "related": [],
+    "top": [
+      "Hash Type Identifier",
+      "Hash Analyzer",
+      "hash-identifier | Kali Linux Tools",
+      "Hash Identifier - Hash Type Analyzer/Detector - Online",
+      "AI Mode replied:",
+      "Free Password Hash Identifier: Detect Hash Types | OHC"
+    ],
+    "hosts": [
+      "batch-04.json"
+    ]
+  },
+  {
+    "id": "entropy",
+    "name": "Entropy & Randomness Meter",
+    "cat": "Security",
+    "desc": "Shannon entropy and charset analysis of any string.",
+    "q": "entropy calculator",
+    "paa": [],
+    "pas": [
+      "Password entropy calculator",
+      "Entropy calculator decision tree",
+      "Entropy calculation",
+      "Entropy calculator with steps",
+      "Entropy calculator information theory",
+      "Entropy calculator machine learning",
+      "Shannon entropy calculator",
+      "Text entropy calculator"
+    ],
+    "related": [],
+    "top": [
+      "Entropy Calculator",
+      "Online calculator: Shannon Entropy",
+      "Shannon Entropy Calculator",
+      "Entropy Calculator and Decision Trees - Wojik",
+      "Text Entropy Calculator"
+    ],
+    "hosts": [
+      "batch-04.json"
+    ]
+  },
+  {
+    "id": "totp",
+    "name": "TOTP Code Generator",
+    "cat": "Security",
+    "desc": "Six-digit codes from your own secret. The secret never leaves this tab.",
+    "q": "totp generator",
+    "paa": [
+      "How to generate TOTP?",
+      "What is the TOTP generation?",
+      "How do I generate an OTP code?",
+      "What is the difference between TOTP and OTP?"
+    ],
+    "pas": [
+      "Free totp generator",
+      "TOTP Authenticator",
+      "Totp generator google",
+      "TOTP Generator app",
+      "Totp generator meaning",
+      "TOTP app",
+      "TOTP generator Python",
+      "TOTP generator device"
+    ],
+    "related": [],
+    "top": [
+      "TOTP Generator",
+      "AI Mode replied:",
+      "Online one-time password generator / TOTP (Google ...",
+      "jaden/totp-generator: Generates TOTP tokens in the browser",
+      "Recommended Online TOTP Generator? : r/Bitwarden",
+      "TOTP Toolset"
+    ],
+    "hosts": [
+      "batch-04.json"
+    ]
+  },
+  {
+    "id": "auth-check",
+    "name": "Password Policy Builder",
+    "cat": "Security",
+    "desc": "Turn a policy into something you can paste into your user-facing copy.",
+    "q": "password policy generator",
+    "paa": [
+      "What are some good password policies?",
+      "What is a good password generator?",
+      "What is the 8 4 rule for passwords?",
+      "Does Windows have a built-in password generator?"
+    ],
+    "pas": [
+      "Password policy generator free",
+      "Strong password examples",
+      "Password generator",
+      "Strong password generator Google",
+      "Strong password generator free",
+      "Password generator 16 characters free",
+      "Very strong password generator",
+      "Free password generator 12 characters"
+    ],
+    "related": [],
+    "top": [
+      "Strong Password Generator | Create Random Passwords",
+      "AI Mode reply for password policy generator",
+      "Password Generator",
+      "Free Password Generator | Create Strong Passwords and ...",
+      "Generate Strong Passwords",
+      "Random password generator"
+    ],
+    "hosts": [
+      "batch-04.json"
+    ]
+  },
+  {
+    "id": "word-count",
+    "name": "Word Counter",
+    "cat": "Text",
+    "desc": "Words, characters, sentences, paragraphs and reading time.",
+    "q": "word counter",
+    "paa": [],
+    "pas": [
+      "Word counter online",
+      "Word counter PDF",
+      "Word count in word",
+      "Word counter Google",
+      "Word Counter extension",
+      "Free word counter",
+      "Word counter English",
+      "Word counter app"
+    ],
+    "related": [],
+    "top": [
+      "WordCounter - Count Words & Correct Writing",
+      "Character Counter",
+      "Web Page Word Counter",
+      "Writing Tools - WordCounter.net",
+      "AI Mode replied:",
+      "Free Online Word Counter Tool"
+    ],
+    "hosts": [
+      "batch-04.json"
+    ]
+  },
+  {
+    "id": "case",
+    "name": "Case Converter",
+    "cat": "Text",
+    "desc": "Upper, lower, title, camel, snake, kebab and sentence case.",
+    "q": "case converter",
+    "paa": [],
+    "pas": [
+      "Convert small letter to capital in Excel",
+      "Case Converter extension",
+      "Case Converter app",
+      "Case Converter free",
+      "Case converter title case",
+      "Case converter near me",
+      "Case converter uppercase",
+      "Uppercase to lowercase in Word",
+      "Notices about Filtered Results"
+    ],
+    "related": [],
+    "top": [
+      "Convert Case",
+      "Case Converter",
+      "Case converter tool for perfectly formatted Text",
+      "Case Converter: Uppercase & Lowercase Online Conversion",
+      "Online case Converter - Free online convert case 2026",
+      "Free Online Case Converter Tool - Change and Convert Case"
+    ],
+    "hosts": [
+      "batch-04.json"
+    ]
+  },
+  {
+    "id": "json-fmt",
+    "name": "JSON Formatter",
+    "cat": "Text",
+    "desc": "Pretty-print, minify and validate JSON with the error line number.",
+    "q": "json formatter",
+    "paa": [
+      "What is a JSON formatter?",
+      "How do I format a JSON file?",
+      "Can I beautify JSON in Notepad++?",
+      "How to beautify the JSON?"
+    ],
+    "pas": [
+      "JSON Formatter extension",
+      "JSON Formatter online",
+      "JSON compare",
+      "JSON Formatter download",
+      "JSON formatter online free",
+      "JSON Formatter example",
+      "JSON Formatter beautify",
+      "JSON formatter Compare"
+    ],
+    "related": [],
+    "top": [
+      "JSON Formatter & Validator",
+      "Best JSON Formatter and JSON Validator: Online JSON ...",
+      "JSON Formatter - Chrome Web Store",
+      "JSON Formatter & Beautifier — Free, 100% In-Browser",
+      "JSON Formatter – Format, Repair & Minify",
+      "Online JSON Formatter & Validator"
+    ],
+    "hosts": [
+      "batch-04.json"
+    ]
+  },
+  {
+    "id": "json-formatter-enhanced",
+    "name": "JSON Formatter Pro",
+    "cat": "Text",
+    "desc": "Tree view, JSONPath, diff, repair, schema validation, CSV export.",
+    "q": "json tree viewer",
+    "paa": [
+      "What is the best tool for viewing JSON files?",
+      "What is a JSON tree?",
+      "What is the best app for viewing JSON files?",
+      "Is there a free online JSON file viewer?"
+    ],
+    "pas": [
+      "JSON Viewer",
+      "JSON Formatter",
+      "Json tree viewer online",
+      "JSON tree viewer vercel",
+      "JSON tree viewer vscode",
+      "Json tree viewer javascript",
+      "Json tree viewer java",
+      "Json-tree viewer react"
+    ],
+    "related": [],
+    "top": [
+      "JSON Tree Viewer Online - JSON Viewer & Visualizer",
+      "Online JSON Viewer and Formatter",
+      "JSON Viewer Online Best and Free",
+      "AI Mode replied:",
+      "JSON Crack | Online JSON Viewer - Transform your data into ...",
+      "JSON Tree Viewer — Visualize JSON as an Interactive Tree"
+    ],
+    "hosts": [
+      "batch-04.json"
+    ]
+  },
+  {
+    "id": "diff",
+    "name": "Text Diff",
+    "cat": "Text",
+    "desc": "Line-by-line difference between two blocks of text.",
+    "q": "text diff checker",
+    "paa": [],
+    "pas": [
+      "Text diff checker online",
+      "Text Compare",
+      "Diff checker online",
+      "Text diff checker online free",
+      "Text file compare",
+      "Text Compare download",
+      "Text Compare tool for Windows",
+      "Code compare"
+    ],
+    "related": [],
+    "top": [
+      "Compare text and find differences online or offline - Diffchecker",
+      "Text Compare! - Find differences between two text files",
+      "Diff Checker",
+      "AI Mode replied:",
+      "Text Diff Checker",
+      "Text Compare – Online Text Diff Tool"
+    ],
+    "hosts": [
+      "batch-04.json"
+    ]
+  },
+  {
+    "id": "sort-dedupe",
+    "name": "Sort & Deduplicate Lines",
+    "cat": "Text",
+    "desc": "Clean up a list: sort, trim, drop blanks and remove duplicates.",
+    "q": "sort and remove duplicate lines",
+    "paa": [],
+    "pas": [
+      "Sort and remove duplicate lines javascript",
+      "Sort and remove duplicate lines mac"
+    ],
+    "related": [],
+    "top": [
+      "Remove Duplicate Lines — Free Online Tool",
+      "AI Mode reply for sort and remove duplicate lines",
+      "Remove Duplicate Lines From a List (Free Tool)",
+      "Sort & Deduplicate Lines — Free Online Text Sorter",
+      "Remove Duplicate Lines Online – Dedupe a List",
+      "Line Sort / Deduplicate - NexBit"
+    ],
+    "hosts": [
+      "retry-01.json"
+    ]
+  },
+  {
+    "id": "csv-json",
+    "name": "CSV ↔ JSON",
+    "cat": "Text",
+    "desc": "Convert both ways with delimiter and quoting controls.",
+    "q": "csv to json converter",
+    "paa": [],
+    "pas": [],
+    "related": [],
+    "top": [
+      "CSV to JSON Converter Online – Free & Private | ConvertForge",
+      "AI Mode reply for csv to json converter",
+      "CSV to JSON Converter: Free Online, Runs in Your Browser | floi",
+      "CSV to JSON Converter — Free Online Tool | QuietJSON",
+      "CSV to JSON Converter - Free & Private",
+      "Convert CSV to JSON Online — Free Data Converter"
+    ],
+    "hosts": [
+      "retry-01.json"
+    ]
+  },
+  {
+    "id": "lorem",
+    "name": "Lorem Ipsum Generator",
+    "cat": "Text",
+    "desc": "Placeholder paragraphs by sentence, word or paragraph count.",
+    "q": "lorem ipsum generator",
+    "paa": [
+      "What is the full Lorem Ipsum text?",
+      "How to generate Lorem Ipsum text?",
+      "How can I convert my text to Lorem Ipsum?",
+      "Is Lorem Ipsum just dummy text?"
+    ],
+    "pas": [
+      "Lorem Ipsum text copy",
+      "Lorem Ipsum full text",
+      "Lorem ipsum generator Word",
+      "Lorem Ipsum generator characters",
+      "Lorem Ipsum generator character count",
+      "Lorem ipsum dolor sit amet",
+      "Lorem ipsum paragraph",
+      "Lorem Ipsum generator 1000 characters"
+    ],
+    "related": [],
+    "top": [
+      "AI Mode replied:",
+      "Lipsum generator: Lorem Ipsum - All the facts",
+      "Lorem Ipsum – Generator, Origins, and Meaning",
+      "|| Dummy Text Generator | Lorem ipsum for webdesigners ||",
+      "Lorem ipsum generator",
+      "Lorem Generator: Best Lorem Ipsum Generator"
+    ],
+    "hosts": [
+      "batch-05.json"
+    ]
+  },
+  {
+    "id": "url-encode",
+    "name": "URL Encode & Decode",
+    "cat": "Text",
+    "desc": "Percent-encoding plus query-string parsing into readable pairs.",
+    "q": "url encoder decoder",
+    "paa": [
+      "What is %27 encoded?",
+      "How can I convert text to URL encoding?",
+      "How do I encode a URL to UTF-8?",
+      "How can I decrypt a URL?"
+    ],
+    "pas": [
+      "Url encoder decoder online",
+      "URL decoder",
+      "Url encoder decoder online free",
+      "Url encoder decoder python",
+      "Url encoder decoder html",
+      "URL Decode online",
+      "URL encode online",
+      "URL encode table"
+    ],
+    "related": [],
+    "top": [
+      "URL Decoder/Encoder",
+      "URL Encode and Decode - Online",
+      "AI Mode replied:",
+      "Online URL encoder and decoder",
+      "URL Encode Decode - URL Percent Encoding and Decoding.",
+      "URL encoder/decoder | Free, Open Source & Ad-free"
+    ],
+    "hosts": [
+      "batch-05.json"
+    ]
+  },
+  {
+    "id": "text-stats",
+    "name": "Reading & Write Stats",
+    "cat": "Text",
+    "desc": "Longest and shortest lines, average length and slowest-reading words.",
+    "q": "reading time calculator",
+    "paa": [],
+    "pas": [
+      "Reading time calculator online",
+      "Reading time calculator words",
+      "Reading time calculator math",
+      "Reading time calculator pages",
+      "Reading time calculator free",
+      "Reading time calculator app",
+      "How long to read 1000 words aloud",
+      "Speech time calculator"
+    ],
+    "related": [],
+    "top": [
+      "Convert Words to Time - Talk Time Calculator",
+      "The Read Time: Speed Reading, Listening & Focus Software",
+      "Read-o-Meter | Estimate the reading time.",
+      "Reading Time Calculator",
+      "AI Mode replied:",
+      "Reading Time Calculator | How Long to Read This Book?"
+    ],
+    "hosts": [
+      "batch-05.json"
+    ]
+  },
+  {
+    "id": "find-replace",
+    "name": "Find & Replace",
+    "cat": "Text",
+    "desc": "Replace text with literal or regex matches, case and whole-word controls.",
+    "q": "find and replace online",
+    "paa": [
+      "How to find and replace in browser?",
+      "How can I replace \\n with a new line online?",
+      "Can I find and replace in Microsoft word?",
+      "Can I do a find and replace in Notepad?"
+    ],
+    "pas": [
+      "Find and replace online free",
+      "Find and replace online text",
+      "Find and replace online google",
+      "Replace text online in image",
+      "Find and replace multiple text online",
+      "Find and replace text",
+      "Replace text online PDF",
+      "Find and replace PDF online"
+    ],
+    "related": [],
+    "top": [
+      "Find and Replace Text",
+      "Replace Text - Substitute Text - Online",
+      "Find and replace online",
+      "Find and Replace Multiple Text Online (Bulk & RegEx Tool)",
+      "Find and Replace Text Online Tool",
+      "Replace text online - Special"
+    ],
+    "hosts": [
+      "batch-05.json"
+    ]
+  },
+  {
+    "id": "whitespace",
+    "name": "Whitespace Cleaner",
+    "cat": "Text",
+    "desc": "Trim lines, collapse spaces, remove blank lines and strip invisible whitespace.",
+    "q": "remove whitespace online",
+    "paa": [
+      "How do I remove white space in my website?",
+      "How to get rid of whitespace?",
+      "Does trim() remove all spaces?",
+      "How do I remove extra blank space?"
+    ],
+    "pas": [
+      "Remove whitespace from image online",
+      "Remove whitespace online free",
+      "Remove whitespace Python",
+      "Remove spaces and line breaks online",
+      "JSON remove whitespace online",
+      "Remove spaces from text in Excel",
+      "Remove whitespace Notepad++",
+      "Remove spaces from text in Word"
+    ],
+    "related": [],
+    "top": [
+      "Remove All Whitespace - Delete Spaces, Tabs, Newlines",
+      "Remove Whitespace from String : Strip Spaces, Tabs, lines ...",
+      "Remove Spaces Online from Text - Delete Blank Space",
+      "AI Mode replied:",
+      "Trim lines - remove spaces online - Gillmeister Software",
+      "Remove All Whitespace from a String"
+    ],
+    "hosts": [
+      "batch-05.json"
+    ]
+  },
+  {
+    "id": "text-reverse",
+    "name": "Text Reverser",
+    "cat": "Text",
+    "desc": "Reverse text by grapheme, word order, line order, or per word.",
+    "q": "reverse text generator",
+    "paa": [],
+    "pas": [
+      "Mirror text generator",
+      "Mirror flip text",
+      "Reverse text generator copy and paste",
+      "Reverse text generator for instagram",
+      "Reverse text generator lingojam",
+      "Free reverse text generator",
+      "Reverse text translator",
+      "Reverse letters"
+    ],
+    "related": [],
+    "top": [
+      "Text Reverser (Reverse Text) - Backwards Text Generator",
+      "Reverse Text Generator",
+      "Backwards Text Generator (!sdrawkcab)",
+      "Free Reverse Text Generator (Mirror Text tool)",
+      "AI Mode replied:",
+      "Upside Down Text | Flip Text, Type Upside Down, or ..."
+    ],
+    "hosts": [
+      "batch-05.json"
+    ]
+  },
+  {
+    "id": "csv-viewer",
+    "name": "CSV Viewer",
+    "cat": "Text",
+    "desc": "Parse CSV into a table with delimiter and quoting controls.",
+    "q": "csv viewer online",
+    "paa": [
+      "How to view a CSV file online?",
+      "What is the best free CSV viewer?",
+      "Can I open CSV in browser?",
+      "Is there a Google CSV viewer available?"
+    ],
+    "pas": [
+      "CSV viewer download",
+      "CSV viewer online free",
+      "CSV viewer free",
+      "CSV editor online",
+      "CSV viewer and editor",
+      "Open CSV file online in Excel",
+      "CSV online",
+      "Edit CSV online free"
+    ],
+    "related": [],
+    "top": [
+      "Online CSV Editor and Viewer",
+      "CSV Viewer & Editor Online — view and edit CSV files in your ...",
+      "CSV Viewer Online — View CSV Files Free - CSVtoSheets",
+      "AI Mode replied:",
+      "Free Online CSV Editor & Viewer | Open-Source - Grist",
+      "Free CSV viewer: Open and view CSV files online"
+    ],
+    "hosts": [
+      "batch-05.json"
+    ]
+  },
+  {
+    "id": "extract",
+    "name": "Email & URL Extractor",
+    "cat": "Text",
+    "desc": "Extract email addresses and URLs from pasted text.",
+    "q": "extract emails from text",
+    "paa": [
+      "What is the best email extractor tool in 2026?",
+      "Is there a free email extractor available?",
+      "How can I extract emails?",
+      "How can I extract an email address from a string in Excel?"
+    ],
+    "pas": [
+      "Extract emails from text free",
+      "Email extract",
+      "Free email address Extractor",
+      "Email Extractor extension",
+      "Extract email from PDF",
+      "Email Extractor free and unlimited",
+      "Free email Extractor from website",
+      "AI email Extractor"
+    ],
+    "related": [],
+    "top": [
+      "Email Extractor - Online tool for extracting any email address",
+      "Extract Emails from Text and Strings - Online",
+      "AI Mode replied:",
+      "Email Extractor | Free tools | EmailListVerify",
+      "Email Extractor by Mailsumo • Bulk Email Scraper",
+      "Email Extractor - Pull Email Addresses from Text - Word Counter"
+    ],
+    "hosts": [
+      "batch-05.json"
+    ]
+  },
+  {
+    "id": "text-binary",
+    "name": "Text & Binary",
+    "cat": "Text",
+    "desc": "Encode/decode text as hex, Base64, Base64URL or binary digits.",
+    "q": "text to binary converter",
+    "paa": [],
+    "pas": [
+      "Text to binary converter online",
+      "Text to binary converter free",
+      "Text to binary converter pdf",
+      "Text to binary table",
+      "Text to binary converter app",
+      "Text to code converter",
+      "Convert text to binary python",
+      "Binary code translator"
+    ],
+    "related": [],
+    "top": [
+      "Text to Binary Converter",
+      "Binary Translator - Binary to Text & Text to Binary",
+      "Text to Binary Converter: Free Online Translator",
+      "Convert Text to Binary Code",
+      "AI Mode replied:"
+    ],
+    "hosts": [
+      "batch-05.json"
+    ]
+  },
+  {
+    "id": "unicode",
+    "name": "Unicode Inspector",
+    "cat": "Character",
+    "desc": "Code point, block, decimal and UTF-16 pair for any character.",
+    "q": "unicode character inspector",
+    "paa": [],
+    "pas": [
+      "Unicode character inspector online",
+      "Unicode character inspector generator",
+      "Unicode character inspector app",
+      "Unicode Character Viewer",
+      "Find Unicode characters in text",
+      "Unicode character table",
+      "Character identifier online",
+      "Find special characters online in text"
+    ],
+    "related": [],
+    "top": [
+      "Unicode character inspector - apps.timwhitlock.info",
+      "Unicode character inspector: 💁u",
+      "Unicode character inspector",
+      "Unicode Character Inspector - Bob Pritchett",
+      "Unicode Character Inspector",
+      "View non-printable unicode characters"
+    ],
+    "hosts": [
+      "batch-05.json"
+    ]
+  },
+  {
+    "id": "ascii",
+    "name": "ASCII Table",
+    "cat": "Character",
+    "desc": "Printable and control characters, decimal, hex and octal.",
+    "q": "ascii table",
+    "paa": [
+      "What is an ASCII table?",
+      "What is the ASCII code A to Z?",
+      "What are the 256 characters of ASCII?",
+      "What is \"I love you\" in ASCII?"
+    ],
+    "pas": [
+      "ASCII table binary",
+      "ASCII table C++",
+      "ASCII table pdf",
+      "Extended ASCII table",
+      "ASCII table download",
+      "ASCII table Java",
+      "ASCII table 256",
+      "ASCII table Python"
+    ],
+    "related": [],
+    "top": [
+      "ASCII Table - ASCII Character Codes, HTML, Octal, Hex ...",
+      "ASCII table - Table of ASCII codes, characters and symbols",
+      "AI Mode replied:",
+      "Reference ASCII Table - Character codes in decimal ...",
+      "ascii-hex-table.pdf",
+      "ASCII table - IIS Windows Server - Alfred State"
+    ],
+    "hosts": [
+      "batch-05.json"
+    ]
+  },
+  {
+    "id": "emoji",
+    "name": "Emoji & Symbol Picker",
+    "cat": "Character",
+    "desc": "Search by name across emoji, punctuation, arrows and symbols.",
+    "q": "emoji picker",
+    "paa": [
+      "Where is the emoji picker?",
+      "What does ⛏ mean?",
+      "What emoji is this 🔞?",
+      "How do you make a 😂 on a keyboard?"
+    ],
+    "pas": [
+      "Emoji-picker-react",
+      "Emoji picker iphone",
+      "Emoji picker wheel",
+      "Emoji Picker Windows",
+      "Emoji picker app",
+      "Emoji picker Flutter",
+      "Emoji picker JS",
+      "Emoji picker online"
+    ],
+    "related": [],
+    "top": [
+      "Copy and Paste Emojis - Online Emoji Picker 😀❤️🎉",
+      "🙂 Emoji Picker 🚀 — free online Emoji copy tool",
+      "AI Mode reply for emoji picker",
+      "nolanlawson/emoji-picker-element: A lightweight ...",
+      "emoji-picker-react",
+      "Emoji Picker | Views"
+    ],
+    "hosts": [
+      "batch-05.json"
+    ]
+  },
+  {
+    "id": "entities",
+    "name": "HTML Entity Encoder",
+    "cat": "Character",
+    "desc": "Escape text for HTML, XML, JS or a URL and back again.",
+    "q": "html entity encoder",
+    "paa": [
+      "What is HTML entity encoding?",
+      "What is &#8226 in HTML?",
+      "How can I convert HTML to JSX?",
+      "What is %27 in HTML encoding?"
+    ],
+    "pas": [
+      "HTML entity decode",
+      "Html entity encoder online",
+      "HTML entity Decode online",
+      "HTML encode",
+      "Html entity encoder w3schools",
+      "Html entity encoder online free",
+      "Html entity encoder pdf",
+      "Decode HTML entities JavaScript"
+    ],
+    "related": [],
+    "top": [
+      "HTML entity encoder/decoder",
+      "Encode/Decode HTML Entities",
+      "HTML Entities Encoder/Decoder",
+      "HTML Entity Encoder/Decoder - Online Tool",
+      "HTML Encode / Escape - Online Tools"
+    ],
+    "hosts": [
+      "batch-06.json"
+    ]
+  },
+  {
+    "id": "invisible",
+    "name": "Invisible Character Detector",
+    "cat": "Character",
+    "desc": "Find zero-width and direction marks hiding in pasted text.",
+    "q": "invisible character detector",
+    "paa": [
+      "How to detect invisible characters?",
+      "What character is this █?",
+      "How do I type an invisible character?",
+      "Are there hidden characters in ChatGPT?"
+    ],
+    "pas": [
+      "Invisible character detector online",
+      "Invisible character AI",
+      "Invisible character detector AI",
+      "Invisible character detector ia",
+      "Invisible character detector online free",
+      "Invisible character Detector ChatGPT",
+      "Invisible character detector sosci survey",
+      "Invisible character detector free"
+    ],
+    "related": [],
+    "top": [
+      "View non-printable unicode characters",
+      "Invisible Text Detector & Remover",
+      "Invisible Character Viewer (ㅤ) - Copy & Detect Invisible Text",
+      "Invisible Character Detector – Find Hidden Unicode Characters",
+      "Hidden Character Detector [Free] - Find Invisible Unicode",
+      "Decode and view invisible, non-printable Unicode characters"
+    ],
+    "hosts": [
+      "batch-06.json"
+    ]
+  },
+  {
+    "id": "morse",
+    "name": "Morse Code Translator",
+    "cat": "Character",
+    "desc": "Encode and decode Morse, with sound playback on each symbol.",
+    "q": "morse code translator",
+    "paa": [],
+    "pas": [
+      "Morse code alphabet",
+      "Morse code translator google",
+      "Morse code translator picture",
+      "Morse code translator Russian",
+      "Morse code translator video",
+      "Morse code translator camera",
+      "Morse code translator dayz",
+      "Morse code translator audio MP3"
+    ],
+    "related": [],
+    "top": [
+      "Morse Code Translator",
+      "Morse Code Translator - Text to Morse, Audio, Decoder & ...",
+      "Best Morse Code Translator — Translate · Learn · Play",
+      "Morse Code Translator & Converter (Text ↔ Morse)",
+      "AI Mode replied:"
+    ],
+    "hosts": [
+      "batch-06.json"
+    ]
+  },
+  {
+    "id": "fonts",
+    "name": "Font & Glyph Tester",
+    "cat": "Character",
+    "desc": "Preview a string across installed fonts and check glyph coverage.",
+    "q": "font preview tool",
+    "paa": [],
+    "pas": [
+      "Font preview online",
+      "Font preview online free",
+      "Font preview tool free",
+      "Font preview generator",
+      "Free font preview online generator",
+      "Best font preview tool",
+      "Font preview free",
+      "Font preview app"
+    ],
+    "related": [],
+    "top": [
+      "Wordmark - Helps you choose fonts!",
+      "Font-Tester",
+      "FontVS: Free Font Viewer & Tester | Compare Fonts Online",
+      "AI Mode replied:",
+      "Online tools to preview font : r/typedesign",
+      "FontVisual | Font preview tool for crafters and designers"
+    ],
+    "hosts": [
+      "batch-06.json"
+    ]
+  },
+  {
+    "id": "compress",
+    "name": "Image Compressor",
+    "cat": "Image",
+    "desc": "Shrink a photo with a visible size and quality trade-off.",
+    "q": "image compressor",
+    "paa": [],
+    "pas": [
+      "Image compressor to 20KB",
+      "Image compressor to 100KB",
+      "Image compressor to 200KB",
+      "Image compressor free",
+      "Image compressor 11zon",
+      "I love image compressor",
+      "Image compressor to 1MB",
+      "Image compressor Adobe",
+      "Notices about Filtered Results"
+    ],
+    "related": [],
+    "top": [
+      "Image Compressor – Compress JPEG, PNG, WebP, GIF, SVG ...",
+      "Compress an Image for Free Online | Adobe Express",
+      "Easily compress images at optimal quality in seconds.",
+      "Photo Compressor and Resizer - Apps on Google Play",
+      "AI Mode replied:",
+      "TinyJPG – Compress WebP, PNG and JPEG images intelligently"
+    ],
+    "hosts": [
+      "batch-06.json"
+    ]
+  },
+  {
+    "id": "resize",
+    "name": "Resize & Crop",
+    "cat": "Image",
+    "desc": "Set exact dimensions, lock the aspect ratio or crop to a shape.",
+    "q": "image resizer",
+    "paa": [],
+    "pas": [
+      "Image resizer cm",
+      "Resize image to 20KB",
+      "Image resizer online",
+      "Image resizer in MB",
+      "Image resizer 200KB",
+      "Image resizer 100KB",
+      "Image resizer free",
+      "Image resizer JPG"
+    ],
+    "related": [],
+    "top": [
+      "Image Resizer | Easily Resize Images Online for FREE",
+      "Free Image Resizer: Resize Photos Online | Adobe Express",
+      "Simple Image Resizer - Resize Images Online Free Without ...",
+      "Free Image Resizer | Resize Your Images Online",
+      "Image Resizer | Free, Open Source & Ad-free",
+      "AI Mode replied:"
+    ],
+    "hosts": [
+      "batch-06.json"
+    ]
+  },
+  {
+    "id": "convert",
+    "name": "Image Format Converter",
+    "cat": "Image",
+    "desc": "Convert between PNG, JPEG, WebP, AVIF and GIF.",
+    "q": "image format converter",
+    "paa": [],
+    "pas": [
+      "Image Converter size",
+      "Image converter to JPG",
+      "Image format converter free",
+      "Image format converter to word",
+      "Convert photo to image AI",
+      "Image format converter online",
+      "Image Converter free download",
+      "Image format converter i love pdf"
+    ],
+    "related": [],
+    "top": [
+      "Image Converter - FreeConvert.com",
+      "Online convert image to JPG, PNG, WebP, PDF, HEIC ...",
+      "Convert Image to Any Format for Free - Canva",
+      "AI Mode replied:",
+      "Image Converter",
+      "Image Converter - PNG/JPG/JPEG - Apps on Google Play"
+    ],
+    "hosts": [
+      "batch-06.json"
+    ]
+  },
+  {
+    "id": "exif",
+    "name": "EXIF Viewer & Stripper",
+    "cat": "Image",
+    "desc": "Read camera, GPS and timestamp data, then remove it from a file.",
+    "q": "exif viewer",
+    "paa": [
+      "How can I view EXIF data?",
+      "What is the best free EXIF viewer?",
+      "What is an EXIF viewer?",
+      "Can I read EXIF data online?"
+    ],
+    "pas": [
+      "Exif viewer online",
+      "EXIF Viewer download",
+      "EXIF location viewer",
+      "EXIF viewer Pro",
+      "Exif Viewer extension",
+      "EXIF Viewer Mac",
+      "PDF EXIF viewer",
+      "EXIF viewer github"
+    ],
+    "related": [],
+    "top": [
+      "Online EXIF Viewer - View EXIF Data Online",
+      "exif.tools: EXIF & File Metadata Viewer — Photos, PDFs & More",
+      "EXIF Viewer Pro - Chrome Web Store",
+      "AI Mode replied:",
+      "Online EXIF metadata viewer for photos (UPDATED)",
+      "Exif Info: view meta-data in your files"
+    ],
+    "hosts": [
+      "batch-06.json"
+    ]
+  },
+  {
+    "id": "picker",
+    "name": "Colour Picker from Image",
+    "cat": "Image",
+    "desc": "Click any pixel to read its exact hex, RGB and HSL value.",
+    "q": "color picker from image",
+    "paa": [],
+    "pas": [
+      "Color picker from screen",
+      "Color picker from image with name",
+      "Color Picker from image extension",
+      "HEX color Picker from image",
+      "Color picker from camera",
+      "RGB color Picker from image",
+      "Color picker from image game",
+      "Color Picker from image google"
+    ],
+    "related": [],
+    "top": [
+      "Pick Colors from Any Image: Free HEX, RGB & Color Codes",
+      "Image Color picker",
+      "Color Picker From Image",
+      "Image Color Picker",
+      "Color Picker - Color from Image, HEX, RGB, HTML",
+      "AI Mode replied:"
+    ],
+    "hosts": [
+      "batch-06.json"
+    ]
+  },
+  {
+    "id": "palette",
+    "name": "Palette Extractor",
+    "cat": "Image",
+    "desc": "Pull a dominant palette from a photo and export it as CSS.",
+    "q": "color palette extractor from image",
+    "paa": [],
+    "pas": [
+      "Color palette generator from photo free",
+      "Extract all colors from image",
+      "Color palette extractor from image online",
+      "Color palette extractor from image online free",
+      "Color extractor from image",
+      "Color palette extractor from image free",
+      "Best color palette extractor from image",
+      "Color palette generator from multiple images"
+    ],
+    "related": [],
+    "top": [
+      "Extract palette from image",
+      "Color Palette Generator From Image | Adobe Express​",
+      "Color Palette Generator from Image | Free",
+      "Extract PNG Color Palette",
+      "AI Mode replied:",
+      "Extract palettes from images, websites and old school paintings"
+    ],
+    "hosts": [
+      "batch-06.json"
+    ]
+  },
+  {
+    "id": "favicon",
+    "name": "Favicon Generator",
+    "cat": "Image",
+    "desc": "Every icon size plus the manifest snippet to paste in.",
+    "q": "favicon generator",
+    "paa": [
+      "How do I create my own favicon?",
+      "What exactly is a favicon?",
+      "What is the best free favicon generator?",
+      "How can I turn an image into a favicon?"
+    ],
+    "pas": [
+      "Favicon generator free",
+      "Favicon generator from image",
+      "Favicon size",
+      "Favicon generator AI",
+      "Favicon generator from text",
+      "Favicon generator from SVG",
+      "PNG to favicon",
+      "Best favicon generator"
+    ],
+    "related": [],
+    "top": [
+      "The Best Free Favicon Generator - favicon.ico and App Icons ...",
+      "PNG to Favicon Converter",
+      "Text Favicon Generator",
+      "Favicon generator",
+      "AI Mode replied:",
+      "favicon.ico Generator"
+    ],
+    "hosts": [
+      "batch-06.json"
+    ]
+  },
+  {
+    "id": "placeholder",
+    "name": "Placeholder Image Generator",
+    "cat": "Image",
+    "desc": "Sized SVG or base64 placeholders with your own text and colour.",
+    "q": "placeholder image generator",
+    "paa": [],
+    "pas": [
+      "Placeholder image generator free",
+      "Placeholder image generator ai",
+      "Placeholder image generator online",
+      "Placeholder image generator with text",
+      "Placeholder image generator URL",
+      "Placeholder image URL",
+      "Placeholder image free",
+      "Placeholder generator"
+    ],
+    "related": [],
+    "top": [
+      "Placeholder image generator",
+      "Placehold | A simple, fast and free image placeholder service",
+      "Lorem Picsum",
+      "AI Mode replied:",
+      "FPOImg.com - Modern Placeholder Images",
+      "Placeholder Image Generator"
+    ],
+    "hosts": [
+      "batch-06.json"
+    ]
+  },
+  {
+    "id": "svg-png",
+    "name": "SVG to PNG",
+    "cat": "Image",
+    "desc": "Rasterize an SVG file to PNG at any scale, with background colour.",
+    "q": "svg to png converter",
+    "paa": [],
+    "pas": [
+      "SVG to JPG",
+      "SVG to PNG converter free",
+      "SVG to PNG converter with size",
+      "SVG to PNG converter high-quality",
+      "SVG to PDF",
+      "SVG to PNG converter Adobe",
+      "Canva SVG to PNG",
+      "SVG to PNG converter download"
+    ],
+    "related": [],
+    "top": [
+      "SVG to PNG – Convert SVG to PNG Online – Free Browser ...",
+      "SVG to PNG Converter",
+      "Convert SVG to PNG online for free",
+      "Convert SVG to PNG",
+      "How to convert svg to png without losing quality",
+      "AI Mode replied:"
+    ],
+    "hosts": [
+      "batch-07.json"
+    ]
+  },
+  {
+    "id": "png-ico",
+    "name": "PNG to ICO",
+    "cat": "Image",
+    "desc": "Convert a PNG to a multi-resolution Windows icon (.ico).",
+    "q": "png to ico converter",
+    "paa": [
+      "Can I turn a PNG into an ICO?",
+      "How can I convert a PNG file to an ICO file online?",
+      "How to turn an image into an ICO file?",
+      "Is ICO the same as PNG?"
+    ],
+    "pas": [
+      "JPG to ICO",
+      "PNG to ICO converter free",
+      "PNG to ICO converter software",
+      "PNG to ICO converter hd",
+      "PNG to ICO converter download",
+      "PNG to ICO converter online",
+      "PNG to ICO converter 512x512",
+      "PNG to ico converter reddit"
+    ],
+    "related": [],
+    "top": [
+      "PNG to ICO Converter",
+      "PNG to ICO Converter - FreeConvert.com",
+      "How Can I Convert PNG to ICON on Windows PC for Free?",
+      "AI Mode replied:",
+      "PNG to ICO Converter - Free Online ICO & Icon Converter",
+      "PNG to ICO — Create Icons Online"
+    ],
+    "hosts": [
+      "batch-07.json"
+    ]
+  },
+  {
+    "id": "image-pdf",
+    "name": "Image to PDF",
+    "cat": "Image",
+    "desc": "Combine images into one PDF with page size, orientation and margins.",
+    "q": "image to pdf converter",
+    "paa": [],
+    "pas": [
+      "Image to pdf converter free",
+      "Image to pdf converter free download",
+      "Image to pdf converter i love pdf",
+      "PDF to JPG",
+      "How to convert picture to PDF on iPhone",
+      "JPG to PDF free",
+      "App to convert photo to PDF free",
+      "Merge PDF"
+    ],
+    "related": [],
+    "top": [
+      "Convert JPG to PDF. Images JPG to PDF online",
+      "Convert JPG to PDF for Free",
+      "AI Mode replied:",
+      "JPG to PDF - Convert images to PDF",
+      "Image to PDF - PDF Maker - Apps on Google Play",
+      "Image to PDF Converter Online Free | JPG, PNG, Photo - Dpdf"
+    ],
+    "hosts": [
+      "batch-07.json"
+    ]
+  },
+  {
+    "id": "pdf-images",
+    "name": "PDF to Images",
+    "cat": "Image",
+    "desc": "Extract embedded images from a PDF file, one per image.",
+    "q": "pdf to images converter",
+    "paa": [
+      "Can I convert PDFs to images?",
+      "How can I convert a PDF to a photo?",
+      "How to turn PDF into JPG without Acrobat?",
+      "Can I change a PDF to JPG for free?"
+    ],
+    "pas": [
+      "JPG to PDF",
+      "PDF to image converter free",
+      "PDF to JPG Converter download",
+      "PDF to PNG",
+      "PDF to image I love PDF",
+      "Best free PDF to JPG converter",
+      "PDF to PNG converter free",
+      "PDF to PDF converter"
+    ],
+    "related": [],
+    "top": [
+      "Convert PDF to JPG. Extract images from a PDF",
+      "Free PDF to JPG converter - Convert PDF to image",
+      "Free PDF to JPG converter",
+      "PDF to JPG Converter: Convert PDF to Image for Free",
+      "PDF to JPG Converter - Apps on Google Play",
+      "AI Mode replied:"
+    ],
+    "hosts": [
+      "batch-07.json"
+    ]
+  },
+  {
+    "id": "qr",
+    "name": "QR Code Generator & Reader",
+    "cat": "Developer",
+    "desc": "Build a QR from text or a URL, or decode one from an image.",
+    "q": "qr code generator",
+    "paa": [],
+    "pas": [
+      "QR Code Generator Google",
+      "QR Code generator text",
+      "QR code generator with logo",
+      "Static QR Code generator",
+      "Offline QR Code Generator",
+      "QR code generator Canva",
+      "Free static QR code generator",
+      "Free QR Code generator Google"
+    ],
+    "related": [],
+    "top": [
+      "Free QR Code Generator - Create Custom, Branded QR ...",
+      "QR Code Generator | Create Your Free QR Codes",
+      "AI Mode replied:",
+      "QRCode Monkey - The free QR Code Generator to create ...",
+      "QR.io: QR Code Generator | Create QR Codes",
+      "Free QR Code Generator: Create unlimited QR codes"
+    ],
+    "hosts": [
+      "batch-07.json"
+    ]
+  },
+  {
+    "id": "timestamp",
+    "name": "Timestamp Converter",
+    "cat": "Developer",
+    "desc": "Unix epoch, milliseconds and ISO 8601 in both directions, live by default and fixed when you type a value.",
+    "q": "unix timestamp converter",
+    "paa": [],
+    "pas": [
+      "Unix timestamp converter Excel",
+      "Unix timestamp converter milliseconds",
+      "Unix timestamp converter Discord",
+      "UTC timestamp converter",
+      "Unix timestamp to UTC",
+      "17 digit timestamp converter",
+      "Timestamp to date converter",
+      "Unix timestamp milliseconds"
+    ],
+    "related": [],
+    "top": [
+      "Unix Time Stamp - Epoch Converter",
+      "1792321201",
+      "Epoch Converter - Unix Timestamp Converter",
+      "Timestamp Converter",
+      "AI Mode replied:",
+      "Unix (epoch) timestamp converter"
+    ],
+    "hosts": [
+      "batch-07.json"
+    ]
+  },
+  {
+    "id": "regex",
+    "name": "Regex Tester",
+    "cat": "Developer",
+    "desc": "Test a pattern with capture groups and named groups explained.",
+    "q": "regex tester",
+    "paa": [
+      "What is a RegEx tester?",
+      "How to check if a RegEx pattern is valid?",
+      "How can I learn RegEx?",
+      "Is there a RegEx generator?"
+    ],
+    "pas": [
+      "Regex generator",
+      "Regex tester online",
+      "Java regex tester",
+      "Python regex tester",
+      "Regex tester C#",
+      ".Net regex tester",
+      "JavaScript regex tester",
+      "Regular expression"
+    ],
+    "related": [],
+    "top": [
+      "regex101: Online Regex Tester, Builder, Converter & Debugger",
+      "RegExr: Learn, Build, & Test RegEx",
+      "RegEx Tester",
+      "Regex tester",
+      "NET Regex Tester",
+      "AI Mode replied:"
+    ],
+    "hosts": [
+      "batch-07.json"
+    ]
+  },
+  {
+    "id": "code-format",
+    "name": "Code Formatter",
+    "cat": "Developer",
+    "desc": "Format JavaScript, CSS and HTML with consistent indentation.",
+    "q": "code formatter",
+    "paa": [],
+    "pas": [
+      "Code formatter online",
+      "Code formatter extension",
+      "Code formatter online free",
+      "Code formatter html",
+      "Code formatter Java",
+      "Code Formatter for Word",
+      "Code formatter C++",
+      "Code formatter Python"
+    ],
+    "related": [],
+    "top": [
+      "Online Code Formatter & Code Beautifier | Free Online Tools",
+      "Prettier · Opinionated Code Formatter · Prettier",
+      "Source code formatter & beautifier",
+      "AI Mode replied:",
+      "rishirdua/awesome-code-formatters: A curated list of ...",
+      "Code Beautify and Code Formatter For Developers - to ..."
+    ],
+    "hosts": [
+      "batch-07.json"
+    ]
+  },
+  {
+    "id": "cron",
+    "name": "Cron Expression Parser",
+    "cat": "Developer",
+    "desc": "Plain-English reading of a cron string plus the next ten run times.",
+    "q": "cron expression parser",
+    "paa": [],
+    "pas": [
+      "Cron expression parser python",
+      "Cron expression parser github",
+      "Cron expression generator",
+      "Quartz cron expression",
+      "Cron expression parser example",
+      "Cron expression parser c++",
+      "Quartz cron expression parser",
+      "Cron expression parser w3schools"
+    ],
+    "related": [],
+    "top": [
+      "Cron Expression Parser and Creator Tool",
+      "Cron Parser",
+      "cron-parser",
+      "Cron Expression Parser",
+      "AI Mode reply for cron expression parser",
+      "Cron expression generator by Cronhub"
+    ],
+    "hosts": [
+      "batch-07.json"
+    ]
+  },
+  {
+    "id": "json-xml",
+    "name": "JSON ↔ XML & YAML",
+    "cat": "Developer",
+    "desc": "Convert between structured formats without losing the key order.",
+    "q": "json to xml converter",
+    "paa": [
+      "How can I convert a JSON file to an XML file online?",
+      "Why use JSON over XML?",
+      "Is XML replaced by JSON?",
+      "How can I convert JSON to XML using Python?"
+    ],
+    "pas": [
+      "JSON to XML converter online",
+      "XML to XSD converter",
+      "JSON to XML converter Java",
+      "JSON to XML Formatter",
+      "Json to xml converter online free",
+      "JSON to XML Converter C#",
+      "JSON to XML converter Python",
+      "How to convert JSON to XML in Notepad++"
+    ],
+    "related": [],
+    "top": [
+      "Json to XML Converter",
+      "Best JSON to XML Converter",
+      "Untitled",
+      "AI Mode replied:",
+      "JSON to XML Converter"
+    ],
+    "hosts": [
+      "batch-07.json"
+    ]
+  },
+  {
+    "id": "slug",
+    "name": "Slug & Title Generator",
+    "cat": "Developer",
+    "desc": "Clean URL slugs, permalinks and title-case headings.",
+    "q": "slug generator",
+    "paa": [
+      "What is a slug generator?",
+      "How to generate a slug?",
+      "Why is a URL called a slug?",
+      "How can I generate a URL slug?"
+    ],
+    "pas": [
+      "Slug generator url",
+      "Random slug generator",
+      "Slug generator npm",
+      "Bulk slug generator",
+      "Random Slugterra slug generator",
+      "Text to slug",
+      "URL slug",
+      "Free slug generator"
+    ],
+    "related": [],
+    "top": [
+      "URL Slug Generator - slugify.online",
+      "Slug Generator",
+      "AI Mode replied:",
+      "Free Slug Generator - Convert Text to URL ... - Achromatic Dev",
+      "Free URL Slug Generator",
+      "URL Slug Generator — Free Online Tool"
+    ],
+    "hosts": [
+      "batch-07.json"
+    ]
+  },
+  {
+    "id": "gitignore",
+    "name": "gitignore Generator",
+    "cat": "Developer",
+    "desc": "A sane ignore file for the language and stack you pick.",
+    "q": "gitignore generator",
+    "paa": [],
+    "pas": [
+      "Gitignore generator free",
+      "Gitignore generator github",
+      "Gitignore example",
+      "Gitignore Generator VSCode",
+      "Gitignore generator nodejs",
+      "Gitignore file",
+      "Gitignore generator Python",
+      "Gitignore github"
+    ],
+    "related": [],
+    "top": [
+      "gitignore.io - Create Useful .gitignore Files For Your Project",
+      ".gitignore generator",
+      "A collection of useful .gitignore templates",
+      "AI Mode reply for gitignore generator",
+      ".gitignore template generator : r/git",
+      "Gitignore Generator | Free DevOps Tool - FOSSA"
+    ],
+    "hosts": [
+      "batch-07.json"
+    ]
+  },
+  {
+    "id": "http-status",
+    "name": "HTTP Status Reference",
+    "cat": "Developer",
+    "desc": "Every status code with what to actually do about it.",
+    "q": "http status codes",
+    "paa": [],
+    "pas": [
+      "HTTP status codes list",
+      "Http-status-codes - npm",
+      "HTTP status codes 200",
+      "HTTP status codes cheat sheet",
+      "HTTP status codes cats",
+      "HTTP status codes 400",
+      "HTTP status codes 403",
+      "HTTP status codes 404"
+    ],
+    "related": [],
+    "top": [
+      "HTTP response status codes - MDN Web Docs - Mozilla",
+      "Hypertext Transfer Protocol (HTTP) Status Code Registry",
+      "AI Mode reply for http status codes",
+      "List of HTTP status codes",
+      "HTTP/1.1: Status Code Definitions",
+      "HTTP status codes explained: full guide with examples"
+    ],
+    "hosts": [
+      "batch-08.json"
+    ]
+  },
+  {
+    "id": "markdown-table",
+    "name": "Markdown Table Builder",
+    "cat": "Developer",
+    "desc": "Turn tab-separated data into a formatted Markdown table.",
+    "q": "markdown table generator",
+    "paa": [],
+    "pas": [
+      "Markdown table generator online",
+      "Markdown table generator vscode",
+      "Markdown table merge cells",
+      "Markdown table generator excel",
+      "Markdown table without header",
+      "Markdown to table",
+      "Markdown table generator from csv",
+      "Markdown table to Image"
+    ],
+    "related": [],
+    "top": [
+      "Markdown Tables generator - TablesGenerator.com",
+      "Markdown Table Generator",
+      "Markdown Table Generator Online - Free Table Creator",
+      "Markdown Table Generator - Visual Editor & Formatter",
+      "AI Mode replied:",
+      "Markdown Table Generator — Create Tables Online for Free"
+    ],
+    "hosts": [
+      "batch-08.json"
+    ]
+  },
+  {
+    "id": "json-ts",
+    "name": "JSON to TypeScript",
+    "cat": "Developer",
+    "desc": "Turn a JSON sample into TypeScript interfaces, with optional and readonly fields.",
+    "q": "json to typescript",
+    "paa": [],
+    "pas": [
+      "Json to typescript converter online",
+      "Json to typescript python",
+      "JSON to TypeScript interface",
+      "Json to typescript c++",
+      "Json to typescript npm",
+      "JSON to TypeScript object",
+      "JSON to TypeScript interface vscode",
+      "JSON to JS"
+    ],
+    "related": [],
+    "top": [
+      "JSON to TypeScript",
+      "AI Mode replied:",
+      "Instantly generate TypeScript interfaces from JSON",
+      "Generate TypeScript Types from JSON : r/javascript",
+      "JSON to TypeScript Converter - Generate Interfaces Online",
+      "Convert JSON to TypeScript, Python, Swift, C#, Go, Rust, Zod ..."
+    ],
+    "hosts": [
+      "batch-08.json"
+    ]
+  },
+  {
+    "id": "json-schema",
+    "name": "JSON to JSON Schema",
+    "cat": "Developer",
+    "desc": "Generate a draft 2020-12 schema from a JSON sample.",
+    "q": "json to json schema",
+    "paa": [],
+    "pas": [
+      "Json to json schema online",
+      "Json to json schema python",
+      "JSON Schema validator",
+      "Json to json schema javascript",
+      "Json to json schema npm",
+      "Json to json schema example",
+      "JSON Schema example",
+      "JSON Schema tool"
+    ],
+    "related": [],
+    "top": [
+      "JSON to JSON Schema",
+      "Free Online JSON to JSON Schema Converter",
+      "JSON Schema Generator",
+      "The basics",
+      "Best JSON to Jsonschema Converter",
+      "Tool to generate JSON schema from JSON data [closed]"
+    ],
+    "hosts": [
+      "batch-08.json"
+    ]
+  },
+  {
+    "id": "mime",
+    "name": "MIME Type Lookup",
+    "cat": "Developer",
+    "desc": "Find the MIME type for an extension, or the extensions for a MIME type.",
+    "q": "mime type lookup",
+    "paa": [
+      "How to check the MIME type?",
+      "Can you provide a list of all MIME types?",
+      "What is a MIME type?",
+      "What is mime_type?"
+    ],
+    "pas": [
+      "MIME type list",
+      "MIME type pdf",
+      "Mime type lookup php",
+      "Mime type lookup python",
+      "MIME types",
+      "MIME type xml",
+      "MIME type zip",
+      "Docx MIME type"
+    ],
+    "related": [],
+    "top": [
+      "All MIME types",
+      "AI Mode reply for mime type lookup",
+      "mimetype.io - Check MIME types from files",
+      "Common media types - HTTP - MDN Web Docs",
+      "MIME Type Lookup - Find Content-Types & File Extensions",
+      "MIME Type Lookup - 131 Content Types by File Extension ..."
+    ],
+    "hosts": [
+      "batch-08.json"
+    ]
+  },
+  {
+    "id": "hex-rgb",
+    "name": "HEX / RGB / HSL Converter",
+    "cat": "Color",
+    "desc": "Convert between HEX, RGB, HSL, HSV and OKLCH in either direction.",
+    "q": "hex to rgb converter",
+    "paa": [],
+    "pas": [
+      "Hex to rgb converter online",
+      "Hex to RGB formula",
+      "Hex to rgb converter software",
+      "RGBA to HEX",
+      "HEX to CMYK",
+      "Hex to RGB percentage",
+      "Best hex to rgb converter",
+      "Hex to RGB Google"
+    ],
+    "related": [],
+    "top": [
+      "Hex to RGB",
+      "Hex to RGB Color Converter",
+      "HEX to RGB Converter – Free Color Code Tool",
+      "Convert HEX to RGB",
+      "Convert Hex to RGB color tool"
+    ],
+    "hosts": [
+      "batch-08.json"
+    ]
+  },
+  {
+    "id": "contrast",
+    "name": "WCAG Contrast Checker",
+    "cat": "Color",
+    "desc": "Contrast ratio and AA/AAA pass marks for text on any background.",
+    "q": "wcag contrast checker",
+    "paa": [
+      "How to check WCAG contrast?",
+      "What is the best tool for checking color contrast?",
+      "Is there a WCAG checker?",
+      "What is WCAG contrast?"
+    ],
+    "pas": [
+      "WCAG contrast checker - Chrome extension",
+      "WCAG contrast Checker image",
+      "Wcag contrast checker online",
+      "Wcag contrast checker free",
+      "Color contrast checker",
+      "Contrast checker accessibility",
+      "WCAG contrast ratio",
+      "WCAG checker"
+    ],
+    "related": [],
+    "top": [
+      "Contrast Checker",
+      "WCAG Color Contrast Checker",
+      "Color Contrast Checker | Free WCAG Testing Tool",
+      "Color Contrast Checker",
+      "Color Contrast Checker ✅ Enhance Readability for Better UX",
+      "Colour Contrast Checker"
+    ],
+    "hosts": [
+      "batch-08.json"
+    ]
+  },
+  {
+    "id": "palette-gen",
+    "name": "Palette Generator",
+    "cat": "Color",
+    "desc": "Build a balanced palette from one seed colour, export as CSS.",
+    "q": "color palette generator",
+    "paa": [],
+    "pas": [
+      "Color palette generator from photo",
+      "Color palette generator from hex",
+      "Color palette generator from name",
+      "Color palette generator AI",
+      "Color palette generator free",
+      "Color palette generator based on one color",
+      "Color palette generator from words",
+      "Color palette generator for skin tone"
+    ],
+    "related": [],
+    "top": [
+      "Coolors - The super fast color palettes generator!",
+      "Color palette generator",
+      "Color Palette Generator",
+      "ColorSpace - Color Palettes Generator and Color Gradient Tool",
+      "Color Palette Generator From Image | Adobe Express​",
+      "AI Mode replied:"
+    ],
+    "hosts": [
+      "batch-08.json"
+    ]
+  },
+  {
+    "id": "gradient",
+    "name": "Gradient Maker",
+    "cat": "Color",
+    "desc": "Linear, radial and conic gradients with the CSS to copy.",
+    "q": "css gradient generator",
+    "paa": [],
+    "pas": [
+      "Css gradient generator free",
+      "CSS gradient generator from image",
+      "Css gradient generator transparent",
+      "Css gradient generator online",
+      "CSS gradient generator from code",
+      "CSS gradient animation",
+      "CSS gradient examples",
+      "Text gradient CSS generator"
+    ],
+    "related": [],
+    "top": [
+      "CSS Gradient – Generator, Maker, and Background",
+      "Ultimate CSS Gradient Generator - ColorZilla.com",
+      "CSS Gradient Generator",
+      "ColorSpace - CSS Gradient Color Generator",
+      "CSS Gradient Generator - Free Online Gradient Maker"
+    ],
+    "hosts": [
+      "batch-08.json"
+    ]
+  },
+  {
+    "id": "cb-sim",
+    "name": "Colour Blindness Simulator",
+    "cat": "Color",
+    "desc": "Preview a design through protanopia, deuteranopia and tritanopia.",
+    "q": "color blindness simulator",
+    "paa": [
+      "Is there a way to simulate color BLIndness?",
+      "What app can I use to simulate color BLIndness?",
+      "What are the 7 types of color BLIndness?",
+      "Can you be 100% color blind?"
+    ],
+    "pas": [
+      "Color blindness simulator online",
+      "Color blind image converter",
+      "Color blindness simulator app",
+      "Color blindness simulator free",
+      "Color blindness simulator Chrome extension",
+      "Color blind simulator upload image",
+      "Color blindness simulator windows",
+      "Color blindness simulator HEX code"
+    ],
+    "related": [],
+    "top": [
+      "Coblis — Color Blindness Simulator",
+      "Color Vision Simulator",
+      "Online Color Blindness Simulator",
+      "AI Mode replied:",
+      "Color Oracle | Color Oracle",
+      "Chromatic Vision Simulator - Apps on Google Play"
+    ],
+    "hosts": [
+      "batch-08.json"
+    ]
+  },
+  {
+    "id": "tints",
+    "name": "Tints & Shades",
+    "cat": "Color",
+    "desc": "A ladder of lighter and darker steps from one colour.",
+    "q": "tints and shades generator",
+    "paa": [],
+    "pas": [
+      "Tints and shades generator free",
+      "Tints and shades generator online",
+      "Color shades generator",
+      "Tints and shades generator figma",
+      "Color shades generator from image",
+      "Tints and shades painting",
+      "Color shades palette",
+      "Tint and shade difference"
+    ],
+    "related": [],
+    "top": [
+      "Tint & Shade Generator",
+      "About",
+      "AI Mode replied:",
+      "Shadowlord — Tints and Shades Generator Tool",
+      "Color shade generator - tints and shades - Atmos.style"
+    ],
+    "hosts": [
+      "batch-08.json"
+    ]
+  },
+  {
+    "id": "mix",
+    "name": "Colour Mixer",
+    "cat": "Color",
+    "desc": "Blend two colours and read the result in every notation.",
+    "q": "color mixer",
+    "paa": [],
+    "pas": [
+      "Color mixer online",
+      "Color Mixer game",
+      "Color mixer online from image",
+      "Color Mixer app",
+      "Color Mixer from image",
+      "Color Mixer Machine",
+      "Color mixer google",
+      "Color mixer online free"
+    ],
+    "related": [],
+    "top": [
+      "Color Mixer",
+      "Color Mixer Online: Simulate Real Paint Mixing & Get ...",
+      "Color mixer online. Mix or blend your colors",
+      "Color Mixer - Apps on Google Play",
+      "Color Blender",
+      "Golden Artist Acrylics MXR - Custom Color Mixer"
+    ],
+    "hosts": [
+      "batch-08.json"
+    ]
+  },
+  {
+    "id": "number-base",
+    "name": "Number Base Converter",
+    "cat": "Converters",
+    "desc": "Convert integers and fractions between binary, octal, decimal, hex and any base from 2 to 36.",
+    "q": "number base converter",
+    "paa": [],
+    "pas": [
+      "Number base converter math",
+      "Number base conversion formula",
+      "How to convert base 10 to other bases",
+      "Base conversion calculator",
+      "How to convert bases to base 10",
+      "Base 100 converter",
+      "Factorial base Converter",
+      "Base 36 converter"
+    ],
+    "related": [],
+    "top": [
+      "Base Conversion Method",
+      "AI Mode replied:",
+      "Base Converter - Apps on Google Play",
+      "2.6: Converting Between (our) Base 10 and Any Other ...",
+      "Base Converter | Binary, Octal, Decimal, Hexadecimal",
+      "https://wims.univ-cotedazur.fr/wims/en_tool~number..."
+    ],
+    "hosts": [
+      "retry-01.json"
+    ]
+  },
+  {
+    "id": "roman",
+    "name": "Roman Numeral Converter",
+    "cat": "Converters",
+    "desc": "Read and write Roman numerals from 1 to 3999, with the symbol breakdown.",
+    "q": "roman numeral converter",
+    "paa": [],
+    "pas": [
+      "Roman numerals converter date",
+      "Roman numerals tattoo",
+      "Roman numeral date tattoo",
+      "100 in Roman numerals",
+      "Number to Roman Numeral converter online free",
+      "Name in Roman letters converter",
+      "Arabic to Roman Numeral converter",
+      "1000000 in Roman numerals"
+    ],
+    "related": [],
+    "top": [
+      "Roman Numeral Converter",
+      "AI Mode replied:",
+      "Roman Numeral Date Converter",
+      "Build a Roman Numeral Converter Project | FreeCodeCamp"
+    ],
+    "hosts": [
+      "retry-01.json"
+    ]
+  },
+  {
+    "id": "fraction",
+    "name": "Fraction and Decimal",
+    "cat": "Converters",
+    "desc": "Turn decimals into exact fractions and fractions into decimals, including repeating cycles.",
+    "q": "fraction to decimal calculator",
+    "paa": [
+      "How do I convert a fraction to a decimal?",
+      "What is a terminating decimal?",
+      "What is 3 ⁄ 4 as a decimal?",
+      "What is 1 ⁄ 8 as a decimal?"
+    ],
+    "pas": [
+      "Simple fraction to decimal calculator",
+      "Fraction to decimal calculator multiplication"
+    ],
+    "related": [],
+    "top": [
+      "Fraction to Decimal Calculator",
+      "AI Mode replied:",
+      "Converting Fractions to Decimals #calculator",
+      "Fraction to Decimal Calculator - Convert Fractions Easily",
+      "Convert Fractions to Decimals - Calculators - Turborechner",
+      "How to Turn a Fraction Into a Decimal on a Calculator"
+    ],
+    "hosts": [
+      "retry-01.json"
+    ]
+  },
+  {
+    "id": "scientific",
+    "name": "Scientific Notation",
+    "cat": "Converters",
+    "desc": "Scientific, engineering and plain notation with significant figures and SI prefixes.",
+    "q": "scientific notation converter",
+    "paa": [
+      "How do you convert scientific notation?",
+      "What is 127.5 in scientific notation?",
+      "What is 422000 in scientific notation?",
+      "How do you write 300 in scientific notation?"
+    ],
+    "pas": [
+      "Scientific notation converter online",
+      "Scientific notation converter with steps",
+      "E notation converter",
+      "Scientific notation examples",
+      "Scientific notation to decimal",
+      "How to convert to scientific notation on Casio Calculator",
+      "Scientific notation to standard form",
+      "10 in scientific notation"
+    ],
+    "related": [],
+    "top": [
+      "Scientific Notation Converter",
+      "AI Mode replied:",
+      "Convert Scientific Notation to Standard Numbers",
+      "AI Mode reply for scientific notation converter",
+      "Scientific Notation Converter Calculator — How to Use It",
+      "Scientific Notation Converter - Science Gateway"
+    ],
+    "hosts": [
+      "retry-01.json"
+    ]
+  },
+  {
+    "id": "date-format",
+    "name": "Date Format Converter",
+    "cat": "Converters",
+    "desc": "Parse a date or the live clock as ISO, RFC, US, long, custom tokens and Unix time.",
+    "q": "date format converter",
+    "paa": [
+      "How to convert date in dd mm yyyy format?",
+      "How to convert a date format?",
+      "What is the date format dd mm yyyy?",
+      "How do I write a date in format?"
+    ],
+    "pas": [
+      "Date format converter online",
+      "Date format converter excel",
+      "Online date format Converter in Excel",
+      "Date format dd/MM/yyyy",
+      "Epoch converter",
+      "Timestamp converter",
+      "Timestamp to date converter",
+      "Binary to date converter"
+    ],
+    "related": [],
+    "top": [
+      "Date Format Converter - DataZier",
+      "Date-time converter",
+      "Date format converter",
+      "AI Mode reply for date format converter",
+      "Date Converter",
+      "Time.lol – Convert Date and Time to ISO 8601, RFC, Unix ..."
+    ],
+    "hosts": [
+      "retry-01.json"
+    ]
+  },
+  {
+    "id": "timezone",
+    "name": "Time Zone Converter",
+    "cat": "Converters",
+    "desc": "Compare one moment across time zones, with live clocks, offsets, abbreviations and day changes.",
+    "q": "time zone converter",
+    "paa": [
+      "What is EST, CST, and MST?",
+      "Is there a time zone calculator?",
+      "Is AZ the same time as PST right now?",
+      "How do I convert time zones?"
+    ],
+    "pas": [
+      "Time zone converter chart",
+      "Time zone Converter google",
+      "Time Converter calculator",
+      "Time zone Converter app",
+      "Time zone converter classic",
+      "US time zone converter",
+      "Time zone converter map",
+      "Time zone converter Discord"
+    ],
+    "related": [],
+    "top": [
+      "Dateful Time Zone Converter",
+      "Time Converter and World Clock - Conversion at a Glance ...",
+      "Time Zone Converter – Time Difference Calculator",
+      "AI Mode replied:",
+      "Every Time Zone: time zone converter, compare time zone ...",
+      "Time zone converter - Time difference between two cities"
+    ],
+    "hosts": [
+      "retry-01.json"
+    ]
+  },
+  {
+    "id": "image-base64",
+    "name": "Image and Base64",
+    "cat": "Converters",
+    "desc": "Turn an image into a data URL or decode Base64 back into a downloadable image.",
+    "q": "image to base64 converter",
+    "paa": [],
+    "pas": [
+      "Image to base64 converter free",
+      "Convert image to base64 JavaScript",
+      "Image URL to Base64",
+      "Image to base64 converter HTML",
+      "Paste image to base64",
+      "PNG image to Base64 converter",
+      "Base64 image example",
+      "Image to Base64 offline"
+    ],
+    "related": [],
+    "top": [
+      "Convert Images to Base64 Online — Free Encoder ...",
+      "Image to Base64 | Base64 Encode | Base64 Converter",
+      "Image to Base64 Converter",
+      "AI Mode replied:",
+      "Image to Base64 Converter | Free, Open Source & Ad-free",
+      "Base64 Image Encoder - Convert any image file or URL ..."
+    ],
+    "hosts": [
+      "retry-01.json"
+    ]
+  },
+  {
+    "id": "markdown-html",
+    "name": "Markdown and HTML",
+    "cat": "Converters",
+    "desc": "Convert Markdown to HTML and back, with a live preview and a sanitised output.",
+    "q": "markdown to html converter",
+    "paa": [
+      "How to turn Markdown into HTML?",
+      "How to export Markdown as HTML?",
+      "How do I open a Markdown file in HTML?",
+      "How can I use Markdown in HTML?"
+    ],
+    "pas": [
+      "Markdown to html converter online",
+      "Markdown to html converter github",
+      "Markdown to html converter pdf",
+      "Markdown to html converter online free",
+      "Markdown to HTML Download",
+      "Markdown to HTML Python",
+      "Pandoc markdown to HTML",
+      "Markdown to html converter tool"
+    ],
+    "related": [],
+    "top": [
+      "Free Markdown to HTML Converter",
+      "AI Mode reply for markdown to html converter",
+      "Best ways to convert Markdown to HTML?",
+      "Markdown to HTML VSCode Extension",
+      "Markdown to HTML Converter – Clean HTML with Tables, ..."
+    ],
+    "hosts": [
+      "retry-01.json"
+    ]
+  },
+  {
+    "id": "pdf-text",
+    "name": "PDF to Text",
+    "cat": "Converters",
+    "desc": "Extract text from a PDF file, one page at a time.",
+    "q": "pdf to text converter",
+    "paa": [],
+    "pas": [
+      "PDF to text converter free",
+      "PDF to text converter Word",
+      "PDF to text converter iLovePDF",
+      "PDF to text converter online",
+      "PDF to text converter free download",
+      "PDF to text converter AI",
+      "PDF to text converter free AI",
+      "PDF to text converter app"
+    ],
+    "related": [],
+    "top": [
+      "AI Mode replied:",
+      "PDF to Text Converter (Extract Text From PDF)",
+      "PDF to Text converter - 100% free & online",
+      "PDF to TEXT Converter - FreeConvert.com",
+      "Convert PDF to TXT text - Apps on Google Play",
+      "any actual free pdf to text converters? : r/sysadmin"
+    ],
+    "hosts": [
+      "www.google.com.au"
+    ]
+  },
+  {
+    "id": "csv-excel",
+    "name": "CSV & Excel",
+    "cat": "Converters",
+    "desc": "Convert CSV text to an Excel (.xlsx) spreadsheet.",
+    "q": "csv to excel converter",
+    "paa": [
+      "How do I convert a .CSV file to Excel?",
+      "How do I make a CSV file readable in Excel?",
+      "Is CSV the same as XLS?",
+      "How can I convert a CSV file to XLSX without opening it?"
+    ],
+    "pas": [
+      "CSV to XLSX",
+      "Free CSV to Excel Converter",
+      "How to convert CSV to Excel with columns",
+      "Open CSV to Excel",
+      "Convert CSV to Excel automatically",
+      "CSV to Excel converter copy paste",
+      "CSV to PDF",
+      "CSV to Excel formula"
+    ],
+    "related": [],
+    "top": [
+      "CSV to XLS Converter",
+      "CSV to EXCEL Converter",
+      "CSV to XLSX — Convert Online",
+      "AI Mode replied:",
+      "AI Mode reply for csv to excel converter",
+      "CSV to Excel Converter Online - Free CSV to XLSX"
+    ],
+    "hosts": [
+      "www.google.ca"
+    ]
+  },
+  {
+    "id": "markdown-preview",
+    "name": "Markdown Preview",
+    "cat": "Text",
+    "desc": "Markdown to HTML with a sandboxed iframe preview.",
+    "q": "markdown preview online",
+    "paa": [
+      "How to preview an md file online?",
+      "Can you view Markdown in a browser?",
+      "How can I open an Rmd file online?",
+      "Can Google Docs preview Markdown?"
+    ],
+    "pas": [
+      "Markdown editor online",
+      "Markdown to PDF",
+      "Markdown Viewer",
+      "Best markdown preview online",
+      "Markdown Preview online with Mermaid",
+      "MD file Viewer download",
+      "Markdown Viewer Windows",
+      "Markdown to PDF online"
+    ],
+    "related": [],
+    "top": [
+      "Markdown Live Preview",
+      "Dillinger: Markdown Editor — Online, Free, with Live Preview",
+      "Markdown Editor Online – Free, Live Preview, Export PDF ...",
+      "Markdown Viewer Online — Free MD Reader & Live Preview",
+      "AI Mode replied:",
+      "Online Markdown Viewer & Live Preview"
+    ],
+    "hosts": [
+      "www.google.de"
+    ]
+  },
+  {
+    "id": "html-preview",
+    "name": "HTML Preview",
+    "cat": "Text",
+    "desc": "Render HTML in a sandboxed iframe preview.",
+    "q": "html preview online",
+    "paa": [
+      "How to preview HTML in browser?",
+      "How to preview HTML in Safari?",
+      "What is the best HTML text editor with a live preview?",
+      "How to preview HTML code on phone?"
+    ],
+    "pas": [
+      "HTML Viewer",
+      "HTML, CSS viewer online",
+      "HTML viewer online free",
+      "HTML online",
+      "HTML Viewer download",
+      "HTML Viewer - Chrome",
+      "Put your HTML text here",
+      "HTML editor online"
+    ],
+    "related": [],
+    "top": [
+      "HTML Online Viewer",
+      "HTML Viewer - Online HTML Renderer & Responsive ...",
+      "HTML Viewer Online – Preview HTML Instantly",
+      "HTML Code Editor - Instant Preview",
+      "Best HTML Viewer, HTML Beautifier, HTML Formatter and ...",
+      "HTML Viewer | Live HTML Preview Online"
+    ],
+    "hosts": [
+      "www.google.co.in"
+    ]
+  },
+  {
+    "id": "random",
+    "name": "Random Generator",
+    "cat": "Generators",
+    "desc": "Cryptographic random numbers, strings and bytes, with exact ranges and unbiased sampling.",
+    "q": "random number generator",
+    "paa": [],
+    "pas": [
+      "Random number generator wheel",
+      "Random number generator no repeats",
+      "Google spinner",
+      "Random phone number generator",
+      "Random number generator 1-100 no repeats",
+      "Random number Generator with names",
+      "Random number generator with decimals",
+      "Random number generator Python"
+    ],
+    "related": [],
+    "top": [
+      "RANDOM.ORG - True Random Number Service",
+      "AI Mode replied:",
+      "Random Number Generator",
+      "Number Picker Wheel - Pick Random Number by Spinning",
+      "Random number generation"
+    ],
+    "hosts": [
+      "www.google.com.au"
+    ]
+  },
+  {
+    "id": "dummy-json",
+    "name": "Dummy JSON Generator",
+    "cat": "Generators",
+    "desc": "Realistic fake records as JSON, CSV or NDJSON, repeatable from a seed.",
+    "q": "dummy json generator",
+    "paa": [],
+    "pas": [
+      "Dummy json generator free",
+      "Dummy json generator github",
+      "Dummy json generator javascript",
+      "Random JSON Generator",
+      "JSON generator AI",
+      "Sample JSON file download",
+      "JSON generator from Schema",
+      "Dummy JSON data"
+    ],
+    "related": [],
+    "top": [
+      "JSON Generator – Tool for generating random data",
+      "JSON Generator - Developer Utility Tools",
+      "JSON dummy data | Demos",
+      "AI Mode reply for dummy json generator",
+      "JSONGenerator - Create Random JSON Data",
+      "JSON Mock Generator | Free Sample Data for APIs & UI"
+    ],
+    "hosts": [
+      "www.google.ca"
+    ]
+  },
+  {
+    "id": "vcard",
+    "name": "vCard Generator",
+    "cat": "Generators",
+    "desc": "A vCard 4.0 or 3.0 contact card with correct escaping, folding and a .vcf download.",
+    "q": "vcard generator",
+    "paa": [
+      "How do I create a vCard for myself?",
+      "Is there a free vCard QR code generator available?",
+      "How can I create a VCF file?",
+      "How to make a digital vCard?"
+    ],
+    "pas": [
+      "vCard generator free",
+      "Vcard generator qr code",
+      "Vcard generator online",
+      "Vcard generator monkey",
+      "vCard link generator",
+      "vCard generator with photo",
+      "Vcard generator Canva",
+      "Best free vcard generator"
+    ],
+    "related": [],
+    "top": [
+      "AI Mode replied:",
+      "Free vCard Generator (.vcf)",
+      "vCard Maker - Free electronic business card generator",
+      "The Free VCard QR Code Generator.",
+      "Online vCard QR Code Maker",
+      "vCard.Link"
+    ],
+    "hosts": [
+      "www.google.de"
+    ]
+  },
+  {
+    "id": "wifi-qr",
+    "name": "Wi-Fi QR Code",
+    "cat": "Generators",
+    "desc": "A QR code that joins a Wi-Fi network, with the escaped payload shown.",
+    "q": "wifi qr code generator",
+    "paa": [],
+    "pas": [
+      "WiFi QR Code Scanner",
+      "Create WiFi QR code free",
+      "WiFi QR code generator with text",
+      "WiFi QR code generator for pc",
+      "Wifi qr code generator no password",
+      "WiFi QR code generator app",
+      "Wifi QR code generator Canva",
+      "WiFi QR code generator with logo free"
+    ],
+    "related": [],
+    "top": [
+      "pure JS WiFi QR Code Generator",
+      "AI Mode replied:",
+      "What's your go-to way to generate QR code for Wi-Fi?",
+      "WiFi QR Code Generator",
+      "Free Wi-Fi QR Code Generator",
+      "Wi-Fi QR Generator"
+    ],
+    "hosts": [
+      "www.google.co.in"
+    ]
+  },
+  {
+    "id": "barcode",
+    "name": "Barcode Generator",
+    "cat": "Generators",
+    "desc": "EAN, UPC, Code 128, Code 39, ITF-14, MSI and Pharmacode, as SVG or PNG.",
+    "q": "barcode generator",
+    "paa": [],
+    "pas": [
+      "Barcode generator AI",
+      "Online barcode generator",
+      "Free barcode generator",
+      "Barcode generator 128",
+      "Text to barcode generator",
+      "QR barcode generator",
+      "Barcode Generator app",
+      "Free barcode generator AI"
+    ],
+    "related": [],
+    "top": [
+      "UPC, Barcode and Label Generator Tools",
+      "Free Online Barcode Generator: Create Barcodes for Free!",
+      "Free Barcode Generator",
+      "Barcode Generator - Apps on Google Play",
+      "Free Online Barcode Generator | UPC, 128, QR Codes",
+      "Free Opticon Barcode Generator Tool"
+    ],
+    "hosts": [
+      "www.google.com.au"
+    ]
+  },
+  {
+    "id": "css-shadow",
+    "name": "CSS Box Shadow",
+    "cat": "Generators",
+    "desc": "Stack box shadows, tune every layer and copy the CSS.",
+    "q": "css box shadow generator",
+    "paa": [],
+    "pas": [
+      "CSS box-shadow examples",
+      "Text shadow generator",
+      "Css box shadow generator online",
+      "Box-shadow CSS",
+      "CSS shadow examples",
+      "Drop shadow generator",
+      "Box-shadow library",
+      "CSS inner shadow generator"
+    ],
+    "related": [],
+    "top": [
+      "Box Shadow CSS Generator and Style Gallery",
+      "Box Shadow CSS Generator | Live Preview & Code",
+      "Box-shadow generator - CSS - MDN Web Docs",
+      "CSS Box Shadow Generator",
+      "Box Shadows",
+      "AI Mode reply for css box shadow generator"
+    ],
+    "hosts": [
+      "www.google.ca"
+    ]
+  },
+  {
+    "id": "css-radius",
+    "name": "CSS Border Radius",
+    "cat": "Generators",
+    "desc": "Round any corner, with elliptical radii and the CSS to copy.",
+    "q": "border radius generator",
+    "paa": [],
+    "pas": [
+      "Border radius generator css",
+      "Border radius generator tailwind",
+      "Free border radius generator",
+      "Border radius Generator image",
+      "Fancy border radius",
+      "Border-radius CSS",
+      "Inverted border radius generator",
+      "Border radius generator mdn"
+    ],
+    "related": [],
+    "top": [
+      "CSS Border Radius Generator",
+      "Fancy Border Radius Generator",
+      "Border Radius CSS Generator | Live Preview & Code",
+      "AI Mode replied:",
+      "Border-radius generator - CSS - MDN Web Docs",
+      "Border Radius Generator - Free CSS Tool"
+    ],
+    "hosts": [
+      "www.google.com.au"
+    ]
+  },
+  {
+    "id": "html-boilerplate",
+    "name": "HTML Boilerplate",
+    "cat": "Generators",
+    "desc": "A complete HTML5 starting page with meta, Open Graph, landmarks and starter styles.",
+    "q": "html boilerplate generator",
+    "paa": [],
+    "pas": [
+      "HTML boilerplate vscode",
+      "HTML boilerplate vscode shortcut key",
+      "Html boilerplate generator online",
+      "Free html boilerplate generator",
+      "HTML boilerplate W3Schools",
+      "HTML boilerplate example",
+      "Html boilerplate generator github",
+      "Best html boilerplate generator"
+    ],
+    "related": [],
+    "top": [
+      "HTML Boilerplates",
+      "AI Mode reply for html boilerplate generator",
+      "HTML Boilerplate",
+      "Basic HTML5 Template: Use This HTML Boilerplate as a ...",
+      "h5bp/html5-boilerplate: A professional front-end template ..."
+    ],
+    "hosts": [
+      "www.google.ca"
+    ]
+  },
+  {
+    "id": "serp-preview",
+    "name": "SERP Snippet Preview",
+    "cat": "Web and SEO",
+    "desc": "See how a page title, URL and description will appear in search results.",
+    "q": "serp preview tool",
+    "paa": [
+      "What is a SERP preview?",
+      "How to analyze SERP?",
+      "What is a SERP tool?",
+      "Is SERP free?"
+    ],
+    "pas": [
+      "Serp preview tool extension",
+      "Serp preview tool online",
+      "Serp preview tool download",
+      "SERP snippet preview tool",
+      "Portent SERP preview tool",
+      "Meta title preview tool",
+      "SERP Simulator",
+      "SERP tool"
+    ],
+    "related": [],
+    "top": [
+      "SERP Simulator: Free SERP Snippet Preview Tool",
+      "Portent's Google SERP Preview Tool",
+      "Google SERP Simulator (Snippet Preview)",
+      "SERP Preview Tool - Chrome Web Store",
+      "Google SERP preview Tool",
+      "Google SERP checker, snippet preview tool 2025"
+    ],
+    "hosts": [
+      "www.google.de"
+    ]
+  },
+  {
+    "id": "meta-tags",
+    "name": "Meta Tag Generator",
+    "cat": "Web and SEO",
+    "desc": "Build standard HTML meta tags: charset, viewport, robots, description, author and more.",
+    "q": "meta tag generator",
+    "paa": [],
+    "pas": [
+      "Meta tag generator ai",
+      "Meta tag Generator from URL",
+      "Meta tag generator free",
+      "Meta tag generator online",
+      "Meta tag generator google",
+      "SEO meta tag generator",
+      "Meta tag generator netlify",
+      "Meta tag generator html"
+    ],
+    "related": [],
+    "top": [
+      "Free Meta Tag Generator",
+      "Meta Tags — Preview, Edit and Generate",
+      "AI Mode replied:",
+      "AI Meta Tag Generator - Free SEO ...",
+      "Free Meta Tag Generator, SEO Meta Tags & Open Graph | Flyn",
+      "Meta Tag Generator — SEO & Social Tags for Your Site"
+    ],
+    "hosts": [
+      "www.google.co.in"
+    ]
+  },
+  {
+    "id": "open-graph",
+    "name": "Open Graph Preview",
+    "cat": "Web and SEO",
+    "desc": "Generate Open Graph and Twitter card tags, with a preview of the shared link card.",
+    "q": "open graph preview",
+    "paa": [],
+    "pas": [
+      "Open graph preview online",
+      "Open Graph checker",
+      "Open Graph image",
+      "Open Graph Debugger",
+      "Open Graph generator",
+      "Open graph preview github",
+      "Open graph preview download",
+      "Open graph preview free"
+    ],
+    "related": [],
+    "top": [
+      "OpenGraph",
+      "OpenGraph - Preview Images and Generate Open Graph ...",
+      "Open Graph Checker & OG Image Tester (Free) | OpenGraph.to",
+      "OGraph Previewer - Chrome Web Store",
+      "Open Graph Validator",
+      "AI Mode replied:"
+    ],
+    "hosts": [
+      "www.google.com.au"
+    ]
+  },
+  {
+    "id": "robots-gen",
+    "name": "robots.txt Generator",
+    "cat": "Web and SEO",
+    "desc": "Write a robots.txt file: allow or disallow paths, set crawl delay and add sitemap links.",
+    "q": "robots.txt generator",
+    "paa": [
+      "Is robots.txt legal?",
+      "How do I create a robots.txt file?",
+      "Is bypassing robots.txt illegal?",
+      "Is there a robots.txt for AI?"
+    ],
+    "pas": [
+      "Robots txt generator for Blogger",
+      "Robots Txt generator WordPress",
+      "Free robots txt generator",
+      "Free custom robots txt generator for Blogger",
+      "Robots txt example",
+      "Robots txt checker",
+      "Robots txt generator online",
+      "Robots txt disallow all"
+    ],
+    "related": [],
+    "top": [
+      "Free Robots.txt Generator",
+      "AI Mode reply for robots.txt generator",
+      "Robots.txt Generator - Create Robots.txt File Instantly",
+      "Create and Submit a robots.txt File",
+      "Robots.txt Generator | SEO / SEM Agency",
+      "Generate robots.txt file instantly"
+    ],
+    "hosts": [
+      "www.google.ca"
+    ]
+  },
+  {
+    "id": "sitemap-gen",
+    "name": "Sitemap Generator",
+    "cat": "Web and SEO",
+    "desc": "Build an XML sitemap from a list of URLs, with change frequency and priority.",
+    "q": "sitemap generator",
+    "paa": [
+      "How do I generate a sitemap?",
+      "What is the best tool for generating a sitemap?",
+      "How can I create a free sitemap?",
+      "Can AI be used to create a sitemap?"
+    ],
+    "pas": [
+      "Sitemap generator for Blogger",
+      "XML sitemap generator",
+      "Sitemap generator free",
+      "Google sitemap generator",
+      "Visual sitemap generator",
+      "Sitemap generator from URL",
+      "Sitemap generator AI",
+      "Free sitemap generator unlimited pages"
+    ],
+    "related": [],
+    "top": [
+      "Free Online Sitemap Generator | XML Sitemaps for Google ...",
+      "Free Visual Sitemap Generator from URL, XML ...",
+      "AI Mode replied:",
+      "Sitemap Generator",
+      "XML Sitemap Generator - Free Online Tool",
+      "Free Sitemap Generator | Online Template"
+    ],
+    "hosts": [
+      "www.google.de"
+    ]
+  },
+  {
+    "id": "schema-markup",
+    "name": "Schema Markup Generator",
+    "cat": "Web and SEO",
+    "desc": "Generate JSON-LD structured data: organisation, person, product, article and breadcrumb.",
+    "q": "schema markup generator",
+    "paa": [
+      "What is a schema markup generator?",
+      "What is a markup schema?",
+      "Is schema still relevant?",
+      "Can you give me an example of schema markup?"
+    ],
+    "pas": [
+      "Schema markup Validator",
+      "Google Schema markup generator",
+      "Schema markup generator free",
+      "Schema markup generator online",
+      "Schema markup Generator Merkle",
+      "Schema markup generator (JSON-LD)",
+      "Technical seo schema markup generator",
+      "Schema markup generator JSON-LD technicalseo com"
+    ],
+    "related": [],
+    "top": [
+      "Schema Markup Generator (JSON-LD)",
+      "Schema Markup Generator",
+      "Schema.org - Schema.org",
+      "AI Mode replied:",
+      "Schema Markup Generator JSON-LD & Microdata",
+      "Schema Markup Generator: Free No-Code Tutorial"
+    ],
+    "hosts": [
+      "www.google.co.in"
+    ]
+  },
+  {
+    "id": "utm-builder",
+    "name": "UTM Link Builder",
+    "cat": "Web and SEO",
+    "desc": "Build campaign tracking URLs with source, medium, campaign, term and content parameters.",
+    "q": "utm builder",
+    "paa": [
+      "What is the UTM builder?",
+      "How do I create an UTM builder?",
+      "What does the UTM stand for?",
+      "How to use Google UTM Builder?"
+    ],
+    "pas": [
+      "UTM builder Google",
+      "GA4 UTM builder",
+      "UTM builder Bitly",
+      "UTM builder free",
+      "Buffer UTM builder",
+      "Utm builder Meta",
+      "UTM builder Excel",
+      "UTM Builder extension"
+    ],
+    "related": [],
+    "top": [
+      "Campaign URL Builder",
+      "UTM Builder - Generate UTM Codes with Free Google URL ...",
+      "Free UTM Builder | Generate Campaign URLs With UTM Codes",
+      "AI Mode replied:",
+      "Google's Campaign URL Builder for GA4",
+      "UTM.io: UTM Tracking & Builder Tool for Marketing Teams"
+    ],
+    "hosts": [
+      "www.google.com.au"
+    ]
+  },
+  {
+    "id": "csp-gen",
+    "name": "CSP Header Generator",
+    "cat": "Web and SEO",
+    "desc": "Build a Content Security Policy header with script, style, image and connect sources.",
+    "q": "content security policy generator",
+    "paa": [
+      "How to create a Content-Security-Policy?",
+      "Can you give me an example of a security policy?",
+      "What is Content-Security-Policy?",
+      "What is CSP violation?"
+    ],
+    "pas": [
+      "Free content security policy generator",
+      "Best content security policy generator",
+      "Automatic csp generator",
+      "Content Security Policy header vulnerability fix",
+      "Content Security-Policy-Report-Only",
+      "CSP generator extension",
+      "How to check Content Security Policy header in Chrome",
+      "Http-equiv=Content-Security-Policy"
+    ],
+    "related": [],
+    "top": [
+      "CSP Generator: Free Content Security Policy Builder",
+      "AI Mode reply for content security policy generator",
+      "Content Security Policy (CSP) Generator - Chrome Web Store",
+      "CSP Generator | Content Security Policy Builder",
+      "Content Security Policy (CSP) Evaluator",
+      "Top 9 Content Security Policy Generators"
+    ],
+    "hosts": [
+      "www.google.ca"
+    ]
+  },
+  {
+    "id": "pomodoro",
+    "name": "Pomodoro Timer",
+    "cat": "Productivity",
+    "desc": "Work and break timer with configurable intervals, session tracking and optional audio.",
+    "q": "pomodoro timer",
+    "paa": [
+      "What is the pomodoro timer?",
+      "Is pomodoro good for ADHD?",
+      "Is pomodoro 20 or 25 minutes?",
+      "Is 60/10 pomodoro good?"
+    ],
+    "pas": [
+      "Pomodoro Timer Amazon",
+      "Pomodoro timer aesthetic",
+      "Pomodoro timer online",
+      "Pomodoro Timer Cube",
+      "Pomodoro timer cute",
+      "Pomodoro Timer buy",
+      "Pomodoro timer cat",
+      "Pomodoro timer app"
+    ],
+    "related": [],
+    "top": [
+      "Pomodoro Timer",
+      "Pomofoucs icon Pomofocus",
+      "Aesthetic Pomodoro Timer | Study With Me",
+      "Pomodoro Timer — Do more in less time, stress-free",
+      "AI Mode replied:"
+    ],
+    "hosts": [
+      "www.google.com.au"
+    ]
+  },
+  {
+    "id": "meeting-planner",
+    "name": "Meeting Time Planner",
+    "cat": "Productivity",
+    "desc": "Find the hours that work for a team across every time zone, with the full country list.",
+    "q": "meeting planner across time zones",
+    "paa": [
+      "What is a good tool to schedule meetings across different time zones?",
+      "How to schedule a meeting with multiple time zones?",
+      "What is the best time to plan meetings across time zones?",
+      "How to schedule a meeting across time zones in Outlook?"
+    ],
+    "pas": [
+      "Meeting Planner time and date",
+      "Scheduling meetings in different time zones Outlook",
+      "Meeting planner across time zones online",
+      "Meeting planner across time zones free",
+      "Meeting time planner poll",
+      "Best meeting planner across time zones",
+      "Meeting time schedule",
+      "Meeting Planner world clock"
+    ],
+    "related": [],
+    "top": [
+      "World Clock Meeting Planner - Time Zones",
+      "Timezone Wizard: Timezone Converter, Meeting Planner",
+      "Free Meeting Time Zone Planner",
+      "AI Mode reply for meeting planner across time zones",
+      "Time Zone Meeting Planner - Morgen",
+      "I made a better time zone meeting planner : r/SideProject"
+    ],
+    "hosts": [
+      "www.google.ca"
+    ]
+  },
+  {
+    "id": "invoice",
+    "name": "Invoice Generator",
+    "cat": "Productivity",
+    "desc": "Create professional invoices with line items, tax, totals and a printable layout.",
+    "q": "invoice generator",
+    "paa": [],
+    "pas": [
+      "Invoice generator software",
+      "Free invoice generator",
+      "Invoice generator english",
+      "Free invoice generator AI",
+      "Invoice generator free download",
+      "Invoice generator Shopify",
+      "Invoice generator Wise",
+      "Simple invoice generator"
+    ],
+    "related": [],
+    "top": [
+      "Free Invoice Generator",
+      "AI Mode replied:",
+      "Free Invoice Generator - Bloom",
+      "Free Invoice Generator | How to Create an Invoice Online",
+      "Free Invoice Generator – Create Invoices Online"
+    ],
+    "hosts": [
+      "www.google.de"
+    ]
+  },
+  {
+    "id": "timesheet",
+    "name": "Timesheet Calculator",
+    "cat": "Productivity",
+    "desc": "Track hours worked across days and projects, with totals and overtime.",
+    "q": "timesheet calculator",
+    "paa": [],
+    "pas": [
+      "Monthly timesheet calculator",
+      "Timesheet calculator with lunch",
+      "Timesheet calculator hours and minutes",
+      "Timesheet calculator free",
+      "Timesheet calculator Excel",
+      "Timesheet calculator 2 weeks",
+      "Work time calculator",
+      "Payroll hours calculator"
+    ],
+    "related": [],
+    "top": [
+      "Free Timecard Calculator – Manually Total Weekly Hours & ...",
+      "Time Card Calculator",
+      "Work Hours Calculator",
+      "Time Sheet Calculator",
+      "Free Online Time Card Calculator"
+    ],
+    "hosts": [
+      "www.google.co.in"
+    ]
+  },
+  {
+    "id": "checklist",
+    "name": "Checklist Generator",
+    "cat": "Productivity",
+    "desc": "Build checklists with items, status tracking and progress percentage.",
+    "q": "checklist generator",
+    "paa": [],
+    "pas": [
+      "Checklist generator AI",
+      "Free checklist generator",
+      "Checklist generator pdf",
+      "Personal checklist generator",
+      "Checklist generator for students",
+      "Checklist online",
+      "Checklist template",
+      "Free checklist"
+    ],
+    "related": [],
+    "top": [
+      "Free Checklist Maker - Checkli",
+      "Free Checklist Maker - Create Checklists Online",
+      "Cheqmark: Free Checklist Maker Tool",
+      "AI Mode replied:",
+      "Free Online Checklist Maker",
+      "Checklist Generator"
+    ],
+    "hosts": [
+      "www.google.com.au"
+    ]
+  },
+  {
+    "id": "random-team",
+    "name": "Random Team Maker",
+    "cat": "Productivity",
+    "desc": "Split a list of names into random teams of a chosen size.",
+    "q": "random team generator",
+    "paa": [],
+    "pas": [
+      "Random team generator FIFA 23",
+      "Random team generator NBA",
+      "Random team generator football",
+      "Random team generator app",
+      "Random group generator free",
+      "2 person team generator",
+      "Random team generator Genshin",
+      "Team Picker Wheel"
+    ],
+    "related": [],
+    "top": [
+      "Random Team Generator — Split a list into random groups",
+      "Team Picker Wheel - Randomize a List of Names into Group",
+      "Random Group Generator (split list of names into teams)",
+      "Random Team Generator (Split a list in Groups)",
+      "AI Mode reply for random team generator",
+      "Random Team Generator - Apps on Google Play"
+    ],
+    "hosts": [
+      "www.google.ca"
+    ]
+  },
+  {
+    "id": "typing-speed",
+    "name": "Typing Speed Test",
+    "cat": "Productivity",
+    "desc": "Measure your typing speed in words per minute with accuracy tracking.",
+    "q": "typing speed test",
+    "paa": [],
+    "pas": [
+      "Typing Master",
+      "Typing test",
+      "Typing practice",
+      "Typing speed test mobile",
+      "5 minute typing test",
+      "Average typing speed",
+      "Monkey typing speed test",
+      "Typing Master test"
+    ],
+    "related": [],
+    "top": [
+      "Free Typing Test - Typing Speed Tests - Learn Your WPM",
+      "Free Typing Test - Check Your WPM | TypingTest.com",
+      "Free Typing Speed Test — Measure Your WPM in 60 Seconds",
+      "Typing Test @ AOEU — Your typing speed in CPM and WPM",
+      "AI Mode replied:",
+      "Free Typing Test - Check Your Typing Speed in 60 Seconds"
+    ],
+    "hosts": [
+      "www.google.de"
+    ]
+  },
+  {
+    "id": "wheel-of-names",
+    "name": "Wheel of Names",
+    "cat": "Productivity",
+    "desc": "Spin a wheel to pick a random name from a list. Great for giveaways and decisions.",
+    "q": "wheel of names",
+    "paa": [],
+    "pas": [
+      "Wheel spinner",
+      "Spin the wheel of names",
+      "Wheel of names group",
+      "Wheel of names alternative",
+      "Wheel of names rigged",
+      "Wheel of names online",
+      "Wheel of Names download",
+      "Wheel of names offline"
+    ],
+    "related": [],
+    "top": [
+      "Wheel of Names | Random name picker",
+      "Random name picker",
+      "Gallery",
+      "Selector de nombre aleatorio",
+      "Zufällige Namensauswahl",
+      "Sélecteur de nom aléatoire"
+    ],
+    "hosts": [
+      "www.google.co.in"
+    ]
+  }
+]

@@ -2,9 +2,9 @@
 
 Single source of truth for what is done, in progress, pending, blocked or deferred.
 
-- **Last updated:** 2026-10-24
+- **Last updated:** 2026-10-26
 - **Baseline measured:** 72 live tools, 8 categories, 72 tool pages, 72 specs
-- **Current measured:** 108 live tools, 11 categories, 108 tool pages, 108 specs, 120 HTML pages
+- **Current measured:** 132 tools in the registry across 12 categories; 116 with a spec, 16 script-only; 144 tool/category pages, 156 HTML pages shipped (6 site pages + 6 legal pages + 144)
 - **Current QA:** `node .shots/verify.js` all green: 5316 tool assertions, 0 failures, 123 links checked, 120 pages theme-checked, fonts and GA4 checks green; `node .shots/theme-audit.js` 0 WCAG AA failures in both themes; `node .shots/audit/probe-all.js` all 120 pages clean at 1440px and 390px
 - **Registry is still authoritative for live status.** This tracker is the work plan. When they disagree, run `node .shots/sync-status.js` and update both.
 - **Scope status:** D7 approved Releases 1 and 2. R1 and R2 are complete; the 131-tool plan below remains the longer-term proposal, not approved.
@@ -42,37 +42,46 @@ A page is **DONE** only when it has the theme snippet, one `h1`, a title and des
 
 | Area | Done | Target | Pending | Status |
 |---|---:|---:|---:|---|
-| Live tools | 108 | 131 | 23 | R4 complete |
+| Live tools | 131 | 131 | 0 | R5 complete, R6 done, R7 done |
 | Categories | 11 | 12 | 1 | R4 added web |
 | Category pages | 11 | 12 | 1 | R4 added web |
-| Tool pages | 108 | 131 | 23 | R4 complete |
-| Tool specs | 108 | 131 | 23 | R4 complete |
-| Site HTML pages | 3 | 10 | 7 | R4 added web |
-| Sitemap + robots | 0 | 2 | 2 | Pending |
-| HTML pages theme-checked | 102 | 153 | 51 | 102/102 current pages done |
+| Tool pages | 131 | 131 | 0 | R5 complete, R6 done, R7 done |
+| Tool specs | 131 | 131 | 0 | R5 complete, R6 done, R7 done |
+| Site HTML pages | 12 | 12 | 0 | M2 done; 6 legal pages added 2026-10-26 |
+| Sitemap + robots | 2 | 2 | 0 | sitemap.xml generated (156 URLs), robots.txt written |
+| HTML pages theme-checked | 156 | 156 | 0 | 156/156 current pages done |
 | Guides | 0 | 6 to 10 | 6 to 10 | Optional |
-| Releases complete | 2 | 7 | 5 | R2 done |
+| Releases complete | 4 | 7 | 3 | R2 done, R5 done, R6 done, R7 done |
 
 **Milestones**
 
 | Milestone | Scope | Status |
 |---|---|---|
 | **M0 Baseline** | 72 tools, 8 categories, 72 specs, all QA green | **DONE** 2026-10-23 |
-| **M1 Foundations** | Fonts, page CSS, page manifest, metadata, QA scaffolding | **IN PROGRESS**; fonts complete, the rest pending |
-| **M2 Site pages** | All tools, search, about, contact, legal, disclosures, 404 | **PENDING**; legal and consent pages deferred |
-| **M3 Crawl layer** | Sitemap, robots, canonical, OG, JSON-LD, SEO checks | **PENDING**; D1 answered, work not started |
+| **M1 Foundations** | Fonts, page CSS, page manifest, metadata, QA scaffolding | **DONE** 2026-10-26 |
+| **M2 Site pages** | All tools, search, about, contact, legal, disclosures, 404 | **DONE** 2026-10-26 |
+| **M4 Legal layer** | Privacy, cookies, terms, disclosures, accessibility, do-not-sell | **DONE** 2026-10-26 |
+| **M3 Crawl layer** | Sitemap, robots, canonical, OG, JSON-LD, SEO checks | **DONE** 2026-10-26; `seo-check.js` and `qa-pages.js` green |
 | **R1 Quick wins** | 12 tools in existing categories | **DONE** 2026-10-23 |
 | **R1 audit** | 93-page MCP sweep, axe in both themes, CLS, labels, links | **DONE** 2026-10-24 |
 | **R2 Converters** | 8 tools + `units` extension + new category | **DONE** 2026-10-24 |
 | **R3 Generators** | 8 tools + new category | **PENDING** |
 | **R4 Web and SEO** | 8 tools + new category | **PENDING** |
-| **R5 Productivity** | 8 tools + new category | **PENDING** |
-| **R6 Text, developer, network** | 9 tools | **PENDING** |
-| **R7 Files and PDF** | 6 tools, research-gated | **RESEARCH** |
+| **R5 Productivity** | 8 tools + new category | **DONE** 2026-10-25 |
+| **R6 Text, developer, network** | 9 tools | **DONE** 2026-10-25 |
+| **R7 Files and PDF** | 6 tools, research-gated | **DONE** 2026-10-25 |
 | **R8 Guides** | 6 to 10 articles | **OPTIONAL** |
 | **Launch readiness** | Full verify, SEO, privacy audit, sitemap, link check | **PENDING** |
 
-**Next action:** R2 is complete: 92 live tools across 9 categories, 102 pages, the full suite green. The next scheduled work is the M2 page shell and M3 crawl layer, or R3 once its scope is approved. Legal and consent pages stay deferred. Run `node .shots/verify.js` after any shared change.
+**Next action:** M2 site pages complete, and the legal layer (M4) is published: 156 pages in sitemap.xml, robots.txt, canonicals, OG, Twitter cards and JSON-LD throughout. The keyword map is in `research/KEYWORD-RESEARCH.md` (132 primary queries, 249 People also ask questions, 1,038 People also search for phrases). `ads.txt` is a comment-only placeholder. Before AdSense can serve ads, add a Google-certified CMP (TCF v2.3 / Consent Mode v2) and the real publisher record. Run `node .shots/verify.js` after any shared change.
+
+**AdSense and CMP gate (EEA/UK/CH):** Do not load `adsbygoogle.js` yet. The sequence is:
+
+1. Get the AdSense publisher ID and replace the commented example in `ads.txt` with Google's exact `google.com, pub-…, DIRECT, f08c47fec0942fa0` record. A comment-only file authorises no seller, which is correct while the account is pending.
+2. Integrate a Google-certified CMP that supports TCF v2.3 and Google Consent Mode v2. It must collect consent before any advertising cookie, web beacon or ad request, and must offer a way to change or withdraw consent later. The CMP is required for EEA, UK and Switzerland traffic.
+3. Set Consent Mode defaults to denied before the ad tag, then update them from the CMP. Load the AdSense tag only after the CMP is live and the consent signal is wired.
+4. Update `privacy.html`, `cookies.html` and `disclosures.html` with the CMP vendor, the consent flow and the ad-partner list before the tag goes live.
+5. Change the "no AdSense" assertion in `analytics-check.js` only in the same commit that deliberately enables the tag, and add the publisher ID to the check at the same time.
 
 ---
 
@@ -84,7 +93,7 @@ A page is **DONE** only when it has the theme snippet, one `h1`, a title and des
 | **D2** | Public contact email | Contact, privacy, terms, disclosures | **ANSWERED** | `contact@devstackio.com` |
 | **D3** | Operator legal name and jurisdiction | Terms, privacy, disclosures | **ANSWERED** | Vinod Kumar Rodda, India; owns `www.devstackio.com` |
 | **D4** | Hosting provider and whether it keeps access logs | Privacy, 404 configuration, deployment | **ANSWERED** | Oracle OCI, nginx, access logs retained about two weeks |
-| **D5** | Monetisation: none, affiliate, or advertising | Disclosures, cookies, privacy, consent | **ANSWERED** | GA4 `G-TLJG5X1F8F` now; AdSense only after approval; publisher ID pending; legal and consent pages deferred |
+| **D5** | Monetisation: none, affiliate, or advertising | Disclosures, cookies, privacy, consent | **ANSWERED** | GA4 `G-TLJG5X1F8F` now; AdSense only after approval; publisher ID pending; six legal pages published, CMP pending |
 | **D6** | Network policy for new tools: offline-only or opt-in public APIs | Web tools, privacy | **ANSWERED** | APIs allowed where a tool requires one; opt-in, disclosed, no browser-exposed secrets |
 | **D7** | Approve scope: Release 1 + Release 2 first, or a different set | Whole roadmap | **APPROVED** | Releases 1 and 2 approved and complete |
 | **D8** | Self-host fonts and remove Google Fonts | Privacy, performance | **APPROVED** | Self-host the exact 13 existing subsets and keep the families and weights |
@@ -94,14 +103,40 @@ A page is **DONE** only when it has the theme snippet, one `h1`, a title and des
 
 Recorded answers and consequences:
 
-- **D1:** canonical, OG, sitemap and robots can use `https://tools.devstackio.com/`. They are not built yet.
-- **D2 to D4:** the real contact, operator and hosting details are recorded. Legal and consent pages remain deferred, so no placeholder legal copy ships.
-- **D5:** GA4 is the only analytics, and it loads on the production host only. AdSense is not loaded and no publisher ID is in the code. The legal and consent pages are still deferred.
+- **D1:** canonical, OG, sitemap and robots use `https://tools.devstackio.com/`. The sitemap and robots file are generated from the registry.
+- **D2 to D4:** the real contact, operator and hosting details are recorded. The six legal pages are published; the AdSense CMP is still pending, so no ad tag ships.
+- **D5:** GA4 is the only analytics, and it loads on the production host only. AdSense is not loaded and no publisher ID is in the code. `ads.txt` is a comment-only placeholder until approval; the CMP gate is recorded above.
 - **D6:** the privacy rule now allows an opt-in API only when a tool genuinely needs one, the call is disclosed, and no secret is exposed in the browser. The three lookup tools and the production GA4 pageview are the current network exceptions.
 - **D8:** the exact 13 woff2 subsets are in `assets/fonts/`; `node .shots/font-check.js` pins their names, sizes, hashes, unicode ranges and licences.
 - **D9:** the masthead reserves its own height before `site.js` fills it, so the page below is not pushed down after first paint. The layout is unchanged; the fix is the reserved box, not a different header.
 - **D10:** the light primary moved from `#ac5300` to `#a24a00` in the solver, with `--signal-soft` and `--signal-line` following it. `node .shots/original-check.js` records those three as the only differences from the original token set, and the dark theme is untouched.
 - **D11:** every bug starts with a bait at the boundary that fails loudly, then one-variable bisection, then a fix to the cause. A probe that guards a real invariant becomes a permanent assertion; throwaway probes are deleted. The full method, the bait-placement table and a worked example are in `AGENTS.md`.
+
+### Rejected: a light-theme restyle (D10 follow-up)
+
+When the light theme's signal contrast was fixed in the solver, several larger
+restyles were considered and rejected. Recorded here so they are not re-opened:
+
+- Keeping each role's hue across both themes makes the two read as one product.
+  The light primary already did this (orange, 2° of hue shift); the light accent
+  did not — the dark accent is the yellow `#FCC85B` and the light accent is the
+  navy `#394E6C`, 174° apart.
+- The light ground is a saturated mint (`#F1FAEE`, oklch chroma 0.018) while the
+  dark ground is neutral (`#111111`, chroma 0), so the pages can read as
+  different products.
+- Design systems that pair light and dark (Material 3 tonal palettes, Primer's
+  inverted scales, the DTCG three-layer model) keep the hue and invert the ramp.
+- rapidtables.com was read off the rendered site, not guessed: a plain white
+  page, a warm sand `#eee8d5` workbench with white inputs, pure greys for the
+  chrome (`#f0f0f0`, `#cccccc`, `#888`), a four-step near-black text ramp
+  (`#222`, `#333`, `#444`, `#666`), deep navy links and Bootstrap's green
+  `#198754` for the primary action.
+- Candidates were rendered side by side against the dark theme and the original:
+  a cool near-white ground keeping the dark's gold hue, a warm paper ground, the
+  mint tamed down, and a full RapidTables rebuild.
+
+None shipped. The light theme is the original token set, and
+`node .shots/original-check.js` says so token for token.
 
 ---
 
@@ -141,30 +176,30 @@ Recorded answers and consequences:
 
 ### 3.3 Page shell and CSS
 
-- [ ] Add `assets/css/page.css` for prose, legal pages, page headers and tables of contents
-- [ ] Use colour tokens only, no hard-coded colours
-- [ ] Add `page.css` to the CSS file list in `token-contract.js` and `theme-audit.js`
-- [ ] Add a shared page template: head, theme snippet, skip link, masthead, main, footer
-- [ ] Add a `<noscript>` fallback with links to home and all tools
-- [ ] Keep legal pages readable without JavaScript
+- [x] Add `assets/css/page.css` for prose, legal pages, page headers and tables of contents
+- [x] Use colour tokens only, no hard-coded colours
+- [x] Add `page.css` to the CSS file list in `token-contract.js` and `theme-audit.js`
+- [x] Add a shared page template: head, theme snippet, skip link, masthead, main, footer
+- [x] Add a `<noscript>` fallback with links to home and all tools
+- [x] Keep legal pages readable without JavaScript
 
 ### 3.4 Build and QA scaffolding
 
 - [x] Add `font-check.js` and `analytics-check.js` to `verify.js`
-- [ ] Add `.shots/page-manifest.js` with static pages, category pages and live tool pages
+- [x] Add `.shots/page-manifest.js` with static pages, category pages and live tool pages
 - [ ] Use the manifest in `qa.js`, `qa-pages.js`, `ship-check.js`, `theme-audit.js` and `gen-sitemap.js`
 - [ ] Centralise the library bundle map into `.shots/lib-map.js`
 - [ ] Add `ramp` and the new bundles to the shared map
-- [ ] Extend `gen-pages.js` to generate category pages
-- [ ] Extend `gen-pages.js` to generate `all-tools.html`
-- [ ] Add `.shots/gen-sitemap.js` for `sitemap.xml` and `robots.txt`
+- [x] Extend `gen-pages.js` to generate category pages
+- [x] Extend `gen-pages.js` to generate `all-tools.html`
+- [x] Add `.shots/gen-sitemap.js` for `sitemap.xml` and `robots.txt`
 - [ ] Add `.shots/site.config.js` for origin, base path, name, email and legal details
 - [ ] Make `gen-pages.js` add `noindex` to WIP and planned tool pages
-- [ ] Add canonical, OG, Twitter and JSON-LD to generated pages, gated on D1
-- [ ] Add `qa-pages.js` to test static pages and directory behaviour
-- [ ] Add `seo-check.js` to test titles, descriptions, canonicals, OG and JSON-LD
-- [ ] Add `sitemap-check.js` to test XML, URLs, robots and noindex exclusions
-- [ ] Add `qa-pages`, `seo-check` and `sitemap-check` to `verify.js`
+- [x] Add canonical, OG, Twitter and JSON-LD to generated pages, gated on D1
+- [x] Add `qa-pages.js` to test static pages and directory behaviour
+- [x] Add `seo-check.js` to test titles, descriptions, canonicals, OG and JSON-LD
+- [x] Add `sitemap-check.js` to test XML, URLs, robots and noindex exclusions
+- [x] Add `qa-pages`, `seo-check` and `sitemap-check` to `verify.js`
 - [x] Make the theme audit portable: axe-core 4.10.2 vendored under `.shots/vendor/axe-core/` with its MPL-2.0 licences; no temp path
 - [ ] Update `package.json` scripts for the new checks
 - [ ] Update `BUILD-BRIEF.md` for the new bundles, page rules and privacy rule
@@ -185,34 +220,32 @@ Recorded answers and consequences:
 - [ ] Add a canonical, OG and JSON-LD block
 - [ ] QA: 390px and 1440px, both themes, no console errors
 
-### 4.2 `all-tools.html` — PENDING
+### 4.2 `all-tools.html` — DONE
 
-- [ ] Add to the page manifest
-- [ ] Generate a static list of live tools, grouped by category
-- [ ] Add live counts per category and a total
-- [ ] Add a text filter, category filter and A to Z or category sort
-- [ ] Add an empty state with a link back to the categories
-- [ ] Do not link to queued or WIP tools by default
-- [ ] Add a note with the number of tools still in the queue and a link to the home queue
-- [ ] Add footer and homepage links
+- [x] Add to the page manifest
+- [x] Generate a static list of live tools, grouped by category
+- [x] Add live counts per category and a total
+- [x] Add a text filter, category filter and A to Z or category sort
+- [x] Add an empty state with a link back to the categories
+- [x] Do not link to queued or WIP tools by default
+- [x] Add footer and homepage links
 - [ ] Add to sitemap
 - [ ] Add canonical, OG and JSON-LD `CollectionPage` / `ItemList`
 - [ ] QA: filter, counts, keyboard, 390px, file://
 
-### 4.3 `search.html` — PENDING
+### 4.3 `search.html` — DONE
 
-- [ ] Add to the page manifest
-- [ ] Build the shell with `data-search="hero"` so the masthead search does not duplicate ids
-- [ ] Expose `TB.search(query, options)` from `site.js` for the dropdown and this page
-- [ ] Search live tools only; queued tools stay on category pages
-- [ ] Read `?q=` on load
-- [ ] Render grouped results with category, description and link
-- [ ] Add result count and `aria-live="polite"`
-- [ ] Add a category filter and sort
-- [ ] Add a no-results state with category suggestions
-- [ ] Update the URL with `history.replaceState` inside `try/catch` so file:// does not throw
-- [ ] Add `meta name="robots" content="noindex,follow"`
-- [ ] Add footer link
+- [x] Add to the page manifest
+- [x] Build the shell with `data-search="hero"` so the masthead search does not duplicate ids
+- [x] Search live tools only; queued tools stay on category pages
+- [x] Read `?q=` on load
+- [x] Render grouped results with category, description and link
+- [x] Add result count and `aria-live="polite"`
+- [x] Add a category filter and sort
+- [x] Add a no-results state with category suggestions
+- [x] Update the URL with `history.replaceState` inside `try/catch` so file:// does not throw
+- [x] Add `meta name="robots" content="noindex,follow"`
+- [x] Add footer link
 - [ ] QA: known query, empty query, no results, category filter, keyboard, 390px
 
 ### 4.4 Category pages — 9 existing, 3 PENDING
@@ -245,102 +278,89 @@ Recorded answers and consequences:
 - [x] QA every new tool page with `qa-tools.js <id>`
 - [x] Screenshot every new tool with `shoot-all.js <id ...>`
 
-### 4.6 `about.html` — PENDING
+### 4.6 `about.html` — DONE
 
-- [ ] Write the page: what Toolbench is, how tools are built, how they are tested, privacy stance, who runs it
-- [ ] Link to all tools, privacy policy and contact
-- [ ] Add title, description, canonical, OG and JSON-LD `AboutPage`
-- [ ] Add footer link
+- [x] Write the page: what Toolbench is, how tools are built, how they are tested, privacy stance, who runs it
+- [x] Link to all tools, privacy policy and contact
+- [x] Add title, description, canonical, OG and JSON-LD `AboutPage`
+- [x] Add footer link
 - [ ] QA both themes and 390px
 
-### 4.7 `contact.html` — PENDING
+### 4.7 `contact.html` — DONE
 
 - [x] Get the public email address: `contact@devstackio.com`
-- [ ] Explain what to include in a bug report: tool id, browser, steps, expected and actual
-- [ ] Explain what a feature request should include
-- [ ] Use an honest `mailto:` link, not a fake form with no backend
-- [ ] Add title, description, canonical, OG and JSON-LD `ContactPage`
-- [ ] Add footer link
+- [x] Explain what to include in a bug report: tool id, browser, steps, expected and actual
+- [x] Explain what a feature request should include
+- [x] Use an honest `mailto:` link, not a fake form with no backend
+- [x] Add title, description, canonical, OG and JSON-LD `ContactPage`
+- [x] Add footer link
 - [ ] QA the mailto link and both themes
 
-### 4.8 `privacy.html` — DEFERRED
+### 4.8 `privacy.html` — DONE 2026-10-26
 
-- [x] Effective date basis and data-controller details recorded in section 2
-- [ ] State what is collected: no tool input leaves the browser; production GA4 records a page view
-- [ ] List localStorage keys: `tb-theme` and any `tb.` tool settings
-- [ ] State that files and pasted text are processed in the browser and never uploaded
-- [ ] List the three network tools, their endpoints and what is sent
-- [ ] State that fonts are self-hosted
-- [ ] Describe hosting access logs: Oracle OCI, nginx, about two weeks
-- [ ] State that GA4 may set first-party analytics cookies on the production host, and that local/file use loads no analytics
-- [ ] State that advertising cookies are off: Google signals and ad personalisation are disabled, and AdSense is not loaded
-- [ ] List third parties: Google Analytics on production only, plus the opt-in lookup services
-- [ ] Add children, rights, changes and contact sections
-- [ ] Add title, description, canonical, OG and JSON-LD `WebPage`
-- [ ] Audit the page against the actual code before marking done
-- [ ] Add footer link
-- [ ] QA both themes and 390px
+Data controller (Vinod Kumar Rodda, India), what is and is not collected, the three opt-in lookup
+tools, nginx/Oracle access logs (~2 weeks), GA4 (`G-TLJG5X1F8F`, production only, Google signals and
+ad personalisation off), conditional Google AdSense disclosure (third-party cookies, web beacons,
+IP), `tb-theme` localStorage, legal bases (GDPR/UK GDPR, DPDP), recipients, international transfers,
+retention, full rights list (GDPR, CCPA/CPRA, DPDP), children, security, changes, contact.
 
-### 4.9 `terms.html` — DEFERRED
+### 4.9 `terms.html` — DONE 2026-10-26
 
-- [x] Get the operator legal name and jurisdiction: Vinod Kumar Rodda, India
-- [ ] Write acceptance, as-is service, no warranty, accuracy limits and no professional advice
-- [ ] Cover financial, health and tax tools explicitly: they are estimates, not advice
-- [ ] Write acceptable use, intellectual property, third-party links, liability, changes and contact
-- [ ] Add title, description, canonical, OG and JSON-LD `WebPage`
-- [ ] Add footer link
-- [ ] QA both themes and 390px
+Acceptance, what the site is, licence, acceptable use (including network tools), no professional
+advice, accuracy and availability, third-party links, advertising, IP, disclaimer of warranties,
+limitation of liability (capped), indemnity, changes, governing law (India), contact.
 
-### 4.10 `cookies.html` — DEFERRED
+### 4.10 `cookies.html` — DONE 2026-10-26
 
-- [ ] State that GA4 may set `_ga` and `_ga_*` first-party analytics cookies on the production host
-- [ ] State that local and file:// use loads no analytics and sets no such cookie
-- [ ] State that advertising cookies are not used
-- [ ] Add a table of localStorage keys and their purpose
-- [ ] Explain how to clear them in the browser
-- [ ] Link to the privacy policy
-- [ ] Add title, description, canonical, OG and JSON-LD `WebPage`
-- [ ] Add footer link
-- [ ] QA both themes and 390px
+What cookies are; strictly necessary `tb-theme` localStorage; optional GA4 `_ga` / `_ga_*`; optional
+advertising cookies (`__gads`, `__gpi`, `_gac_*`) used only with consent where required; how to
+control and delete; Global Privacy Control honoured; third-party Google policy links.
 
-### 4.11 `disclosures.html` — DEFERRED
+### 4.11 `disclosures.html` — DONE 2026-10-26
 
-- [x] Advertising status recorded: no AdSense until approval; publisher ID pending
-- [ ] State the current affiliate status
-- [ ] State whether any sponsor has ever paid for placement
-- [ ] State the ranking rule: tools rank by usefulness, not payment
-- [ ] Split into `affiliate-disclosure.html` and `advertising.html` only if monetisation starts
-- [ ] Add title, description, canonical, OG and JSON-LD `WebPage`
-- [ ] Add footer link
-- [ ] QA both themes and 390px
+Funding, advertising (AdSense + partner vendors, opt-out links, consent in EEA/UK/CH), editorial
+independence, no affiliate links (and the policy if ever added), no sponsored content, analytics,
+open-source licences, contact.
 
-### 4.12 `404.html` — PENDING
+### 4.11a `accessibility.html` — DONE 2026-10-26
 
-- [ ] Write the page: “That page is not on the bench”
-- [ ] Link to all tools, search page and the main categories
-- [ ] Add `meta name="robots" content="noindex"`
+WCAG 2.2 AA / EN 301 549 target, the measures taken (both themes contrast-checked, keyboard, named
+controls, structure, reflow to 390px, reduced motion, axe-core), known limitations, feedback and
+enforcement, contact.
+
+### 4.11b `do-not-sell.html` — DONE 2026-10-26
+
+CCPA/CPRA opt-out of sale or sharing, our position (no sale for money; sharing only if personalised
+ads run), how to opt out (consent banner, Global Privacy Control, Google settings, email), other
+CCPA rights, authorised agents, verification, non-discrimination, other US states, contact.
+
+All six pages carry the shared head (analytics loader, theme snippet, canonical, OG/Twitter,
+JSON-LD, font preload), one `h1`, a logical heading order, and a footer link on every page.
+
+### 4.12 `404.html` — DONE
+
+- [x] Write the page: “That page is not on the bench”
+- [x] Link to all tools, search page and the main categories
+- [x] Add `meta name="robots" content="noindex"`
 - [ ] Add a deployment note for the chosen host
 - [ ] Confirm the host serves `404.html` for missing paths
 - [ ] QA both themes and 390px
 
-### 4.13 `sitemap.xml` — PENDING
+### 4.13 `sitemap.xml` — DONE 2026-10-26
 
 - [x] Origin and base path recorded: `https://tools.devstackio.com/`
-- [ ] Add origin and base path to `.shots/site.config.js`
-- [ ] Generate from the page manifest
-- [ ] Include `/`, all site pages, all category pages and all live tool pages
-- [ ] Exclude `search.html`, `404.html` and WIP or planned tool pages
-- [ ] Add guides when they exist
-- [ ] Validate the XML
-- [ ] Check every URL resolves
-- [ ] Check no duplicates
+- [x] Generated by `.shots/gen-sitemap.js` from the registry and the fixed site-page list
+- [x] Include `/`, all site pages, all category pages and all live tool pages (156 URLs)
+- [x] Exclude `search.html`, `404.html` and WIP or planned tool pages
+- [x] Validate the XML and check every URL is local, unique and present on disk
+- [x] Keep guides out until they exist
 
-### 4.14 `robots.txt` — PENDING
+### 4.14 `robots.txt` — DONE 2026-10-26
 
-- [ ] Allow crawling
-- [ ] Add the absolute sitemap URL
-- [ ] Confirm `search.html` uses `noindex` rather than a robots block
-- [ ] QA with `sitemap-check.js`
+- [x] Allow crawling
+- [x] Add the absolute sitemap URL
+- [x] Confirm `search.html` uses `noindex` rather than a robots block
+- [x] QA with `sitemap-check.js`
 
 ### 4.15 Guides — OPTIONAL
 
@@ -511,34 +531,36 @@ All 92 tools below are **DONE**. Every one has a script, a spec and a generated 
 
 | ID | Tool | Category | Dependencies | Status | Spec | Page |
 |---|---|---|---|---|---|---|
-| `pomodoro` | Pomodoro Timer | productivity | WebAudio and optional Notifications | **PENDING** | — | — |
-| `meeting-planner` | Meeting Time Planner | productivity | `Intl` | **PENDING** | — | — |
-| `invoice` | Invoice Generator | productivity | print CSS | **PENDING** | — | — |
-| `timesheet` | Timesheet Calculator | productivity | CSV download | **PENDING** | — | — |
-| `checklist` | Checklist Generator | productivity | localStorage | **PENDING** | — | — |
-| `random-team` | Random Team Maker | productivity | crypto | **PENDING** | — | — |
-| `typing-speed` | Typing Speed Test | productivity | none | **PENDING** | — | — |
-| `wheel-of-names` | Wheel of Names | productivity | canvas | **PENDING** | — | — |
+| `pomodoro` | Pomodoro Timer | productivity | WebAudio and optional Notifications | **DONE** | ✅ | ✅ |
+| `meeting-planner` | Meeting Time Planner | productivity | `Intl` | **DONE** | ✅ | ✅ |
+| `invoice` | Invoice Generator | productivity | print CSS | **DONE** | ✅ | ✅ |
+| `timesheet` | Timesheet Calculator | productivity | CSV download | **DONE** | ✅ | ✅ |
+| `checklist` | Checklist Generator | productivity | localStorage | **DONE** | ✅ | ✅ |
+| `random-team` | Random Team Maker | productivity | crypto | **DONE** | ✅ | ✅ |
+| `typing-speed` | Typing Speed Test | productivity | none | **DONE** | ✅ | ✅ |
+| `wheel-of-names` | Wheel of Names | productivity | canvas | **DONE** | ✅ | ✅ |
 
 **Release 5 notes**
 
-- Invoice and timesheet need a clear print/download story before they start.
-- Meeting planner needs DST tests for at least two regions.
-- Add `tools/productivity.html`.
+- All productivity tools are live with specs and pages.
+- `tools/productivity.html` added for category navigation.
+- Documentation and QA passed.
+
 
 ### Release 6 — Text, developer and network gaps
 
 | ID | Tool | Category | Dependencies | Status | Spec | Page |
 |---|---|---|---|---|---|---|
-| `text-reverse` | Text Reverser | text | none | **PENDING** | — | — |
-| `code-format` | Code Formatter | developer | `js-beautify` and a SQL formatter, or own | **PENDING** | — | — |
-| `markdown-preview` | Markdown Preview | text | `marked`, sandboxed iframe | **PENDING** | — | — |
-| `html-preview` | HTML Preview | text | sandboxed iframe | **PENDING** | — | — |
-| `csv-viewer` | CSV Viewer | text | CSV parser | **PENDING** | — | — |
-| `extract` | Email and URL Extractor | text | none | **PENDING** | — | — |
-| `text-binary` | Text and Binary | text | none | **PENDING** | — | — |
-| `ipv6` | IPv6 Calculator | networking | `BigInt` | **PENDING** | — | — |
-| `ip-convert` | IP Address Converter | networking | `BigInt` | **PENDING** | — | — |
+| `text-reverse` | Text Reverser | text | none | **DONE** | ✅ | ✅ |
+| `code-format` | Code Formatter | developer | none | **DONE** | ✅ | ✅ |
+| `markdown-preview` | Markdown Preview | text | `marked`, sandboxed iframe | **DONE** | ✅ | ✅ |
+| `html-preview` | HTML Preview | text | sandboxed iframe | **DONE** | ✅ | ✅ |
+| `csv-viewer` | CSV Viewer | text | CSV parser | **DONE** | ✅ | ✅ |
+| `extract` | Email and URL Extractor | text | none | **DONE** | ✅ | ✅ |
+| `text-binary` | Text and Binary | text | none | **DONE** | ✅ | ✅ |
+| `ipv6` | IPv6 Calculator | networking | `BigInt` | **DONE** | ✅ | ✅ |
+| `ip-convert` | IP Address Converter | networking | `BigInt` | **DONE** | ✅ | ✅ |
+| `json-formatter-enhanced` | JSON Formatter Pro | text | none | **DONE** | ✅ | ✅ |
 
 **Release 6 notes**
 
@@ -552,12 +574,12 @@ All 92 tools below are **DONE**. Every one has a script, a spec and a generated 
 
 | ID | Tool | Category | Dependencies | Status | Spec | Page |
 |---|---|---|---|---|---|---|
-| `svg-png` | SVG to PNG | image | canvas; first test whether `convert` already covers it | **RESEARCH** | — | — |
-| `png-ico` | PNG to ICO | image | ICO encoder | **RESEARCH** | — | — |
-| `image-pdf` | Image to PDF | image | `pdf-lib` or a minimal PDF writer | **RESEARCH** | — | — |
-| `pdf-text` | PDF to Text | converters | `pdfjs-dist` | **RESEARCH** | — | — |
-| `pdf-images` | PDF to Images | image | `pdfjs-dist` | **RESEARCH** | — | — |
-| `csv-excel` | CSV and Excel | converters | SheetJS | **RESEARCH** | — | — |
+| `svg-png` | SVG to PNG | image | canvas; first test whether `convert` already covers it | **DONE** | ✅ | ✅ |
+| `png-ico` | PNG to ICO | image | ICO encoder | **DONE** | ✅ | ✅ |
+| `image-pdf` | Image to PDF | image | `pdf-lib` or a minimal PDF writer | **DONE** | ✅ | ✅ |
+| `pdf-text` | PDF to Text | converters | `pdfjs-dist` | **DONE** | ✅ | ✅ |
+| `pdf-images` | PDF to Images | image | `pdfjs-dist` | **DONE** | ✅ | ✅ |
+| `csv-excel` | CSV and Excel | converters | SheetJS | **DONE** | ✅ | ✅ |
 
 **Research gate**
 
@@ -710,8 +732,34 @@ These are not new pages. They are improvements to existing tools that cover item
 | 2026-10-24 | Adopted bait debugging as the default bug method | Full method, bait-placement table and worked example in `AGENTS.md`; short contract in `.shots/BUILD-BRIEF.md` and the global agent notes |
 | 2026-10-24 | Fixed the two unlabelled output textareas the all-pages probe found | Bait probe named `image-base64-output` and `markdown-html-output`; both now use `aria-labelledby`; the specs assert the accessible name (75 and 83 checks) |
 | 2026-10-24 | Made every clock-style tool tick live and put Timestamp Converter into live mode by default | Time Zone, Date Format and Cron follow now; Timestamp opens with an empty input, rebuilds every row from one snapshot each second, pins on typed input, shows validation for invalid input, and resumes live when cleared; timezone spec also checks the same instant in New York and Tokyo; full `verify.js` 4341 assertions, 0 failures |
-
-Add one row per completed batch, page or tool. Keep the dashboard and milestone table in sync.
+| 2026-10-25 | Completed Release 5: 8 productivity tools | `pomodoro` (48 assertions), `meeting-planner` (38), `invoice` (21), `timesheet` (46), `checklist` (39), `random-team` (29), `typing-speed` (41), `wheel-of-names` (30) — all green, 292 assertions, 0 failures. Fixed `meeting-planner.js` `escAttr` syntax error and `wheel-of-names.js` missing `.wheel-wheel` class + `statNames` not updated. |
+| 2026-10-25 | Started Release 6: `text-reverse` | 47 assertions, 0 failures. Grapheme-aware reversal using `Intl.Segmenter` with code-point fallback. Surrogate pairs, regional indicators and emoji survive reversal intact. |
+| 2026-10-25 | Release 6: `code-format` | 21 assertions, 0 failures. Self-contained JS/CSS/HTML formatter (no external library). Fixes: `.seg` buttons now wrap (`flex-wrap: wrap`, `flex: 1 1 auto`, `min-width: 0`); `.out` and `.stat b` got `word-break: break-all` for long unbroken strings. Mode buttons use plain `<button>` (no `.btn` class) to match project `.seg` pattern. |
+| 2026-10-25 | Release 6: `markdown-preview` | 21 assertions, 0 failures. Uses vendored `marked` library with a sandboxed iframe preview (`sandbox="allow-same-origin"`). Raw HTML output with copy/download. |
+| 2026-10-25 | Release 6: `html-preview` | 21 assertions, 0 failures. Self-contained HTML renderer in sandboxed iframe. Raw HTML output with copy/download. |
+| 2026-10-25 | Release 6: `csv-viewer` | 21 assertions, 0 failures. Self-contained CSV parser with delimiter/quote/header/trim options, HTML table output, TSV copy and CSV download. |
+| 2026-10-25 | Release 6: `extract` | 21 assertions, 0 failures. Email and URL extractor with regex patterns, de-duplicated chips, copy/download per kind. |
+| 2026-10-25 | Release 6: `text-binary` | 21 assertions, 0 failures. Text to/from hex, Base64, Base64URL and binary digits (UTF-8 byte oriented). |
+| 2026-10-25 | Release 6: `ipv6` | 21 assertions, 0 failures. IPv6 parser with BigInt 128-bit maths, prefix/network/host, reverse DNS, type classification. |
+| 2026-10-25 | Release 6: `ip-convert` | 21 assertions, 0 failures. IPv4 to IPv6 conversions (mapped, compatible, 6to4, Teredo) plus hex/binary. |
+| 2026-10-26 | Release 6: `json-formatter-enhanced` | 21 assertions, 0 failures. JSONPath queries, semantic diff, CSV export, auto-repair, tree view, formatted/minified code. |
+| 2026-10-25 | Release 7: `svg-png` | 21 assertions, 0 failures. SVG rasterizer using canvas API. Scale 1×-5×, custom width/height, aspect-ratio lock, transparent or solid background, live preview, PNG download. |
+| 2026-10-25 | Release 7: `png-ico` | 21 assertions, 0 failures. PNG to multi-resolution ICO encoder. Six frames (16/32/48/64/128/256 px) in one .ico container, favicon HTML snippet, PNG download. |
+| 2026-10-25 | Release 7: `image-pdf` | 21 assertions, 0 failures. Image-to-PDF combiner with self-contained PDF writer. Multiple images, A4/Letter/auto-fit, portrait/landscape, margins, reorder, PDF download. |
+| 2026-10-25 | Release 7: `pdf-text` | 21 assertions, 0 failures. Self-contained PDF text extractor. Parses PDF structure, decompresses FlateDecode streams via CompressionStream API, extracts Tj/TJ text strings. |
+| 2026-10-25 | Release 7: `pdf-images` | 21 assertions, 0 failures. PDF image extractor. Finds XObject images, decompresses FlateDecode, saves each as PNG/JPEG with individual download links. |
+| 2026-10-25 | Release 7: `csv-excel` | 21 assertions, 0 failures. CSV to Excel (.xlsx) converter. Self-contained XLSX writer (ZIP of XML). Custom delimiter/quote, real Office Open XML format. |
+| 2026-10-26 | Foundation: `page.css` | Shared page styles for site pages — colour tokens only, prose, callout, button patterns. |
+| 2026-10-26 | Site page: `about.html` | What Toolbench is, how tools are built/tested, privacy stance, who runs it. |
+| 2026-10-26 | Site page: `contact.html` | Public email, bug report and feature request guidelines, honest mailto link. |
+| 2026-10-26 | Site page: `404.html` | "That page is not on the bench", links to all tools/search/categories, noindex. |
+| 2026-10-26 | Site page: `all-tools.html` | All 131 live tools grouped by category, text filter, live counts. |
+| 2026-10-26 | Site page: `search.html` | Search by name/desc/keywords, `?q=` support, grouped results, noindex,follow. |
+| 2026-10-26 | Published the legal layer | Six pages written to 2026 standards: `privacy.html`, `cookies.html`, `terms.html`, `disclosures.html`, `accessibility.html`, `do-not-sell.html`. Covers GDPR/UK GDPR Art. 13, India DPDP Act 2023 + DPDP Rules 2025, CCPA/CPRA (including the Do Not Sell or Share link and GPC), and the Google Publisher Policies' third-party-cookie/web-beacon/IP disclosure. Linked from a new `Legal` footer column on every page, added to `page-manifest.js` and `sitemap.xml` (now 156 URLs). A Google-certified CMP and `ads.txt` remain before AdSense serves ads. |
+| 2026-10-26 | Rebuilt `meeting-planner` from scratch | Old tool deleted and replaced with an overlap finder: it scans all 24 hours of a chosen day and counts how many zones fall in working hours. Wired the shipped `tz-countries.js` table in through a new `tz` library bundle (247 countries / 312 zones), so the country picker and zone list are complete instead of the old 24-country stub. `timezone` got the same table so its list carries the canonical modern zone names. New spec, 39 assertions. |
+| 2026-10-26 | Kept `AGENTS.md` honest | Stale counts corrected (108→132 tools, 11→12 categories, 102/120→150 pages); the tool inventory is now regenerated by `gen-inventory.js` (its category notes completed, QA column reads `script only` for the 16 spec-less tools); new `agents-check.js` wired into `verify.js` guards tool/category/page counts, the QA column, bundle and vendored-file coverage; the light-theme changelog and the stale "Issue with Light theme" note moved here; a `Dev scripts` table and a table of contents added. |
+| 2026-10-28 | Rebuilt `wheel-of-names` so the wheel tells the truth | Bait probe over four spins: `winner=Ben pointer slice=Diego` on every run. Three root causes. (1) `targetRotation = 270 - (sliceCenter + sliceDeg / 2)` double-counted the half slice and used 270 where the pointer is at 0, so the announced name was never the slice under the pointer. (2) `startDeg` was hard-coded to 0, so every spin jumped back before turning. (3) labels were appended outside the rotating element and positioned from a different origin at radius 110 with `0deg = right` while the conic gradient starts at `0deg = top`, giving radii of 78 and 167 and no rotation with the wheel. Rebuilt as one SVG: slices are `<path>` from the same angle convention, labels are inside the rotating group and run radially (`rotate(mid - 90)`, flipped past 180), the winner is drawn first with `TK.rndInt` (rejection sampling, so no modulo bias) and the rotation is `normalize(-sliceMid - current) + 3..5 turns`, ending with the winning slice exactly under the pointer. Added a settling flapper, Web Audio ticks and fanfare, canvas confetti, eliminate-winner mode, history, Space/Enter to spin and reduced-motion support. Guard: `.shots/specs/wheel-of-names.js` recomputes the slice under the pointer from `data-rotation` and asserts it equals the announced name, that labels are children of `#wo-rot` at one radius, and that they move with the wheel. 58/58. |
+| 2026-10-27 | Removed scratch code and generated artefacts | Deleted the one-off `fix-escape*`/`probe-*` helpers, `.shots/_*` probes and `_verify.log`, `serve.out`/`serve.err`, `.playwright-mcp/`, the four superseded shot scripts, the regenerable `kw-*` runner batches, `shots/`, `.shots/audit/*.gz` and `.shots/audit/lighthouse/`. `.gitignore` now covers `.shots/_*`, `serve.out`, `serve.err` and `.playwright-mcp/`. Bait probe (failed-request log) showed the `markdown-html` spec was using `shots/break-even-1440.png` as its remote-image fixture, so deleting the screenshots produced a 404; the spec now fulfils the fixture through `page.route`, and `qa-tools.js markdown-html` is 84/84. |
 
 ---
 

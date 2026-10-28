@@ -1,0 +1,10 @@
+# Toolbench — ads.txt
+#
+# AdSense is not enabled yet. No advertising tag is loaded on the site and no
+# publisher ID exists in the code. After Google approves the account, replace
+# the commented example below with the exact record from AdSense (the real
+# publisher ID and the certification authority ID Google supplies).
+#
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+#
+# Until then this file deliberately authorises no seller.

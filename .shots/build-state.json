@@ -83,10 +83,26 @@
     "gradient": "live",
     "cb-sim": "live",
     "tints": "live",
-    "mix": "live"
+    "mix": "live",
+    "number-base": "live",
+    "roman": "live",
+    "fraction": "live",
+    "scientific": "live",
+    "date-format": "live",
+    "timezone": "live",
+    "image-base64": "live",
+    "markdown-html": "live",
+    "random": "live",
+    "dummy-json": "live",
+    "vcard": "live",
+    "wifi-qr": "live",
+    "barcode": "live",
+    "css-shadow": "live",
+    "css-radius": "live",
+    "html-boilerplate": "live"
   },
   "counts": {
-    "live": 84,
+    "live": 100,
     "wip": 0,
     "planned": 0
   }

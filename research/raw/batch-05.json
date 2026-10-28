@@ -1,0 +1,390 @@
+[
+  {
+    "id": "lorem",
+    "name": "Lorem Ipsum Generator",
+    "cat": "Text",
+    "desc": "Placeholder paragraphs by sentence, word or paragraph count.",
+    "q": "lorem ipsum generator",
+    "title": "lorem ipsum generator - Google Search",
+    "captcha": false,
+    "paa": [
+      "What is the full Lorem Ipsum text?",
+      "How to generate Lorem Ipsum text?",
+      "How can I convert my text to Lorem Ipsum?",
+      "Is Lorem Ipsum just dummy text?"
+    ],
+    "peopleAlsoSearch": [
+      "Lorem Ipsum text copy",
+      "Lorem Ipsum full text",
+      "Lorem ipsum generator Word",
+      "Lorem Ipsum generator characters",
+      "Lorem Ipsum generator character count",
+      "Lorem ipsum dolor sit amet",
+      "Lorem ipsum paragraph",
+      "Lorem Ipsum generator 1000 characters"
+    ],
+    "related": [],
+    "top": [
+      "AI Mode replied:",
+      "Lipsum generator: Lorem Ipsum - All the facts",
+      "Lorem Ipsum – Generator, Origins, and Meaning",
+      "|| Dummy Text Generator | Lorem ipsum for webdesigners ||",
+      "Lorem ipsum generator",
+      "Lorem Generator: Best Lorem Ipsum Generator"
+    ]
+  },
+  {
+    "id": "url-encode",
+    "name": "URL Encode & Decode",
+    "cat": "Text",
+    "desc": "Percent-encoding plus query-string parsing into readable pairs.",
+    "q": "url encoder decoder",
+    "title": "url encoder decoder - Google Search",
+    "captcha": false,
+    "paa": [
+      "What is %27 encoded?",
+      "How can I convert text to URL encoding?",
+      "How do I encode a URL to UTF-8?",
+      "How can I decrypt a URL?"
+    ],
+    "peopleAlsoSearch": [
+      "Url encoder decoder online",
+      "URL decoder",
+      "Url encoder decoder online free",
+      "Url encoder decoder python",
+      "Url encoder decoder html",
+      "URL Decode online",
+      "URL encode online",
+      "URL encode table"
+    ],
+    "related": [],
+    "top": [
+      "URL Decoder/Encoder",
+      "URL Encode and Decode - Online",
+      "AI Mode replied:",
+      "Online URL encoder and decoder",
+      "URL Encode Decode - URL Percent Encoding and Decoding.",
+      "URL encoder/decoder | Free, Open Source & Ad-free"
+    ]
+  },
+  {
+    "id": "text-stats",
+    "name": "Reading & Write Stats",
+    "cat": "Text",
+    "desc": "Longest and shortest lines, average length and slowest-reading words.",
+    "q": "reading time calculator",
+    "title": "reading time calculator - Google Search",
+    "captcha": false,
+    "paa": [],
+    "peopleAlsoSearch": [
+      "Reading time calculator online",
+      "Reading time calculator words",
+      "Reading time calculator math",
+      "Reading time calculator pages",
+      "Reading time calculator free",
+      "Reading time calculator app",
+      "How long to read 1000 words aloud",
+      "Speech time calculator"
+    ],
+    "related": [],
+    "top": [
+      "Convert Words to Time - Talk Time Calculator",
+      "The Read Time: Speed Reading, Listening & Focus Software",
+      "Read-o-Meter | Estimate the reading time.",
+      "Reading Time Calculator",
+      "AI Mode replied:",
+      "Reading Time Calculator | How Long to Read This Book?"
+    ]
+  },
+  {
+    "id": "find-replace",
+    "name": "Find & Replace",
+    "cat": "Text",
+    "desc": "Replace text with literal or regex matches, case and whole-word controls.",
+    "q": "find and replace online",
+    "title": "find and replace online - Google Search",
+    "captcha": false,
+    "paa": [
+      "How to find and replace in browser?",
+      "How can I replace \\n with a new line online?",
+      "Can I find and replace in Microsoft word?",
+      "Can I do a find and replace in Notepad?"
+    ],
+    "peopleAlsoSearch": [
+      "Find and replace online free",
+      "Find and replace online text",
+      "Find and replace online google",
+      "Replace text online in image",
+      "Find and replace multiple text online",
+      "Find and replace text",
+      "Replace text online PDF",
+      "Find and replace PDF online"
+    ],
+    "related": [],
+    "top": [
+      "Find and Replace Text",
+      "Replace Text - Substitute Text - Online",
+      "Find and replace online",
+      "Find and Replace Multiple Text Online (Bulk & RegEx Tool)",
+      "Find and Replace Text Online Tool",
+      "Replace text online - Special"
+    ]
+  },
+  {
+    "id": "whitespace",
+    "name": "Whitespace Cleaner",
+    "cat": "Text",
+    "desc": "Trim lines, collapse spaces, remove blank lines and strip invisible whitespace.",
+    "q": "remove whitespace online",
+    "title": "remove whitespace online - Google Search",
+    "captcha": false,
+    "paa": [
+      "How do I remove white space in my website?",
+      "How to get rid of whitespace?",
+      "Does trim() remove all spaces?",
+      "How do I remove extra blank space?"
+    ],
+    "peopleAlsoSearch": [
+      "Remove whitespace from image online",
+      "Remove whitespace online free",
+      "Remove whitespace Python",
+      "Remove spaces and line breaks online",
+      "JSON remove whitespace online",
+      "Remove spaces from text in Excel",
+      "Remove whitespace Notepad++",
+      "Remove spaces from text in Word"
+    ],
+    "related": [],
+    "top": [
+      "Remove All Whitespace - Delete Spaces, Tabs, Newlines",
+      "Remove Whitespace from String : Strip Spaces, Tabs, lines ...",
+      "Remove Spaces Online from Text - Delete Blank Space",
+      "AI Mode replied:",
+      "Trim lines - remove spaces online - Gillmeister Software",
+      "Remove All Whitespace from a String"
+    ]
+  },
+  {
+    "id": "text-reverse",
+    "name": "Text Reverser",
+    "cat": "Text",
+    "desc": "Reverse text by grapheme, word order, line order, or per word.",
+    "q": "reverse text generator",
+    "title": "reverse text generator - Google Search",
+    "captcha": false,
+    "paa": [],
+    "peopleAlsoSearch": [
+      "Mirror text generator",
+      "Mirror flip text",
+      "Reverse text generator copy and paste",
+      "Reverse text generator for instagram",
+      "Reverse text generator lingojam",
+      "Free reverse text generator",
+      "Reverse text translator",
+      "Reverse letters"
+    ],
+    "related": [],
+    "top": [
+      "Text Reverser (Reverse Text) - Backwards Text Generator",
+      "Reverse Text Generator",
+      "Backwards Text Generator (!sdrawkcab)",
+      "Free Reverse Text Generator (Mirror Text tool)",
+      "AI Mode replied:",
+      "Upside Down Text | Flip Text, Type Upside Down, or ..."
+    ]
+  },
+  {
+    "id": "csv-viewer",
+    "name": "CSV Viewer",
+    "cat": "Text",
+    "desc": "Parse CSV into a table with delimiter and quoting controls.",
+    "q": "csv viewer online",
+    "title": "csv viewer online - Google Search",
+    "captcha": false,
+    "paa": [
+      "How to view a CSV file online?",
+      "What is the best free CSV viewer?",
+      "Can I open CSV in browser?",
+      "Is there a Google CSV viewer available?"
+    ],
+    "peopleAlsoSearch": [
+      "CSV viewer download",
+      "CSV viewer online free",
+      "CSV viewer free",
+      "CSV editor online",
+      "CSV viewer and editor",
+      "Open CSV file online in Excel",
+      "CSV online",
+      "Edit CSV online free"
+    ],
+    "related": [],
+    "top": [
+      "Online CSV Editor and Viewer",
+      "CSV Viewer & Editor Online — view and edit CSV files in your ...",
+      "CSV Viewer Online — View CSV Files Free - CSVtoSheets",
+      "AI Mode replied:",
+      "Free Online CSV Editor & Viewer | Open-Source - Grist",
+      "Free CSV viewer: Open and view CSV files online"
+    ]
+  },
+  {
+    "id": "extract",
+    "name": "Email & URL Extractor",
+    "cat": "Text",
+    "desc": "Extract email addresses and URLs from pasted text.",
+    "q": "extract emails from text",
+    "title": "extract emails from text - Google Search",
+    "captcha": false,
+    "paa": [
+      "What is the best email extractor tool in 2026?",
+      "Is there a free email extractor available?",
+      "How can I extract emails?",
+      "How can I extract an email address from a string in Excel?"
+    ],
+    "peopleAlsoSearch": [
+      "Extract emails from text free",
+      "Email extract",
+      "Free email address Extractor",
+      "Email Extractor extension",
+      "Extract email from PDF",
+      "Email Extractor free and unlimited",
+      "Free email Extractor from website",
+      "AI email Extractor"
+    ],
+    "related": [],
+    "top": [
+      "Email Extractor - Online tool for extracting any email address",
+      "Extract Emails from Text and Strings - Online",
+      "AI Mode replied:",
+      "Email Extractor | Free tools | EmailListVerify",
+      "Email Extractor by Mailsumo • Bulk Email Scraper",
+      "Email Extractor - Pull Email Addresses from Text - Word Counter"
+    ]
+  },
+  {
+    "id": "text-binary",
+    "name": "Text & Binary",
+    "cat": "Text",
+    "desc": "Encode/decode text as hex, Base64, Base64URL or binary digits.",
+    "q": "text to binary converter",
+    "title": "text to binary converter - Google Search",
+    "captcha": false,
+    "paa": [],
+    "peopleAlsoSearch": [
+      "Text to binary converter online",
+      "Text to binary converter free",
+      "Text to binary converter pdf",
+      "Text to binary table",
+      "Text to binary converter app",
+      "Text to code converter",
+      "Convert text to binary python",
+      "Binary code translator"
+    ],
+    "related": [],
+    "top": [
+      "Text to Binary Converter",
+      "Binary Translator - Binary to Text & Text to Binary",
+      "Text to Binary Converter: Free Online Translator",
+      "Convert Text to Binary Code",
+      "Text to Binary Converter",
+      "AI Mode replied:"
+    ]
+  },
+  {
+    "id": "unicode",
+    "name": "Unicode Inspector",
+    "cat": "Character",
+    "desc": "Code point, block, decimal and UTF-16 pair for any character.",
+    "q": "unicode character inspector",
+    "title": "unicode character inspector - Google Search",
+    "captcha": false,
+    "paa": [],
+    "peopleAlsoSearch": [
+      "Unicode character inspector online",
+      "Unicode character inspector generator",
+      "Unicode character inspector app",
+      "Unicode Character Viewer",
+      "Find Unicode characters in text",
+      "Unicode character table",
+      "Character identifier online",
+      "Find special characters online in text"
+    ],
+    "related": [],
+    "top": [
+      "Unicode character inspector - apps.timwhitlock.info",
+      "Unicode character inspector: 💁u",
+      "Unicode character inspector",
+      "Unicode Character Inspector - Bob Pritchett",
+      "Unicode Character Inspector",
+      "View non-printable unicode characters"
+    ]
+  },
+  {
+    "id": "ascii",
+    "name": "ASCII Table",
+    "cat": "Character",
+    "desc": "Printable and control characters, decimal, hex and octal.",
+    "q": "ascii table",
+    "title": "ascii table - Google Search",
+    "captcha": false,
+    "paa": [
+      "What is an ASCII table?",
+      "What is the ASCII code A to Z?",
+      "What are the 256 characters of ASCII?",
+      "What is \"I love you\" in ASCII?"
+    ],
+    "peopleAlsoSearch": [
+      "ASCII table binary",
+      "ASCII table C++",
+      "ASCII table pdf",
+      "Extended ASCII table",
+      "ASCII table download",
+      "ASCII table Java",
+      "ASCII table 256",
+      "ASCII table Python"
+    ],
+    "related": [],
+    "top": [
+      "ASCII Table - ASCII Character Codes, HTML, Octal, Hex ...",
+      "ASCII table - Table of ASCII codes, characters and symbols",
+      "AI Mode replied:",
+      "Reference ASCII Table - Character codes in decimal ...",
+      "ascii-hex-table.pdf",
+      "ASCII table - IIS Windows Server - Alfred State"
+    ]
+  },
+  {
+    "id": "emoji",
+    "name": "Emoji & Symbol Picker",
+    "cat": "Character",
+    "desc": "Search by name across emoji, punctuation, arrows and symbols.",
+    "q": "emoji picker",
+    "title": "emoji picker - Google Search",
+    "captcha": false,
+    "paa": [
+      "Where is the emoji picker?",
+      "What does ⛏ mean?",
+      "What emoji is this 🔞?",
+      "How do you make a 😂 on a keyboard?"
+    ],
+    "peopleAlsoSearch": [
+      "Emoji-picker-react",
+      "Emoji picker iphone",
+      "Emoji picker wheel",
+      "Emoji Picker Windows",
+      "Emoji picker app",
+      "Emoji picker Flutter",
+      "Emoji picker JS",
+      "Emoji picker online"
+    ],
+    "related": [],
+    "top": [
+      "Copy and Paste Emojis - Online Emoji Picker 😀❤️🎉",
+      "🙂 Emoji Picker 🚀 — free online Emoji copy tool",
+      "AI Mode reply for emoji picker",
+      "nolanlawson/emoji-picker-element: A lightweight ...",
+      "emoji-picker-react",
+      "Emoji Picker | Views"
+    ]
+  }
+]

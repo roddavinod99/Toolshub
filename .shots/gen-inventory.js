@@ -23,14 +23,18 @@ const CATEGORY_NOTE = {
   character: "code points, glyphs and invisible marks",
   image: "resize, compress, inspect and convert",
   developer: "formats, schedules and references",
-  color: "conversions, contrast and palette work"
+  color: "conversions, contrast and palette work",
+  converters: "numbers, dates, units and formats",
+  generators: "random data, fake records, vCards, QR codes and CSS",
+  web: "search snippets, meta tags and SEO headers",
+  productivity: "timers, planning and focus"
 };
 
 let out = "";
 let total = 0;
 
 TB.categories.forEach(function (cat) {
-  out += "### " + cat.name + " (" + cat.id + ") — " + CATEGORY_NOTE[cat.id] + "\n\n";
+  out += "### " + cat.name + " (" + cat.id + ") — " + (CATEGORY_NOTE[cat.id] || "tools") + "\n\n";
   out += "| Tool | What it does | Libs | QA |\n";
   out += "|---|---|---|---|\n";
 
@@ -45,7 +49,8 @@ TB.categories.forEach(function (cat) {
   out += "\n";
 });
 
-out += "Total tools in the registry: " + total + ".\n";
+out += "Total tools in the registry: " + total + ", across " +
+  TB.categories.length + " categories.\n";
 
 const marker = "<!-- TOOL INVENTORY -->";
 const target = path.join(root, "AGENTS.md");
