@@ -70,9 +70,9 @@
 
     /* header */
     document.getElementById("cat-head").innerHTML =
-      '<a class="crumb" href="../index.html">&larr; all tools</a>' +
+      '<a class="crumb" href="../all-tools.html">&larr; all tools</a>' +
       '<div class="cat-head-row">' +
-      '<svg class="cat-head-icon" viewBox="0 0 20 20" aria-hidden="true">' + ICONS[cat.icon] + "</svg>" +
+      '<svg class="cat-head-icon" viewBox="0 0 20 20" aria-hidden="true">' + (TB_ICONS[cat.icon] || "") + "</svg>" +
       "<div><h1>" + esc(cat.name) + "</h1><p>" + esc(cat.blurb) + "</p></div>" +
       "</div>" +
       '<div class="cat-facts">' +

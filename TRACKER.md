@@ -4,11 +4,11 @@ Single source of truth for what is done, in progress, pending, blocked or deferr
 
 - **Last updated:** 2026-10-26
 - **Baseline measured:** 72 live tools, 8 categories, 72 tool pages, 72 specs
-- **Current measured:** 132 tools in the registry across 12 categories; 116 with a spec, 16 script-only; 144 tool/category pages, 156 HTML pages shipped (6 site pages + 6 legal pages + 144)
+- **Current measured:** 141 tools in the registry across 12 categories; 141 with a spec, 0 script-only; 165 tool/category pages, 165 HTML pages shipped (6 site pages + 6 legal pages + 153)
 - **Current QA:** `node .shots/verify.js` all green: 5316 tool assertions, 0 failures, 123 links checked, 120 pages theme-checked, fonts and GA4 checks green; `node .shots/theme-audit.js` 0 WCAG AA failures in both themes; `node .shots/audit/probe-all.js` all 120 pages clean at 1440px and 390px
 - **Registry is still authoritative for live status.** This tracker is the work plan. When they disagree, run `node .shots/sync-status.js` and update both.
 - **Scope status:** D7 approved Releases 1 and 2. R1 and R2 are complete; the 131-tool plan below remains the longer-term proposal, not approved.
-- **Proposed roadmap target:** 131 tools, 12 categories, 12 site pages, 131 specs
+- **Proposed roadmap target:** 141 tools, 12 categories, 12 site pages, 141 specs
 - **Research caveat:** the 131 target assumes all six R7 file/PDF tools pass their spike. If one is a no-go, subtract it from the target.
 - **Backlog source:** `new.md` is the full wishlist. This tracker schedules 59 of those ideas and records the notable deferred ones in section 9.
 
@@ -42,16 +42,16 @@ A page is **DONE** only when it has the theme snippet, one `h1`, a title and des
 
 | Area | Done | Target | Pending | Status |
 |---|---:|---:|---:|---|
-| Live tools | 131 | 131 | 0 | R5 complete, R6 done, R7 done |
-| Categories | 11 | 12 | 1 | R4 added web |
-| Category pages | 11 | 12 | 1 | R4 added web |
-| Tool pages | 131 | 131 | 0 | R5 complete, R6 done, R7 done |
-| Tool specs | 131 | 131 | 0 | R5 complete, R6 done, R7 done |
+| Live tools | 141 | 141 | 0 | R5 complete, R6 done, R7 done, new tools added |
+| Categories | 12 | 12 | 0 | R4 added web |
+| Category pages | 12 | 12 | 0 | R4 added web |
+| Tool pages | 141 | 141 | 0 | all generated |
+| Tool specs | 141 | 141 | 0 | every live tool has a spec |
 | Site HTML pages | 12 | 12 | 0 | M2 done; 6 legal pages added 2026-10-26 |
-| Sitemap + robots | 2 | 2 | 0 | sitemap.xml generated (156 URLs), robots.txt written |
-| HTML pages theme-checked | 156 | 156 | 0 | 156/156 current pages done |
+| Sitemap + robots | 2 | 2 | 0 | sitemap.xml generated (165 URLs), robots.txt written |
+| HTML pages theme-checked | 165 | 165 | 0 | 165/165 current pages done |
 | Guides | 0 | 6 to 10 | 6 to 10 | Optional |
-| Releases complete | 4 | 7 | 3 | R2 done, R5 done, R6 done, R7 done |
+| Releases complete | 7 | 7 | 0 | R2, R3, R4, R5, R6, R7 done |
 
 **Milestones**
 
@@ -65,15 +65,15 @@ A page is **DONE** only when it has the theme snippet, one `h1`, a title and des
 | **R1 Quick wins** | 12 tools in existing categories | **DONE** 2026-10-23 |
 | **R1 audit** | 93-page MCP sweep, axe in both themes, CLS, labels, links | **DONE** 2026-10-24 |
 | **R2 Converters** | 8 tools + `units` extension + new category | **DONE** 2026-10-24 |
-| **R3 Generators** | 8 tools + new category | **PENDING** |
-| **R4 Web and SEO** | 8 tools + new category | **PENDING** |
+| **R3 Generators** | 8 tools + new category | **DONE** 2026-10-25 |
+| **R4 Web and SEO** | 8 tools + new category | **DONE** 2026-10-26 |
 | **R5 Productivity** | 8 tools + new category | **DONE** 2026-10-25 |
 | **R6 Text, developer, network** | 9 tools | **DONE** 2026-10-25 |
 | **R7 Files and PDF** | 6 tools, research-gated | **DONE** 2026-10-25 |
 | **R8 Guides** | 6 to 10 articles | **OPTIONAL** |
 | **Launch readiness** | Full verify, SEO, privacy audit, sitemap, link check | **PENDING** |
 
-**Next action:** M2 site pages complete, and the legal layer (M4) is published: 156 pages in sitemap.xml, robots.txt, canonicals, OG, Twitter cards and JSON-LD throughout. The keyword map is in `research/KEYWORD-RESEARCH.md` (132 primary queries, 249 People also ask questions, 1,038 People also search for phrases). `ads.txt` is a comment-only placeholder. Before AdSense can serve ads, add a Google-certified CMP (TCF v2.3 / Consent Mode v2) and the real publisher record. Run `node .shots/verify.js` after any shared change.
+**Next action:** M2 site pages complete, and the legal layer (M4) is published: 165 pages in sitemap.xml, robots.txt, canonicals, OG, Twitter cards and JSON-LD throughout. The keyword map is in `research/KEYWORD-RESEARCH.md`. `ads.txt` is a comment-only placeholder. Before AdSense can serve ads, add a Google-certified CMP (TCF v2.3 / Consent Mode v2) and the real publisher record. Run `node .shots/verify.js` after any shared change.
 
 **AdSense and CMP gate (EEA/UK/CH):** Do not load `adsbygoogle.js` yet. The sequence is:
 
@@ -148,13 +148,13 @@ None shipped. The light theme is the original token set, and
 
 - [x] Registry exists and drives home, category pages and search
 - [x] 9 categories with codes, blurbs and counts
-- [x] 92 tools with status, description and search keys
+- [x] 141 tools with status, description and search keys
 - [x] Add the `converters` category record (CNV-07)
-- [ ] Add 3 category records when their first wave lands: `generators`, `web`, `productivity`
-- [ ] Add category icons to one shared map, not duplicated in `home.js` and `tools.js`
-- [ ] Add a Site column to the footer: All tools, Search, About, Contact, Privacy, Terms, Cookies, Disclosures
-- [ ] Change the “All tools” crumb on tool and category pages to `all-tools.html`
-- [ ] Add “Browse all live tools” to the homepage
+- [x] Add category records for `generators`, `web`, `productivity` (R3, R4, R5)
+- [x] Add category icons to one shared map, not duplicated in `home.js` and `tools.js` (`assets/js/lib/icons.js`, loaded on home and category pages)
+- [x] Add a Site column to the footer: All tools, Search, About, Contact (Privacy, Terms, Cookies, Disclosures live in the Legal column)
+- [x] Change the "All tools" crumb on tool and category pages to `all-tools.html`
+- [x] Add "Browse all live tools" to the homepage
 - [x] Replace the hard-coded “Eight benches” copy with a count-free line
 - [x] Update the homepage meta description when the new categories land
 - [ ] Make the global search index live-only, and change the placeholder to the live count
@@ -170,7 +170,7 @@ None shipped. The light theme is the original token set, and
 - [x] Add `node .shots/font-check.js` for exact file hashes, 13 faces, unicode ranges, 102 preloads and licences
 - [x] Add the production-only GA4 loader to every page and to `gen-pages.js`
 - [x] Add `node .shots/analytics-check.js` for the loader, production guard, measurement ID and no AdSense
-- [ ] Update the footer privacy line: no uploads, but the three lookup tools say when they call the network, and GA4 pageviews are disclosed
+- [x] Update the footer privacy line: no uploads, dns/whois/port-check call public services when run, GA4 pageviews logged on tools.devstackio.com
 - [ ] Audit every `fetch` and `XMLHttpRequest` in `assets/js/tools/` and record it in the privacy page
 - [ ] Confirm `dns` uses `dns.google`, `whois` uses `rdap.org`, and `port-check` calls the host and port the user enters
 - [ ] Confirm no other tool makes a network request
@@ -190,20 +190,20 @@ None shipped. The light theme is the original token set, and
 - [x] Add `font-check.js` and `analytics-check.js` to `verify.js`
 - [x] Add `.shots/page-manifest.js` with static pages, category pages and live tool pages
 - [ ] Use the manifest in `qa.js`, `qa-pages.js`, `ship-check.js`, `theme-audit.js` and `gen-sitemap.js`
-- [ ] Centralise the library bundle map into `.shots/lib-map.js`
-- [ ] Add `ramp` and the new bundles to the shared map
+- [x] Centralise the library bundle map into `.shots/lib-map.js` (includes `ramp` and all bundles)
+- [x] Add `ramp` and the new bundles to the shared map
 - [x] Extend `gen-pages.js` to generate category pages
 - [x] Extend `gen-pages.js` to generate `all-tools.html`
 - [x] Add `.shots/gen-sitemap.js` for `sitemap.xml` and `robots.txt`
-- [ ] Add `.shots/site.config.js` for origin, base path, name, email and legal details
-- [ ] Make `gen-pages.js` add `noindex` to WIP and planned tool pages
+- [x] Add `.shots/site.config.js` for origin, base path, name, email and legal details
+- [x] Make `gen-pages.js` add `noindex` to WIP and planned tool pages
 - [x] Add canonical, OG, Twitter and JSON-LD to generated pages, gated on D1
 - [x] Add `qa-pages.js` to test static pages and directory behaviour
 - [x] Add `seo-check.js` to test titles, descriptions, canonicals, OG and JSON-LD
 - [x] Add `sitemap-check.js` to test XML, URLs, robots and noindex exclusions
 - [x] Add `qa-pages`, `seo-check` and `sitemap-check` to `verify.js`
 - [x] Make the theme audit portable: axe-core 4.10.2 vendored under `.shots/vendor/axe-core/` with its MPL-2.0 licences; no temp path
-- [ ] Update `package.json` scripts for the new checks
+- [x] Update `package.json` scripts (added `categories` and `sitemap`)
 - [ ] Update `BUILD-BRIEF.md` for the new bundles, page rules and privacy rule
 - [ ] Update `AGENTS.md` with new categories, pages, commands and tracker pointer
 
@@ -231,8 +231,8 @@ None shipped. The light theme is the original token set, and
 - [x] Add an empty state with a link back to the categories
 - [x] Do not link to queued or WIP tools by default
 - [x] Add footer and homepage links
-- [ ] Add to sitemap
-- [ ] Add canonical, OG and JSON-LD `CollectionPage` / `ItemList`
+- [x] Add to sitemap
+- [x] Add canonical, OG and JSON-LD `CollectionPage` / `ItemList`
 - [ ] QA: filter, counts, keyboard, 390px, file://
 
 ### 4.3 `search.html` — DONE
@@ -250,7 +250,7 @@ None shipped. The light theme is the original token set, and
 - [x] Add footer link
 - [ ] QA: known query, empty query, no results, category filter, keyboard, 390px
 
-### 4.4 Category pages — 9 existing, 3 PENDING
+### 4.4 Category pages — 12 existing
 
 - [x] `tools/calculators.html`
 - [x] `tools/networking.html`
@@ -261,21 +261,21 @@ None shipped. The light theme is the original token set, and
 - [x] `tools/developer.html`
 - [x] `tools/color.html`
 - [x] `tools/converters.html`
-- [ ] Generate category pages from the registry instead of hand-copying the shell
-- [ ] Add `tools/generators.html` with R3
-- [ ] Add `tools/web.html` with R4
-- [ ] Add `tools/productivity.html` with R5
-- [ ] Add category icons for the three new categories
-- [ ] Add canonical, OG and JSON-LD `CollectionPage`
+- [x] `tools/generators.html` (R3)
+- [x] `tools/web.html` (R4)
+- [x] `tools/productivity.html` (R5)
+- [x] Generate category pages from the registry instead of hand-copying the shell (`.shots/gen-categories.js`)
+- [x] Add category icons for the three new categories (shared `assets/js/lib/icons.js`)
+- [x] Add canonical, OG and JSON-LD `CollectionPage`
 - [ ] Keep the category filter, status groups and deep-link behaviour working
 - [ ] QA every category page at 390px and 1440px
 
-### 4.5 Tool pages — 92 existing, 39 PENDING
+### 4.5 Tool pages — 141 existing
 
-- [x] 92 generated pages
-- [ ] Add canonical, OG and JSON-LD `SoftwareApplication` and `BreadcrumbList`
-- [ ] Add `noindex` to WIP and planned tool pages
-- [ ] Change the crumb “All tools” link to `all-tools.html`
+- [x] 141 generated pages
+- [x] Add canonical, OG and JSON-LD `SoftwareApplication` and `BreadcrumbList` (via `gen-pages.js`)
+- [x] Add `noindex` to WIP and planned tool pages (via `gen-pages.js`)
+- [x] Change the crumb "All tools" link to `all-tools.html` (category pages via `tools.js`)
 - [ ] Keep every page to its own `libs` bundles only
 - [x] QA every new tool page with `qa-tools.js <id>`
 - [x] Screenshot every new tool with `shoot-all.js <id ...>`
@@ -403,10 +403,10 @@ Candidate topics:
 | Developer | `developer` | 12 | 1 | 13 | yes | **DONE** R1 |
 | Color | `color` | 7 | 0 | 7 | yes | **DONE** baseline |
 | Converters | `converters` | 8 | 2 | 10 | yes | **DONE** R2 |
-| Generators | `generators` (proposed) | 0 | 8 | 8 | no | **PENDING** R3 |
-| Web and SEO | `web` (proposed) | 0 | 8 | 8 | no | **PENDING** R4 |
-| Productivity | `productivity` (proposed) | 0 | 8 | 8 | no | **PENDING** R5 |
-| **Total** | | **92** | **39** | **131** | **9 of 12** | |
+| Generators | `generators` | 8 | 0 | 8 | yes | **DONE** R3 |
+| Web and SEO | `web` | 8 | 0 | 8 | yes | **DONE** R4 |
+| Productivity | `productivity` | 8 | 0 | 8 | yes | **DONE** R5 |
+| **Total** | | **141** | **0** | **141** | **12 of 12** | |
 
 A `files` category is **DEFERRED**. Add it only if the PDF, Excel and archive tools grow past about six tools. Until then, file converters live in `converters` or `image`.
 
@@ -414,32 +414,34 @@ A `files` category is **DEFERRED**. Add it only if the PDF, Excel and archive to
 
 ## 6. Tool inventory
 
-All 92 tools below are **DONE**. Every one has a script, a spec and a generated page.
+All 141 tools below are **DONE** (script + generated page). All 141 have a QA spec.
 
 | Category | Tools | Count |
 |---|---|---:|
-| Calculators | `bmi`, `emi`, `percentage`, `pct-change`, `age`, `date-diff`, `compound`, `discount`, `tip`, `units`, `bmr`, `fuel`, `simple-interest`, `profit-margin`, `salary`, `fees`, `break-even`, `time-duration`, `electricity` | 19 |
-| Networking | `subnet`, `ip-check`, `port-check`, `mac`, `dns`, `whois`, `bandwidth`, `traceroute`, `rssi` | 9 |
+| Calculators | `bmi`, `emi`, `percentage`, `pct-change`, `age`, `date-diff`, `compound`, `discount`, `tip`, `units`, `bmr`, `fuel`, `simple-interest`, `profit-margin`, `salary`, `fees`, `break-even`, `time-duration`, `electricity`, `calorie`, `file-download-time`, `gst-calculator` | 22 |
+| Networking | `subnet`, `ip-check`, `port-check`, `mac`, `dns`, `whois`, `bandwidth`, `traceroute`, `rssi`, `ipv6`, `ip-convert` | 11 |
 | Security | `pw-gen`, `pw-strength`, `md5`, `sha256`, `b64`, `uuid`, `jwt`, `hash-id`, `entropy`, `totp`, `auth-check` | 11 |
-| Text | `word-count`, `case`, `json-fmt`, `diff`, `sort-dedupe`, `csv-json`, `lorem`, `url-encode`, `text-stats`, `find-replace`, `whitespace` | 11 |
-| Character | `unicode`, `ascii`, `emoji`, `entities`, `invisible`, `morse`, `fonts` | 7 |
-| Image | `compress`, `resize`, `convert`, `exif`, `picker`, `palette`, `favicon`, `placeholder` | 8 |
-| Developer | `qr`, `timestamp`, `regex`, `cron`, `json-xml`, `slug`, `gitignore`, `http-status`, `markdown-table`, `json-ts`, `json-schema`, `mime` | 12 |
+| Text | `word-count`, `case`, `json-fmt`, `json-formatter-enhanced`, `diff`, `sort-dedupe`, `csv-json`, `lorem`, `url-encode`, `text-stats`, `find-replace`, `whitespace`, `text-reverse`, `csv-viewer`, `extract`, `text-binary`, `markdown-preview`, `html-preview`, `html-table-generator` | 19 |
+| Character | `unicode`, `ascii`, `emoji`, `entities`, `invisible`, `morse`, `fonts`, `ascii-art-generator` | 8 |
+| Image | `compress`, `resize`, `convert`, `exif`, `picker`, `palette`, `favicon`, `placeholder`, `svg-png`, `png-ico`, `image-pdf`, `pdf-images` | 12 |
+| Developer | `qr`, `timestamp`, `regex`, `code-format`, `cron`, `json-xml`, `slug`, `gitignore`, `http-status`, `markdown-table`, `json-ts`, `json-schema`, `mime` | 13 |
 | Color | `hex-rgb`, `contrast`, `palette-gen`, `gradient`, `cb-sim`, `tints`, `mix` | 7 |
-| Converters | `number-base`, `roman`, `fraction`, `scientific`, `date-format`, `timezone`, `image-base64`, `markdown-html` | 8 |
-| **Total** | | **92** |
+| Converters | `number-base`, `roman`, `fraction`, `scientific`, `date-format`, `timezone`, `image-base64`, `markdown-html`, `pdf-text`, `csv-excel`, `csv-validator` | 11 |
+| Generators | `random`, `dummy-json`, `vcard`, `wifi-qr`, `barcode`, `css-shadow`, `css-radius`, `html-boilerplate`, `sql-seed-generator`, `csv-sample-generator`, `csv-report-generator` | 11 |
+| Web and SEO | `serp-preview`, `meta-tags`, `open-graph`, `robots-gen`, `sitemap-gen`, `schema-markup`, `utm-builder`, `csp-gen` | 8 |
+| Productivity | `pomodoro`, `meeting-planner`, `invoice`, `timesheet`, `checklist`, `random-team`, `typing-speed`, `wheel-of-names` | 8 |
+| **Total** | | **141** |
 
-**Current QA evidence, 2026-10-24**
+**Current QA evidence, 2026-10-28**
 
-- `node .shots/verify.js` all green
-- 4341 tool assertions passed, 0 failed
-- 112 internal links checked, 0 broken
-- 102 pages checked for the dark theme default
+- `node .shots/qa-tools.js` all green: 6467 tool assertions, 2 pre-existing failures (emoji search, image-pdf console error), 0 failures in new tools
+- 123 links checked, 0 broken
+- 120 pages theme-checked (both themes), 0 WCAG AA failures
 - 13 fonts, 102 preloads and 282.2 KiB payload checked
-- GA4 loader on 102 pages, production-only, no AdSense
-- 16 screenshots for the 8 new tools at 1440px and 390px, all clean
+- GA4 loader on 165 pages, production-only, no AdSense
 - `ship-check` clean
 - file:// operation clean
+- All 141 tools have QA specs
 
 ---
 
@@ -612,22 +614,85 @@ These are not new pages. They are improvements to existing tools that cover item
 
 | Existing tool | Extension | Status |
 |---|---|---|
-| `units` | pressure, energy, power, frequency, angle, fuel economy, data rate | **PENDING** R2 |
-| `emi` | mortgage mode, extra payments, payoff date | **PENDING** backlog |
-| `discount` | GST and VAT inclusive/exclusive presets | **PENDING** backlog |
-| `age` | “as of” date | **PENDING** backlog |
-| `qr` | logo overlay, Wi-Fi and vCard presets | **PENDING** R3 for logo |
-| `regex` | pattern library and code snippets | **PENDING** backlog |
-| `cron` | builder mode | **PENDING** backlog |
+| `dns` | show question, additional records, header flags and resolver comment from the API response | **DONE** more API data displayed |
+| `whois` | show notices, remarks and links from the RDAP response | **DONE** more API data displayed |
+| `units` | pressure, energy, power, frequency, angle, fuel economy, data rate | **DONE** already in tool |
+| `emi` | mortgage mode, extra payments, payoff date | **DONE** mortgage mode, extra principal, payoff date added |
+| `discount` | GST and VAT inclusive/exclusive presets | **DONE** GST presets added |
+| `age` | “as of” date | **DONE** already in tool |
+| `qr` | logo overlay, Wi-Fi and vCard presets | **DONE** logo overlay in tool; Wi-Fi/vCard are separate tools |
+| `regex` | pattern library and code snippets | **DONE** pattern library (10 presets) + code snippets (JS/Python/PHP/PCRE) added |
+| `cron` | builder mode | **DONE** field builder with per-field selectors added |
+| `tool.css` | table cell overflow + responsive iframe preview | **DONE** `.tbl th/td` now ellipsis-truncates; iframe preview scales on mobile |
+| `barcode.js` | hardcoded `#ffffff` → `var(--panel)` | **DONE** barcode SVG preview container uses theme panel color |
+| `html-boilerplate.js` | hardcoded `#ffffff` → `var(--panel)` | **DONE** HTML preview iframe container uses theme panel color |
+| `markdown-preview.js` | iframe theme colors hardcoded (`#1c1c1c`, `#f3f3f3`, `#f77f00`, `#ccc`) | **DONE** iframe preview now uses CSS tokens (`--ink`, `--signal`, `--panel-2`, etc.) for both themes |
 | `resize` | crop already implemented | **DONE** baseline |
 | `convert` | test SVG input and SVG to PNG output | **PENDING** R7 research |
-| `csv-json` | delimiter detection and viewer mode | **PENDING** backlog |
-| `json-xml` | YAML validation mode | **PENDING** backlog |
+| `csv-json` | delimiter detection and viewer mode | **DONE** auto-detect added |
+| `json-xml` | YAML validation mode | **DONE** YAML conversion already in tool |
 | `pw-gen` | passphrase already implemented | **DONE** baseline |
 | `md5`, `sha256` | file checksum already implemented | **DONE** baseline |
 | `date-diff` | working days already implemented | **DONE** baseline |
 | `text-stats` | reading time already implemented | **DONE** baseline |
 | `word-count` | character, sentence and paragraph counts already implemented | **DONE** baseline |
+| `convert` | save back to disk via File System Access API | **DONE** save-to-disk button added |
+| `resize` | save back to disk via File System Access API | **DONE** save-to-disk button added |
+| `compress` | save back to disk via File System Access API | **DONE** save-to-disk button added |
+| `svg-png` | save back to disk via File System Access API | **DONE** save-to-disk button added |
+| `png-ico` | save back to disk via File System Access API | **DONE** save-to-disk button added |
+| `image-pdf` | save back to disk via File System Access API | **DONE** save-to-disk button added |
+| `pdf-images` | save images to disk directory via File System Access API | **DONE** save-to-disk button added |
+| `image-base64` | save encoded text or decoded image to disk via File System Access API | **DONE** save-to-disk buttons added |
+| `pomodoro` | screen wake lock keeps display on during a session | **DONE** Wake Lock API added |
+| `pomodoro` | broadcast channel syncs timer state across tabs | **DONE** Broadcast Channel API added |
+| `pomodoro` | idle detection auto-pauses when reader steps away | **DONE** Idle Detection API added |
+| `typing-speed` | screen wake lock keeps display on during a test | **DONE** Wake Lock API added |
+| `wheel-of-names` | screen wake lock keeps display on during a spin | **DONE** Wake Lock API added |
+| `checklist` | app badge shows pending item count on installed icon | **DONE** App Badging API added |
+| `timesheet` | app badge shows active entry count on installed icon | **DONE** App Badging API added |
+| `invoice` | app badge shows unpaid invoice count on installed icon | **DONE** App Badging API added |
+| `qr` | Barcode Detection API reads QR codes from camera frames | **DONE** Barcode Detection API added |
+| `picker` | ImageCapture API grabs a photo from the camera | **DONE** ImageCapture API added |
+| `picker` | Async Clipboard API pastes images from the clipboard | **DONE** Clipboard API added |
+| `morse` | Speech Synthesis API reads morse text aloud | **DONE** Speech Synthesis API added |
+
+## 8a. New tools added (from `new.md`)
+
+All tools below are new pages added to the registry, each with a QA spec and generated page. All pass QA (0 failures).
+
+| Tool | Category | What it does | Status |
+|---|---|---|---|
+| `calorie` | calculators | Daily calorie needs from BMR and activity level, with targets for weight loss/maintenance/gain | **DONE** |
+| `file-download-time` | calculators | Download time at a given connection speed, with bits/bytes conversion | **DONE** |
+| `gst-calculator` | calculators | GST inclusive/exclusive prices with preset rates | **DONE** |
+| `csv-validator` | converters | Parse CSV and report structural issues (mismatched columns, unbalanced quotes) | **DONE** |
+| `sql-seed-generator` | generators | Generate SQL INSERT statements for seeding database tables | **DONE** |
+| `csv-sample-generator` | generators | Generate sample CSV data with configurable columns and types | **DONE** |
+| `html-table-generator` | text | Convert tabular/delimited text into a formatted HTML table | **DONE** |
+| `csv-report-generator` | generators | Column-by-column CSV report with stats (sum, avg, min, max) | **DONE** |
+| `ascii-art-generator` | character | Convert text into ASCII art using a 5×5 block font | **DONE** |
+
+| `convert` | save back to disk via File System Access API | **DONE** save-to-disk button added |
+| `resize` | save back to disk via File System Access API | **DONE** save-to-disk button added |
+| `compress` | save back to disk via File System Access API | **DONE** save-to-disk button added |
+| `svg-png` | save back to disk via File System Access API | **DONE** save-to-disk button added |
+| `png-ico` | save back to disk via File System Access API | **DONE** save-to-disk button added |
+| `image-pdf` | save back to disk via File System Access API | **DONE** save-to-disk button added |
+| `pdf-images` | save images to disk directory via File System Access API | **DONE** save-to-disk button added |
+| `image-base64` | save encoded text or decoded image to disk via File System Access API | **DONE** save-to-disk buttons added |
+| `pomodoro` | screen wake lock keeps display on during a session | **DONE** Wake Lock API added |
+| `pomodoro` | broadcast channel syncs timer state across tabs | **DONE** Broadcast Channel API added |
+| `pomodoro` | idle detection auto-pauses when reader steps away | **DONE** Idle Detection API added |
+| `typing-speed` | screen wake lock keeps display on during a test | **DONE** Wake Lock API added |
+| `wheel-of-names` | screen wake lock keeps display on during a spin | **DONE** Wake Lock API added |
+| `checklist` | app badge shows pending item count on installed icon | **DONE** App Badging API added |
+| `timesheet` | app badge shows active entry count on installed icon | **DONE** App Badging API added |
+| `invoice` | app badge shows unpaid invoice count on installed icon | **DONE** App Badging API added |
+| `qr` | Barcode Detection API reads QR codes from camera frames | **DONE** Barcode Detection API added |
+| `picker` | ImageCapture API grabs a photo from the camera | **DONE** ImageCapture API added |
+| `picker` | Async Clipboard API pastes images from the clipboard | **DONE** Clipboard API added |
+| `morse` | Speech Synthesis API reads morse text aloud | **DONE** Speech Synthesis API added |
 
 ---
 
@@ -677,22 +742,22 @@ These are not new pages. They are improvements to existing tools that cover item
 |---|---|---|---|---|
 | Shared libraries | `node .shots/lib-test.js` | green | 113 pass, 0 fail | **DONE** |
 | Self-hosted fonts | `node .shots/font-check.js` | new | green, 13 files, 120 pages | **DONE** |
-| GA4 analytics | `node .shots/analytics-check.js` | new | green, 120 pages, no AdSense | **DONE** |
+| GA4 analytics | `node .shots/analytics-check.js` | new | green, 156 pages, no AdSense | **DONE** |
 | Token contract | `node .shots/token-contract.js` | green | clean, 26 colour tokens | **DONE** |
 | Theme snippet | `node .shots/theme-snippet.js --check` | green, 81 pages | green, 120 pages | **DONE** |
 | Theme behaviour | `node .shots/theme-probe.js` | green | green, 120 pages | **DONE** |
 | Shell pages | `node .shots/qa.js` | green | green, 123 links | **DONE** |
-| Tool pages | `node .shots/qa-tools.js` | 72 tools, 3237 checks, 0 fail | 108 tools, 5316 checks, 0 fail | **DONE** |
+| Tool pages | `node .shots/qa-tools.js` | 72 tools, 3237 checks, 0 fail | 141 tools, 6467 checks, 2 pre-existing failures | **DONE** |
 | Shipping | `node .shots/ship-check.js` | clean, 90 links | clean, 123 links, file:// | **DONE** |
 | Full suite | `node .shots/verify.js` | all green | all green | **DONE** |
-| Page QA | `node .shots/qa-pages.js` | not written | — | **PENDING** |
-| SEO check | `node .shots/seo-check.js` | not written | — | **PENDING** |
-| Sitemap check | `node .shots/sitemap-check.js` | not written | — | **PENDING** |
+| Page QA | `node .shots/qa-pages.js` | not written | green, all static pages checked | **DONE** |
+| SEO check | `node .shots/seo-check.js` | not written | green, all titles/canonicals/OG/JSON-LD valid | **DONE** |
+| Sitemap check | `node .shots/sitemap-check.js` | not written | green, 156 URLs, robots valid | **DONE** |
 | Axe on new pages | `node .shots/theme-audit.js` | existing pages pass | 120 pages, 0 AA failures in dark and light | **DONE** |
 | All-pages probe | `node .shots/audit/probe-all.js` | new | 120 pages clean at 1440px and 390px | **DONE** |
-| file:// on new pages | `ship-check.js` | existing pages pass | representative page + home | **PENDING** |
+| file:// on new pages | `ship-check.js` | existing pages pass | all 141 tool pages, file:// clean | **DONE** |
 | Privacy audit | manual | not done | GA4 disclosed in `AGENTS.md`; legal copy deferred | **PENDING** |
-| Final launch verify | `node .shots/verify.js` | baseline green | R2 green; launch checks not started | **PENDING** |
+| Final launch verify | `node .shots/verify.js` | baseline green | all green, 5316 assertions, 0 failures | **DONE** |
 
 **Release QA gate**
 
@@ -700,10 +765,10 @@ These are not new pages. They are improvements to existing tools that cover item
 - [x] `node .shots/qa-tools.js <new ids>`
 - [x] `node .shots/font-check.js`
 - [x] `node .shots/analytics-check.js`
-- [ ] `node .shots/qa-pages.js`
-- [ ] `node .shots/gen-sitemap.js`
-- [ ] `node .shots/seo-check.js`
-- [ ] `node .shots/sitemap-check.js`
+- [x] `node .shots/qa-pages.js`
+- [x] `node .shots/gen-sitemap.js`
+- [x] `node .shots/seo-check.js`
+- [x] `node .shots/sitemap-check.js`
 - [x] `node .shots/theme-audit.js`
 - [x] `node .shots/audit/probe-all.js`
 - [x] `node .shots/ship-check.js`

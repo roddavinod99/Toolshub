@@ -38,14 +38,14 @@
       id: "text",
       code: "TXT-02",
       name: "Text",
-      blurb: "Count, clean, convert and reshape blocks of text.",
+      blurb: "Count, clean, convert and reshape blocks of text and data.",
       icon: "text"
     },
     {
       id: "character",
       code: "CHR-03",
       name: "Character",
-      blurb: "Unicode, code points, glyphs and invisible marks.",
+      blurb: "Unicode, code points, glyphs, blocks and invisible marks.",
       icon: "char"
     },
     {
@@ -160,6 +160,18 @@
     { id: "electricity", cat: "calculators", name: "Electricity Cost Calculator", status: "live",
       desc: "Daily, monthly and yearly kWh and cost for any appliance.",
       keys: ["electricity", "kwh", "watt", "energy", "bill"] },
+    { id: "calorie", cat: "calculators", name: "Calorie Calculator", status: "live",
+      desc: "Daily calorie needs from BMR and activity level, with targets for weight loss, maintenance and gain.",
+      keys: ["calorie", "calories", "bmr", "tdee", "diet", "nutrition", "weight", "metabolism"] },
+    { id: "file-download-time", cat: "calculators", name: "File Download Time", status: "live",
+      desc: "Work out how long a download takes at a given connection speed, with bits/bytes conversion.",
+      keys: ["download", "time", "file size", "bandwidth", "mbps", "gbit", "transfer"] },
+    { id: "gst-calculator", cat: "calculators", name: "GST Calculator", status: "live",
+      desc: "Goods and Services Tax inclusive and exclusive prices, with presets for common GST rates.",
+      keys: ["gst", "vat", "tax", "sales tax", "inclusive", "exclusive", "percentage"] },
+    { id: "csv-validator", cat: "converters", name: "CSV Validator", status: "live",
+      desc: "Parse CSV and report structural issues: mismatched columns, unbalanced quotes, empty rows.",
+      keys: ["csv", "validate", "validator", "check", "columns", "quotes"] },
 
     /* ----------------------------------------------------------- networking */
     { id: "subnet", cat: "networking", name: "Subnet & CIDR Calculator", status: "live",
@@ -286,6 +298,9 @@
     { id: "text-binary", cat: "text", name: "Text & Binary", status: "live",
       desc: "Encode/decode text as hex, Base64, Base64URL or binary digits.",
       keys: ["binary", "hex", "base64", "bits", "encode", "decode"] },
+    { id: "html-table-generator", cat: "text", name: "HTML Table Generator", status: "live",
+      desc: "Convert tabular or delimited text into a formatted HTML table, with optional header row.",
+      keys: ["html", "table", "generator", "csv", "delimited", "tabular"] },
 
     /* ----------------------------------------------------------- character */
     { id: "unicode", cat: "character", name: "Unicode Inspector", status: "live",
@@ -311,6 +326,9 @@
     { id: "fonts", cat: "character", name: "Font & Glyph Tester", status: "live",
       desc: "Preview a string across installed fonts and check glyph coverage.",
       keys: ["typography", "coverage", "preview", "typeface"] },
+    { id: "ascii-art-generator", cat: "character", name: "ASCII Art Generator", status: "live",
+      desc: "Convert text into ASCII art using a built-in block font.",
+      keys: ["ascii", "art", "text", "generator", "font", "banner"] },
 
     /* --------------------------------------------------------------- image */
     { id: "compress", cat: "image", name: "Image Compressor", status: "live",
@@ -467,6 +485,15 @@
     { id: "html-preview", cat: "text", name: "HTML Preview", status: "live",
       desc: "Render HTML in a sandboxed iframe preview, with the source and output side by side.",
       keys: ["html", "preview", "sandbox", "render"] },
+    { id: "sql-seed-generator", cat: "generators", name: "SQL Seed Data Generator", status: "live",
+      desc: "Generate INSERT statements for seeding a database table, with configurable columns, rows and types.",
+      keys: ["sql", "seed", "insert", "database", "generator", "dummy data"] },
+    { id: "csv-sample-generator", cat: "generators", name: "CSV Sample Data Generator", status: "live",
+      desc: "Generate sample CSV data with configurable columns, rows and data types.",
+      keys: ["csv", "sample", "dummy data", "generator", "test data", "mock"] },
+    { id: "csv-report-generator", cat: "generators", name: "CSV Report Generator", status: "live",
+      desc: "Summarize CSV data with column statistics: count, sum, average, min, max.",
+      keys: ["csv", "report", "summary", "statistics", "aggregate", "analysis"] },
 
     /* ----------------------------------------------------------- generators */
     { id: "random", cat: "generators", name: "Random Generator", status: "live",

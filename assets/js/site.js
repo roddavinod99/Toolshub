@@ -121,6 +121,12 @@
       "<li><kbd>f</kbd><span>filter a bench</span></li>" +
       "<li><kbd>esc</kbd><span>close results</span></li>" +
       "</ul></div>" +
+      '<nav aria-labelledby="footer-site"><h2 id="footer-site">Site</h2><ul>' +
+      '<li><a href="' + href("all-tools.html") + '">All tools</a></li>' +
+      '<li><a href="' + href("search.html") + '">Search</a></li>' +
+      '<li><a href="' + href("about.html") + '">About</a></li>' +
+      '<li><a href="' + href("contact.html") + '">Contact</a></li>' +
+      "</ul></nav>" +
       '<nav aria-labelledby="footer-legal"><h2 id="footer-legal">Legal</h2><ul>' +
       '<li><a href="' + href("privacy.html") + '">Privacy Policy</a></li>' +
       '<li><a href="' + href("cookies.html") + '">Cookie Notice</a></li>' +
@@ -136,7 +142,9 @@
       "<span>" + TB.totals.tools + " tools &middot; " + TB.totals.categories +
       " categories &middot; " + TB.totals.live + " live &middot; " +
       TB.totals.wip + " in build &middot; " + TB.totals.planned + " queued</span>" +
-      '<span>nothing leaves your device</span>' +
+      '<span>nothing you paste is uploaded</span>' +
+      '<span>dns, whois and port-check lookups call public services when you run them</span>' +
+      '<span>GA4 pageviews are logged on tools.devstackio.com</span>' +
       "</div>";
 
     host.innerHTML = html;

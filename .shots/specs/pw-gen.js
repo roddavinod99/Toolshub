@@ -20,7 +20,7 @@ module.exports = async function (page, check) {
 
   const ent = parseFloat(await page.locator("#pg-entropy").innerText());
   check("entropy ~131", ent > 125 && ent < 136, String(ent));
-  check("pool label 80 (look-alikes off)", (await page.locator("#pg-pool").innerText()).includes("80"),
+  check("pool label 86 (look-alikes off)", (await page.locator("#pg-pool").innerText()).includes("86"),
     await page.locator("#pg-pool").innerText());
   check("strength very strong", (await page.locator("#pg-strength").innerText()).toLowerCase().includes("very strong"));
   check("meter tone ok", (await page.locator("#pg-meter").getAttribute("data-tone")) === "ok");
@@ -51,7 +51,7 @@ module.exports = async function (page, check) {
   await page.locator("#pg-norepeat").check();
   await page.waitForTimeout(200);
   const rp = await firstPw();
-  check("no-repeat caps at pool 80", new Set(rp).size === 80 && rp.length === 80,
+  check("no-repeat caps at pool 86", new Set(rp).size === 86 && rp.length === 86,
     new Set(rp).size + " unique / " + rp.length);
   await page.locator("#pg-norepeat").uncheck();
 

@@ -15,9 +15,10 @@ vm.runInContext(
   sandbox
 );
 
+const config = require("./site.config.js");
 const { tools, catMap, categories } = sandbox.window.TB;
 const liveTools = tools.filter((t) => t.status === "live");
-const origin = "https://tools.devstackio.com";
+const origin = config.origin;
 
 /* Build page list */
 const pages = [];

@@ -13,7 +13,9 @@
     "theme:write": "node .shots/light-theme-solve.js --write",
     "theme:probe": "node .shots/theme-probe.js",
     "audit": "node .shots/theme-audit.js",
-    "build": "node .shots/gen-pages.js"
+    "build": "node .shots/gen-pages.js",
+    "categories": "node .shots/gen-categories.js",
+    "sitemap": "node .shots/gen-sitemap.js"
   },
   "keywords": [
     "calculators",

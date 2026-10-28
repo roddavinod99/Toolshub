@@ -21,6 +21,8 @@ module.exports = async function (page, check, ctx) {
         leap: get("ts-leap"),
         dim: get("ts-dim"),
         unit: get("ts-unit-out"),
+        mathResult: get("ts-math-result"),
+        mathSeconds: get("ts-math-seconds"),
         live: get("ts-live"),
         liveSeconds: get("ts-live-seconds"),
         liveMillis: get("ts-live-millis"),
@@ -239,6 +241,9 @@ module.exports = async function (page, check, ctx) {
   check("epoch now stops the live mode", !/live clock/.test(v.unit), v.unit);
 
   /* ---------- Test E: the same instant in two device time zones ---------- */
+  await page.locator("#ts-input").fill("1710000000");
+  await page.locator("#ts-unit").selectOption("s");
+  await page.waitForTimeout(250);
   const url = page.url();
   const browser = ctx.browser();
 
@@ -249,7 +254,7 @@ module.exports = async function (page, check, ctx) {
     });
     try {
       const zonePage = await context.newPage();
-      await zonePage.goto(url, { waitUntil: "networkidle", timeout: 20000 });
+      await zonePage.goto(url.split("?")[0], { waitUntil: "networkidle", timeout: 20000 });
       await zonePage.locator("#ts-input").fill("1710000000");
       await zonePage.waitForTimeout(250);
       return await zonePage.evaluate(() => ({
@@ -286,4 +291,47 @@ module.exports = async function (page, check, ctx) {
     newYork.zone === newYork.offset && tokyo.zone === tokyo.offset,
     newYork.zone + " / " + tokyo.zone
   );
+
+  /* ---------- Test F: structured date input ---------- */
+  await page.locator("#ts-input").fill("");
+  await page.locator("#ts-date").fill("2024-03-09");
+  await page.locator("#ts-time").fill("16:00:00");
+  await page.waitForTimeout(250);
+  v = await read();
+  check("a picked date is read as a date", /read as a date/.test(v.unit), v.unit);
+  check("a picked date yields a finite epoch", v.seconds !== "—" && v.millis !== "—",
+    v.seconds + " / " + v.millis);
+
+  /* ---------- Test G: time zones ---------- */
+  await page.locator("#ts-input").fill("1710000000");
+  await page.locator("#ts-unit").selectOption("s");
+  await page.waitForTimeout(250);
+  await page.locator("#ts-zone-a").selectOption("America/New_York");
+  await page.locator("#ts-zone-b").selectOption("Asia/Tokyo");
+  await page.waitForTimeout(250);
+  v = await read();
+  check("zone a shows its offset", /UTC-05:00/.test(
+    await page.locator("#ts-z-a").textContent()), await page.locator("#ts-z-a").textContent());
+  check("zone b shows its offset", /UTC\+09:00/.test(
+    await page.locator("#ts-z-b").textContent()), await page.locator("#ts-z-b").textContent());
+
+  /* ---------- Test H: timestamp arithmetic ---------- */
+  await page.locator("#ts-input").fill("1710000000");
+  await page.locator("#ts-unit").selectOption("s");
+  await page.locator("#ts-date").fill("");
+  await page.locator("#ts-time").fill("");
+  await page.locator("#ts-math-amount").fill("90");
+  await page.waitForTimeout(250);
+  v = await read();
+  check("adding 90 seconds shifts the result", v.mathSeconds === "1710000090", v.mathSeconds);
+  check("arithmetic result is an ISO instant", /^2024-03-09T16:01:30\.000Z$/.test(
+    await page.locator("#ts-math-result").textContent()), await page.locator("#ts-math-result").textContent());
+
+  /* ---------- Test I: shareable URL ---------- */
+  var shareUrl = page.url().split("?")[0] + "?ts=1710000000&unit=s";
+  await page.goto(shareUrl, { waitUntil: "networkidle", timeout: 20000 });
+  await page.waitForTimeout(250);
+  v = await read();
+  check("the shareable URL pins the input", v.input === "1710000000", v.input);
+  check("the shareable URL pins the result", v.seconds === "1710000000", v.seconds);
 };

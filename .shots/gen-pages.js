@@ -7,7 +7,7 @@ const root = path.resolve(__dirname, "..");
 const toolDir = path.join(root, "tools");
 const scriptDir = path.join(root, "assets", "js", "tools");
 
-const ORIGIN = "https://tools.devstackio.com";
+const config = require("./site.config.js");
 
 const sandbox = { window: {} };
 vm.createContext(sandbox);
@@ -25,27 +25,7 @@ const built = tools.filter(
 
 /* Shared bundles a tool can ask for with a `libs: [...]` entry in the
    registry. Keeps every page as small as the tool actually needs. */
-const LIBS = {
-  color: ["vendor/colorjs.global.min.js", "lib/color.js"],
-  ramp: ["vendor/colorjs.global.min.js", "lib/color.js", "lib/ramp.js"],
-  dates: ["lib/dates.js"],
-  sha: [
-    "lib/hash.js",
-    "vendor/js-sha1.min.js",
-    "vendor/js-sha256.min.js",
-    "vendor/js-sha512.min.js",
-    "vendor/js-sha3.min.js"
-  ],
-  qr: ["vendor/qrcode.js"],
-  barcode: ["vendor/jsbarcode.all.min.js"],
-  yaml: ["vendor/js-yaml.min.js"],
-  diff: ["vendor/diff.min.js"],
-  uni: ["data/unicode-blocks.js"],
-  emoji: ["data/emoji.js", "data/symbols.js"],
-  mime: ["data/mime.js"],
-  tz: ["data/tz-countries.js"],
-  markdown: ["vendor/marked.min.js", "vendor/turndown.browser.umd.js"]
-};
+const LIBS = require("./lib-map.js");
 
 function libTags(t) {
   const names = (t.libs || []).filter((n) => LIBS[n]);
@@ -76,7 +56,7 @@ function categoryChain(catId) {
   /* Build the breadcrumb chain from home to this category. */
   const cat = catMap[catId];
   if (!cat) return [];
-  return [{ name: cat.name, url: `${ORIGIN}/tools/${cat.id}.html` }];
+  return [{ name: cat.name, url: `${config.origin}/tools/${cat.id}.html` }];
 }
 
 function jsonLdTool(t) {
@@ -92,7 +72,7 @@ function jsonLdTool(t) {
     "@type": "ListItem",
     "position": items.length + 1,
     "name": t.name,
-    "item": `${ORIGIN}/tools/${t.id}.html`
+    "item": `${config.origin}/tools/${t.id}.html`
   });
 
   return {
@@ -100,7 +80,7 @@ function jsonLdTool(t) {
     "@type": ["WebPage", "SoftwareApplication", "WebApplication"],
     "name": t.name,
     "description": t.desc,
-    "url": `${ORIGIN}/tools/${t.id}.html`,
+    "url": `${config.origin}/tools/${t.id}.html`,
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any",
     "offers": {
@@ -115,7 +95,7 @@ function jsonLdTool(t) {
     "publisher": {
       "@type": "Organization",
       "name": "Toolbench",
-      "url": ORIGIN
+      "url": config.origin
     },
     "inLanguage": "en-GB",
     "isAccessibleForFree": true
@@ -124,7 +104,7 @@ function jsonLdTool(t) {
 
 function page(t) {
   const cat = catMap[t.cat];
-  const canonical = `${ORIGIN}/tools/${t.id}.html`;
+  const canonical = `${config.origin}/tools/${t.id}.html`;
   const ogTitle = `${t.name} — Toolbench`;
   const ogDesc = t.desc;
   const ogUrl = canonical;
@@ -138,6 +118,7 @@ function page(t) {
 <script src="../assets/js/analytics.js"></script>
 <title>${esc(ogTitle)}</title>
 <meta name="description" content="${esc(ogDesc)}">
+${t.status !== "live" ? '<meta name="robots" content="noindex,follow">' : ""}
 <meta name="color-scheme" content="dark light">
 <link rel="canonical" href="${escAttr(canonical)}">
 <meta property="og:type" content="website">

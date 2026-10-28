@@ -339,6 +339,7 @@
   border: 1px solid var(--rule);
   border-radius: var(--radius);
   background: var(--panel-3);
+  overflow: auto;
 }
 
 .preview-frame {
@@ -348,6 +349,18 @@
   border: 0;
   background: #fff;
   transform-origin: top left;
+}
+
+@media (max-width: 900px) {
+  .preview-fit {
+    height: 320px;
+  }
+  .preview-frame {
+    width: 380px;
+    height: 537px;
+    transform-origin: top left;
+    transform: scale(0.48);
+  }
 }
 
 /* --------------------------------------------------------- invoice editor */
@@ -602,6 +615,34 @@ html[data-theme="light"] .out--well {
   overflow: hidden;
 }
 
+/* Timestamp Converter stats: force a fixed 4x2 grid so the 8 stat cells
+   sit four across at desktop widths, instead of auto-fit fitting six on
+   the first row and spilling two onto the second. Scoped to min-width
+   641px so the existing <=640px two-column mobile rule still applies. */
+@media (min-width: 641px) {
+  #ts-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Timestamp Converter zone rows: keep the select compact so the value and
+   copy button stay on the same line; the value fills the remaining space. */
+#ts-zone-a,
+#ts-zone-b {
+  width: auto !important;
+  max-width: 200px;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+#ts-z-a,
+#ts-z-b {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .stat {
   background: var(--panel-2);
   padding: 11px 12px;
@@ -625,6 +666,7 @@ html[data-theme="light"] .out--well {
   font-family: var(--ff-mono);
   font-size: var(--step--2);
   color: var(--ink-faint);
+  overflow-wrap: anywhere;
 }
 
 .stat--sig b {
@@ -691,6 +733,9 @@ html[data-theme="light"] .out--well {
   text-align: left;
   border-bottom: var(--hairline);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 0;
 }
 
 .tbl th {

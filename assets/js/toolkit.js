@@ -51,6 +51,106 @@
     };
   };
 
+  /* ---------------------------------------------------------- chromium apis */
+
+  /* Chromium-origin browser capabilities that are safe to use offline:
+     everything below reads or writes only within this tab. Nothing here
+     makes a network request. Each feature is probed once and cached, so
+     tools can gate a Chromium-only upgrade behind TK.chromium.<feature>. */
+  TK.chromium = {
+    /* File System Access API: pick and save files back to disk. */
+    fileSystem: !!(window.showOpenFilePicker || window.showSaveFilePicker || window.showDirectoryPicker),
+    /* Clipboard read/write with binary items (images, files). */
+    clipboardBinary: !!(navigator.clipboard && typeof navigator.clipboard.read === "function" && typeof navigator.clipboard.write === "function"),
+    /* Wake Lock API: keep the screen on while a timer or spin runs. */
+    wakeLock: !!(navigator.wakeLock && typeof navigator.wakeLock.request === "function"),
+    /* Badging API: set a number or dot on the installed app icon. */
+    appBadge: !!(navigator.setAppBadge || navigator.clearAppBadge),
+    /* Barcode Detection API: read QR/barcodes from an image frame. */
+    barcodeDetector: !!(window.BarcodeDetector),
+    /* ImageCapture API: grab a photo from a camera. */
+    imageCapture: !!(window.ImageCapture),
+    /* Broadcast Channel API: sync state across open tabs of this site. */
+    broadcastChannel: !!(window.BroadcastChannel),
+    /* Page Visibility API: already widely supported, probed for completeness. */
+    pageVisibility: !!(document.hidden !== undefined),
+    /* Idle Detection API: know when the reader steps away. */
+    idleDetector: !!(navigator.idle && typeof navigator.idle.requestPermission === "function"),
+    /* Speech Synthesis API: read text aloud. */
+    speechSynthesis: !!(window.speechSynthesis),
+    /* Screen Capture API: capture a tab, window or screen. */
+    screenCapture: !!(navigator.mediaDevices && typeof navigator.mediaDevices.getDisplayMedia === "function"),
+    /* WebCodecs API: hardware-accelerated encode/decode. */
+    webCodecs: !!(window.VideoEncoder || window.AudioEncoder || window.ImageEncoder || window.ImageDecoder),
+    /* Storage Buckets API: separate storage quotas for app data. */
+    storageBuckets: !!(navigator.storage && typeof navigator.storage.estimate === "function")
+  };
+
+  /* Wake lock helper: acquires a screen wake lock and returns a release
+     function, or a no-op release if the API is unavailable. */
+  TK.wakeLock = function () {
+    if (!TK.chromium.wakeLock) return function () { /* no-op */ };
+    return navigator.wakeLock.request("screen").then(
+      function (lock) {
+        return function () { lock.release(); };
+      },
+      function () {
+        return function () { /* no-op */ };
+      }
+    );
+  };
+
+  /* Save a blob back to the user's disk via the File System Access API.
+     Falls back to a regular download when the API is unavailable. */
+  TK.saveToDisk = function (blob, suggestedName, mime) {
+    if (!TK.chromium.fileSystem) {
+      TK.download(suggestedName, blob, mime);
+      TK.toast("Downloaded (save-to-disk needs Chromium)");
+      return Promise.resolve();
+    }
+    return window.showSaveFilePicker({
+      suggestedName: suggestedName,
+      types: [{ description: mime || "file", accept: {} }]
+    }).then(function (handle) {
+      return handle.createWritable().then(function (writable) {
+        return writable.write(blob).then(function () {
+          return writable.close();
+        });
+      });
+    }).then(function () {
+      TK.toast("Saved to disk");
+    }, function (err) {
+      if (err && err.name === "AbortError") return;
+      TK.download(suggestedName, blob, mime);
+      TK.toast("Could not save to disk, downloaded instead");
+    });
+  };
+
+  /* Paste an image from the clipboard (Clipboard API, Chromium).
+     Calls onImage with an Image element, or onError with a message. */
+  TK.pasteImage = function (onImage, onError) {
+    if (!navigator.clipboard || !navigator.clipboard.read) {
+      if (onError) onError("Clipboard read is not available in this browser.");
+      return;
+    }
+    navigator.clipboard.read().then(function (items) {
+      for (var i = 0; i < items.length; i++) {
+        var item = items[i];
+        if (item.types && item.types.indexOf("image/png") > -1) {
+          item.getType("image/png").then(function (blob) {
+            var url = URL.createObjectURL(blob);
+            var img = new Image();
+            img.onload = function () { URL.revokeObjectURL(url); onImage(img); };
+            img.onerror = function () { URL.revokeObjectURL(url); if (onError) onError("That image could not be read."); };
+            img.src = url;
+          }, function () { if (onError) onError("Could not read the clipboard image."); });
+          return;
+        }
+      }
+      if (onError) onError("No image found on the clipboard.");
+    }, function () { if (onError) onError("Clipboard read was blocked."); });
+  };
+
   TK.clamp = function (n, lo, hi) {
     return n < lo ? lo : n > hi ? hi : n;
   };

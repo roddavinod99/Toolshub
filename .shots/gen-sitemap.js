@@ -10,8 +10,9 @@ vm.runInContext(
   sandbox
 );
 
+const config = require("./site.config.js");
 const { tools, catMap } = sandbox.window.TB;
-const origin = "https://tools.devstackio.com";
+const origin = config.origin;
 
 const now = new Date().toISOString().split("T")[0];
 
