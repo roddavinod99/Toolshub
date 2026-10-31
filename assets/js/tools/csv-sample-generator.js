@@ -62,7 +62,7 @@
 
   function render(root) {
     root.innerHTML =
-      '<div class="wb wb--split">'<style>' +
+      '<div class="wb wb--split"><style>' +
   '.btn:active, .seg button:active, .copy:active {' +
   '  transform: scale(0.96);' +
   '}' +
@@ -119,7 +119,7 @@
   '    opacity: 1 !important;' +
   '  }' +
   '}' +
-  '</style>' +' +
+  '</style>' +
       '<div class="pane">' +
       '<div class="pane-h"><b>Settings</b></div>' +
       '<div class="pane-b">' +
@@ -285,12 +285,29 @@
       }, ms);
     }
 
-    /* copy-button flash: fires on every .copy click, alongside existing
-       copy handlers (event listeners are additive). */
+  /* copy-button flash: fires on every .copy click, alongside existing
+     copy handlers (event listeners are additive). */
+  function copyFlash(root) {
+    function tempClass(el, className, ms) {
+      if (!el) return;
+      el.classList.remove(className);
+      void el.offsetHeight;
+      el.classList.add(className);
+      setTimeout(function () {
+        el.classList.remove(className);
+      }, ms);
+    }
     TK.$$("button.copy", root).forEach(function (btn) {
       btn.addEventListener("click", function () {
         tempClass(btn, "is-copied", 600);
       });
     });
-TK.mount("csv-sample-generator", render);
+  }
+
+  var mount = function (root, tool) {
+    render(root, tool);
+    copyFlash(root);
+  };
+  mount.about = render.about;
+  TK.mount("csv-sample-generator", mount);
 })();

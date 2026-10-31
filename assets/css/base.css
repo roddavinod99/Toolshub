@@ -601,11 +601,15 @@ code {
 }
 
 .masthead-in {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  display: flex;
   align-items: center;
   gap: 20px;
   height: 60px;
+}
+
+#head-search {
+  flex: 1;
+  max-width: 460px;
 }
 
 .brand {
@@ -642,8 +646,41 @@ code {
   font-weight: 500;
 }
 
+/* masthead navigation — horizontal list of key site pages */
+.masthead-nav-list {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.masthead-nav-list a {
+  display: block;
+  padding: 6px 10px;
+  font-family: var(--ff-mono);
+  font-size: var(--step--2);
+  color: var(--ink-dim);
+  text-decoration: none;
+  border-radius: var(--radius);
+  transition: color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+}
+
+.masthead-nav-list a:hover,
+.masthead-nav-list a:focus-visible {
+  color: var(--signal);
+  background: var(--panel-2);
+}
+
 .nav-cat {
   display: none;
+}
+
+/* hide masthead nav on small screens; the sidebar toggle covers tool browsing */
+@media (max-width: 640px) {
+  .masthead-nav {
+    display: none;
+  }
 }
 
 /* search field ---------------------------------------------------------- */
@@ -652,7 +689,7 @@ code {
   position: relative;
   max-width: 460px;
   width: 100%;
-  justify-self: center;
+  margin-inline: auto;
 }
 
 .search-field {
@@ -981,14 +1018,19 @@ html:not([data-theme="light"]) .icon-sun {
   }
 
   .masthead-in {
-    grid-template-columns: auto 1fr auto;
+    /* The mobile rules below are grid rules. Without this line the element
+       stays a flex row, every grid property is inert, and the search field
+       keeps its intrinsic width, pushing every non-home page 107px wide at
+       390px. Keep the display switch and the placement in one block. */
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
     height: auto;
     padding-block: 12px;
     row-gap: 12px;
   }
 
   #head-search {
-    order: 3;
+    order: 4;
     grid-column: 1 / -1;
     width: 100%;
   }
@@ -1001,7 +1043,7 @@ html:not([data-theme="light"]) .icon-sun {
      the flexible middle track. Left to itself it stretches across the whole
      gap, so pin it to the last track and to the right edge. */
   .theme-btn {
-    grid-column: 3;
+    grid-column: 4;
     grid-row: 1;
     justify-self: end;
   }
@@ -1025,6 +1067,181 @@ html:not([data-theme="light"]) .icon-sun {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
   }
+}
+
+/* --------------------------------------------------------------- tools sidebar */
+
+.tb-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  transform: translateX(-100%);
+  width: min(320px, 88vw);
+  max-width: 360px;
+  background: var(--panel-2);
+  border-right: var(--hairline);
+  box-shadow: var(--shadow);
+  z-index: 60;
+  transition: transform var(--t-mid) var(--ease);
+  overflow-y: auto;
+  padding-bottom: 90px;
+}
+
+.tb-sidebar.is-open {
+  transform: translateX(0);
+}
+
+.tb-sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-mid) var(--ease);
+  z-index: 50;
+}
+
+.tb-sidebar-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.tb-sidebar-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: var(--hairline);
+  color: var(--ink);
+  padding: 8px 10px;
+  font-size: var(--step-1);
+  line-height: 1;
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+
+.tb-sidebar-toggle:hover {
+  background: var(--panel-3);
+  color: var(--signal);
+}
+
+.tb-sidebar-toggle[aria-expanded="true"] {
+  background: var(--panel-3);
+  color: var(--signal);
+}
+
+.tb-sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px var(--gutter);
+  border-bottom: var(--hairline);
+  flex-shrink: 0;
+}
+
+.tb-sidebar-head h2 {
+  font-size: var(--step-1);
+  color: var(--ink);
+  margin: 0;
+}
+
+.tb-sidebar-close {
+  background: none;
+  border: none;
+  color: var(--ink-dim);
+  cursor: pointer;
+  font-size: var(--step-1);
+  line-height: 1;
+  padding: 6px;
+}
+
+.tb-sidebar-close:hover {
+  color: var(--ink);
+}
+
+.tb-sidebar-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tb-sidebar-cat {
+  margin: 0;
+  padding: 10px var(--gutter) 6px;
+  font-family: var(--ff-mono);
+  font-size: var(--step--2);
+  color: var(--ink-faint);
+  border-top: var(--hairline);
+  cursor: default;
+}
+
+.tb-sidebar-cat:first-child {
+  border-top: none;
+}
+
+.tb-sidebar-tool {
+  margin: 0;
+}
+
+.tb-sidebar-tool a {
+  display: block;
+  padding: 9px var(--gutter);
+  color: var(--ink-mid);
+  text-decoration: none;
+  font-size: var(--step-0);
+  border-left: 3px solid transparent;
+}
+
+.tb-sidebar-tool a:hover {
+  background: var(--panel-3);
+  color: var(--ink);
+  border-left-color: var(--signal);
+}
+
+.tb-sidebar-tool a:active {
+  background: var(--signal-soft);
+}
+
+.tb-sidebar-count {
+  float: right;
+  color: var(--ink-faint);
+  font-family: var(--ff-mono);
+  font-size: var(--step--2);
+}
+
+@media (min-width: 900px) {
+  .tb-sidebar {
+    width: min(300px, 28vw);
+  }
+}
+
+/* --------------------------------------------------------------- motion */
+
+/* entrance reveals — reduced motion disables these via the query below */
+@keyframes tb-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes tb-slide-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* copy button flash — plays when data-done is set by TK.copyFrom */
+@keyframes tb-copy-flash {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.12); color: var(--ok); border-color: var(--ok); }
+  100% { transform: scale(1); color: var(--ink-faint); border-color: var(--rule); }
+}
+
+.reveal {
+  opacity: 0;
+  animation: tb-fade-in var(--t-mid) var(--ease) both;
+}
+
+.reveal--slide {
+  opacity: 0;
+  animation: tb-slide-up var(--t-mid) var(--ease) both;
 }
 
 /* --------------------------------------------------------- reduced motion */

@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Toolbench Articles</title>
+  <subtitle>Toolbench guides and head-to-head comparisons.</subtitle>
+  <link rel="self" type="application/atom+xml" href="https://tools.devstackio.com/feed.atom" />
+  <link rel="alternate" type="text/html" href="https://tools.devstackio.com/articles.html" />
+  <id>https://tools.devstackio.com/articles.html</id>
+  <updated>2026-10-29T02:55:46.428Z</updated>
+  <author>
+    <name>Vinod Kumar Rodda</name>
+    <uri>https://tools.devstackio.com/about.html</uri>
+  </author>
+  <entry>
+    <title type="html">Contrast Checker vs WebAIM</title>
+    <link rel="alternate" type="text/html" href="https://tools.devstackio.com/contrast-vs-webaim.html" />
+    <id>urn:uuid:contrast-vs-webaim</id>
+    <published>2026-10-29T00:00:00Z</published>
+    <updated>2026-10-29T00:00:00Z</updated>
+    <author>
+      <name>Vinod Kumar Rodda</name>
+      <uri>https://tools.devstackio.com/about.html</uri>
+    </author>
+    <summary type="html">Contrast Checker vs WebAIM</summary>
+    <content type="html">See <a href="https://tools.devstackio.com/contrast-vs-webaim.html">Contrast Checker vs WebAIM</a> on Toolbench.</content>
+  </entry>
+  <entry>
+    <title type="html">EMI Calculator vs Bankrate</title>
+    <link rel="alternate" type="text/html" href="https://tools.devstackio.com/emi-vs-bankrate.html" />
+    <id>urn:uuid:emi-vs-bankrate</id>
+    <published>2026-10-29T00:00:00Z</published>
+    <updated>2026-10-29T00:00:00Z</updated>
+    <author>
+      <name>Vinod Kumar Rodda</name>
+      <uri>https://tools.devstackio.com/about.html</uri>
+    </author>
+    <summary type="html">EMI Calculator vs Bankrate</summary>
+    <content type="html">See <a href="https://tools.devstackio.com/emi-vs-bankrate.html">EMI Calculator vs Bankrate</a> on Toolbench.</content>
+  </entry>
+  <entry>
+    <title type="html">QR Generator vs QR Code Monkey</title>
+    <link rel="alternate" type="text/html" href="https://tools.devstackio.com/qr-vs-qr-code-monkey.html" />
+    <id>urn:uuid:qr-vs-qr-code-monkey</id>
+    <published>2026-10-29T00:00:00Z</published>
+    <updated>2026-10-29T00:00:00Z</updated>
+    <author>
+      <name>Vinod Kumar Rodda</name>
+      <uri>https://tools.devstackio.com/about.html</uri>
+    </author>
+    <summary type="html">QR Generator vs QR Code Monkey</summary>
+    <content type="html">See <a href="https://tools.devstackio.com/qr-vs-qr-code-monkey.html">QR Generator vs QR Code Monkey</a> on Toolbench.</content>
+  </entry>
+  <entry>
+    <title type="html">Subnet Calculator vs Calculator.net</title>
+    <link rel="alternate" type="text/html" href="https://tools.devstackio.com/subnet-vs-calculator-net.html" />
+    <id>urn:uuid:subnet-vs-calculator-net</id>
+    <published>2026-10-29T00:00:00Z</published>
+    <updated>2026-10-29T00:00:00Z</updated>
+    <author>
+      <name>Vinod Kumar Rodda</name>
+      <uri>https://tools.devstackio.com/about.html</uri>
+    </author>
+    <summary type="html">Subnet Calculator vs Calculator.net</summary>
+    <content type="html">See <a href="https://tools.devstackio.com/subnet-vs-calculator-net.html">Subnet Calculator vs Calculator.net</a> on Toolbench.</content>
+  </entry>
+  <entry>
+    <title type="html">UUID Generator vs uuid.tools</title>
+    <link rel="alternate" type="text/html" href="https://tools.devstackio.com/uuid-vs-uuidtools.html" />
+    <id>urn:uuid:uuid-vs-uuidtools</id>
+    <published>2026-10-29T00:00:00Z</published>
+    <updated>2026-10-29T00:00:00Z</updated>
+    <author>
+      <name>Vinod Kumar Rodda</name>
+      <uri>https://tools.devstackio.com/about.html</uri>
+    </author>
+    <summary type="html">UUID Generator vs uuid.tools</summary>
+    <content type="html">See <a href="https://tools.devstackio.com/uuid-vs-uuidtools.html">UUID Generator vs uuid.tools</a> on Toolbench.</content>
+  </entry>
+  <entry>
+    <title type="html">CIDR and Subnet Masks Explained</title>
+    <link rel="alternate" type="text/html" href="https://tools.devstackio.com/cidr-subnet-masks.html" />
+    <id>urn:uuid:cidr-subnet-masks</id>
+    <published>2026-10-29T00:00:00Z</published>
+    <updated>2026-10-29T00:00:00Z</updated>
+    <author>
+      <name>Vinod Kumar Rodda</name>
+      <uri>https://tools.devstackio.com/about.html</uri>
+    </author>
+    <summary type="html">CIDR and Subnet Masks Explained</summary>
+    <content type="html">See <a href="https://tools.devstackio.com/cidr-subnet-masks.html">CIDR and Subnet Masks Explained</a> on Toolbench.</content>
+  </entry>
+  <entry>
+    <title type="html">Cron Syntax Explained</title>
+    <link rel="alternate" type="text/html" href="https://tools.devstackio.com/cron-syntax-explained.html" />
+    <id>urn:uuid:cron-syntax-explained</id>
+    <published>2026-10-29T00:00:00Z</published>
+    <updated>2026-10-29T00:00:00Z</updated>
+    <author>
+      <name>Vinod Kumar Rodda</name>
+      <uri>https://tools.devstackio.com/about.html</uri>
+    </author>
+    <summary type="html">Cron Syntax Explained</summary>
+    <content type="html">See <a href="https://tools.devstackio.com/cron-syntax-explained.html">Cron Syntax Explained</a> on Toolbench.</content>
+  </entry>
+  <entry>
+    <title type="html">CSV vs JSON: When to Use Each</title>
+    <link rel="alternate" type="text/html" href="https://tools.devstackio.com/csv-vs-json-when-to-use-each.html" />
+    <id>urn:uuid:csv-vs-json-when-to-use-each</id>
+    <published>2026-10-29T00:00:00Z</published>
+    <updated>2026-10-29T00:00:00Z</updated>
+    <author>
+      <name>Vinod Kumar Rodda</name>
+      <uri>https://tools.devstackio.com/about.html</uri>
+    </author>
+    <summary type="html">CSV vs JSON: When to Use Each</summary>
+    <content type="html">See <a href="https://tools.devstackio.com/csv-vs-json-when-to-use-each.html">CSV vs JSON: When to Use Each</a> on Toolbench.</content>
+  </entry>
+  <entry>
+    <title type="html">Hash Lengths and What They Tell You</title>
+    <link rel="alternate" type="text/html" href="https://tools.devstackio.com/hash-lengths-explained.html" />
+    <id>urn:uuid:hash-lengths-explained</id>
+    <published>2026-10-29T00:00:00Z</published>
+    <updated>2026-10-29T00:00:00Z</updated>
+    <author>
+      <name>Vinod Kumar Rodda</name>
+      <uri>https://tools.devstackio.com/about.html</uri>
+    </author>
+    <summary type="html">Hash Lengths and What They Tell You</summary>
+    <content type="html">See <a href="https://tools.devstackio.com/hash-lengths-explained.html">Hash Lengths and What They Tell You</a> on Toolbench.</content>
+  </entry>
+  <entry>
+    <title type="html">How Loan Amortisation Actually Works</title>
+    <link rel="alternate" type="text/html" href="https://tools.devstackio.com/how-loan-amortisation-works.html" />
+    <id>urn:uuid:how-loan-amortisation-works</id>
+    <published>2026-10-29T00:00:00Z</published>
+    <updated>2026-10-29T00:00:00Z</updated>
+    <author>
+      <name>Vinod Kumar Rodda</name>
+      <uri>https://tools.devstackio.com/about.html</uri>
+    </author>
+    <summary type="html">How Loan Amortisation Actually Works</summary>
+    <content type="html">See <a href="https://tools.devstackio.com/how-loan-amortisation-works.html">How Loan Amortisation Actually Works</a> on Toolbench.</content>
+  </entry>
+  <entry>
+    <title type="html">Percentage Change Without Sign Errors</title>
+    <link rel="alternate" type="text/html" href="https://tools.devstackio.com/percentage-change-sign-errors.html" />
+    <id>urn:uuid:percentage-change-sign-errors</id>
+    <published>2026-10-29T00:00:00Z</published>
+    <updated>2026-10-29T00:00:00Z</updated>
+    <author>
+      <name>Vinod Kumar Rodda</name>
+      <uri>https://tools.devstackio.com/about.html</uri>
+    </author>
+    <summary type="html">Percentage Change Without Sign Errors</summary>
+    <content type="html">See <a href="https://tools.devstackio.com/percentage-change-sign-errors.html">Percentage Change Without Sign Errors</a> on Toolbench.</content>
+  </entry>
+  <entry>
+    <title type="html">Password Entropy Explained</title>
+    <link rel="alternate" type="text/html" href="https://tools.devstackio.com/password-entropy-explained.html" />
+    <id>urn:uuid:password-entropy-explained</id>
+    <published>2026-10-29T00:00:00Z</published>
+    <updated>2026-10-29T00:00:00Z</updated>
+    <author>
+      <name>Vinod Kumar Rodda</name>
+      <uri>https://tools.devstackio.com/about.html</uri>
+    </author>
+    <summary type="html">Password Entropy Explained</summary>
+    <content type="html">See <a href="https://tools.devstackio.com/password-entropy-explained.html">Password Entropy Explained</a> on Toolbench.</content>
+  </entry>
+  <entry>
+    <title type="html">RGB vs HEX vs OKLCH: Which Colour Format to Use</title>
+    <link rel="alternate" type="text/html" href="https://tools.devstackio.com/rgb-vs-hex-vs-oklch.html" />
+    <id>urn:uuid:rgb-vs-hex-vs-oklch</id>
+    <published>2026-10-29T00:00:00Z</published>
+    <updated>2026-10-29T00:00:00Z</updated>
+    <author>
+      <name>Vinod Kumar Rodda</name>
+      <uri>https://tools.devstackio.com/about.html</uri>
+    </author>
+    <summary type="html">RGB vs HEX vs OKLCH: Which Colour Format to Use</summary>
+    <content type="html">See <a href="https://tools.devstackio.com/rgb-vs-hex-vs-oklch.html">RGB vs HEX vs OKLCH: Which Colour Format to Use</a> on Toolbench.</content>
+  </entry>
+  <entry>
+    <title type="html">Time Zones and Daylight Saving Explained</title>
+    <link rel="alternate" type="text/html" href="https://tools.devstackio.com/time-zones-and-daylight-saving.html" />
+    <id>urn:uuid:time-zones-and-daylight-saving</id>
+    <published>2026-10-29T00:00:00Z</published>
+    <updated>2026-10-29T00:00:00Z</updated>
+    <author>
+      <name>Vinod Kumar Rodda</name>
+      <uri>https://tools.devstackio.com/about.html</uri>
+    </author>
+    <summary type="html">Time Zones and Daylight Saving Explained</summary>
+    <content type="html">See <a href="https://tools.devstackio.com/time-zones-and-daylight-saving.html">Time Zones and Daylight Saving Explained</a> on Toolbench.</content>
+  </entry>
+  <entry>
+    <title type="html">WCAG Contrast in Practice</title>
+    <link rel="alternate" type="text/html" href="https://tools.devstackio.com/wcag-contrast-practice.html" />
+    <id>urn:uuid:wcag-contrast-practice</id>
+    <published>2026-10-29T00:00:00Z</published>
+    <updated>2026-10-29T00:00:00Z</updated>
+    <author>
+      <name>Vinod Kumar Rodda</name>
+      <uri>https://tools.devstackio.com/about.html</uri>
+    </author>
+    <summary type="html">WCAG Contrast in Practice</summary>
+    <content type="html">See <a href="https://tools.devstackio.com/wcag-contrast-practice.html">WCAG Contrast in Practice</a> on Toolbench.</content>
+  </entry>
+</feed>

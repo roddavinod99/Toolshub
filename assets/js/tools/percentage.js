@@ -1,69 +1,72 @@
 /* ==========================================================================
    Toolbench — percentage calculator
-   Five questions in one box: what is X% of Y, what percent is X of Y,
-   percentage change, and adding or removing a percentage.
+   Rebuilt from scratch. Six percentage questions: a share of a value, a value
+   as a share of a total, percentage change between two values, adding or
+   removing a percentage, and reversing a percentage increase or decrease to
+   find the original figure. The working is shown under every answer. Nothing
+   leaves the page.
    ========================================================================== */
 
 (function () {
   "use strict";
 
-  var MODES = {
-    of: {
+  /* ---------- modes ---------- */
+  var MODES = [
+    {
+      id: "of",
       label: "What is X% of Y?",
-      a: { label: "percent", unit: "%" },
-      b: { label: "value", unit: "" },
+      aLabel: "percent",
+      aUnit: "%",
+      bLabel: "value",
+      bUnit: "",
       formula: "result = X / 100 x Y",
+      needsB: false,
+      needsA: false,
       calc: function (a, b) {
+        var value = (a / 100) * b;
         return {
-          value: (a / 100) * b,
+          value: value,
           other: ((100 - a) / 100) * b,
           otherLabel: "the remaining " + (100 - a) + "% is",
-          work:
-            "result = " +
-            a +
-            " / 100 x " +
-            b +
-            "\nthe rest (" +
-            (100 - a) +
-            "%) is " +
-            (100 - a) +
-            " / 100 x " +
-            b
+          frac: a + "% of " + b,
+          work: "result = " + a + " / 100 x " + b +
+            "\nthe rest (" + (100 - a) + ")% is " +
+            ((100 - a) / 100) * b
         };
       }
     },
-    is: {
+    {
+      id: "is",
       label: "X is what percent of Y?",
-      a: { label: "value", unit: "" },
-      b: { label: "total", unit: "" },
+      aLabel: "value",
+      aUnit: "",
+      bLabel: "total",
+      bUnit: "",
       formula: "result = X / Y x 100",
       needsB: true,
+      needsA: false,
       calc: function (a, b) {
+        var value = (a / b) * 100;
         return {
-          value: (a / b) * 100,
+          value: value,
           other: b - a,
           otherLabel: "the rest of the total is",
-          work:
-            "result = " +
-            a +
-            " / " +
-            b +
-            " x 100" +
-            "\n" +
-            a +
-            " out of " +
-            b +
-            " is " +
-            ((a / b) * 100).toFixed(4) +
-            "%"
+          frac: a + " of " + b,
+          work: "result = " + a + " / " + b + " x 100" +
+            "\n" + a + " out of " + b + " is " +
+            value.toFixed(4) + "%"
         };
       }
     },
-    change: {
+    {
+      id: "change",
       label: "Percentage change from A to B",
-      a: { label: "from", unit: "" },
-      b: { label: "to", unit: "" },
+      aLabel: "from",
+      aUnit: "",
+      bLabel: "to",
+      bUnit: "",
       formula: "result = (B - A) / A x 100",
+      needsB: true,
       needsA: true,
       calc: function (a, b) {
         var diff = b - a;
@@ -72,110 +75,154 @@
           value: (diff / a) * 100,
           other: diff,
           otherLabel: "absolute change is",
-          work:
-            "result = (" +
-            b +
-            " - " +
-            a +
-            ") / " +
-            a +
-            " x 100\n" +
-            b +
-            " is " +
-            dir +
-            " of " +
-            a +
-            "\nabsolute change " +
-            (diff >= 0 ? "+" : "") +
-            diff
+          frac: (diff >= 0 ? "+" : "") + diff + " absolute",
+          work: "result = (" + b + " - " + a + ") / " + a + " x 100" +
+            "\n" + b + " is " + dir + " of " + a +
+            "\nabsolute change " + (diff >= 0 ? "+" : "") + diff
         };
       }
     },
-    add: {
+    {
+      id: "add",
       label: "Add X% to Y",
-      a: { label: "percent", unit: "%" },
-      b: { label: "value", unit: "" },
+      aLabel: "percent",
+      aUnit: "%",
+      bLabel: "value",
+      bUnit: "",
       formula: "result = Y x (1 + X / 100)",
+      needsB: false,
+      needsA: false,
       calc: function (a, b) {
         var value = b * (1 + a / 100);
         return {
           value: value,
           other: value - b,
           otherLabel: "the amount added is",
-          work:
-            "result = " +
-            b +
-            " x (1 + " +
-            a +
-            " / 100)\nthe amount added is " +
-            (value - b)
+          frac: b + " + " + a + "%",
+          work: "result = " + b + " x (1 + " + a + " / 100)" +
+            "\nthe amount added is " + (value - b)
         };
       }
     },
-    sub: {
+    {
+      id: "sub",
       label: "Subtract X% from Y",
-      a: { label: "percent", unit: "%" },
-      b: { label: "value", unit: "" },
+      aLabel: "percent",
+      aUnit: "%",
+      bLabel: "value",
+      bUnit: "",
       formula: "result = Y x (1 - X / 100)",
+      needsB: false,
+      needsA: false,
       calc: function (a, b) {
         var value = b * (1 - a / 100);
         return {
           value: value,
           other: b - value,
           otherLabel: "the amount removed is",
-          work:
-            "result = " +
-            b +
-            " x (1 - " +
-            a +
-            " / 100)\nthe amount removed is " +
-            (b - value)
+          frac: b + " - " + a + "%",
+          work: "result = " + b + " x (1 - " + a + " / 100)" +
+            "\nthe amount removed is " + (b - value)
+        };
+      }
+    },
+    {
+      id: "reverse",
+      label: "Y is X% more than what? (reverse)",
+      aLabel: "percent",
+      aUnit: "%",
+      bLabel: "value",
+      bUnit: "",
+      formula: "result = Y / (1 + X / 100)",
+      needsB: false,
+      needsA: false,
+      calc: function (a, b) {
+        var value = b / (1 + a / 100);
+        return {
+          value: value,
+          other: b - value,
+          otherLabel: "the increase was",
+          frac: b + " is " + a + "% more than",
+          work: "result = " + b + " / (1 + " + a + " / 100)" +
+            "\nthe increase was " + (b - value)
+        };
+      }
+    },
+    {
+      id: "reverse-down",
+      label: "Y is X% less than what? (reverse)",
+      aLabel: "percent",
+      aUnit: "%",
+      bLabel: "value",
+      bUnit: "",
+      formula: "result = Y / (1 - X / 100)",
+      needsB: false,
+      needsA: false,
+      calc: function (a, b) {
+        var value = b / (1 - a / 100);
+        return {
+          value: value,
+          other: value - b,
+          otherLabel: "the decrease was",
+          frac: b + " is " + a + "% less than",
+          work: "result = " + b + " / (1 - " + a + " / 100)" +
+            "\nthe decrease was " + (value - b)
         };
       }
     }
-  };
+  ];
+
+  /* ---------- formatting ---------- */
 
   function fmtNum(n) {
     if (!isFinite(n)) return "—";
-    if (Math.abs(n - Math.round(n)) < 1e-9) return TK.fmt(Math.round(n), 0);
+    if (Math.abs(n - Math.round(n)) < 1e-9) {
+      return TK.fmt(Math.round(n), 0);
+    }
     return TK.fmt(n, 4);
   }
 
-  function render(root) {
+  function pctNum(n) {
+    if (!isFinite(n)) return "—";
+    return fmtNum(n) + "%";
+  }
+
+  /* ---------- render ---------- */
+
+  function render(root, tool) {
     root.innerHTML =
       '<div class="wb wb--split">' +
+      /* ---- input pane ---- */
       '<div class="pane">' +
       '<div class="pane-h"><b>Question</b></div>' +
       '<div class="pane-b">' +
       '<div class="field">' +
       '<label class="lbl" for="percentage-mode"><span>mode</span></label>' +
-      '<select class="sel" id="percentage-mode">' +
-      Object.keys(MODES)
-        .map(function (key) {
-          return (
-            '<option value="' +
-            key +
-            '">' +
-            TK.esc(MODES[key].label) +
-            "</option>"
-          );
-        })
-        .join("") +
+      '<select class="sel" id="percentage-mode" aria-label="percentage question type">' +
+      (function () {
+        var opts = "";
+        for (var m = 0; m < MODES.length; m++) {
+          opts += '<option value="' + MODES[m].id + '">' +
+            TK.esc(MODES[m].label) + "</option>";
+        }
+        return opts;
+      })() +
       "</select>" +
       "</div>" +
       '<div class="field">' +
       '<label class="lbl" for="percentage-a"><span id="percentage-a-label">percent</span>' +
       '<b id="percentage-a-unit">%</b></label>' +
-      '<input class="inp" id="percentage-a" type="number" inputmode="decimal" step="any" value="15">' +
+      '<input class="inp" id="percentage-a" type="number" inputmode="decimal" step="any" value="15" aria-label="first value">' +
       "</div>" +
       '<div class="field">' +
       '<label class="lbl" for="percentage-b"><span id="percentage-b-label">value</span>' +
       '<b id="percentage-b-unit"></b></label>' +
-      '<input class="inp" id="percentage-b" type="number" inputmode="decimal" step="any" value="200">' +
+      '<input class="inp" id="percentage-b" type="number" inputmode="decimal" step="any" value="200" aria-label="second value">' +
       "</div>" +
       '<p class="hint" id="percentage-formula">result = X / 100 x Y</p>' +
       "</div>" +
       "</div>" +
+      /* ---- answer pane ---- */
       '<div class="pane">' +
       '<div class="pane-h"><b>Answer</b>' +
       '<button class="btn btn--quiet btn--sm" type="button" id="percentage-copy">copy</button>' +
@@ -216,7 +263,6 @@
       bUnit: root.querySelector("#percentage-b-unit"),
       formula: root.querySelector("#percentage-formula"),
       result: root.querySelector("#percentage-result"),
-      resultLabel: root.querySelector("#percentage-result-label"),
       resultStat: root.querySelector("#percentage-result-stat"),
       otherLabel: root.querySelector("#percentage-other-label"),
       other: root.querySelector("#percentage-other"),
@@ -244,15 +290,21 @@
       last = null;
     }
 
-    function paint() {
-      var mode = MODES[el.mode.value] || MODES.of;
+    function modeFor(id) {
+      for (var m = 0; m < MODES.length; m++) {
+        if (MODES[m].id === id) return MODES[m];
+      }
+      return MODES[0];
+    }
 
-      el.aLabel.textContent = mode.a.label;
-      el.aUnit.textContent = mode.a.unit;
-      el.bLabel.textContent = mode.b.label;
-      el.bUnit.textContent = mode.b.unit;
+    function paint() {
+      var mode = modeFor(el.mode.value);
+
+      el.aLabel.textContent = mode.aLabel;
+      el.aUnit.textContent = mode.aUnit;
+      el.bLabel.textContent = mode.bLabel;
+      el.bUnit.textContent = mode.bUnit;
       el.formula.textContent = mode.formula;
-      el.resultLabel.textContent = "result";
 
       var a = TK.num(el.a.value, NaN);
       var b = TK.num(el.b.value, NaN);
@@ -262,12 +314,12 @@
         return;
       }
 
-      if (mode.needsB && b === 0) {
-        fail("The total is zero, and a share of zero has no percentage.");
+      /* division-by-zero guards specific to each mode */
+      if (mode.id === "is" && b === 0) {
+        fail("A share of zero has no percentage.");
         return;
       }
-
-      if (mode.needsA && a === 0) {
+      if (mode.id === "change" && a === 0) {
         if (b === 0) {
           el.error.hidden = true;
           el.result.textContent = "0%";
@@ -281,19 +333,22 @@
           last = { text: "percentage change: 0%", value: 0 };
           return;
         }
-        fail("Percentage change from zero is not defined. There is no base to divide by.");
+        fail("Percentage change from zero has no base to divide by.");
+        return;
+      }
+      if (mode.id === "reverse-down" && a >= 100) {
+        fail("A value cannot be 100% or more less than its original.");
         return;
       }
 
       var r = mode.calc(a, b);
-
       if (!isFinite(r.value)) {
-        fail("That does not produce a number. Check the two values.");
+        fail("Those values do not produce a number.");
         return;
       }
 
-      var pct = el.mode.value === "is" || el.mode.value === "change";
-      var shown = fmtNum(r.value) + (pct ? "%" : "");
+      var isPct = (mode.id === "is" || mode.id === "change");
+      var shown = isPct ? pctNum(r.value) : fmtNum(r.value);
 
       el.error.hidden = true;
       el.result.textContent = shown;
@@ -301,21 +356,16 @@
       el.otherLabel.textContent = r.otherLabel;
       el.other.textContent = fmtNum(r.other);
       el.work.textContent = r.work;
+      el.frac.textContent = r.frac;
 
-      el.lineLabel.textContent = pct ? "percentage" : "result";
-      el.line.textContent = pct ? fmtNum(r.value) + "%" : fmtNum(r.value);
+      el.lineLabel.textContent = isPct ? "percentage" : "result";
+      el.line.textContent = isPct ? pctNum(r.value) : fmtNum(r.value);
 
-      if (el.mode.value === "of") {
-        el.frac.textContent = a + "% of " + b;
-      } else if (el.mode.value === "is") {
-        el.frac.textContent = a + " of " + b;
-      } else if (el.mode.value === "change") {
-        el.frac.textContent = (b - a >= 0 ? "+" : "") + fmtNum(b - a) + " absolute";
-      } else {
-        el.frac.textContent = b + (el.mode.value === "add" ? " + " : " - ") + a + "%";
-      }
-
-      last = { text: el.lineLabel.textContent + ": " + el.line.textContent, value: r.value };
+      last = {
+        text: el.lineLabel.textContent + ": " + el.line.textContent,
+        value: r.value,
+        mode: mode.id
+      };
     }
 
     TK.on(el.mode, "change", paint);
@@ -323,26 +373,24 @@
     TK.on(el.b, "input", TK.debounce(paint, 120));
 
     el.copy.addEventListener("click", function () {
-      if (!last) return TK.toast("Nothing to copy yet");
+      if (!last) {
+        TK.toast("Nothing to copy yet");
+        return;
+      }
       TK.copy(last.text).then(
-        function () {
-          TK.toast("Answer copied");
-        },
-        function () {
-          TK.toast("Copy blocked by the browser");
-        }
+        function () { TK.toast("Answer copied"); },
+        function () { TK.toast("Copy blocked by the browser"); }
       );
     });
 
     el.copyLine.addEventListener("click", function () {
-      if (!last) return TK.toast("Nothing to copy yet");
+      if (!last) {
+        TK.toast("Nothing to copy yet");
+        return;
+      }
       TK.copy(el.line.textContent).then(
-        function () {
-          TK.toast("Copied");
-        },
-        function () {
-          TK.toast("Copy blocked by the browser");
-        }
+        function () { TK.toast("Copied"); },
+        function () { TK.toast("Copy blocked by the browser"); }
       );
     });
 
@@ -350,17 +398,21 @@
   }
 
   render.about =
-    "<p><b>Five questions.</b> The mode picker changes which two numbers the " +
+    "<p><b>Six questions.</b> The mode picker changes which two numbers the " +
     "page wants and what it does with them: a share of a value, a value as a " +
-    "share of a total, the percentage change between two values, and adding or " +
-    "removing a percentage. The working is shown under the answer so you can see " +
-    "the substitution, not just the number.</p>" +
+    "share of a total, the percentage change between two values, adding or " +
+    "removing a percentage, and reversing an increase or a decrease to find the " +
+    "original figure. The working is shown under the answer so you can see the " +
+    "substitution, not just the number.</p>" +
+    "<p><b>Reverse percentage.</b> A common real case is a price that already " +
+    "includes tax or a salary that already includes a raise. Reverse mode " +
+    "divides by (1 + rate) or (1 - rate) to recover the figure before the " +
+    "change was applied.</p>" +
     "<p><b>Where the maths stops.</b> A share of zero has no percentage, and " +
     "percentage change from zero has no base to divide by, so both are refused " +
     "with an explanation instead of a zero or a division by zero. Negative " +
-    "values are allowed and keep their sign: a change from -10 to -5 is a " +
-    "decrease of 50%, which is what the formula says even though it reads oddly " +
-    "in words.</p>" +
+    "values keep their sign: a change from -10 to -5 is a decrease of 50%, " +
+    "which is what the formula says.</p>" +
     "<p><b>Privacy.</b> Everything is computed in the page. Nothing is sent " +
     "anywhere.</p>";
 

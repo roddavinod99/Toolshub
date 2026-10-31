@@ -267,6 +267,10 @@
       el.offset.textContent = offsetText(d);
       el.leap.textContent = TDA.isLeap(d.getFullYear()) ? "yes" : "no";
       el.dim.textContent = String(TDA.daysInMonth(d.getFullYear(), d.getMonth()));
+
+      if (!live) {
+        TK.announce("Converted: " + el.headline.textContent + ", " + el.zone.textContent);
+      }
     }
 
     var update = TK.debounce(function () {

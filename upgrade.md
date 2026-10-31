@@ -392,7 +392,126 @@ Do not modify unrelated tools, global styles, shared components, routing, or inf
 
 Follow the project's established development and deployment workflow. Do not perform destructive production operations without appropriate validation and rollback preparation.
 
-## 11. Phase Ten: Testing and Quality Assurance
+## 11. Mandatory Rule: Complete Rebuild From Scratch — Zero Legacy Code Reuse
+
+Whenever I ask you to upgrade, improve, redesign, or rebuild an existing tool, you must interpret that request as a **complete redevelopment of the tool from scratch**, not an incremental upgrade of the existing implementation.
+
+### 1. Do Not Reuse Any Existing Tool Code
+
+You must not reuse, copy, adapt, refactor, extend, or modify any implementation code from the old version of the tool.
+
+This prohibition applies to all legacy tool-specific code, including but not limited to:
+
+- HTML markup and structure.
+- CSS styles, selectors, rules, and layout definitions.
+- JavaScript and TypeScript logic.
+- Existing functions, algorithms, and event handlers.
+- Existing DOM manipulation and rendering logic.
+- Existing UI components and component implementations.
+- Existing templates, forms, tables, and output structures.
+- Existing state management and data-processing logic.
+- Existing validation, formatting, and calculation implementations.
+- Existing tool-specific utility functions.
+- Existing tool-specific configuration and implementation patterns.
+
+**Do not use the old tool's source code as the foundation for the replacement. Do not copy sections of the old code and modify them to create the new version.**
+
+The new implementation must be independently designed and written from scratch, based on the research findings, verified requirements, selected feature set, and approved technical plan.
+
+### 2. Research the Existing Tool, Not Its Implementation
+
+You may inspect the old tool solely to understand its externally visible behavior and identify the files and production dependencies that must eventually be replaced.
+
+You may examine its functionality, inputs, outputs, user workflows, URL, and existing limitations. However, do not use its implementation code as a source for the new implementation.
+
+Use the research process to determine what the replacement should do. Do not assume the old implementation defines the correct feature set, architecture, UI, or technical approach.
+
+The new tool must be designed independently, even when some of its required functionality resembles that of the old tool.
+
+### 3. Write Every Layer of the Tool From Scratch
+
+Create a completely new implementation of all tool-specific layers, including:
+
+- **HTML:** Write fresh, semantic markup and a new document or component structure appropriate to the existing application.
+- **CSS:** Write new styles based on the approved design requirements and current design system. Do not copy or extend the old tool's CSS.
+- **JavaScript or TypeScript:** Write new application logic, functions, event handlers, and state management.
+- **UI and interaction logic:** Create new input controls, output sections, responsive layouts, and user interactions.
+- **Core functionality:** Implement the required algorithms, calculations, conversions, processing, and validation independently.
+- **Testing:** Write new tests for the replacement's functionality, including edge cases and error handling.
+- **Accessibility and responsive behavior:** Implement these requirements deliberately in the new version rather than inheriting old behavior.
+
+Choose the appropriate technologies and implementation approach based on the project's existing architecture, the tool's requirements, and the research findings.
+
+Do not introduce a new framework or change the application's global architecture unnecessarily. A complete rebuild of the tool does not automatically require a complete rebuild of the entire website.
+
+### 4. Existing Shared Infrastructure Is a Separate Matter
+
+The prohibition on legacy code reuse applies to the old tool's implementation, not automatically to the entire website.
+
+You may retain the existing application's infrastructure when necessary for compatibility, including:
+
+- Application routing and URL conventions.
+- Established build and deployment configuration.
+- Global design tokens and approved design-system foundations.
+- Shared application infrastructure.
+- Existing project dependencies that remain appropriate.
+- Shared components that are genuinely independent of the old tool and are still required by the application.
+
+However, you must not reuse an existing shared component if it contains the old tool's implementation or forces the new tool to inherit unwanted legacy behavior.
+
+If a shared component is unsuitable, create a new tool-specific implementation rather than modifying unrelated parts of the website.
+
+### 5. Do Not Let the Old Code Influence New Feature Decisions
+
+Determine the new tool's feature set from:
+
+1. Verified user needs and feature requests.
+2. Competitor research and identified gaps.
+3. Technical and domain-specific requirements.
+4. Accuracy, security, accessibility, and performance requirements.
+5. The approved product and implementation plan.
+
+Do not simply add features to the existing implementation, preserve its limitations, or use its current architecture to decide what is possible.
+
+The new tool should represent the best justified solution to the user's problem, regardless of how the previous version was built.
+
+### 6. Replace the Old Implementation Only After Validation
+
+Follow this sequence:
+
+1. Inspect the project architecture and identify the old tool's files and dependencies.
+2. Complete the research and establish the new requirements.
+3. Design the new implementation independently.
+4. Write all tool-specific code from scratch.
+5. Test the new implementation independently.
+6. Verify all required features, layouts, interactions, and edge cases.
+7. Confirm that unrelated tools and shared application functionality remain unaffected.
+8. Replace the old tool's implementation with the new version.
+9. Run the appropriate build, automated tests, and browser-level checks.
+10. Verify that the deployed tool works correctly at its intended URL.
+
+Do not copy old code into the replacement as a shortcut. Do not perform a blind overwrite that risks breaking production functionality.
+
+Version-control checkpoints and rollback plans are permitted for operational safety. They must not be used as a justification for reusing legacy implementation code.
+
+### 7. Prove That the Rebuild Is Independent
+
+When the work is complete, report:
+
+- Which old tool-specific files or components were replaced.
+- Which new files or components were created.
+- Confirmation that no old tool-specific implementation code was intentionally reused.
+- Which shared infrastructure was retained and why.
+- The tests performed and their actual results.
+- Any remaining legacy dependencies that still require removal.
+- Any limitations that prevented full replacement.
+
+Do not claim that the rebuild is entirely independent if old implementation code remains in use.
+
+**Final rule: An upgrade request means a clean rebuild of the selected tool. Research the old tool's behavior if needed, but write its replacement from scratch. Do not reuse the old HTML, CSS, JavaScript, TypeScript, components, functions, or other tool-specific implementation code. Preserve only the shared infrastructure necessary for the new implementation to operate correctly within the existing website.**
+
+
+## 12. Phase Ten: Testing and Quality Assurance
 
 Before declaring the tool complete, verify the following.
 
@@ -433,7 +552,7 @@ Run the project's available build, lint, type-check, automated tests, and browse
 
 Verify actual application behavior rather than relying solely on a successful build.
 
-## 12. Required Deliverables
+## 13. Required Deliverables
 
 ### Before implementation
 
@@ -465,7 +584,7 @@ Provide:
 
 Include real source URLs, actual test results, and supporting evidence. Distinguish verified findings from recommendations and hypotheses.
 
-## 13. Execution Rules
+## 14. Execution Rules
 
 - Research first, then plan, then implement.
 - Do not fabricate research findings or user feedback.
@@ -479,7 +598,7 @@ Include real source URLs, actual test results, and supporting evidence. Distingu
 - If essential information is unavailable, identify the limitation and explain how it affects the decision.
 - If a proposed feature is unsafe, unreliable, redundant, or unsupported by evidence, explain why and recommend a better alternative.
 
-## 14. Final Success Criteria
+## 15. Final Success Criteria
 
 The completed [TOOL_NAME] should:
 

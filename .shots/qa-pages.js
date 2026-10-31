@@ -97,12 +97,42 @@ const check = (name, ok, detail) => {
       }
     }
 
-    /* overflow check at 1440px and 390px */
+    /* overflow check at 1440px and 390px.
+       Measure documentElement, not body: a flex row that pushes past the
+       viewport widens the root scroller while body can still report the
+       viewport width, which is how the masthead overflow stayed green here
+       while every phone showed it. Name the widest offender in the failure so
+       the next regression is a one-line diagnosis. */
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: 900 });
       await page.waitForTimeout(100);
-      const overflow = await page.evaluate(() => document.body.scrollWidth > window.innerWidth);
-      check(p.type + " " + p.url + " no overflow @" + width + "px", !overflow);
+      const overflow = await page.evaluate(() => {
+        const de = document.documentElement;
+        const over = de.scrollWidth - window.innerWidth;
+        let offender = "";
+        if (over > 0) {
+          let worst = null;
+          let worstRight = 0;
+          const all = document.body.querySelectorAll("*");
+          for (let i = 0; i < all.length; i++) {
+            const r = all[i].getBoundingClientRect();
+            if (r.right > worstRight) { worstRight = r.right; worst = all[i]; }
+          }
+          if (worst) {
+            const cls = typeof worst.className === "string" && worst.className.trim()
+              ? "." + worst.className.trim().split(/\s+/).join(".")
+              : "";
+            offender = worst.tagName.toLowerCase() + (worst.id ? "#" + worst.id : "") +
+              cls + " right=" + Math.round(worstRight);
+          }
+        }
+        return { over: over, sw: de.scrollWidth, vw: window.innerWidth, offender: offender };
+      });
+      check(
+        p.type + " " + p.url + " no overflow @" + width + "px",
+        overflow.over <= 0,
+        overflow.sw + " > " + overflow.vw + "  " + overflow.offender
+      );
     }
 
     /* no console errors */

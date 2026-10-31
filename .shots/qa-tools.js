@@ -104,7 +104,7 @@ const specDir = path.join(__dirname, "specs");
     if (loaded) {
       /* ---------- generic checks ---------- */
       check("title matches registry", (await page.title()).startsWith(tool.name + " — Toolbench"), await page.title());
-      check("h1 rendered", (await page.locator(".tp-head h1.tp-title").innerText()).trim() === tool.name);
+      check("h1 rendered", (await page.locator(".tool-static-title").innerText()).trim() === tool.name);
       check("crumb links", (await page.locator(".tp-crumb a").count()) === 2);
       check("about section", (await page.locator(".tool-about p").count()) > 0);
       check("more section", (await page.locator(".tool-more .chip").count()) > 0);

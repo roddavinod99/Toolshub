@@ -187,6 +187,21 @@
         "</a>"
       );
     }).join("");
+
+    /* staggered entrance — hidden while building so reduced motion shows them
+       straight away without a flash-to-zero */
+    if (!reduce) {
+      var rows = Array.prototype.slice.call(host.querySelectorAll(".cat-row"));
+      rows.forEach(function (row, i) {
+        row.style.opacity = "0";
+        row.style.transform = "translateY(6px)";
+        row.style.transition = "opacity var(--t-mid) var(--ease), transform var(--t-mid) var(--ease)";
+        setTimeout(function () {
+          row.style.opacity = "1";
+          row.style.transform = "none";
+        }, 60 + i * 30);
+      });
+    }
   }
 
   /* ------------------------------------------------------------ build queue */
@@ -228,6 +243,18 @@
         "</div>"
       );
     }).join("");
+
+    /* staggered entrance */
+    if (!reduce) {
+      var rows = Array.prototype.slice.call(host.querySelectorAll(".queue-row"));
+      rows.forEach(function (row, i) {
+        row.style.opacity = "0";
+        row.style.transition = "opacity var(--t-mid) var(--ease)";
+        setTimeout(function () {
+          row.style.opacity = "1";
+        }, 60 + i * 25);
+      });
+    }
   }
 
   /* ----------------------------------------------------------------- boot */

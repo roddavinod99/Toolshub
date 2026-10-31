@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/js/analytics.js"></script>
+<title>Time Zones and Daylight Saving Explained — Toolbench</title>
+<meta name="description" content="The direct answer: time zones are political offsets from UTC, and daylight saving shifts clocks forward or back by an hour twice a year in some regions. Here is how to handle them correctly, why you should store UTC, and how to avoid common bugs.">
+<meta name="color-scheme" content="dark light">
+<link rel="alternate" type="application/atom+xml" href="https://tools.devstackio.com/feed.atom" title="Toolbench Articles">
+<link rel="canonical" href="https://tools.devstackio.com/time-zones-and-daylight-saving.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Time Zones and Daylight Saving Explained — Toolbench">
+<meta property="og:description" content="The direct answer: time zones are political offsets from UTC, and daylight saving shifts clocks forward or back by an hour twice a year in some regions.">
+<meta property="og:url" content="https://tools.devstackio.com/time-zones-and-daylight-saving.html">
+<meta property="og:site_name" content="Toolbench">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Time Zones and Daylight Saving Explained — Toolbench">
+<meta name="twitter:description" content="The direct answer: time zones are political offsets from UTC, and daylight saving shifts clocks forward or back by an hour twice a year in some regions.">
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/page.css">
+<script>
+  /* Dark is the default on every device. The reader can choose light or
+     dark, and the choice is remembered. Only the two known themes are
+     ever applied, so a stale or edited value cannot break the page. */
+  try {
+    var t = localStorage.getItem("tb-theme");
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'><rect width='22' height='22' rx='4' fill='%23111111'/><rect x='4' y='4' width='6' height='6' rx='1.5' fill='%23f77f00'/><rect x='12' y='4' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='4' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='12' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/></svg>">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Time Zones and Daylight Saving Explained",
+  "description": "The direct answer: time zones are political offsets from UTC, and daylight saving shifts clocks forward or back by an hour twice a year in some regions.",
+  "url": "https://tools.devstackio.com/time-zones-and-daylight-saving.html",
+  "datePublished": "2026-10-29",
+  "dateModified": "2026-10-29",
+  "author": {
+    "@type": "Person",
+    "name": "Vinod Kumar Rodda",
+    "url": "https://tools.devstackio.com/about.html",
+    "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2212%22%20fill%3D%22%23394e6c%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2210%22%20fill%3D%22%23f77f00%22%2F%3E%3C%2Fsvg%3E"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Toolbench",
+    "url": "https://tools.devstackio.com/",
+    "email": "contact@devstackio.com"
+  },
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://tools.devstackio.com/time-zones-and-daylight-saving.html"
+  },
+  "wordCount": 445,
+  "keywords": [
+    "timezone",
+    "utc",
+    "daylight-saving",
+    "time",
+    "guide"
+  ],
+  "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://tools.devstackio.com/articles.html",
+    "name": "Toolbench Articles",
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://tools.devstackio.com/",
+      "name": "Toolbench"
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://tools.devstackio.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://tools.devstackio.com/time-zones-and-daylight-saving.html"
+    }
+  ]
+}
+</script>
+</head>
+<body data-root="">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" class="page">
+
+  <div class="wrap page-head">
+    <div class="page-head-row">
+      <div>
+        <nav aria-label="Breadcrumb">
+          <ol class="page-crumb">
+            <li><a href="index.html">Home</a> &rsaquo;</li>
+            <li><a href="tools/converters.html">Converters</a> &rsaquo;</li>
+            <li>Time zones guide</li>
+          </ol>
+        </nav>
+        <h1>Time Zones and Daylight Saving Explained</h1>
+        <p>The direct answer: time zones are <strong>political offsets from UTC</strong>, and daylight saving shifts clocks forward or back by an hour twice a year in some regions. Here is how to handle them correctly, why you should store UTC, and how to avoid common bugs.</p>
+        <p class="reading-time">3 min read &middot; 445 words</p>
+      </div>
+    </div>
+  </div>
+
+  
+  
+
+  <div class="article-share" aria-label="Share this article">
+<button class="share-toggle" aria-expanded="false" aria-controls="share-list">Share</button>
+<ul class="share-list" id="share-list" hidden>
+<li class="share-item"><a class="share-link share-twitter" href="https://twitter.com/intent/tweet?text=Time%20Zones%20and%20Daylight%20Saving%20Explained&amp;url=https%3A%2F%2Ftools.devstackio.com%2Ftime-zones-and-daylight-saving.html" target="_blank" rel="noopener">Twitter</a></li>
+<li class="share-item"><a class="share-link share-linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftools.devstackio.com%2Ftime-zones-and-daylight-saving.html" target="_blank" rel="noopener">LinkedIn</a></li>
+<li class="share-item"><a class="share-link share-hackernews" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Ftools.devstackio.com%2Ftime-zones-and-daylight-saving.html&amp;t=Time%20Zones%20and%20Daylight%20Saving%20Explained" target="_blank" rel="noopener">Hacker News</a></li>
+<li class="share-item"><a class="share-link share-email" href="mailto:?subject=Time%20Zones%20and%20Daylight%20Saving%20Explained&amp;body=https%3A%2F%2Ftools.devstackio.com%2Ftime-zones-and-daylight-saving.html" target="_blank" rel="noopener">Email</a></li>
+<li class="share-item"><a class="share-link share-copy" href="#" onclick="copyLink(this, event)" rel="noopener">Copy link</a></li>
+</ul>
+</div>
+<section class="article-hero" aria-labelledby="article-title">
+    <span class="hero-badge">Guide</span>
+    <p class="hero-dek">Guide &middot; 3 min read</p>
+  </section>
+
+<div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress-bar"></div>
+  </div>
+<article id="main-content" class="page-body prose">
+<nav class="toc" aria-label="Table of contents">
+<h2 class="toc-title">Contents</h2>
+<ul class="toc-list">
+<li class="toc-l1"><a href="#toc-the-short-answer">The short answer</a></li>
+<li class="toc-l1"><a href="#toc-why-time-zones-are-political-not-geographical">Why time zones are political, not geographical</a></li>
+<li class="toc-l1"><a href="#toc-store-utc-display-local">Store UTC, display local</a></li>
+<li class="toc-l1"><a href="#toc-daylight-saving-traps">Daylight saving traps</a></li>
+<li class="toc-l1"><a href="#toc-common-bugs">Common bugs</a></li>
+<li class="toc-l1"><a href="#toc-from-experience">From experience</a></li>
+<li class="toc-l1"><a href="#toc-reference-links">Reference links</a></li>
+<li class="toc-l1"><a href="#toc-written-by">Written by</a><ul class="toc-sublist">
+<li class="toc-l2"><a href="#toc-vinod-kumar-rodda">Vinod Kumar Rodda</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+
+
+    <header>
+      <h2 id="toc-the-short-answer">The short answer</h2>
+    </header>
+
+    <p>UTC (Coordinated Universal Time) is the global reference. Every time zone is an offset from UTC — for example, India is UTC+5:30, New York is UTC-5 (or UTC-4 in daylight saving). Daylight saving is a local rule that changes that offset part of the year.</p>
+
+    <section>
+      <h2 id="toc-why-time-zones-are-political-not-geographical">Why time zones are political, not geographical</h2>
+      <p>Time zones do not follow longitude neatly. China spans five geographical time zones but uses a single offset (UTC+8). The United States spans nine. Some countries observe daylight saving; their neighbours do not. Rules change when governments decide — countries have started or stopped observing daylight saving with little notice.</p>
+
+      <p>This means you cannot hard-code offsets. You need a maintained time zone database, such as the IANA time zone database (zoneinfo), which our <a href="tools/timezone.html">time zone converter</a> uses.</p>
+    </section>
+
+    <section>
+      <h2 id="toc-store-utc-display-local">Store UTC, display local</h2>
+      <p>The golden rule of time zone handling:</p>
+
+      <ul>
+        <li><strong>Store</strong> timestamps in UTC.</li>
+        <li><strong>Convert</strong> to local time only when displaying to the user.</li>
+        <li><strong>Never</strong> store local time without its time zone.</li>
+      </ul>
+
+      <p>If you store "2:30 PM" without knowing the zone, you cannot tell whether that is London, New York, or Mumbai. UTC removes the ambiguity.</p>
+    </section>
+
+    <section>
+      <h2 id="toc-daylight-saving-traps">Daylight saving traps</h2>
+      <ul>
+        <li><strong>Spring forward.</strong> Clocks jump from 1:59 AM to 3:00 AM. The hour 2:00–2:59 AM does not exist. A scheduled job at 2:30 AM may never run.</li>
+        <li><strong>Fall back.</strong> Clocks jump from 1:59 AM back to 1:00 AM. The hour 1:00–1:59 AM happens twice. A scheduled job at 1:30 AM may run twice.</li>
+        <li><strong>One day is not 24 hours.</strong> On spring-forward day, a day is 23 hours. On fall-back day, it is 25 hours.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="toc-common-bugs">Common bugs</h2>
+      <ul>
+        <li><strong>Adding 24 hours to "tomorrow."</strong> On a daylight saving boundary, tomorrow may be 23 or 25 hours away.</li>
+        <li><strong>Hard-coding offsets.</strong> "New York is UTC-5" is only true part of the year.</li>
+        <li><strong>Ignoring the user's zone.</strong> Always detect or let the user pick their time zone; do not assume the server's zone.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="toc-from-experience">From experience</h2>
+      <p>I once debugged a billing system that charged customers at midnight server time. The server was in UTC, but customers were in Sydney. On the night daylight saving started in Australia, the billing job ran an hour early for half the customers and an hour late for the rest. We moved all billing logic to store UTC timestamps and convert to the customer's local zone at display time. The problem vanished.</p>
+    </section>
+
+    <section>
+      <h2 id="toc-reference-links">Reference links</h2>
+      <ul>
+        <li><a href="https://www.iana.org/time-zones" target="_blank" rel="noopener">IANA Time Zone Database</a></li>
+        <li><a href="https://www.timeanddate.com/time/zones/" target="_blank" rel="noopener">Time and Date — World time zones</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl" target="_blank" rel="noopener">MDN — Internationalization API</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>Compare zones yourself: <a class="btn btn--primary" href="tools/timezone.html">Open the time zone converter</a> &middot; <a class="btn btn--quiet" href="tools/date-format.html">Date format converter</a></p>
+      <address>
+        Written by <strong>Vinod Kumar Rodda</strong> — Operator of Toolbench. All calculators run entirely in your browser; nothing you type is uploaded.
+      </address>
+      <time datetime="2026-10-29">Published 29 October 2026</time>
+    </footer>
+
+  
+  <section class="author-bio" aria-labelledby="author-heading">
+    <h2 id="author-heading" class="author-heading">Written by</h2>
+    <div class="author-content">
+      <img class="author-avatar" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2212%22%20fill%3D%22%23394e6c%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2210%22%20fill%3D%22%23f77f00%22%2F%3E%3C%2Fsvg%3E" alt="Vinod Kumar Rodda" width="48" height="48" loading="lazy" onerror="this.style.display='none'">
+      <div class="author-info">
+        <h3 class="author-name" id="toc-vinod-kumar-rodda">Vinod Kumar Rodda</h3>
+        <p class="author-bio">Operator of Toolbench. Builds browser-based calculators and utility tools that run entirely in your tab — nothing you paste ever leaves your device.</p>
+        <a class="author-link" href="https://tools.devstackio.com/about.html">About the author &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+</article>
+
+</main>
+
+<footer class="footer" id="footer"></footer>
+
+<noscript>
+  <div class="wrap" style="padding-block:40px;color:var(--ink-dim)">
+    This page needs JavaScript enabled for the masthead and footer navigation.
+  </div>
+</noscript>
+
+<script src="assets/js/registry.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
+

@@ -82,6 +82,15 @@
       '<div class="wrap masthead-in">' +
       '<a class="brand" href="' + href("index.html") + '">' + MARK +
       '<span>Toolbench <em>/ ' + TB.totals.tools + "</em></span></a>" +
+      '<nav class="masthead-nav" aria-label="Main navigation">' +
+      '<ul class="masthead-nav-list">' +
+      '<li><a href="' + href("index.html") + '">Home</a></li>' +
+      '<li><a href="' + href("all-tools.html") + '">All tools</a></li>' +
+      '<li><a href="' + href("articles.html") + '">Articles</a></li>' +
+      '<li><a href="' + href("about.html") + '">About</a></li>' +
+      '<li><a href="' + href("contact.html") + '">Contact</a></li>' +
+      '</ul>' +
+      '</nav>' +
       '<div id="head-search"></div>' +
       '<button class="theme-btn" id="theme" type="button" aria-label="Switch colour theme">' +
       ICON_SUN + ICON_MOON + "<span>theme</span></button>" +
@@ -125,6 +134,7 @@
       '<li><a href="' + href("all-tools.html") + '">All tools</a></li>' +
       '<li><a href="' + href("search.html") + '">Search</a></li>' +
       '<li><a href="' + href("about.html") + '">About</a></li>' +
+      '<li><a href="' + href("articles.html") + '">Articles</a></li>' +
       '<li><a href="' + href("contact.html") + '">Contact</a></li>' +
       "</ul></nav>" +
       '<nav aria-labelledby="footer-legal"><h2 id="footer-legal">Legal</h2><ul>' +
@@ -225,14 +235,137 @@
     };
   });
 
+  /* Search synonyms. The key is a token the reader may type; the value is the
+     field word it also matches, so misspellings and variants are covered
+     without touching the registry. */
+  var SYNONYMS = {
+    photo: "image",
+    colour: "color",
+    base64: "base64",
+    formatter: "format"
+  };
+
+  function normalise(q) {
+    return String(q)
+      .toLowerCase()
+      .trim()
+      .replace(/[^\w\s]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function tokensOf(q) {
+    var n = normalise(q);
+    return n ? n.split(/\s+/) : [];
+  }
+
+  function expandTokens(tokens) {
+    var out = [];
+    for (var i = 0; i < tokens.length; i++) {
+      var t = tokens[i];
+      out.push(t);
+      var syn = SYNONYMS[t];
+      if (syn && syn !== t && out.indexOf(syn) === -1) out.push(syn);
+    }
+    return out;
+  }
+
+  /* field words for an entry, split on whitespace so each token is prefix
+     matched against whole words rather than one contiguous haystack. */
+  function fieldWords(entry) {
+    return {
+      name: entry.name.split(/\s+/),
+      keys: entry.keys.split(/\s+/),
+      catName: entry.catName.split(/\s+/),
+      desc: entry.desc.split(/\s+/),
+      code: entry.code.split(/\s+/)
+    };
+  }
+
+  var WEIGHTS = { name: 5, keys: 4, catName: 2, desc: 1, code: 2 };
+
+  /* Simple Levenshtein distance. Good enough for a one-edit fuzzy fallback. */
+  function levenshtein(a, b) {
+    var m = a.length, n = b.length, dp = [], i, j;
+    for (i = 0; i <= m; i++) { dp[i] = []; dp[i][0] = i; }
+    for (j = 0; j <= n; j++) dp[0][j] = j;
+    for (i = 1; i <= m; i++) {
+      for (j = 1; j <= n; j++) {
+        dp[i][j] = Math.min(
+          dp[i - 1][j] + 1,
+          dp[i][j - 1] + 1,
+          dp[i - 1][j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1)
+        );
+      }
+    }
+    return dp[m][n];
+  }
+
+  /* Weight summed over the fields where `token` is a prefix of a field word. */
+  function tokenWeight(token, words) {
+    var m = 0, f;
+    for (f in WEIGHTS) {
+      var ws = words[f], matched = false;
+      for (var i = 0; i < ws.length; i++) {
+        if (ws[i].indexOf(token) === 0) { matched = true; break; }
+      }
+      if (matched) m += WEIGHTS[f];
+    }
+    return m;
+  }
+
+  function tokenMatchesExact(token, words) {
+    return tokenWeight(token, words) > 0;
+  }
+
+  function tokenMatchesFuzzy(token, words) {
+    if (token.length < 5) return 0;
+    var m = 0, f;
+    for (f in WEIGHTS) {
+      var ws = words[f], matched = false;
+      for (var i = 0; i < ws.length; i++) {
+        if (levenshtein(token, ws[i]) <= 1) { matched = true; break; }
+      }
+      if (matched) m += WEIGHTS[f];
+    }
+    return m;
+  }
+
+  /* Score an entry for a normalised, expanded token list. Every token must
+     match at least one field (by prefix or synonym expansion); a token that
+     matches nothing disqualifies the entry. */
+  function scoreTokens(entry, words, tokens) {
+    var total = 0, i;
+    for (i = 0; i < tokens.length; i++) {
+      var m = tokenWeight(tokens[i], words);
+      if (m === 0) return 0;
+      total += m;
+    }
+    /* Bonus when a token is a prefix of the full name (not just a word). */
+    for (i = 0; i < tokens.length; i++) {
+      if (entry.name.indexOf(tokens[i]) === 0) { total += 2; break; }
+    }
+    return total;
+  }
+
   function score(entry, q) {
-    if (entry.name.indexOf(q) === 0) return 5;
-    if (entry.name.indexOf(q) > -1) return 4;
-    if (entry.keys.indexOf(q) > -1) return 3;
-    if (entry.catName.indexOf(q) > -1) return 2;
-    if (entry.code === q) return 2;
-    if (entry.desc.indexOf(q) > -1) return 1;
-    return 0;
+    var tokens = expandTokens(tokensOf(q));
+    if (tokens.length === 0) return 0;
+    var words = fieldWords(entry);
+    var s = scoreTokens(entry, words, tokens);
+    if (s > 0) return s;
+    /* Fuzzy fallback only when the exact pass returns nothing. */
+    return fuzzyScore(entry, words, tokens);
+  }
+
+  function fuzzyScore(entry, words, tokens) {
+    var total = 0;
+    for (var i = 0; i < tokens.length; i++) {
+      var m = tokenMatchesFuzzy(tokens[i], words);
+      if (m === 0) return 0;
+      total += m;
+    }
+    return total;
   }
 
   function mark(text, q) {
@@ -418,11 +551,167 @@
     });
   }
 
+  /* --------------------------------------------------------------- tools sidebar */
+
+  function isHomePage() {
+    var p = location.pathname;
+    return p === "/" || p === "" || /index\.html$/i.test(p);
+  }
+
+  function buildSidebar() {
+    var html =
+      '<div class="tb-sidebar" id="tb-sidebar">' +
+      '<div class="tb-sidebar-head">' +
+      '<h2>All tools</h2>' +
+      '<button class="tb-sidebar-close" id="tb-sidebar-close" aria-label="Close tools list">&times;</button>' +
+      '</div>' +
+      '<ul class="tb-sidebar-list" id="tb-sidebar-list">';
+
+    TB.categories.forEach(function (cat) {
+      var catTools = TB.tools.filter(function (t) {
+        return t.cat === cat.id && t.status === "live";
+      });
+      if (catTools.length === 0) return;
+
+      html +=
+        '<li class="tb-sidebar-cat">' +
+        esc(cat.name) +
+        ' <span class="tb-sidebar-count">' +
+        catTools.length +
+        "</span></li>";
+
+      catTools.forEach(function (t) {
+        html +=
+          '<li class="tb-sidebar-tool"><a href="' +
+          href("tools/" + t.id + ".html") +
+          '">' +
+          esc(t.name) +
+          "</a></li>";
+      });
+    });
+
+    html += "</ul></div>";
+    html += '<div class="tb-sidebar-overlay" id="tb-sidebar-overlay"></div>';
+
+    document.body.insertAdjacentHTML("afterbegin", html);
+
+    /* add toggle button into the masthead (first item, before brand) */
+    var masthead = document.getElementById("masthead");
+    if (masthead) {
+      var mastheadIn = masthead.querySelector(".masthead-in");
+      if (mastheadIn) {
+        mastheadIn.insertAdjacentHTML(
+          "afterbegin",
+          '<button class="tb-sidebar-toggle" id="tb-sidebar-toggle" type="button" aria-label="Browse all tools" aria-expanded="false" aria-controls="tb-sidebar">&#9776;</button>'
+        );
+      }
+    }
+
+    var sidebar = document.getElementById("tb-sidebar");
+    var overlay = document.getElementById("tb-sidebar-overlay");
+    var toggle = document.getElementById("tb-sidebar-toggle");
+    var closeBtn = document.getElementById("tb-sidebar-close");
+
+    function openSidebar() {
+      sidebar.classList.add("is-open");
+      overlay.classList.add("is-open");
+      if (toggle) toggle.setAttribute("aria-expanded", "true");
+    }
+
+    function closeSidebar() {
+      sidebar.classList.remove("is-open");
+      overlay.classList.remove("is-open");
+      if (toggle) toggle.setAttribute("aria-expanded", "false");
+    }
+
+    if (toggle) toggle.addEventListener("click", openSidebar);
+    if (closeBtn) closeBtn.addEventListener("click", closeSidebar);
+    if (overlay) overlay.addEventListener("click", closeSidebar);
+
+    var links = sidebar.querySelectorAll(".tb-sidebar-tool a");
+    for (var i = 0; i < links.length; i++) {
+      links[i].addEventListener("click", closeSidebar);
+    }
+  }
+
+  /* --------------------------------------------------------------- blog enhancements */
+
+  /* share toggle — show/hide the social share list */
+  function wireShare() {
+    var toggle = document.querySelector(".share-toggle");
+    var list = document.getElementById("share-list");
+    if (!toggle || !list) return;
+    function closeShare() {
+      toggle.setAttribute("aria-expanded", "false");
+      list.hidden = true;
+      toggle.focus();
+    }
+    toggle.addEventListener("click", function () {
+      var expanded = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", !expanded);
+      list.hidden = expanded;
+    });
+    toggle.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeShare();
+    });
+    document.addEventListener("click", function (e) {
+      if (!toggle.contains(e.target) && !list.contains(e.target)) {
+        closeShare();
+      }
+    });
+  }
+
+  /* copy link to clipboard */
+  window.copyLink = function (btn, e) {
+    if (e && e.preventDefault) e.preventDefault();
+    var url = location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () {
+        var old = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(function () { btn.textContent = old; }, 2000);
+      });
+    } else {
+      /* fallback for older browsers */
+      var ta = document.createElement("textarea");
+      ta.value = url;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      var old = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(function () { btn.textContent = old; }, 2000);
+    }
+  };
+
+  /* reading progress bar — fill based on scroll position */
+  function wireProgress() {
+    var bar = document.querySelector(".reading-progress-bar");
+    if (!bar) return;
+    var article = document.getElementById("main-content");
+    if (!article) return;
+    function update() {
+      var rect = article.getBoundingClientRect();
+      var viewportH = window.innerHeight;
+      var articleH = rect.height;
+      var scrolled = rect.top <= 0 ? Math.min(1, -rect.top / (articleH - viewportH)) : 0;
+      bar.style.width = (scrolled * 100) + "%";
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+  }
+
   /* ----------------------------------------------------------------- boot */
 
   function boot() {
     buildMasthead();
+    buildSidebar();
     buildFooter();
+    wireShare();
+    wireProgress();
     document.documentElement.setAttribute("data-tb-ready", "true");
     document.body.dispatchEvent(new CustomEvent("tb:ready"));
   }

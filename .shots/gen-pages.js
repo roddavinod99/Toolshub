@@ -75,30 +75,41 @@ function jsonLdTool(t) {
     "item": `${config.origin}/tools/${t.id}.html`
   });
 
+  const appId = `${config.origin}/tools/${t.id}.html#app`;
+  const breadcrumbId = `${config.origin}/tools/${t.id}.html#breadcrumb`;
+
   return {
     "@context": "https://schema.org",
-    "@type": ["WebPage", "SoftwareApplication", "WebApplication"],
-    "name": t.name,
-    "description": t.desc,
-    "url": `${config.origin}/tools/${t.id}.html`,
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Any",
-    "offers": {
-      "@type": "Offer",
-      "price": 0,
-      "priceCurrency": "USD"
-    },
-    "breadcrumbs": {
-      "@type": "BreadcrumbList",
-      "itemListElement": items
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Toolbench",
-      "url": config.origin
-    },
-    "inLanguage": "en-GB",
-    "isAccessibleForFree": true
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${config.origin}/tools/${t.id}.html`,
+        "name": t.name,
+        "description": t.desc,
+        "url": `${config.origin}/tools/${t.id}.html`,
+        "inLanguage": "en-GB",
+        "isAccessibleForFree": true,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Toolbench",
+          "url": config.origin
+        },
+        "mainEntity": { "@type": "SoftwareApplication", "@id": appId },
+        "breadcrumb": { "@type": "BreadcrumbList", "@id": breadcrumbId, "itemListElement": items }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": appId,
+        "name": t.name,
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD"
+        }
+      }
+    ]
   };
 }
 
@@ -151,6 +162,11 @@ ${t.status !== "live" ? '<meta name="robots" content="noindex,follow">' : ""}
 <header class="masthead" id="masthead"></header>
 
 <main class="tool-page" id="tool-page">
+  <header class="tool-static" id="tool-static">
+    <h1 class="tool-static-title">${esc(t.name)}</h1>
+    <p class="tool-static-lede">${esc(t.desc)}</p>
+    <p class="tool-static-how">How it works: fill in the fields below and the result updates live in this tab. Nothing you enter is uploaded or sent to a server.</p>
+  </header>
   <div id="tool-root"></div>
 </main>
 

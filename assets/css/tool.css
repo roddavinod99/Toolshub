@@ -75,6 +75,32 @@
   color: var(--ink-dim);
 }
 
+/* Static, crawlable content rendered into the HTML at build time so that
+   anything that does not execute JavaScript (search crawlers, LLM fetchers,
+   link previews, no-JS readers) sees a real page instead of an empty root. */
+.tool-static {
+  margin-bottom: 22px;
+}
+.tool-static-title {
+  font-size: var(--step-3);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  margin: 0 0 6px;
+}
+.tool-static-lede {
+  margin: 0 0 10px;
+  max-width: 62ch;
+  color: var(--ink-dim);
+  font-size: var(--step-0);
+}
+.tool-static-how {
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: var(--step--1);
+  font-family: var(--ff-mono);
+}
+
 /* -------------------------------------------------------------- workbench */
 
 .wb {
@@ -601,6 +627,7 @@ html[data-theme="light"] .out--well {
 .copy[data-done="true"] {
   color: var(--ok);
   border-color: var(--ok);
+  animation: tb-copy-flash var(--t-mid) var(--ease) both;
 }
 
 /* stats */

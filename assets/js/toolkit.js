@@ -581,6 +581,28 @@
     }, 1600);
   };
 
+  /* Polite live region for announcing settled results to screen readers.
+     Tools call TK.announce(summary) when a result changes (not on every
+     keystroke; debounce at the tool). The region stays in the accessibility
+     tree but is visually hidden, so the announcement is heard without adding
+     visible chrome. */
+  TK.announce = function (text) {
+    var el = document.getElementById("tb-announce");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "tb-announce";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-atomic", "true");
+      el.style.position = "absolute";
+      el.style.left = "-10000px";
+      el.style.width = "1px";
+      el.style.height = "1px";
+      el.style.overflow = "hidden";
+      document.body.appendChild(el);
+    }
+    el.textContent = text;
+  };
+
   /* --------------------------------------------------------------- storage */
 
   TK.load = function (key, fallback) {
@@ -649,8 +671,6 @@
       "<span>" + TK.esc(tool.id) + "</span></div>" +
       '<div class="tp-head">' +
       "<div>" +
-      '<h1 class="tp-title">' + TK.esc(tool.name) + "</h1>" +
-      '<p class="tp-desc">' + TK.esc(tool.desc) + "</p>" +
       '<div class="tp-id"><b>' + TK.esc(cat.name.toLowerCase()) + "</b><span>·</span>" +
       "<span>" + TK.esc(tool.id) + "</span>" + tagFor(tool) + "</div>" +
       "</div>" +
