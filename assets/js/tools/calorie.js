@@ -167,8 +167,8 @@
       /* Output pane */
       '<div class="pane">' +
       '<div class="pane-h"><b>Results</b>' +
-      '<button class="btn btn--quiet btn--sm" type="button" id="cal-copy">Copy results</button>' +
-      '</div>' +
+      '<div class="btn-row"><button class="btn btn--quiet btn--sm" type="button" id="cal-copy">Copy results</button></div>' +
+      "</div>" +
       '<div class="pane-b">' +
 
       /* Main stats */

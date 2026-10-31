@@ -394,7 +394,7 @@ Follow the project's established development and deployment workflow. Do not per
 
 ## 11. Mandatory Rule: Complete Rebuild From Scratch — Zero Legacy Code Reuse
 
-Whenever I ask you to upgrade, improve, redesign, or rebuild an existing tool, you must interpret that request as a **complete redevelopment of the tool from scratch**, not an incremental upgrade of the existing implementation.
+Whenever I ask you to upgrade, improve, redesign, or rebuild an existing tool, you must interpret that request as a **complete redevelopment of the tool from scratch**, not an incremental upgrade of the existing implementation. **No single line of the old tool's implementation code may be reused, copied, adapted, or referenced.** Every layer — HTML, CSS, JavaScript, functions, event handlers, DOM structure, IDs, class names, and calculation logic — must be written fresh and independently.
 
 ### 1. Do Not Reuse Any Existing Tool Code
 

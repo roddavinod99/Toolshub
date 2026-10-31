@@ -120,7 +120,7 @@
       "</div>" +
       '<div class="pane">' +
       '<div class="pane-h"><b>Daily energy</b>' +
-      '<button class="btn btn--quiet btn--sm" type="button" id="bmr-copy">copy</button>' +
+      '<div class="btn-row"><button class="btn btn--quiet btn--sm" type="button" id="bmr-copy">copy</button></div>' +
       "</div>" +
       '<div class="pane-b">' +
       '<div class="out out--big" id="bmr-tdee-out">—</div>' +

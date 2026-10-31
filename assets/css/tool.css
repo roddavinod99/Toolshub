@@ -148,6 +148,50 @@
   color: var(--ink);
 }
 
+/* When a button row sits in a pane header, remove its standalone top margin
+   so flex centering aligns it symmetrically with the title. */
+.pane-h .btn-row {
+  margin-top: 0;
+}
+
+/* BMI profile: stack age and sex vertically, keep sex buttons horizontal */
+#bmi-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+#bmi-profile .field {
+  width: 100%;
+}
+
+#bmi-profile .field .lbl {
+  margin-bottom: 2px;
+}
+
+#bmi-profile .field:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#bmi-profile .field .seg {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 10px;
+}
+
+#bmi-profile .field .seg button {
+  flex: 1;
+}
+
+#bmi-ethnicity {
+  margin-top: 12px;
+}
+
 .pane-b {
   padding: 16px 14px;
 }
@@ -1133,5 +1177,14 @@ a.chip:hover {
   .stat b {
     font-size: 15px;
     line-height: 1.5;
+  }
+}
+
+/* Word Counter stats: force exactly 5 columns so the 10 stat cells
+   sit two rows of five, instead of auto-fit spilling unevenly. */
+@media (min-width: 641px) {
+  #wc-stats {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1px;
   }
 }

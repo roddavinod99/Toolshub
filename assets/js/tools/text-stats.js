@@ -185,8 +185,8 @@
       '<div class="wb wb--split">' +
       '<div class="pane">' +
       '<div class="pane-h"><b>Text</b>' +
-      '<button class="btn btn--quiet btn--sm" type="button" id="ts-sample">sample</button>' +
-      '<button class="btn btn--quiet btn--sm" type="button" id="ts-clear">clear</button></div>' +
+      '<div class="btn-row"><button class="btn btn--quiet btn--sm" type="button" id="ts-sample">sample</button><button class="btn btn--quiet btn--sm" type="button" id="ts-clear">clear</button></div>' +
+      "</div>" +
       '<div class="pane-b">' +
       '<div class="field">' +
       '<label class="lbl" for="ts-in"><span>your text</span>' +
@@ -203,7 +203,8 @@
       "</div>" +
       '<div class="pane">' +
       '<div class="pane-h"><b>Counts</b>' +
-      '<button class="btn btn--quiet btn--sm" type="button" id="ts-copy-stats">copy stats</button></div>' +
+      '<div class="btn-row"><button class="btn btn--quiet btn--sm" type="button" id="ts-copy-stats">copy stats</button></div>' +
+      "</div>" +
       '<div class="pane-b">' +
       '<div class="statgrid">' +
       '<div class="stat"><span>lines</span><b id="ts-lines">0</b></div>' +

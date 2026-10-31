@@ -189,7 +189,8 @@
       '<div class="wb wb--split">' +
       '<div class="pane">' +
       '<div class="pane-h"><b>Text</b>' +
-      '<button class="btn btn--quiet btn--sm" type="button" id="wc-clear">clear</button></div>' +
+      '<div class="btn-row"><button class="btn btn--quiet btn--sm" type="button" id="wc-clear">clear</button></div>' +
+      "</div>" +
       '<div class="pane-b">' +
       '<div class="field">' +
       '<label class="lbl" for="wc-text"><span>your text</span>' +
@@ -224,9 +225,10 @@
       "</div>" +
       '<div class="pane">' +
       '<div class="pane-h"><b>Counts</b>' +
-      '<button class="btn btn--quiet btn--sm" type="button" id="wc-copy-stats">copy stats</button></div>' +
+      '<div class="btn-row"><button class="btn btn--quiet btn--sm" type="button" id="wc-copy-stats">copy stats</button></div>' +
+      "</div>" +
       '<div class="pane-b">' +
-      '<div class="statgrid">' +
+      '<div class="statgrid" id="wc-stats">' +
       '<div class="stat"><span>words</span><b id="wc-words">0</b></div>' +
       '<div class="stat"><span>characters</span><b id="wc-chars">0</b></div>' +
       '<div class="stat"><span>no spaces</span><b id="wc-chars-ns">0</b></div>' +
@@ -234,11 +236,10 @@
       '<div class="stat"><span>paragraphs</span><b id="wc-paragraphs">0</b></div>' +
       '<div class="stat"><span>lines</span><b id="wc-lines">0</b></div>' +
       '<div class="stat"><span>unique words</span><b id="wc-unique">0</b></div>' +
+      '<div class="stat"><span>reading time</span><b id="wc-read">—</b></div>' +
+      '<div class="stat"><span>speaking time</span><b id="wc-speak">—</b></div>' +
+      '<div class="stat"><span>time to deadline</span><b id="wc-until">—</b></div>' +
       "</div>" +
-      '<div class="pane-h"><b>Reading time</b></div>' +
-      '<div class="out-line"><span>reading time</span><b id="wc-read">—</b></div>' +
-      '<div class="out-line"><span>speaking time</span><b id="wc-speak">—</b></div>' +
-      '<div class="out-line"><span>time to deadline</span><b id="wc-until">—</b></div>' +
       '<div class="meter" id="wc-meter" data-tone="ok" style="margin-top:12px">' +
       '<i id="wc-meter-fill" style="width:0%"></i></div>' +
       '<p class="hint" id="wc-verdict">—</p>' +

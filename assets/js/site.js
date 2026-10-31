@@ -89,6 +89,7 @@
       '<li><a href="' + href("articles.html") + '">Articles</a></li>' +
       '<li><a href="' + href("about.html") + '">About</a></li>' +
       '<li><a href="' + href("contact.html") + '">Contact</a></li>' +
+      '<li><a href="https://www.devstackio.com" target="_blank" rel="noopener">devstackio.com</a></li>' +
       '</ul>' +
       '</nav>' +
       '<div id="head-search"></div>' +
@@ -136,6 +137,7 @@
       '<li><a href="' + href("about.html") + '">About</a></li>' +
       '<li><a href="' + href("articles.html") + '">Articles</a></li>' +
       '<li><a href="' + href("contact.html") + '">Contact</a></li>' +
+      '<li><a href="https://www.devstackio.com" target="_blank" rel="noopener">devstackio.com</a></li>' +
       "</ul></nav>" +
       '<nav aria-labelledby="footer-legal"><h2 id="footer-legal">Legal</h2><ul>' +
       '<li><a href="' + href("privacy.html") + '">Privacy Policy</a></li>' +
