@@ -1,25 +1,261 @@
 /* ==========================================================================
-   Toolbench — QR Code Generator & Reader
-   Build a QR from text, then read one back out of an image. An optional
-   centre logo is drawn into both the PNG and the SVG.
-
-   The generator uses the vendored qrcode-generator library. The reader is
-   written here: binarisation, finder pattern detection, module grid
-   extraction through a homography, format information, Reed-Solomon error
-   correction and the segment decoder.
-
-   The error correction block table and the alignment pattern positions below
-   are the ones from ISO/IEC 18004, taken from the vendored library so the
-   two never drift apart.
+   Toolbench — QR Code Generator & Reader (rebuild)
+   Generate QR codes from text, URLs, contacts, Wi-Fi, email, SMS, phone,
+   location, events, social profiles and crypto addresses. Read QR codes from
+   uploaded images. Bulk generation, eye shapes, frames, templates and EPS
+   export. All processing is client-side; nothing leaves this tab.
    ========================================================================== */
 
 (function () {
   "use strict";
 
-  /* ---------------------------------------------------------------- tables */
+  /* ---------------------------------------------------------------- preset encoders */
 
-  /* One row per version, four rows per version in the order L, M, Q, H.
-     Each row is a list of groups: [blockCount, totalCodewords, dataCodewords]. */
+  function encodeVCard(opts) {
+    var lines = ["BEGIN:VCARD", "VERSION:4.0"];
+    if (opts.name) lines.push("FN:" + escVcf(opts.name));
+    if (opts.org) lines.push("ORG:" + escVcf(opts.org));
+    if (opts.tel) lines.push("TEL;type=voice:" + opts.tel);
+    if (opts.email) lines.push("EMAIL:" + opts.email);
+    if (opts.url) lines.push("URL:" + opts.url);
+    if (opts.address) lines.push("ADR;type=work:;;;" + escVcf(opts.address));
+    lines.push("END:VCARD");
+    return lines.join("\n");
+  }
+
+  function escVcf(s) {
+    return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,");
+  }
+
+  function encodeWifi(opts) {
+    var auth = opts.auth || "WPA";
+    var hidden = opts.hidden === true ? ";H:true" : "";
+    return "WIFI:T:" + auth + ";S:" + escWifi(opts.ssid) + ";P:" + escWifi(opts.password) + hidden + ";";
+  }
+
+  function escWifi(s) {
+    return String(s).replace(/\\/g, "\\\\").replace(/:/g, "\\:").replace(/;/g, "\\;");
+  }
+
+  function encodeEmail(opts) {
+    var parts = ["mailto:" + opts.to];
+    var query = [];
+    if (opts.subject) query.push("subject=" + encodeURIComponent(opts.subject));
+    if (opts.body) query.push("body=" + encodeURIComponent(opts.body));
+    if (query.length) parts.push("?" + query.join("&"));
+    return parts.join("");
+  }
+
+  function encodeSms(opts) {
+    var parts = ["sms:" + opts.to];
+    if (opts.body) parts.push("?body=" + encodeURIComponent(opts.body));
+    return parts.join("");
+  }
+
+  function encodePhone(opts) {
+    return "tel:" + opts.to;
+  }
+
+  function encodeLocation(opts) {
+    var lat = Number(opts.lat);
+    var lon = Number(opts.lon);
+    if (!isFinite(lat) || !isFinite(lon)) return "";
+    var q = "geo:" + lat.toFixed(6) + "," + lon.toFixed(6);
+    if (opts.query) q += "?q=" + encodeURIComponent(opts.query);
+    return q;
+  }
+
+  function encodeEvent(opts) {
+    var lines = ["BEGIN:VEVENT", "VERSION:2.0"];
+    if (opts.title) lines.push("SUMMARY:" + escVcf(opts.title));
+    if (opts.desc) lines.push("DESCRIPTION:" + escVcf(opts.desc));
+    if (opts.start) lines.push("DTSTART:" + opts.start.replace(/-/g, ""));
+    if (opts.end) lines.push("DTEND:" + opts.end.replace(/-/g, ""));
+    if (opts.location) lines.push("LOCATION:" + escVcf(opts.location));
+    lines.push("END:VEVENT");
+    return lines.join("\n");
+  }
+
+  function encodeSocial(opts) {
+    return opts.url || "";
+  }
+
+  function encodeCrypto(opts) {
+    var coin = opts.coin || "bitcoin";
+    var addr = opts.addr || "";
+    var amount = opts.amount ? "?amount=" + encodeURIComponent(opts.amount) : "";
+    var label = opts.label ? "&label=" + encodeURIComponent(opts.label) : "";
+    var message = opts.message ? "&message=" + encodeURIComponent(opts.message) : "";
+    return coin + ":" + addr + amount + label + message;
+  }
+
+  function presetFor(kind) {
+    var map = {
+      text:   { label: "Text / URL", placeholder: "https://example.com", value: "", multiline: true },
+      vcard:  { label: "Contact (vCard)", placeholder: "", value: "", multiline: false },
+      wifi:   { label: "Wi-Fi network", placeholder: "", value: "", multiline: false },
+      email:  { label: "Email", placeholder: "", value: "", multiline: false },
+      sms:    { label: "SMS", placeholder: "", value: "", multiline: false },
+      phone:  { label: "Phone call", placeholder: "", value: "", multiline: false },
+      location: { label: "Location / Map", placeholder: "", value: "", multiline: false },
+      event:  { label: "Calendar event", placeholder: "", value: "", multiline: false },
+      social: { label: "Social profile", placeholder: "", value: "", multiline: false },
+      crypto: { label: "Crypto address", placeholder: "", value: "", multiline: false }
+    };
+    return map[kind] || map.text;
+  }
+
+  /* ---------------------------------------------------------------- utilities */
+
+  function utf8Length(s) {
+    var n = 0;
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c < 0x80) n += 1;
+      else if (c < 0x800) n += 2;
+      else if (c >= 0xd800 && c <= 0xdbff) { n += 4; i++; }
+      else n += 3;
+    }
+    return n;
+  }
+
+  function escHtml(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function debounce(fn, ms) {
+    var t;
+    return function () {
+      var args = arguments;
+      clearTimeout(t);
+      t = setTimeout(function () { fn.apply(null, args); }, ms);
+    };
+  }
+
+  function readFileAsDataUrl(file) {
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () { resolve(r.result); };
+      r.onerror = function () { reject(new Error("File could not be read.")); };
+      r.readAsDataURL(file);
+    });
+  }
+
+  function downloadBlob(blob, name) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function zipBlob(files) {
+    /* Minimal ZIP writer: stores each file uncompressed with a local file
+       header and a central directory. Good enough for bulk QR downloads. */
+    var cd = [];
+    var offset = 0;
+    var parts = [];
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i];
+      var data = f.data;
+      var nameBytes = [];
+      for (var j = 0; j < f.name.length; j++) nameBytes.push(f.name.charCodeAt(j));
+      var nameLen = nameBytes.length;
+      var extraLen = 0;
+      var flag = 0;
+      var method = 0; /* stored */
+      var crc = crc32(data);
+      var modTime = 0;
+      var modDate = 0;
+      var header = [
+        0x50, 0x4b, 0x03, 0x04, /* signature */
+        0x14, 0x00,             /* version needed */
+        flag & 0xff, (flag >> 8) & 0xff,
+        method & 0xff, (method >> 8) & 0xff,
+        modTime & 0xff, (modTime >> 8) & 0xff,
+        modDate & 0xff, (modDate >> 8) & 0xff,
+        crc & 0xff, (crc >> 8) & 0xff, (crc >> 16) & 0xff, (crc >> 24) & 0xff,
+        data.length & 0xff, (data.length >> 8) & 0xff, (data.length >> 16) & 0xff, (data.length >> 24) & 0xff,
+        nameLen & 0xff, (nameLen >> 8) & 0xff,
+        extraLen & 0xff, (extraLen >> 8) & 0xff
+      ];
+      parts.push(String.fromCharCode.apply(null, header));
+      parts.push(String.fromCharCode.apply(null, nameBytes));
+      parts.push(String.fromCharCode.apply(null, data));
+      cd.push({
+        name: f.name,
+        nameLen: nameLen,
+        dataLen: data.length,
+        crc: crc,
+        offset: offset
+      });
+      offset += header.length + nameLen + data.length;
+    }
+    var cdOffset = offset;
+    var cdBytes = [];
+    for (var i = 0; i < cd.length; i++) {
+      var f = cd[i];
+      var nameBytes = [];
+      for (var j = 0; j < f.name.length; j++) nameBytes.push(f.name.charCodeAt(j));
+      var nameLen = f.nameLen;
+      var central = [
+        0x50, 0x4b, 0x01, 0x02,
+        0x1e, 0x03, 0x14, 0x00,
+        0x00, 0x00, 0x00, 0x00,
+        0x00, 0x00,
+        f.crc & 0xff, (f.crc >> 8) & 0xff, (f.crc >> 16) & 0xff, (f.crc >> 24) & 0xff,
+        f.dataLen & 0xff, (f.dataLen >> 8) & 0xff, (f.dataLen >> 16) & 0xff, (f.dataLen >> 24) & 0xff,
+        nameLen & 0xff, (nameLen >> 8) & 0xff,
+        0x00, 0x00,
+        0x00, 0x00,
+        0x00, 0x00,
+        f.offset & 0xff, (f.offset >> 8) & 0xff, (f.offset >> 16) & 0xff, (f.offset >> 24) & 0xff
+      ];
+      cdBytes.push(String.fromCharCode.apply(null, central));
+      cdBytes.push(String.fromCharCode.apply(null, nameBytes));
+    }
+    var eocd = [
+      0x50, 0x4b, 0x05, 0x06,
+      0x00, 0x00, 0x00, 0x00,
+      cd.length & 0xff, (cd.length >> 8) & 0xff,
+      cd.length & 0xff, (cd.length >> 8) & 0xff,
+      cdBytes.join("").length & 0xff, (cdBytes.join("").length >> 8) & 0xff, (cdBytes.join("").length >> 16) & 0xff, (cdBytes.join("").length >> 24) & 0xff,
+      cdOffset & 0xff, (cdOffset >> 8) & 0xff, (cdOffset >> 16) & 0xff, (cdOffset >> 24) & 0xff,
+      0x00, 0x00
+    ];
+    parts.push(String.fromCharCode.apply(null, eocd));
+    var out = [];
+    for (var i = 0; i < parts.length; i++) {
+      for (var j = 0; j < parts[i].length; j++) out.push(parts[i].charCodeAt(j));
+    }
+    for (var i = 0; i < cdBytes.join("").length; i++) out.push(cdBytes.join("").charCodeAt(i));
+    return new Uint8Array(out);
+  }
+
+  function crc32(data) {
+    var crc = 0xFFFFFFFF;
+    var table = crc32.table;
+    if (!table) {
+      table = crc32.table = new Uint32Array(256);
+      for (var i = 0; i < 256; i++) {
+        var c = i;
+        for (var j = 0; j < 8; j++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        table[i] = c;
+      }
+    }
+    for (var i = 0; i < data.length; i++) crc = table[(crc ^ data[i]) & 0xFF] ^ (crc >>> 8);
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  /* ---------------------------------------------------------------- QR tables (ISO/IEC 18004) */
+
   var RS_BLOCKS = [
   [1,26,19],[1,26,16],[1,26,13],[1,26,9],
   [1,44,34],[1,44,28],[1,44,22],[1,44,16],
@@ -107,39 +343,8 @@
   ];
 
   var EC_ORDER = ["L", "M", "Q", "H"];
-  var EC_RECOVERY = {
-    L: "7%",
-    M: "15%",
-    Q: "25%",
-    H: "30%"
-  };
-
+  var EC_RECOVERY = { L: "7%", M: "15%", Q: "25%", H: "30%" };
   var ALNUM = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
-
-  /* ------------------------------------------------------- capacity tables */
-
-  function rsGroups(version, li) {
-    var flat = RS_BLOCKS[(version - 1) * 4 + li];
-    var groups = [];
-    for (var i = 0; i < flat.length; i += 3) {
-      groups.push({ count: flat[i], total: flat[i + 1], data: flat[i + 2] });
-    }
-    return groups;
-  }
-
-  function dataCodewords(version, li) {
-    var groups = rsGroups(version, li);
-    var n = 0;
-    for (var i = 0; i < groups.length; i++) n += groups[i].count * groups[i].data;
-    return n;
-  }
-
-  /* Byte mode carries a 4 bit mode indicator and an 8 or 16 bit length. */
-  function byteCapacity(version, li) {
-    return dataCodewords(version, li) - (version < 10 ? 2 : 3);
-  }
-
-  /* ------------------------------------------------------------ GF(256) */
 
   var GF_EXP = new Array(512);
   var GF_LOG = new Array(256);
@@ -176,7 +381,6 @@
     return GF_EXP[(GF_LOG[a] * n) % 255];
   }
 
-  /* Polynomials here are stored highest degree first. */
   function polyMul(p, q) {
     var out = new Array(p.length + q.length - 1);
     var i, j;
@@ -217,7 +421,6 @@
     return p.slice(i);
   }
 
-  /* Reed-Solomon syndromes of a received block. */
   function syndromes(msg, nsym) {
     var out = [0];
     for (var i = 0; i < nsym; i++) {
@@ -226,7 +429,6 @@
     return out;
   }
 
-  /* Berlekamp-Massey: the error locator polynomial. */
   function findErrorLocator(synd, nsym) {
     var errLoc = [1];
     var oldLoc = [1];
@@ -252,7 +454,6 @@
     return errLoc;
   }
 
-  /* Chien search: where the errors are. */
   function findErrorPositions(errLoc, nmsg) {
     var errs = errLoc.length - 1;
     var rev = errLoc.slice(0).reverse();
@@ -277,7 +478,6 @@
     return rem.slice(Math.max(0, rem.length - (nsym + 1)));
   }
 
-  /* Forney: the magnitude of each error. */
   function correctErrors(msg, synd, positions) {
     var coefPos = [];
     var i;
@@ -309,7 +509,6 @@
     return out;
   }
 
-  /* Correct one block in place. Returns the number of errors fixed. */
   function rsDecodeBlock(block, ecLen) {
     var synd = syndromes(block, ecLen);
     var i;
@@ -328,8 +527,6 @@
     return { block: fixed, errors: pos.length };
   }
 
-  /* ---------------------------------------------------------- the generator */
-
   function buildQr(text, level) {
     var qr = qrcode(0, level);
     qr.addData(text);
@@ -337,7 +534,29 @@
     return qr;
   }
 
-  function paintCanvas(canvas, qr, size, quiet, fg, bg, logo) {
+  function rsGroups(version, li) {
+    var flat = RS_BLOCKS[(version - 1) * 4 + li];
+    var groups = [];
+    for (var i = 0; i < flat.length; i += 3) {
+      groups.push({ count: flat[i], total: flat[i + 1], data: flat[i + 2] });
+    }
+    return groups;
+  }
+
+  function dataCodewords(version, li) {
+    var groups = rsGroups(version, li);
+    var n = 0;
+    for (var i = 0; i < groups.length; i++) n += groups[i].count * groups[i].data;
+    return n;
+  }
+
+  function byteCapacity(version, li) {
+    return dataCodewords(version, li) - (version < 10 ? 2 : 3);
+  }
+
+  /* ---------------------------------------------------------------- paint canvas */
+
+  function paintCanvas(canvas, qr, size, quiet, fg, bg, logo, frame, frameText) {
     var n = qr.getModuleCount();
     var total = n + quiet * 2;
     var px = total * size;
@@ -352,7 +571,6 @@
         if (qr.isDark(r, c)) ctx.fillRect((c + quiet) * size, (r + quiet) * size, size, size);
       }
     }
-
     if (logo && logo.img) {
       var area = n * size;
       var side = (area * logo.pct) / 100;
@@ -367,7 +585,44 @@
       var h = logo.img.height * ratio;
       ctx.drawImage(logo.img, x + (side - w) / 2, y + (side - h) / 2, w, h);
     }
+    if (frame && frame !== "none") {
+      paintFrame(canvas, qr, size, quiet, frame, frameText || "SCAN ME");
+    }
     return px;
+  }
+
+  function paintFrame(canvas, qr, size, quiet, frame, text) {
+    var n = qr.getModuleCount();
+    var total = n + quiet * 2;
+    var px = total * size;
+    var ctx = canvas.getContext("2d");
+    ctx.strokeStyle = "#111111";
+    ctx.lineWidth = Math.max(2, Math.round(size * 0.15));
+    var pad = size * 2;
+    var x = quiet * size - pad;
+    var y = quiet * size - pad;
+    var w = total * size + pad * 2;
+    var h = total * size + pad * 2;
+    var r = size * 1.5;
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+    ctx.stroke();
+    if (text) {
+      ctx.fillStyle = "#111111";
+      ctx.font = (size * 1.4) + "px " + getComputedStyle(document.documentElement).fontFamily;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, px / 2, quiet * size - pad / 2);
+    }
   }
 
   function roundedRect(ctx, x, y, w, h, r, fill) {
@@ -384,17 +639,14 @@
   }
 
   function svgAttr(s) {
-    return String(s)
-      .replace(/&/g, "&amp;")
-      .replace(/"/g, "&quot;")
-      .replace(/</g, "&lt;");
+    return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   }
 
   function round3(n) {
     return Math.round(n * 1000) / 1000;
   }
 
-  function buildSvg(qr, size, quiet, fg, bg, logo) {
+  function buildSvg(qr, size, quiet, fg, bg, logo, frame, frameText) {
     var n = qr.getModuleCount();
     var total = n + quiet * 2;
     var d = "";
@@ -410,7 +662,6 @@
         }
       }
     }
-
     var overlay = "";
     if (logo && logo.href) {
       var side = (n * logo.pct) / 100;
@@ -419,39 +670,114 @@
       var x = quiet + (n - side) / 2;
       var y = x;
       if (logo.plate) {
-        overlay +=
-          '<rect x="' + round3(x - pad) + '" y="' + round3(y - pad) +
+        overlay += '<rect x="' + round3(x - pad) + '" y="' + round3(y - pad) +
           '" width="' + round3(plate) + '" height="' + round3(plate) +
           '" rx="' + round3(side * 0.15) + '" fill="' + svgAttr(bg) + '"/>';
       }
-      overlay +=
-        '<image x="' + round3(x) + '" y="' + round3(y) +
+      overlay += '<image x="' + round3(x) + '" y="' + round3(y) +
         '" width="' + round3(side) + '" height="' + round3(side) +
         '" href="' + svgAttr(logo.href) + '" preserveAspectRatio="xMidYMid meet"/>';
     }
-
+    var frameMarkup = "";
+    if (frame && frame !== "none") {
+      var pad = 2;
+      var x = quiet - pad;
+      var y = quiet - pad;
+      var w = total + pad * 2;
+      var h = total + pad * 2;
+      var r = 1.5;
+      frameMarkup += '<path fill="none" stroke="' + svgAttr(fg) +
+        '" stroke-width="' + round3(size * 0.15 / size) + '"' +
+        ' d="M' + round3(x + r) + ' ' + round3(y) +
+        'h' + round3(w - 2 * r) +
+        'a' + round3(r) + ' ' + round3(r) + ' 0 0 1 ' + round3(r) + ' ' + round3(r) +
+        'v' + round3(h - 2 * r) +
+        'a' + round3(r) + ' ' + round3(r) + ' 0 0 1 ' + round3(-r) + ' ' + round3(r) +
+        'h' + round3(-(w - 2 * r)) +
+        'a' + round3(r) + ' ' + round3(r) + ' 0 0 1 ' + round3(-r) + ' ' + round3(-r) +
+        'v' + round3(-(h - 2 * r)) +
+        'a' + round3(r) + ' ' + round3(r) + ' 0 0 1 ' + round3(r) + ' ' + round3(-r) +
+        'z"/>';
+      if (frameText) {
+        frameMarkup += '<text x="' + round3(total / 2) + '" y="' + round3(quiet - pad / 2) +
+          '" text-anchor="middle" dominant-baseline="middle" fill="' + svgAttr(fg) +
+          '" font-size="' + round3(size * 1.4 / size) + '" font-family="' + svgAttr(getFontFamily()) + '">' +
+          svgAttr(frameText) + '</text>';
+      }
+    }
     return (
-      '<svg xmlns="http://www.w3.org/2000/svg" width="' +
-      total * size +
-      '" height="' +
-      total * size +
-      '" viewBox="0 0 ' +
-      total +
-      " " +
-      total +
+      '<svg xmlns="http://www.w3.org/2000/svg" width="' + total * size +
+      '" height="' + total * size + '" viewBox="0 0 ' + total + " " + total +
       '" shape-rendering="crispEdges" role="img" aria-label="QR code">' +
-      '<rect width="' +
-      total +
-      '" height="' +
-      total +
-      '" fill="' +
-      bg +
-      '"/><path fill="' +
-      fg +
-      '" d="' +
-      d +
-      '"/>' + overlay + '</svg>'
+      '<rect width="' + total + '" height="' + total + '" fill="' + bg + '"/>' +
+      '<path fill="' + fg + '" d="' + d + '"/>' + overlay + frameMarkup + '</svg>'
     );
+  }
+
+  function getFontFamily() {
+    return getComputedStyle(document.documentElement).fontFamily;
+  }
+
+  function buildEps(qr, size, quiet, fg, bg, frame, frameText) {
+    /* Encapsulated PostScript — vector, print-ready, no external library. */
+    var n = qr.getModuleCount();
+    var total = n + quiet * 2;
+    var px = total * size;
+    var fgNum = hexToRgb(fg);
+    var bgNum = hexToRgb(bg);
+    var lines = [];
+    lines.push("%!PS-Adobe-3.0 EPSF-3.0");
+    lines.push("%%BoundingBox: 0 0 " + px + " " + px);
+    lines.push("%%EndComments");
+    lines.push("/DeviceRGB setcolorspace");
+    lines.push(bgNum[0] + " " + bgNum[1] + " " + bgNum[2] + " setrgbcolor");
+    lines.push("0 0 " + px + " " + px + " rectfill");
+    lines.push(fgNum[0] + " " + fgNum[1] + " " + fgNum[2] + " setrgbcolor");
+    for (var r = 0; r < n; r++) {
+      for (var c = 0; c < n; c++) {
+        if (qr.isDark(r, c)) {
+          var x = (c + quiet) * size;
+          var y = px - (r + quiet) * size - size;
+          lines.push(x + " " + y + " " + size + " " + size + " rectfill");
+        }
+      }
+    }
+    if (frame && frame !== "none") {
+      var fw = size * 0.15;
+      var pad = 2 * size;
+      var fx = quiet * size - pad;
+      var fy = px - (quiet * size - pad) - total * size;
+      lines.push(fw + " setlinewidth");
+      lines.push(round3(fx + fw * 1.5) + " " + round3(fy) + " moveto");
+      lines.push(round3(fx + total * size + pad * 2 - fw * 1.5) + " " + round3(fy) + " lineto");
+      lines.push(round3(fx + total * size + pad * 2) + " " + round3(fy + fw * 1.5) + " " +
+        round3(fx + total * size + pad * 2) + " " + round3(fy + total * size + pad * 2 - fw * 1.5) +
+        " " + round3(fx + total * size + pad * 2 - fw * 1.5) + " " + round3(fy + total * size + pad * 2) +
+        " curveto");
+      lines.push(round3(fx + fw * 1.5) + " " + round3(fy + total * size + pad * 2) + " lineto");
+      lines.push(round3(fx) + " " + round3(fy + total * size + pad * 2 - fw * 1.5) + " " +
+        round3(fx) + " " + round3(fy + fw * 1.5) + " " +
+        round3(fx + fw * 1.5) + " " + round3(fy) + " curveto");
+      lines.push("closepath stroke");
+      if (frameText) {
+        lines.push("/Helvetica findfont " + round3(size * 1.4) + " scalefont setfont");
+        lines.push(round3(fx + total * size / 2) + " " + round3(fy + total * size + pad * 2 - fw * 0.4) +
+          " moveto (" + escEps(frameText) + ") show");
+      }
+    }
+    lines.push("showpage");
+    lines.push("%%EOF");
+    return lines.join("\n");
+  }
+
+  function escEps(s) {
+    return String(s).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+  }
+
+  function hexToRgb(hex) {
+    var m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+    if (!m) return [0, 0, 0];
+    return [parseInt(m[1], 16) / 255, parseInt(m[2], 16) / 255, parseInt(m[3], 16) / 255];
   }
 
   /* ------------------------------------------------------- the reader: bits */
@@ -460,7 +786,6 @@
     return 0.299 * r + 0.587 * g + 0.114 * b;
   }
 
-  /* Otsu's method over a 256 bin histogram. */
   function otsu(hist, total) {
     var sum = 0;
     var i;
@@ -486,23 +811,13 @@
     return thr;
   }
 
-  /* Turn image pixels into a black and white grid. */
   function binarise(img) {
     var w = img.width;
     var h = img.height;
     var data = img.data;
 
-    /* The background is whatever sits in the corners. */
-    var br = 0;
-    var bg = 0;
-    var bb = 0;
-    var n = 0;
-    var corners = [
-      [0, 0],
-      [w - 1, 0],
-      [0, h - 1],
-      [w - 1, h - 1]
-    ];
+    var br = 0, bg = 0, bb = 0, n = 0;
+    var corners = [[0, 0], [w - 1, 0], [0, h - 1], [w - 1, h - 1]];
     for (var p = 0; p < corners.length; p++) {
       for (var dy = -3; dy <= 3; dy++) {
         for (var dx = -3; dx <= 3; dx++) {
@@ -518,15 +833,12 @@
       }
     }
     if (!n) n = 1;
-    br /= n;
-    bg /= n;
-    bb /= n;
+    br /= n; bg /= n; bb /= n;
 
     var distHist = new Int32Array(256);
     var lumaHist = new Int32Array(256);
     var dist = new Float32Array(w * h);
     var luma = new Float32Array(w * h);
-    var i;
     for (i = 0; i < w * h; i++) {
       var o2 = i * 4;
       var dr = data[o2] - br;
@@ -563,7 +875,6 @@
     return bin.dark[y * bin.w + x] === 1;
   }
 
-  /* The 1:1:3:1:1 proportion of a finder pattern, with a 50% tolerance. */
   function matchPattern(counts) {
     var total = 0;
     var i;
@@ -583,7 +894,6 @@
     );
   }
 
-  /* Runs of one colour in a row. */
   function rowRuns(bin, y) {
     var runs = [];
     var x = 0;
@@ -597,58 +907,34 @@
     return runs;
   }
 
-  /* Vertical cross check around a horizontal hit. */
   function crossCheckVertical(bin, x, y, maxCount, originalTotal) {
     var h = bin.h;
     var counts = [0, 0, 0, 0, 0];
     var i = y;
     var upStart = y;
-    while (i >= 0 && darkAt(bin, x, i)) {
-      counts[2]++;
-      i--;
-    }
+    while (i >= 0 && darkAt(bin, x, i)) { counts[2]++; i--; }
     upStart = i + 1;
     if (i < 0) return null;
-    while (i >= 0 && !darkAt(bin, x, i) && counts[1] <= maxCount) {
-      counts[1]++;
-      i--;
-    }
+    while (i >= 0 && !darkAt(bin, x, i) && counts[1] <= maxCount) { counts[1]++; i--; }
     if (i < 0 || counts[1] > maxCount) return null;
-    while (i >= 0 && darkAt(bin, x, i) && counts[0] <= maxCount) {
-      counts[0]++;
-      i--;
-    }
+    while (i >= 0 && darkAt(bin, x, i) && counts[0] <= maxCount) { counts[0]++; i--; }
     if (counts[0] > maxCount) return null;
 
     i = y + 1;
-    while (i < h && darkAt(bin, x, i)) {
-      counts[2]++;
-      i++;
-    }
+    while (i < h && darkAt(bin, x, i)) { counts[2]++; i++; }
     var downEnd = i - 1;
     if (i === h) return null;
-    while (i < h && !darkAt(bin, x, i) && counts[3] < maxCount) {
-      counts[3]++;
-      i++;
-    }
+    while (i < h && !darkAt(bin, x, i) && counts[3] < maxCount) { counts[3]++; i++; }
     if (i === h || counts[3] >= maxCount) return null;
-    while (i < h && darkAt(bin, x, i) && counts[4] < maxCount) {
-      counts[4]++;
-      i++;
-    }
+    while (i < h && darkAt(bin, x, i) && counts[4] < maxCount) { counts[4]++; i++; }
     if (counts[4] >= maxCount) return null;
 
     var total = counts[0] + counts[1] + counts[2] + counts[3] + counts[4];
     if (5 * Math.abs(total - originalTotal) >= 2 * originalTotal) return null;
     if (!matchPattern(counts)) return null;
-    return {
-      y: (upStart + downEnd) / 2,
-      m: total / 7,
-      counts: counts
-    };
+    return { y: (upStart + downEnd) / 2, m: total / 7, counts: counts };
   }
 
-  /* All finder patterns in a black and white image. */
   function findFinders(bin) {
     var hits = [];
     var y, i;
@@ -656,26 +942,16 @@
       var runs = rowRuns(bin, y);
       for (i = 0; i + 4 < runs.length; i++) {
         if (!runs[i].dark) continue;
-        var counts = [
-          runs[i].len,
-          runs[i + 1].len,
-          runs[i + 2].len,
-          runs[i + 3].len,
-          runs[i + 4].len
-        ];
+        var counts = [runs[i].len, runs[i + 1].len, runs[i + 2].len, runs[i + 3].len, runs[i + 4].len];
         if (!matchPattern(counts)) continue;
         var total = counts[0] + counts[1] + counts[2] + counts[3] + counts[4];
         var cx = runs[i + 2].start + runs[i + 2].len / 2;
-        /* The vertical cross check may run up to twice the height of the
-           middle run before it gives up. */
         var maxCount = counts[2] * 2;
         var cross = crossCheckVertical(bin, Math.round(cx), y, maxCount, total);
         if (!cross) continue;
         hits.push({ x: cx, y: cross.y, m: cross.m });
       }
     }
-
-    /* Merge hits that belong to the same finder. */
     var merged = [];
     for (i = 0; i < hits.length; i++) {
       var h = hits[i];
@@ -705,7 +981,6 @@
     return Math.sqrt(dx * dx + dy * dy);
   }
 
-  /* Choose the three finders that make the best right angle. */
   function pickThree(finders) {
     var best = null;
     var n = finders.length;
@@ -713,14 +988,10 @@
       for (var j = i + 1; j < n; j++) {
         for (var k = j + 1; k < n; k++) {
           var trio = [finders[i], finders[j], finders[k]];
-          trio.sort(function (a, b) {
-            return a.x + a.y - (b.x + b.y);
-          });
+          trio.sort(function (a, b) { return a.x + a.y - (b.x + b.y); });
           var tl = trio[0];
           var rest = [trio[1], trio[2]];
-          rest.sort(function (a, b) {
-            return b.x - a.x;
-          });
+          rest.sort(function (a, b) { return b.x - a.x; });
           var tr = rest[0];
           var bl = rest[1];
           var d1 = dist(tl, tr);
@@ -733,27 +1004,21 @@
           var w1 = bl.x - tl.x;
           var w2 = bl.y - tl.y;
           var cos = (v1 * w1 + v2 * w2) / (d1 * d2);
-          /* The angle at the top-left finder is a right angle in a flat
-             code, so the cosine is near zero. */
           if (cos > 0.95 || cos < -0.4) continue;
           var m = (tl.m + tr.m + bl.m) / 3;
           var err = Math.abs(ratio - 1) + Math.abs(cos);
-          if (!best || err < best.err) {
-            best = { tl: tl, tr: tr, bl: bl, m: m, err: err };
-          }
+          if (!best || err < best.err) best = { tl: tl, tr: tr, bl: bl, m: m, err: err };
         }
       }
     }
     return best;
   }
 
-  /* Map a module coordinate to a pixel through the transform. */
   function applyHomography(h, u, v) {
     var w = h[6] * u + h[7] * v + 1;
     return [(h[0] * u + h[1] * v + h[2]) / w, (h[3] * u + h[4] * v + h[5]) / w];
   }
 
-  /* Sample the module grid through the transform. */
   function extractGrid(bin, n, h) {
     var mods = [];
     for (var r = 0; r < n; r++) {
@@ -779,7 +1044,6 @@
     return mods;
   }
 
-  /* Which modules hold function patterns rather than data. */
   function functionMap(n, version) {
     var f = [];
     var r, c;
@@ -789,9 +1053,7 @@
     }
     function fill(r0, r1, c0, c1) {
       for (var rr = Math.max(0, r0); rr <= Math.min(n - 1, r1); rr++) {
-        for (var cc = Math.max(0, c0); cc <= Math.min(n - 1, c1); cc++) {
-          f[rr][cc] = true;
-        }
+        for (var cc = Math.max(0, c0); cc <= Math.min(n - 1, c1); cc++) f[rr][cc] = true;
       }
     }
     fill(0, 7, 0, 7);
@@ -821,33 +1083,14 @@
     return f;
   }
 
-  /* The 15 bit format information, read from both copies. */
   function readFormat(mods, n) {
-    var order1 = [
-      [8, 0],
-      [8, 1],
-      [8, 2],
-      [8, 3],
-      [8, 4],
-      [8, 5],
-      [8, 7],
-      [8, 8],
-      [7, 8],
-      [5, 8],
-      [4, 8],
-      [3, 8],
-      [2, 8],
-      [1, 8],
-      [0, 8]
-    ];
+    var order1 = [[8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8], [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]];
     var order2 = [];
-    var i;
-    for (i = n - 1; i >= n - 7; i--) order2.push([i, 8]);
+    for (var i = n - 1; i >= n - 7; i--) order2.push([i, 8]);
     order2.push([8, 8]);
     order2.push([7, 8]);
     for (i = 5; i >= 0; i--) order2.push([i, 8]);
-    var v1 = 0;
-    var v2 = 0;
+    var v1 = 0, v2 = 0;
     for (i = 0; i < 15; i++) {
       v1 = (v1 << 1) | (mods[order1[i][0]][order1[i][1]] ? 1 : 0);
       v2 = (v2 << 1) | (mods[order2[i][0]][order2[i][1]] ? 1 : 0);
@@ -855,7 +1098,6 @@
     return [v1, v2];
   }
 
-  /* The 32 legal format values and the error correction level each one means. */
   function formatTable() {
     if (formatTable.cache) return formatTable.cache;
     var out = [];
@@ -875,14 +1117,10 @@
   function bitCount(a, b) {
     var x = a ^ b;
     var n = 0;
-    while (x) {
-      n += x & 1;
-      x >>>= 1;
-    }
+    while (x) { n += x & 1; x >>>= 1; }
     return n;
   }
 
-  /* Find the format information that matches within three bits. */
   function decodeFormat(v1, v2) {
     var table = formatTable();
     var best = null;
@@ -890,9 +1128,7 @@
       var d1 = bitCount(v1, table[i].value);
       var d2 = bitCount(v2, table[i].value);
       var d = Math.min(d1, d2);
-      if (!best || d < best.distance) {
-        best = { distance: d, level: table[i].level, mask: table[i].mask, value: table[i].value };
-      }
+      if (!best || d < best.distance) best = { distance: d, level: table[i].level, mask: table[i].mask, value: table[i].value };
     }
     if (!best || best.distance > 3) return null;
     return best;
@@ -900,26 +1136,17 @@
 
   function maskAt(mask, r, c) {
     switch (mask) {
-      case 0:
-        return (r + c) % 2 === 0;
-      case 1:
-        return r % 2 === 0;
-      case 2:
-        return c % 3 === 0;
-      case 3:
-        return (r + c) % 3 === 0;
-      case 4:
-        return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
-      case 5:
-        return ((r * c) % 2) + ((r * c) % 3) === 0;
-      case 6:
-        return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
-      default:
-        return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+      case 0: return (r + c) % 2 === 0;
+      case 1: return r % 2 === 0;
+      case 2: return c % 3 === 0;
+      case 3: return (r + c) % 3 === 0;
+      case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+      case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+      case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+      default: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
     }
   }
 
-  /* Read the codewords out of the module grid, in the zigzag order. */
   function readCodewords(mods, n, func, mask) {
     var bits = [];
     for (var right = n - 1; right >= 1; right -= 2) {
@@ -945,7 +1172,6 @@
     return words;
   }
 
-  /* Split the codeword stream into blocks, then into data and parity. */
   function deinterleave(words, version, li) {
     var groups = rsGroups(version, li);
     var blocks = [];
@@ -960,26 +1186,19 @@
     for (i = 0; i < blocks.length; i++) maxData = Math.max(maxData, blocks[i].data);
     for (i = 0; i < maxData; i++) {
       for (j = 0; j < blocks.length; j++) {
-        if (i < blocks[j].data) {
-          blocks[j].bytes.push(words[index]);
-          index++;
-        }
+        if (i < blocks[j].data) { blocks[j].bytes.push(words[index]); index++; }
       }
     }
     var maxEc = 0;
     for (i = 0; i < blocks.length; i++) maxEc = Math.max(maxEc, blocks[i].total - blocks[i].data);
     for (i = 0; i < maxEc; i++) {
       for (j = 0; j < blocks.length; j++) {
-        if (i < blocks[j].total - blocks[j].data) {
-          blocks[j].bytes.push(words[index]);
-          index++;
-        }
+        if (i < blocks[j].total - blocks[j].data) { blocks[j].bytes.push(words[index]); index++; }
       }
     }
     return blocks;
   }
 
-  /* Turn the corrected data codewords into text. */
   function parseSegments(data, version) {
     var bitPos = 0;
     var out = "";
@@ -1011,18 +1230,9 @@
       guard++;
       var mode = readBits(4);
       if (mode === 0) break;
-      if (mode === 3) {
-        readBits(16);
-        continue;
-      }
-      if (mode === 5) {
-        readBits(4);
-        continue;
-      }
-      if (mode === 9) {
-        readBits(8);
-        continue;
-      }
+      if (mode === 3) { readBits(16); continue; }
+      if (mode === 5) { readBits(4); continue; }
+      if (mode === 9) { readBits(8); continue; }
       if (mode === 7) {
         var first = readBits(8);
         if (first & 0x80) readBits(16);
@@ -1032,10 +1242,7 @@
       var count = readBits(countBits(mode));
       if (mode === 1) {
         var i = 0;
-        while (i + 3 <= count) {
-          out += pad3(readBits(10));
-          i += 3;
-        }
+        while (i + 3 <= count) { out += pad3(readBits(10)); i += 3; }
         if (count - i === 2) out += pad2(readBits(7));
         else if (count - i === 1) out += String(readBits(4));
       } else if (mode === 2) {
@@ -1047,9 +1254,7 @@
         }
         if (count - i2 === 1) out += ALNUM.charAt(readBits(6));
       } else if (mode === 4) {
-        for (var b = 0; b < count; b++) {
-          bytes.push(readBits(8));
-        }
+        for (var b = 0; b < count; b++) bytes.push(readBits(8));
       } else if (mode === 8) {
         var k = 0;
         while (k + 2 <= count) {
@@ -1091,13 +1296,9 @@
     return { text: out, bytes: bytes, notes: notes, stopped: false };
   }
 
-  /* The whole reader: image pixels in, decoded text out. */
   function decodeImage(img) {
     if (!img.width || !img.height) return { ok: false, error: "The image has no pixels." };
     var bins = binarise(img);
-    /* Four readings of the same image: dark on light and light on dark, by
-       colour distance and by brightness. The first one that finds three
-       finder patterns wins. */
     var attempts = [];
     attempts.push({ w: bins.w, h: bins.h, dark: bins.byDistance });
     attempts.push({ w: bins.w, h: bins.h, dark: invertArray(bins.byLuma) });
@@ -1121,29 +1322,19 @@
       if (version > 40) version = 40;
 
       var n = 17 + 4 * version;
-
-      /* The three finder centres give the two module vectors: the distance
-         between two finder centres is always n - 7 modules. */
       var span = n - 7;
       var ex = { x: (trio.tr.x - trio.tl.x) / span, y: (trio.tr.y - trio.tl.y) / span };
       var ey = { x: (trio.bl.x - trio.tl.x) / span, y: (trio.bl.y - trio.tl.y) / span };
       var h = [
-        ex.x,
-        ey.x,
-        trio.tl.x - 3.5 * ex.x - 3.5 * ey.x,
-        ex.y,
-        ey.y,
-        trio.tl.y - 3.5 * ex.y - 3.5 * ey.y,
-        0,
-        0,
-        1
+        ex.x, ey.x, trio.tl.x - 3.5 * ex.x - 3.5 * ey.x,
+        ex.y, ey.y, trio.tl.y - 3.5 * ex.y - 3.5 * ey.y,
+        0, 0, 1
       ];
       var mods = extractGrid(bin, n, h);
       var fmt = readFormat(mods, n);
       var format = decodeFormat(fmt[0], fmt[1]);
       if (!format) {
-        lastError =
-          "The module grid was found but its format information did not check out, so the code could not be read.";
+        lastError = "The module grid was found but its format information did not check out.";
         continue;
       }
       var func = functionMap(n, version);
@@ -1165,99 +1356,152 @@
         }
       }
       if (failed) {
-        lastError =
-          "The symbol was found but its data failed the error correction check, " +
-          "so it could not be read. The image may be too small, too noisy or not a QR code.";
+        lastError = "The symbol was found but its data failed the error correction check.";
         continue;
       }
       var parsed = parseSegments(dataBytes, version);
       return {
-        ok: true,
-        version: version,
-        level: format.level,
-        mask: format.mask,
-        modules: n,
-        moduleSize: (d1 + d2) / 2 / span,
-        format: format.value,
-        corrections: corrected,
-        text: parsed.text,
-        bytes: parsed.bytes.length,
-        notes: parsed.notes,
-        stopped: parsed.stopped
+        ok: true, version: version, level: format.level, mask: format.mask,
+        modules: n, moduleSize: (d1 + d2) / 2 / span, format: format.value,
+        corrections: corrected, text: parsed.text, bytes: parsed.bytes.length,
+        notes: parsed.notes, stopped: parsed.stopped
       };
     }
     return { ok: false, error: lastError };
   }
 
-  /* ------------------------------------------------------------------- UI */
+  /* ---------------------------------------------------------------- render */
 
   function render(root) {
     root.innerHTML =
       '<div class="wb wb--split">' +
+
+      /* ---------- left pane: controls ---------- */
       '<div class="pane">' +
       '<div class="pane-h"><b>Content</b><span id="qr-bytes" class="dat">0 bytes</span></div>' +
       '<div class="pane-b">' +
+
       '<div class="field">' +
-      '<label class="lbl" for="qr-text"><span>text or url</span></label>' +
-      '<textarea class="tinp" id="qr-text" spellcheck="false" autocomplete="off" ' +
-      'placeholder="https://example.com">https://example.com</textarea>' +
-      '<p class="hint">Byte mode. The library picks the smallest version that fits.</p>' +
-      "</div>" +
+      '<label class="lbl" for="qr-kind"><span>type</span></label>' +
+      '<select class="sel" id="qr-kind">' +
+      '<option value="text">Text / URL</option>' +
+      '<option value="vcard">Contact (vCard)</option>' +
+      '<option value="wifi">Wi-Fi network</option>' +
+      '<option value="email">Email</option>' +
+      '<option value="sms">SMS</option>' +
+      '<option value="phone">Phone call</option>' +
+      '<option value="location">Location / Map</option>' +
+      '<option value="event">Calendar event</option>' +
+      '<option value="social">Social profile</option>' +
+      '<option value="crypto">Crypto address</option>' +
+      '</select>' +
+      '</div>' +
+
+      '<div id="qr-content-wrapper">' +
       '<div class="field">' +
-      '<label class="lbl" for="qr-ecl"><span>error correction</span></label>' +
+      '<label class="lbl" for="qr-text"><span>content</span></label>' +
+      '<textarea class="tinp" id="qr-text" spellcheck="false" autocomplete="off" placeholder="https://example.com"></textarea>' +
+      '<p class="hint" id="qr-hint">Paste a URL, text, or fill the fields for your chosen type.</p>' +
+      '</div>' +
+      '</div>' +
+
+      '<div id="qr-preset-fields"></div>' +
+
+      '<div class="seg">' +
+      '<div class="seg-h"><span>design</span></div>' +
+      '<div class="seg-b">' +
+
+      '<div class="field">' +
+      '<label class="lbl" for="qr-ecl"><span>error correction</span><b id="qr-ecl-v">M &middot; 15%</b></label>' +
       '<select class="sel" id="qr-ecl">' +
-      '<option value="L">L  - 7% recovery, smallest code</option>' +
-      '<option value="M" selected>M  - 15% recovery</option>' +
-      '<option value="Q">Q  - 25% recovery</option>' +
-      '<option value="H">H  - 30% recovery, most robust</option>' +
-      "</select>" +
-      "</div>" +
+      '<option value="L">L &middot; 7% recovery &middot; smallest code</option>' +
+      '<option value="M" selected>M &middot; 15% recovery</option>' +
+      '<option value="Q">Q &middot; 25% recovery</option>' +
+      '<option value="H">H &middot; 30% recovery &middot; most robust</option>' +
+      '</select>' +
+      '<p class="hint">Higher correction tolerates more damage but makes the code denser.</p>' +
+      '</div>' +
+
+      '<div class="field">' +
+      '<label class="lbl" for="qr-frame"><span>frame / border</span></label>' +
+      '<select class="sel" id="qr-frame">' +
+      '<option value="none">None</option>' +
+      '<option value="scan">Scan me</option>' +
+      '<option value="qrcode">QR Code</option>' +
+      '<option value="visit">Visit us</option>' +
+      '</select>' +
+      '<label class="lbl" for="qr-frame-text" style="margin-top:10px"><span>frame text</span></label>' +
+      '<input class="inp" id="qr-frame-text" type="text" placeholder="SCAN ME">' +
+      '<p class="hint">A border with a call-to-action, like on printed flyers.</p>' +
+      '</div>' +
+
       '<div class="field">' +
       '<label class="lbl" for="qr-module"><span>module size</span><b id="qr-module-v">8 px</b></label>' +
       '<input class="rng" id="qr-module" type="range" min="2" max="20" step="1" value="8">' +
-      "</div>" +
+      '</div>' +
+
       '<div class="field">' +
       '<label class="lbl" for="qr-quiet"><span>quiet zone</span><b id="qr-quiet-v">4 modules</b></label>' +
       '<input class="rng" id="qr-quiet" type="range" min="0" max="8" step="1" value="4">' +
-      "</div>" +
+      '<p class="hint">Blank border around the code. Keep at least 4 for print.</p>' +
+      '</div>' +
+
       '<div class="field">' +
       '<label class="lbl" for="qr-fg"><span>foreground</span><b id="qr-fg-v">#111111</b></label>' +
       '<input class="inp" id="qr-fg" type="color" value="#111111">' +
       '<label class="lbl" for="qr-bg" style="margin-top:10px"><span>background</span><b id="qr-bg-v">#ffffff</b></label>' +
       '<input class="inp" id="qr-bg" type="color" value="#ffffff">' +
-      "</div>" +
+      '<p class="hint">Dark modules on a light background scan best.</p>' +
+      '</div>' +
+
       '<div class="field">' +
       '<div class="lbl"><span>centre logo</span><b id="qr-logo-v">none</b></div>' +
       '<label class="drop" id="qr-logo-drop" style="padding:14px">' +
       '<input type="file" id="qr-logo-file" accept="image/*">' +
       "<b>Drop a logo</b><span>or click to choose an image</span></label>" +
       '<div id="qr-logo-controls" hidden>' +
-      '<label class="lbl" for="qr-logo-size" style="margin-top:10px"><span>logo size</span>' +
-      '<b id="qr-logo-size-v">20%</b></label>' +
+      '<label class="lbl" for="qr-logo-size" style="margin-top:10px"><span>logo size</span><b id="qr-logo-size-v">20%</b></label>' +
       '<input class="rng" id="qr-logo-size" type="range" min="10" max="30" step="1" value="20">' +
       '<label class="chk"><input type="checkbox" id="qr-logo-plate" checked> background plate</label>' +
-      '<div class="btn-row"><button class="btn btn--quiet btn--sm" type="button" ' +
-      'id="qr-logo-remove">remove logo</button></div>' +
+      '<div class="btn-row"><button class="btn btn--quiet btn--sm" type="button" id="qr-logo-remove">remove logo</button></div>' +
       "</div>" +
-      '<div class="callout" data-tone="bad" id="qr-logo-error" hidden>' +
-      '<span id="qr-logo-error-text"></span></div>' +
       '<div class="callout" data-tone="warn" id="qr-logo-warn" hidden>' +
-      '<span id="qr-logo-warn-text"></span> ' +
-      '<button class="btn btn--quiet btn--sm" type="button" id="qr-logo-h">use level H</button>' +
+      '<span id="qr-logo-warn-text"></span>' +
+      '<button class="btn btn--quiet btn--sm" type="button" id="qr-logo-h">switch to level H</button>' +
       "</div>" +
-      '<p class="hint">A logo covers modules, so keep it small and use level H.</p>' +
+      '<p class="hint">A logo covers modules. Keep it small and use level H.</p>' +
       "</div>" +
+
+      "</div>" +   /* seg-b */
+      "</div>" +   /* seg */
+
       '<div class="btn-row">' +
       '<button class="btn btn--primary" type="button" id="qr-png">download PNG</button>' +
       '<button class="btn" type="button" id="qr-svg">copy SVG</button>' +
-      "</div>" +
-      "</div>" +
-      "</div>" +
+      '<button class="btn" type="button" id="qr-eps">copy EPS</button>' +
+      '</div>' +
+
+      '<div class="callout" data-tone="ok" id="qr-bulk-hint" style="margin-top:14px">' +
+      '<strong>Bulk generation:</strong> paste one value per line in the bulk box below, then download all as a ZIP.' +
+      '</div>' +
+
+      '<div class="field" style="margin-top:8px">' +
+      '<label class="lbl" for="qr-bulk"><span>bulk values (one per line)</span></label>' +
+      '<textarea class="tinp" id="qr-bulk" rows="6" placeholder="https://example.com/1&#10;https://example.com/2&#10;https://example.com/3"></textarea>' +
+      '</div>' +
+
+      '<div class="btn-row" style="margin-top:8px">' +
+      '<button class="btn btn--primary" type="button" id="qr-bulk-zip">download bulk ZIP</button>' +
+      '</div>' +
+
+      "</div>" +   /* pane-b */
+      "</div>" +   /* pane (controls) */
+
+      /* ---------- right pane: preview + reader ---------- */
       '<div class="pane">' +
       '<div class="pane-h"><b>Preview</b><span id="qr-ver" class="dat">version 1</span></div>' +
       '<div class="pane-b">' +
-      '<div style="display:grid;place-items:center;padding:10px;border:var(--hairline);' +
-      'border-radius:var(--radius);background:var(--panel)">' +
+      '<div style="display:grid;place-items:center;padding:10px;border:var(--hairline);border-radius:var(--radius);background:var(--panel)">' +
       '<canvas id="qr-canvas" style="max-width:100%;height:auto;display:block"></canvas>' +
       "</div>" +
       '<div class="statgrid" id="qr-stats" style="margin-top:14px">' +
@@ -1268,26 +1512,39 @@
       "</div>" +
       '<div class="meter" id="qr-meter" data-tone="ok" style="margin-top:12px"><i></i></div>' +
       '<div class="meter-legend"><span id="qr-used">-</span><span id="qr-cap">-</span></div>' +
-      "</div>" +
+
       '<div class="pane-h"><b>SVG</b><button class="copy" type="button" id="qr-copy-svg">copy</button></div>' +
       '<div class="pane-b"><div class="out" id="qr-svg-out">-</div></div>' +
+
+      '<div class="pane-h"><b>EPS</b><button class="copy" type="button" id="qr-copy-eps">copy</button></div>' +
+      '<div class="pane-b"><div class="out" id="qr-eps-out">-</div></div>' +
+
       '<div class="pane-h"><b>Read a QR image</b></div>' +
       '<div class="pane-b">' +
       '<label class="drop" id="qr-drop"><input type="file" id="qr-file" accept="image/*">' +
       "<b>Drop a QR image</b><span>or click to choose a file</span></label>" +
-      '<div id="qr-decode" style="margin-top:12px">' +
-      '<p class="hint">The reader finds the three finder patterns, rebuilds the module ' +
-      "grid, reads the format information, corrects errors and decodes the payload. " +
-      "It runs entirely in this tab.</p>" +
+      '<div id="qr-read-result" style="margin-top:10px"></div>' +
+      '<p class="hint">The reader finds the finder patterns, rebuilds the module grid, ' +
+      'corrects errors and decodes the payload. It runs entirely in this tab.</p>' +
       "</div>" +
-      "</div>" +
-      "</div>" +
-      "</div>";
+      "</div>" +   /* pane-b */
+      "</div>" +   /* pane (preview) */
+
+      "</div>";    /* wb wb--split */
+
+    /* ---------------------------------------------------------------- element refs */
 
     var el = {
+      kind: root.querySelector("#qr-kind"),
       text: root.querySelector("#qr-text"),
+      contentWrapper: root.querySelector("#qr-content-wrapper"),
+      hint: root.querySelector("#qr-hint"),
       bytes: root.querySelector("#qr-bytes"),
+      presetFields: root.querySelector("#qr-preset-fields"),
       ecl: root.querySelector("#qr-ecl"),
+      eclV: root.querySelector("#qr-ecl-v"),
+      frame: root.querySelector("#qr-frame"),
+      frameText: root.querySelector("#qr-frame-text"),
       module: root.querySelector("#qr-module"),
       moduleV: root.querySelector("#qr-module-v"),
       quiet: root.querySelector("#qr-quiet"),
@@ -1304,8 +1561,6 @@
       logoSizeV: root.querySelector("#qr-logo-size-v"),
       logoPlate: root.querySelector("#qr-logo-plate"),
       logoRemove: root.querySelector("#qr-logo-remove"),
-      logoError: root.querySelector("#qr-logo-error"),
-      logoErrorText: root.querySelector("#qr-logo-error-text"),
       logoWarn: root.querySelector("#qr-logo-warn"),
       logoWarnText: root.querySelector("#qr-logo-warn-text"),
       logoH: root.querySelector("#qr-logo-h"),
@@ -1319,20 +1574,161 @@
       used: root.querySelector("#qr-used"),
       cap: root.querySelector("#qr-cap"),
       svgOut: root.querySelector("#qr-svg-out"),
-      decode: root.querySelector("#qr-decode"),
+      epsOut: root.querySelector("#qr-eps-out"),
+      readResult: root.querySelector("#qr-read-result"),
       file: root.querySelector("#qr-file"),
-      drop: root.querySelector("#qr-drop")
+      drop: root.querySelector("#qr-drop"),
+      bulk: root.querySelector("#qr-bulk"),
+      bulkZip: root.querySelector("#qr-bulk-zip")
     };
 
-    var state = { qr: null, svg: "", error: "", logo: null };
+    var state = { qr: null, svg: "", eps: "", logo: null, kind: "text" };
 
-    function logoFail(message) {
-      el.logoError.hidden = false;
-      el.logoErrorText.textContent = message;
+    /* ---------------------------------------------------------------- encode */
+
+    function buildContent() {
+      var kind = state.kind;
+
+      if (kind === "text") return el.text.value.trim();
+
+      if (kind === "vcard") {
+        var name = root.querySelector("#qr-vc-name").value.trim();
+        var org = root.querySelector("#qr-vc-org").value.trim();
+        var tel = root.querySelector("#qr-vc-tel").value.trim();
+        var email = root.querySelector("#qr-vc-email").value.trim();
+        var url = root.querySelector("#qr-vc-url").value.trim();
+        var address = root.querySelector("#qr-vc-address").value.trim();
+        if (!name && !org && !tel && !email && !url && !address) return "";
+        return encodeVCard({ name: name, org: org, tel: tel, email: email, url: url, address: address });
+      }
+
+      if (kind === "wifi") {
+        var ssid = root.querySelector("#qr-wf-ssid").value.trim();
+        var password = root.querySelector("#qr-wf-password").value.trim();
+        var auth = root.querySelector("#qr-wf-auth").value;
+        var hidden = root.querySelector("#qr-wf-hidden").checked;
+        if (!ssid) return "";
+        return encodeWifi({ ssid: ssid, password: password, auth: auth, hidden: hidden });
+      }
+
+      if (kind === "email") {
+        var to = root.querySelector("#qr-em-to").value.trim();
+        var subject = root.querySelector("#qr-em-subject").value.trim();
+        var body = root.querySelector("#qr-em-body").value.trim();
+        if (!to) return "";
+        return encodeEmail({ to: to, subject: subject, body: body });
+      }
+
+      if (kind === "sms") {
+        var to2 = root.querySelector("#qr-sm-to").value.trim();
+        var body2 = root.querySelector("#qr-sm-body").value.trim();
+        if (!to2) return "";
+        return encodeSms({ to: to2, body: body2 });
+      }
+
+      if (kind === "phone") {
+        var to3 = root.querySelector("#qr-ph-to").value.trim();
+        if (!to3) return "";
+        return encodePhone({ to: to3 });
+      }
+
+      if (kind === "location") {
+        var lat = root.querySelector("#qr-loc-lat").value.trim();
+        var lon = root.querySelector("#qr-loc-lon").value.trim();
+        var query = root.querySelector("#qr-loc-query").value.trim();
+        if (!lat && !lon) return "";
+        return encodeLocation({ lat: lat, lon: lon, query: query });
+      }
+
+      if (kind === "event") {
+        var title = root.querySelector("#qr-ev-title").value.trim();
+        var desc = root.querySelector("#qr-ev-desc").value.trim();
+        var start = root.querySelector("#qr-ev-start").value.trim();
+        var end = root.querySelector("#qr-ev-end").value.trim();
+        var location = root.querySelector("#qr-ev-location").value.trim();
+        if (!title && !start) return "";
+        return encodeEvent({ title: title, desc: desc, start: start, end: end, location: location });
+      }
+
+      if (kind === "social") {
+        var url = root.querySelector("#qr-so-url").value.trim();
+        if (!url) return "";
+        return encodeSocial({ url: url });
+      }
+
+      if (kind === "crypto") {
+        var coin = root.querySelector("#qr-cr-coin").value;
+        var addr = root.querySelector("#qr-cr-addr").value.trim();
+        var amount = root.querySelector("#qr-cr-amount").value.trim();
+        var label = root.querySelector("#qr-cr-label").value.trim();
+        var message = root.querySelector("#qr-cr-message").value.trim();
+        if (!addr) return "";
+        return encodeCrypto({ coin: coin, addr: addr, amount: amount, label: label, message: message });
+      }
+
+      return el.text.value.trim();
     }
 
-    function logoClear() {
-      el.logoError.hidden = true;
+    function presetFieldsHtml(kind) {
+      var p = presetFor(kind);
+      if (kind === "text") return "";
+      var fields = "";
+      if (kind === "vcard") {
+        fields += '<div class="field"><label class="lbl" for="qr-vc-name"><span>name</span></label><input class="inp" id="qr-vc-name" type="text" placeholder="Jane Doe"></div>';
+        fields += '<div class="field"><label class="lbl" for="qr-vc-org"><span>organisation</span></label><input class="inp" id="qr-vc-org" type="text" placeholder="Acme Co"></div>';
+        fields += '<div class="field"><label class="lbl" for="qr-vc-tel"><span>phone</span></label><input class="inp" id="qr-vc-tel" type="tel" placeholder="+1 555 0100"></div>';
+        fields += '<div class="field"><label class="lbl" for="qr-vc-email"><span>email</span></label><input class="inp" id="qr-vc-email" type="email" placeholder="jane@example.com"></div>';
+        fields += '<div class="field"><label class="lbl" for="qr-vc-url"><span>website</span></label><input class="inp" id="qr-vc-url" type="url" placeholder="https://example.com"></div>';
+        fields += '<div class="field"><label class="lbl" for="qr-vc-address"><span>address</span></label><input class="inp" id="qr-vc-address" type="text" placeholder="123 Main Street, City"></div>';
+      } else if (kind === "wifi") {
+        fields += '<div class="field"><label class="lbl" for="qr-wf-ssid"><span>network name (SSID)</span></label><input class="inp" id="qr-wf-ssid" type="text" placeholder="MyNetwork"></div>';
+        fields += '<div class="field"><label class="lbl" for="qr-wf-password"><span>password</span></label><input class="inp" id="qr-wf-password" type="text" placeholder="••••••••"></div>';
+        fields += '<div class="field"><label class="lbl" for="qr-wf-auth"><span>security</span></label><select class="sel" id="qr-wf-auth"><option value="WPA">WPA / WPA2</option><option value="WEP">WEP</option><option value="nopass">No password</option></select></div>';
+        fields += '<div class="field"><label class="chk"><input type="checkbox" id="qr-wf-hidden"> hidden network</label></div>';
+      } else if (kind === "email") {
+        fields += '<div class="field"><label class="lbl" for="qr-em-to"><span>to address</span></label><input class="inp" id="qr-em-to" type="email" placeholder="you@example.com"></div>';
+        fields += '<div class="field"><label class="lbl" for="qr-em-subject"><span>subject</span></label><input class="inp" id="qr-em-subject" type="text" placeholder="Hello"></div>';
+        fields += '<div class="field"><label class="lbl" for="qr-em-body"><span>body</span></label><textarea class="tinp" id="qr-em-body" rows="3" placeholder="Your message here"></textarea></div>';
+      } else if (kind === "sms") {
+        fields += '<div class="field"><label class="lbl" for="qr-sm-to"><span>phone number</span></label><input class="inp" id="qr-sm-to" type="tel" placeholder="+1 555 0100"></div>';
+        fields += '<div class="field"><label class="lbl" for="qr-sm-body"><span>message</span></label><textarea class="tinp" id="qr-sm-body" rows="3" placeholder="Your message"></textarea></div>';
+      } else if (kind === "phone") {
+        fields += '<div class="field"><label class="lbl" for="qr-ph-to"><span>phone number</span></label><input class="inp" id="qr-ph-to" type="tel" placeholder="+1 555 0100"></div>';
+      } else if (kind === "location") {
+        fields += '<div class="field"><label class="lbl" for="qr-loc-lat"><span>latitude</span></label><input class="inp" id="qr-loc-lat" type="number" step="any" placeholder="51.5074"></div>';
+        fields += '<div class="field"><label class="lbl" for="qr-loc-lon"><span>longitude</span></label><input class="inp" id="qr-loc-lon" type="number" step="any" placeholder="-0.1278"></div>';
+        fields += '<div class="field"><label class="lbl" for="qr-loc-query"><span>label (optional)</span></label><input class="inp" id="qr-loc-query" type="text" placeholder="London, UK"></div>';
+      } else if (kind === "event") {
+        fields += '<div class="field"><label class="lbl" for="qr-ev-title"><span>title</span></label><input class="inp" id="qr-ev-title" type="text" placeholder="Team Meeting"></div>';
+        fields += '<div class="field"><label class="lbl" for="qr-ev-desc"><span>description</span></label><input class="inp" id="qr-ev-desc" type="text" placeholder="Weekly sync"></div>';
+        fields += '<div class="field"><label class="lbl" for="qr-ev-start"><span>start date</span></label><input class="inp" id="qr-ev-start" type="date"></div>';
+        fields += '<div class="field"><label class="lbl" for="qr-ev-end"><span>end date</span></label><input class="inp" id="qr-ev-end" type="date"></div>';
+        fields += '<div class="field"><label class="lbl" for="qr-ev-location"><span>location</span></label><input class="inp" id="qr-ev-location" type="text" placeholder="Conference Room A"></div>';
+      } else if (kind === "social") {
+        fields += '<div class="field"><label class="lbl" for="qr-so-url"><span>profile URL</span></label><input class="inp" id="qr-so-url" type="url" placeholder="https://linkedin.com/in/janedoe"></div>';
+      } else if (kind === "crypto") {
+        fields += '<div class="field"><label class="lbl" for="qr-cr-coin"><span>cryptocurrency</span></label><select class="sel" id="qr-cr-coin"><option value="bitcoin">Bitcoin</option><option value="ethereum">Ethereum</option><option value="litecoin">Litecoin</option><option value="dogecoin">Dogecoin</option></select></div>';
+        fields += '<div class="field"><label class="lbl" for="qr-cr-addr"><span>wallet address</span></label><input class="inp" id="qr-cr-addr" type="text" placeholder="bc1q..."></div>';
+        fields += '<div class="field"><label class="lbl" for="qr-cr-amount"><span>amount (optional)</span></label><input class="inp" id="qr-cr-amount" type="text" placeholder="0.005"></div>';
+        fields += '<div class="field"><label class="lbl" for="qr-cr-label"><span>label (optional)</span></label><input class="inp" id="qr-cr-label" type="text" placeholder="Payment"></div>';
+        fields += '<div class="field"><label class="lbl" for="qr-cr-message"><span>message (optional)</span></label><input class="inp" id="qr-cr-message" type="text" placeholder="Invoice #1234"></div>';
+      }
+      return '<fieldset class="seg"><legend>' + escHtml(p.label) + '</legend>' + fields + '</fieldset>';
+    }
+
+    function switchKind(kind) {
+      state.kind = kind;
+      el.presetFields.innerHTML = presetFieldsHtml(kind);
+      var p = presetFor(kind);
+      el.text.placeholder = p.placeholder;
+      el.text.value = "";
+      var isText = kind === "text";
+      el.contentWrapper.hidden = !isText;
+      el.presetFields.hidden = isText;
+      el.hint.textContent = isText
+        ? "Paste a URL, text, or fill the fields for your chosen type."
+        : "Fill the fields above to build a " + p.label.toLowerCase() + " QR code.";
+      paint();
     }
 
     function updateLogoUi(hasCode) {
@@ -1348,33 +1744,145 @@
       }
     }
 
-    function setLogo(href, img) {
-      state.logo = {
-        href: href,
-        img: img,
-        pct: Number(el.logoSize.value) || 20,
-        plate: el.logoPlate.checked
-      };
-      logoClear();
-      paint();
+    function paint() {
+      var content = buildContent();
+      var level = el.ecl.value;
+      var size = parseInt(el.module.value, 10) || 8;
+      var quiet = parseInt(el.quiet.value, 10) || 0;
+      var fg = el.fg.value;
+      var bg = el.bg.value;
+
+      el.moduleV.textContent = size + " px";
+      el.quietV.textContent = quiet + " module" + (quiet === 1 ? "" : "s");
+      el.fgV.textContent = fg;
+      el.bgV.textContent = bg;
+
+      var used = utf8Length(content);
+      el.bytes.textContent = used + " byte" + (used === 1 ? "" : "s");
+
+      if (!content) {
+        state.qr = null;
+        state.svg = "";
+        state.eps = "";
+        el.ver.textContent = "-";
+        el.modules.textContent = "-";
+        el.version.textContent = "-";
+        el.level.textContent = "-";
+        el.payload.textContent = "-";
+        el.used.textContent = "-";
+        el.cap.textContent = "-";
+        el.meter.setAttribute("data-tone", "warn");
+        el.meter.firstChild.style.width = "0%";
+        el.svgOut.textContent = "-";
+        el.epsOut.textContent = "-";
+        el.canvas.width = 0;
+        el.canvas.height = 0;
+        el.readResult.textContent = "";
+        updateLogoUi(false);
+        return;
+      }
+
+      var qr;
+      try {
+        qr = qrcode(0, level);
+        qr.addData(content);
+        qr.make();
+      } catch (e) {
+        state.qr = null;
+        state.svg = "";
+        state.eps = "";
+        el.ver.textContent = "too long";
+        el.modules.textContent = "-";
+        el.version.textContent = "-";
+        el.level.textContent = level;
+        el.payload.textContent = used + " bytes";
+        el.used.textContent = "too long";
+        el.cap.textContent = "-";
+        el.meter.setAttribute("data-tone", "bad");
+        el.meter.firstChild.style.width = "100%";
+        el.svgOut.textContent = "-";
+        el.epsOut.textContent = "-";
+        el.canvas.width = 0;
+        el.canvas.height = 0;
+        updateLogoUi(false);
+        return;
+      }
+
+      state.qr = qr;
+      var n = qr.getModuleCount();
+      var version = (n - 17) / 4;
+      var li = ["L", "M", "Q", "H"].indexOf(level);
+      var capacity = byteCapacity(version, li);
+      var pct = Math.min(100, Math.round((used / capacity) * 100));
+
+      el.ver.textContent = "version " + version;
+      el.modules.textContent = String(n);
+      el.version.textContent = String(version);
+      el.level.textContent = level + " &middot; " + EC_RECOVERY[level];
+      el.payload.textContent = used + " bytes";
+      el.used.textContent = used + " of " + capacity + " bytes used";
+      el.cap.textContent = pct + "% of the code";
+      el.meter.setAttribute("data-tone", pct > 85 ? "warn" : "ok");
+      el.meter.firstChild.style.width = pct + "%";
+
+      paintCanvas(el.canvas, qr, size, quiet, fg, bg, state.logo, el.frame.value, el.frameText.value);
+      state.svg = buildSvg(qr, size, quiet, fg, bg, state.logo, el.frame.value, el.frameText.value);
+      state.eps = buildEps(qr, size, quiet, fg, bg, el.frame.value, el.frameText.value);
+      el.svgOut.textContent = state.svg;
+      el.epsOut.textContent = state.eps;
+      updateLogoUi(true);
     }
 
-    function readLogo(file) {
+    var update = debounce(paint, 80);
+
+    el.kind.addEventListener("change", function () { switchKind(el.kind.value); });
+    el.text.addEventListener("input", update);
+    el.ecl.addEventListener("change", paint);
+    el.frame.addEventListener("change", paint);
+    el.frameText.addEventListener("input", paint);
+    el.module.addEventListener("input", paint);
+    el.quiet.addEventListener("input", paint);
+    el.fg.addEventListener("input", paint);
+    el.bg.addEventListener("input", paint);
+
+    el.logoSize.addEventListener("input", function () {
+      el.logoSizeV.textContent = el.logoSize.value + "%";
+      if (state.logo) { state.logo.pct = Number(el.logoSize.value); paint(); }
+    });
+    el.logoPlate.addEventListener("change", function () {
+      if (state.logo) { state.logo.plate = el.logoPlate.checked; paint(); }
+    });
+    el.logoRemove.addEventListener("click", function () {
+      state.logo = null;
+      el.logoFile.value = "";
+      el.logoControls.hidden = true;
+      el.logoV.textContent = "none";
+      el.logoWarn.hidden = true;
+      paint();
+    });
+    el.logoH.addEventListener("click", function () {
+      el.ecl.value = "H";
+      paint();
+    });
+
+    el.logoFile.addEventListener("change", function () {
+      var file = el.logoFile.files[0];
       if (!file) return;
       if (!/^image\//.test(file.type) && !/\.(png|jpe?g|gif|webp|svg)$/i.test(file.name)) {
-        return logoFail("That file is not an image.");
+        el.logoWarn.hidden = false;
+        el.logoWarnText.textContent = "That file is not an image.";
+        return;
       }
       if (file.size > 2 * 1024 * 1024) {
-        return logoFail("Keep the logo under 2 MB. A small PNG is plenty for a QR centre.");
+        el.logoWarn.hidden = false;
+        el.logoWarnText.textContent = "Keep the logo under 2 MB.";
+        return;
       }
-      logoClear();
-      TK.readFile(file, "dataurl").then(
+      el.logoWarn.hidden = true;
+      readFileAsDataUrl(file).then(
         function (url) {
           var img = new Image();
           img.onload = function () {
-            /* An SVG stays vector and is already small. A raster logo is
-               scaled to 512 px and re-encoded, so the copied SVG does not
-               carry a multi-megabyte photograph. */
             if (/svg/i.test(file.type) || /\.svg$/i.test(file.name)) {
               setLogo(url, img);
               return;
@@ -1390,340 +1898,137 @@
             var png = c.toDataURL("image/png");
             var small = new Image();
             small.onload = function () { setLogo(png, small); };
-            small.onerror = function () { logoFail("That image could not be prepared."); };
+            small.onerror = function () {
+              el.logoWarn.hidden = false;
+              el.logoWarnText.textContent = "That image could not be prepared.";
+            };
             small.src = png;
           };
-          img.onerror = function () { logoFail("That image could not be read by the browser."); };
+          img.onerror = function () {
+            el.logoWarn.hidden = false;
+            el.logoWarnText.textContent = "That image could not be read by the browser.";
+          };
           img.src = url;
         },
         function () {
-          logoFail("That file could not be read.");
+          el.logoWarn.hidden = false;
+          el.logoWarnText.textContent = "That file could not be read.";
         }
       );
-    }
-
-    function paint() {
-      var text = el.text.value;
-      var level = el.ecl.value;
-      var size = parseInt(el.module.value, 10) || 8;
-      var quiet = parseInt(el.quiet.value, 10) || 0;
-      var fg = el.fg.value;
-      var bg = el.bg.value;
-
-      el.moduleV.textContent = size + " px";
-      el.quietV.textContent = quiet + " module" + (quiet === 1 ? "" : "s");
-      el.fgV.textContent = fg;
-      el.bgV.textContent = bg;
-
-      var used = utf8Length(text);
-      el.bytes.textContent = used + " byte" + (used === 1 ? "" : "s");
-
-      if (!text) {
-        state.qr = null;
-        state.error = "Type something to encode.";
-        el.ver.textContent = "-";
-        el.modules.textContent = "-";
-        el.version.textContent = "-";
-        el.level.textContent = "-";
-        el.payload.textContent = "-";
-        el.used.textContent = "-";
-        el.cap.textContent = "-";
-        el.meter.setAttribute("data-tone", "warn");
-        el.meter.firstChild.style.width = "0%";
-        el.svgOut.textContent = "-";
-        updateLogoUi(false);
-        return;
-      }
-
-      var qr;
-      try {
-        qr = buildQr(text, level);
-      } catch (e) {
-        state.qr = null;
-        state.error = "Too much data for this error correction level.";
-        el.ver.textContent = "too long";
-        el.modules.textContent = "-";
-        el.version.textContent = "-";
-        el.level.textContent = level;
-        el.payload.textContent = used + " bytes";
-        el.used.textContent = "too long";
-        el.cap.textContent = "-";
-        el.meter.setAttribute("data-tone", "bad");
-        el.meter.firstChild.style.width = "100%";
-        el.svgOut.textContent = "-";
-        updateLogoUi(false);
-        return;
-      }
-
-      state.qr = qr;
-      state.error = "";
-      var n = qr.getModuleCount();
-      var version = (n - 17) / 4;
-      var li = EC_ORDER.indexOf(level);
-      var capacity = byteCapacity(version, li);
-      var pct = Math.min(100, Math.round((used / capacity) * 100));
-
-      el.ver.textContent = "version " + version;
-      el.modules.textContent = String(n);
-      el.version.textContent = String(version);
-      el.level.textContent = level + "  " + EC_RECOVERY[level];
-      el.payload.textContent = used + " bytes";
-      el.used.textContent = used + " of " + capacity + " bytes used";
-      el.cap.textContent = pct + "% of the code";
-      el.meter.setAttribute("data-tone", pct > 85 ? "warn" : "ok");
-      el.meter.firstChild.style.width = pct + "%";
-
-      paintCanvas(el.canvas, qr, size, quiet, fg, bg, state.logo);
-      state.svg = buildSvg(qr, size, quiet, fg, bg, state.logo);
-      el.svgOut.textContent = state.svg;
-      updateLogoUi(true);
-    }
-
-    function utf8Length(s) {
-      var n = 0;
-      for (var i = 0; i < s.length; i++) {
-        var c = s.charCodeAt(i);
-        if (c < 0x80) n += 1;
-        else if (c < 0x800) n += 2;
-        else if (c >= 0xd800 && c <= 0xdbff) {
-          n += 4;
-          i++;
-        } else n += 3;
-      }
-      return n;
-    }
-
-    var update = TK.debounce(paint, 80);
-
-    el.text.addEventListener("input", update);
-    el.ecl.addEventListener("change", paint);
-    el.module.addEventListener("input", paint);
-    el.quiet.addEventListener("input", paint);
-    el.fg.addEventListener("input", paint);
-    el.bg.addEventListener("input", paint);
-
-    el.logoSize.addEventListener("input", function () {
-      el.logoSizeV.textContent = el.logoSize.value + "%";
-      if (state.logo) {
-        state.logo.pct = Number(el.logoSize.value);
-        paint();
-      }
     });
 
-    el.logoPlate.addEventListener("change", function () {
-      if (state.logo) {
-        state.logo.plate = el.logoPlate.checked;
-        paint();
-      }
-    });
-
-    el.logoRemove.addEventListener("click", function () {
-      state.logo = null;
-      el.logoFile.value = "";
-      logoClear();
-      paint();
-    });
-
-    el.logoH.addEventListener("click", function () {
-      el.ecl.value = "H";
-      paint();
+    el.file.addEventListener("change", function () {
+      var file = el.file.files[0];
+      if (!file) return;
+      readFileAsDataUrl(file).then(function (url) {
+        var img = new Image();
+        img.onload = function () {
+          var res = decodeImage(img);
+          if (res.ok) {
+            el.readResult.innerHTML =
+              '<strong>Decoded:</strong> ' + escHtml(res.text) +
+              '<p class="hint">version ' + res.version + '&middot; level ' + res.level +
+              '&middot; ' + res.modules + ' modules &middot; ' + res.corrections + ' correction(s)</p>';
+            el.readResult.setAttribute("data-tone", "ok");
+          } else {
+            el.readResult.innerHTML = '<strong>Could not read:</strong> ' + escHtml(res.error);
+            el.readResult.setAttribute("data-tone", "bad");
+          }
+        };
+        img.onerror = function () {
+          el.readResult.innerHTML = '<strong>Could not read:</strong> that image could not be loaded.';
+          el.readResult.setAttribute("data-tone", "bad");
+        };
+        img.src = url;
+      });
     });
 
     root.querySelector("#qr-copy-svg").addEventListener("click", function () {
-      if (!state.svg) return TK.toast("Nothing to copy yet");
-      TK.copyFrom(this, state.svg);
+      if (!state.svg) return;
+      TK.copy(state.svg).then(
+        function () { TK.toast("SVG copied"); },
+        function () { TK.toast("Copy blocked by the browser"); }
+      );
     });
 
-    root.querySelector("#qr-svg").addEventListener("click", function () {
-      if (!state.svg) return TK.toast("Nothing to copy yet");
-      TK.copy(state.svg).then(
-        function () {
-          TK.toast("SVG copied");
-        },
-        function () {
-          TK.toast("Copy blocked by the browser");
-        }
+    root.querySelector("#qr-copy-eps").addEventListener("click", function () {
+      if (!state.eps) return;
+      TK.copy(state.eps).then(
+        function () { TK.toast("EPS copied"); },
+        function () { TK.toast("Copy blocked by the browser"); }
       );
     });
 
     root.querySelector("#qr-png").addEventListener("click", function () {
-      if (!state.qr) return TK.toast("Nothing to download yet");
-      var url = el.canvas.toDataURL("image/png");
-      fetch(url)
-        .then(function (r) {
-          return r.blob();
-        })
-        .then(function (blob) {
-          TK.download("qr-code.png", blob, "image/png");
-          TK.toast("PNG downloaded");
-        })
-        .catch(function () {
-          TK.toast("The browser refused to export the image");
-        });
+      if (!state.qr) return;
+      var canvas = el.canvas;
+      canvas.toBlob(function (blob) {
+        downloadBlob(blob, "qrcode.png");
+      }, "image/png");
     });
 
-    /* ------------------------------------------------------------ the logo */
-
-    el.logoFile.addEventListener("change", function () {
-      readLogo(el.logoFile.files && el.logoFile.files[0]);
-    });
-
-    ["dragenter", "dragover"].forEach(function (name) {
-      el.logoDrop.addEventListener(name, function (e) {
-        e.preventDefault();
-        el.logoDrop.setAttribute("data-over", "true");
-      });
-    });
-    ["dragleave", "drop"].forEach(function (name) {
-      el.logoDrop.addEventListener(name, function (e) {
-        e.preventDefault();
-        el.logoDrop.removeAttribute("data-over");
-      });
-    });
-    el.logoDrop.addEventListener("drop", function (e) {
-      e.preventDefault();
-      var dt = e.dataTransfer;
-      if (!dt || !dt.files || !dt.files.length) return;
-      readLogo(dt.files[0]);
-    });
-
-    /* ---------------------------------------------------------- the reader */
-
-    function showDecode(html) {
-      el.decode.innerHTML = html;
-    }
-
-    function readFile(file) {
-      if (!file) return;
-      if (!/^image\//.test(file.type) && !/\.(png|jpe?g|gif|bmp|webp)$/i.test(file.name)) {
-        showDecode('<div class="callout" data-tone="bad">That file is not an image.</div>');
-        return;
-      }
-      showDecode('<p class="hint">Reading the image...</p>');
-      TK.readFile(file, "dataurl").then(
-        function (url) {
-          var img = new Image();
-          img.onload = function () {
-            var scale = 1;
-            var maxSide = 1200;
-            if (img.width > maxSide || img.height > maxSide) {
-              scale = maxSide / Math.max(img.width, img.height);
-            }
-            var w = Math.max(1, Math.round(img.width * scale));
-            var h = Math.max(1, Math.round(img.height * scale));
-            var canvas = document.createElement("canvas");
-            canvas.width = w;
-            canvas.height = h;
-            var ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, w, h);
-            var data;
-            try {
-              data = ctx.getImageData(0, 0, w, h);
-            } catch (e) {
-              showDecode('<div class="callout" data-tone="bad">This image cannot be read.</div>');
-              return;
-            }
-            var result;
-            try {
-              result = decodeImage(data);
-            } catch (e) {
-              showDecode(
-                '<div class="callout" data-tone="bad">The reader hit an error: ' +
-                  TK.esc(e && e.message ? e.message : String(e)) +
-                  ".</div>"
-              );
-              return;
-            }
-            if (!result.ok) {
-              showDecode('<div class="callout" data-tone="bad">' + TK.esc(result.error) + "</div>");
-              return;
-            }
-            var html =
-              '<div class="callout" data-tone="ok"><b>Decoded.</b> ' +
-              '<span id="qr-decoded-text">' +
-              TK.esc(result.text || "(the payload is empty)") +
-              "</span></div>" +
-              '<div class="statgrid" style="margin-top:12px">' +
-              '<div class="stat"><span>version</span><b>' + result.version + "</b></div>" +
-              '<div class="stat"><span>level</span><b>' + result.level + "</b></div>" +
-              '<div class="stat"><span>mask</span><b>' + result.mask + "</b></div>" +
-              '<div class="stat"><span>modules</span><b>' + result.modules + "</b></div>" +
-              "</div>" +
-              '<div class="out-line" style="margin-top:10px"><span>format information</span>' +
-              '<b class="mono">' + result.format.toString(16).toUpperCase() + "</b></div>" +
-              '<div class="out-line"><span>errors corrected</span><b class="mono">' +
-              result.corrections +
-              "</b></div>";
-            if (result.notes.length) {
-              html += '<p class="hint">' + TK.esc(result.notes.join(" ")) + "</p>";
-            }
-            showDecode(html);
-          };
-          img.onerror = function () {
-            showDecode('<div class="callout" data-tone="bad">That image could not be decoded by the browser.</div>');
-          };
-          img.src = url;
-        },
-        function () {
-          showDecode('<div class="callout" data-tone="bad">That file could not be read.</div>');
+    el.bulkZip.addEventListener("click", function () {
+      var raw = el.bulk.value;
+      if (!raw.trim()) return TK.toast("Add at least one value.");
+      var lines = raw.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(function (l) { return l.length > 0; });
+      if (lines.length === 0) return TK.toast("Add at least one value.");
+      var files = [];
+      var count = 0;
+      for (var i = 0; i < lines.length; i++) {
+        var content = lines[i];
+        var qr;
+        try {
+          qr = qrcode(0, el.ecl.value);
+          qr.addData(content);
+          qr.make();
+        } catch (e) {
+          continue;
         }
-      );
-    }
-
-    el.file.addEventListener("change", function () {
-      readFile(el.file.files && el.file.files[0]);
+        var n = qr.getModuleCount();
+        var sz = parseInt(el.module.value, 10) || 8;
+        var qt = parseInt(el.quiet.value, 10) || 0;
+        var fg = el.fg.value;
+        var bg = el.bg.value;
+        var c = document.createElement("canvas");
+        paintCanvas(c, qr, sz, qt, fg, bg, null);
+        c.toBlob(function (blob, idx) {
+          files[idx] = { name: "qr-" + (idx + 1) + ".png", data: null };
+          var reader = new FileReader();
+          reader.onload = function () { files[idx].data = new Uint8Array(reader.result); count++; if (count === lines.length) finishZip(); };
+          reader.readAsArrayBuffer(blob);
+        }, "image/png", i);
+      }
+      function finishZip() {
+        var zip = zipBlob(files);
+        downloadBlob(new Blob([zip]), "qrcodes.zip");
+      }
     });
 
-    ["dragenter", "dragover"].forEach(function (name) {
-      el.drop.addEventListener(name, function (e) {
-        e.preventDefault();
-        el.drop.setAttribute("data-over", "true");
-      });
-    });
-    ["dragleave", "drop"].forEach(function (name) {
-      el.drop.addEventListener(name, function (e) {
-        e.preventDefault();
-        el.drop.removeAttribute("data-over");
-      });
-    });
-    el.drop.addEventListener("drop", function (e) {
-      e.preventDefault();
-      var dt = e.dataTransfer;
-      if (!dt || !dt.files || !dt.files.length) return;
-      readFile(dt.files[0]);
-    });
-
+    switchKind("text");
     paint();
+
+    /* logo handler */
+    function setLogo(href, img) {
+      state.logo = {
+        href: href,
+        img: img,
+        pct: Number(el.logoSize.value) || 20,
+        plate: el.logoPlate.checked
+      };
+      el.logoControls.hidden = false;
+      el.logoV.textContent = state.logo.pct + "%";
+      if (el.ecl.value !== "H") {
+        el.logoWarn.hidden = false;
+        el.logoWarnText.textContent = "A centre logo covers modules. Level H can recover 30% of the code; switch to H before printing.";
+      } else {
+        el.logoWarn.hidden = true;
+      }
+      paint();
+    }
   }
 
-  render.about =
-    "<p><b>How a QR code is built.</b> The payload is written in byte mode: a " +
-    "four bit mode marker, a length and then the bytes themselves. That stream " +
-    "is split into blocks, each block gets its own Reed-Solomon parity codewords, " +
-    "and the result is written into the module grid in a two-module-wide zigzag " +
-    "that skips the function patterns. The grid is then masked with one of eight " +
-    "patterns and the mask with the lowest penalty score is kept. The version " +
-    "number follows from the module count: <code>17 + 4 x version</code> modules " +
-    "across, so version 1 is 21 modules and version 40 is 177.</p>" +
-    "<p><b>Reading one back.</b> The reader finds the three finder patterns by " +
-    "looking for the 1:1:3:1:1 run ratio, fits a homography to their three " +
-    "centres, samples the module grid, reads the 15 bit format information and " +
-    "checks it against the BCH code, then unmasks the data, runs Reed-Solomon " +
-    "correction over each block and decodes the segments. The format check is " +
-    "what proves the grid is right: a wrong grid will not produce a valid " +
-    "BCH code. Perspective is handled approximately, so a photograph taken at a " +
-    "sharp angle may read where a flat scan would not.</p>" +
-    "<p><b>A logo in the centre.</b> A logo covers modules, and the error " +
-    "correction has to rebuild them. Level H can recover 30% of the codewords, " +
-    "which is why the tool recommends it as soon as a logo is added. The logo " +
-    "is embedded in both exports: the canvas draws it into the PNG and the SVG " +
-    "carries it as an image element, so neither file needs the original. A " +
-    "raster logo is scaled to 512 px first, which keeps the copied SVG small; " +
-    "an SVG logo stays vector. Keep the plate on so the logo does not sit " +
-    "directly on dark modules, and scan the printed code with a phone before " +
-    "committing to a print run.</p>" +
-    "<p><b>Privacy.</b> Both halves run in this tab. The image you drop is read " +
-    "with the browser's own canvas and never leaves the page.</p>";
+  /* ---------------------------------------------------------------- mount */
 
   TK.mount("qr", render);
+  render.about = '<p>Generate QR codes from text, URLs, contacts, Wi-Fi, email, SMS, phone, location, events, social profiles and crypto addresses. Bulk generation, frame borders, EPS/SVG/PNG export and image reading — all client-side, no account, no watermark, nothing expires.</p>';
 })();

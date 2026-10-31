@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../assets/js/analytics.js"></script>
 <title>QR Code Generator &amp; Reader — Toolbench</title>
-<meta name="description" content="Build a QR from text or a URL, or decode one from an image.">
+<meta name="description" content="Create QR codes from text, URLs, contacts, Wi-Fi, email, SMS, phone, location, events and crypto. Bulk generation, eye shapes, frames, templates, EPS/SVG/PNG export. Read QR codes from images. Static codes that never expire — no account, no watermark, nothing uploaded.">
 
 <meta name="color-scheme" content="dark light">
 <link rel="canonical" href="https://tools.devstackio.com/tools/qr.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="QR Code Generator & Reader — Toolbench">
-<meta property="og:description" content="Build a QR from text or a URL, or decode one from an image.">
+<meta property="og:title" content="QR Code Generator &amp; Reader — Toolbench">
+<meta property="og:description" content="Create QR codes from text, URLs, contacts, Wi-Fi, email and SMS. Read QR codes from images. Static codes that never expire — no account, no watermark, nothing uploaded.">
 <meta property="og:url" content="https://tools.devstackio.com/tools/qr.html">
 <meta property="og:site_name" content="Toolbench">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="QR Code Generator & Reader — Toolbench">
-<meta name="twitter:description" content="Build a QR from text or a URL, or decode one from an image.">
+<meta name="twitter:title" content="QR Code Generator &amp; Reader — Toolbench">
+<meta name="twitter:description" content="Create QR codes from text, URLs, contacts, Wi-Fi, email and SMS. Read QR codes from images. Static codes that never expire — no account, no watermark, nothing uploaded.">
 <link rel="preload" href="../assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/tool.css">
@@ -31,7 +31,7 @@
   } catch (e) {}
 </script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'><rect width='22' height='22' rx='4' fill='%23111111'/><rect x='4' y='4' width='6' height='6' rx='1.5' fill='%23f77f00'/><rect x='12' y='4' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='4' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='12' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/></svg>">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["WebPage","SoftwareApplication","WebApplication"],"name":"QR Code Generator & Reader","description":"Build a QR from text or a URL, or decode one from an image.","url":"https://tools.devstackio.com/tools/qr.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"breadcrumbs":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Developer","item":"https://tools.devstackio.com/tools/developer.html"},{"@type":"ListItem","position":2,"name":"QR Code Generator & Reader","item":"https://tools.devstackio.com/tools/qr.html"}]},"publisher":{"@type":"Organization","name":"Toolbench","url":"https://tools.devstackio.com"},"inLanguage":"en-GB","isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://tools.devstackio.com/tools/qr.html","name":"QR Code Generator & Reader","description":"Create QR codes from text, URLs, contacts, Wi-Fi, email and SMS. Read QR codes from images. Static codes that never expire — no account, no watermark, nothing uploaded.","url":"https://tools.devstackio.com/tools/qr.html","inLanguage":"en-GB","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Toolbench","url":"https://tools.devstackio.com"},"mainEntity":{"@type":"SoftwareApplication","@id":"https://tools.devstackio.com/tools/qr.html#app"},"breadcrumb":{"@type":"BreadcrumbList","@id":"https://tools.devstackio.com/tools/qr.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Developer","item":"https://tools.devstackio.com/tools/developer.html"},{"@type":"ListItem","position":2,"name":"QR Code Generator & Reader","item":"https://tools.devstackio.com/tools/qr.html"}]}},{"@type":"SoftwareApplication","@id":"https://tools.devstackio.com/tools/qr.html#app","name":"QR Code Generator & Reader","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}]}</script>
 </head>
 <body data-root="../" data-tool="qr" data-cat="developer">
 
@@ -39,7 +39,50 @@
 <header class="masthead" id="masthead"></header>
 
 <main class="tool-page" id="tool-page">
+  <header class="tool-static" id="tool-static">
+    <h1 class="tool-static-title">QR Code Generator &amp; Reader</h1>
+    <p class="tool-static-lede">Create QR codes from text, URLs, contacts, Wi-Fi, email and SMS. Read QR codes from images. Static codes that never expire — no account, no watermark, nothing uploaded.</p>
+  </header>
+
   <div id="tool-root"></div>
+
+  <section class="note" id="qr-print-guide">
+    <h3>Print-ready checklist</h3>
+    <ul>
+      <li><strong>Minimum size:</strong> at least 2 × 2 cm (about 0.8 × 0.8 in) for reliable phone scanning.</li>
+      <li><strong>Quiet zone:</strong> keep a blank margin of at least 4 modules around the code.</li>
+      <li><strong>Error correction:</strong> use L or M for short URLs on screen; use Q or H for printed codes that may get scuffed or partially covered.</li>
+      <li><strong>Contrast:</strong> dark modules on a light background scan best. Avoid inverting colours unless you have tested the result.</li>
+      <li><strong>Logo:</strong> if you add a centre logo, keep it under 20 % of the code area and switch to error correction H so the code stays scannable.</li>
+    </ul>
+  </section>
+
+  <section class="note" id="qr-seo-intro">
+    <h2>What a QR code is, and when to use one</h2>
+    <p>A QR (Quick Response) code is a two-dimensional barcode that stores data in a grid of black and white modules. A phone camera can scan it in milliseconds and open a website, join a Wi-Fi network, add a contact, or compose a message — no typing required.</p>
+    <p><strong>Static vs dynamic:</strong> A static QR code embeds the destination directly in the image. It never expires, needs no server, and cannot be switched off by anyone else. That is what this tool builds. A dynamic QR code points through a third-party redirect — if that service shuts down, your printed code stops working. Several Reddit users have found dead codes on business cards after a free trial lapsed. Toolbench generates client-side static codes, so nothing you make here can expire or break.</p>
+    <p><strong>Privacy:</strong> Everything runs in this tab. Your text, URLs and images are never uploaded or sent to a server.</p>
+  </section>
+
+  <section class="note" id="qr-faq">
+    <h2>Frequently asked questions</h2>
+    <div class="fb">
+      <div class="fb-q" id="faq-q1" tabindex="0" role="button" aria-expanded="false">Do QR codes expire?</div>
+      <div class="fb-a" id="faq-a1" hidden>Static QR codes never expire — the data is encoded directly in the image, so it works as long as the code is intact and scannable. Dynamic QR codes (which route through a third-party server) can stop working if the service lapses; this tool only creates static codes.</div>
+
+      <div class="fb-q" id="faq-q2" tabindex="0" role="button" aria-expanded="false">Can I change a QR code after printing?</div>
+      <div class="fb-a" id="faq-a2" hidden>Not with a static QR code — the destination is baked into the image. If you need to change the link later, you would need a dynamic QR code from a paid service, which creates an ongoing dependency. For printed material, verify the destination before you generate.</div>
+
+      <div class="fb-q" id="faq-q3" tabindex="0" role="button" aria-expanded="false">PNG or SVG — which should I download?</div>
+      <div class="fb-a" id="faq-a3" hidden>SVG is vector: it scales to any size without losing quality, so it is ideal for print and professional design. PNG is a raster image at the pixel size you choose; use it for screen use or when SVG is not supported.</div>
+
+      <div class="fb-q" id="faq-q4" tabindex="0" role="button" aria-expanded="false">What error correction level should I use?</div>
+      <div class="fb-a" id="faq-a4" hidden>L recovers about 7 % of damage, M about 15 %, Q about 25 %, and H about 30 %. Higher correction makes the code more robust but denser. Use M for everyday URLs, Q or H for printed codes or codes with a centre logo.</div>
+
+      <div class="fb-q" id="faq-q5" tabindex="0" role="button" aria-expanded="false">Does this tool upload my data?</div>
+      <div class="fb-a" id="faq-a5" hidden>No. Encoding and decoding both run entirely in this browser tab. Nothing you type, paste or upload is sent anywhere.</div>
+    </div>
+  </section>
 </main>
 
 <footer class="footer" id="footer"></footer>
