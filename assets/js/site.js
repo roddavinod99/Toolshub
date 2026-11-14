@@ -52,6 +52,12 @@
     '<svg class="icon-moon" viewBox="0 0 16 16" aria-hidden="true">' +
     '<path d="M13.4 9.6A5.8 5.8 0 0 1 6.4 2.6a5.9 5.9 0 1 0 7 7Z"/></svg>';
 
+  /* a half-filled disc: the usual mark for a contrast control */
+  var ICON_CONTRAST =
+    '<svg class="icon-contrast" viewBox="0 0 16 16" aria-hidden="true">' +
+    '<circle cx="8" cy="8" r="5.4"/>' +
+    '<path d="M8 2.6v10.8a5.4 5.4 0 0 0 0-10.8Z" fill="currentColor" stroke="none"/></svg>';
+
   function searchMarkup(big) {
     var placeholder = "Search " + TB.totals.tools + " tools";
     return (
@@ -86,18 +92,23 @@
       '<ul class="masthead-nav-list">' +
       '<li><a href="' + href("index.html") + '">Home</a></li>' +
       '<li><a href="' + href("all-tools.html") + '">All tools</a></li>' +
-      '<li><a href="' + href("articles.html") + '">Articles</a></li>' +
       '<li><a href="' + href("about.html") + '">About</a></li>' +
       '<li><a href="' + href("contact.html") + '">Contact</a></li>' +
       '<li><a href="https://www.devstackio.com" target="_blank" rel="noopener">devstackio.com</a></li>' +
       '</ul>' +
       '</nav>' +
       '<div id="head-search"></div>' +
+      '<div class="masthead-actions">' +
+      '<button class="theme-btn" id="contrast" type="button" aria-pressed="false" ' +
+      'aria-label="Turn on high contrast">' +
+      ICON_CONTRAST + "<span>contrast</span></button>" +
       '<button class="theme-btn" id="theme" type="button" aria-label="Switch colour theme">' +
       ICON_SUN + ICON_MOON + "<span>theme</span></button>" +
+      "</div>" +
       "</div>";
 
     wireTheme();
+    wireContrast();
 
     if (document.body.getAttribute("data-search") !== "hero") {
       mountSearch(document.getElementById("head-search"), false);
@@ -135,7 +146,6 @@
       '<li><a href="' + href("all-tools.html") + '">All tools</a></li>' +
       '<li><a href="' + href("search.html") + '">Search</a></li>' +
       '<li><a href="' + href("about.html") + '">About</a></li>' +
-      '<li><a href="' + href("articles.html") + '">Articles</a></li>' +
       '<li><a href="' + href("contact.html") + '">Contact</a></li>' +
       '<li><a href="https://www.devstackio.com" target="_blank" rel="noopener">devstackio.com</a></li>' +
       "</ul></nav>" +
@@ -220,6 +230,76 @@
     window.addEventListener("storage", function (e) {
       if (e.key !== THEME_KEY) return;
       applyTheme(e.newValue, false);
+    });
+  }
+
+  /* ----------------------------------------------------------- contrast */
+
+  /* High contrast is a state, not a third theme: the same palette,
+     with the ink, rules, brand and status steps re-pointed at AAA. It has
+     to be reachable by keyboard and announced, so the button is a real
+     toggle with aria-pressed, not an icon with a tooltip.
+
+     With no stored choice the attribute is absent, which leaves the
+     stylesheet's prefers-contrast query in charge. Turning the state off
+     stores "normal" on purpose: a reader on a high-contrast OS who turns
+     it off keeps their choice on the next page. */
+
+  var CONTRAST_KEY = "tb-contrast";
+  var CONTRASTS = ["normal", "high"];
+
+  function osContrast() {
+    try {
+      return !!(window.matchMedia && window.matchMedia("(prefers-contrast: more)").matches);
+    } catch (err) {
+      return false;
+    }
+  }
+
+  /* the state in force, which is the OS's while the reader has not chosen */
+  function currentContrast() {
+    var c = document.documentElement.getAttribute("data-contrast");
+    if (CONTRASTS.indexOf(c) > -1) return c;
+    return osContrast() ? "high" : "normal";
+  }
+
+  function labelContrast(state) {
+    var btn = document.getElementById("contrast");
+    if (!btn) return;
+    var on = state === "high";
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.setAttribute("aria-label", on ? "Turn off high contrast" : "Turn on high contrast");
+    btn.setAttribute("title", on ? "Turn off high contrast" : "Turn on high contrast");
+  }
+
+  function applyContrast(state, remember) {
+    if (state === "high" || state === "normal") {
+      document.documentElement.setAttribute("data-contrast", state);
+      if (remember) {
+        try {
+          localStorage.setItem(CONTRAST_KEY, state);
+        } catch (err) {}
+      }
+    } else {
+      /* no choice: drop the attribute and let the OS query decide again.
+         This is the path a key removed in another tab takes. */
+      document.documentElement.removeAttribute("data-contrast");
+    }
+    labelContrast(currentContrast());
+  }
+
+  function wireContrast() {
+    var btn = document.getElementById("contrast");
+    if (!btn) return;
+    labelContrast(currentContrast());
+    btn.addEventListener("click", function () {
+      applyContrast(currentContrast() === "high" ? "normal" : "high", true);
+    });
+
+    /* follow a choice made in another tab, like the theme does */
+    window.addEventListener("storage", function (e) {
+      if (e.key !== CONTRAST_KEY) return;
+      applyContrast(e.newValue, false);
     });
   }
 

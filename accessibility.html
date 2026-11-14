@@ -22,11 +22,16 @@
 <link rel="stylesheet" href="assets/css/page.css">
 <script>
   /* Dark is the default on every device. The reader can choose light or
-     dark, and the choice is remembered. Only the two known themes are
-     ever applied, so a stale or edited value cannot break the page. */
+     dark, and high contrast or normal. Only known values are applied, so a
+     stale or edited value cannot break the page. With no stored contrast
+     the stylesheet's prefers-contrast query decides. */
   try {
     var t = localStorage.getItem("tb-theme");
-    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    if (t === "light" || t === "dark")
+      document.documentElement.setAttribute("data-theme", t);
+    var c = localStorage.getItem("tb-contrast");
+    if (c === "high" || c === "normal")
+      document.documentElement.setAttribute("data-contrast", c);
   } catch (e) {}
 </script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'><rect width='22' height='22' rx='4' fill='%23111111'/><rect x='4' y='4' width='6' height='6' rx='1.5' fill='%23f77f00'/><rect x='12' y='4' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='4' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='12' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/></svg>">
@@ -82,8 +87,11 @@
 
     <h2>3. How the site is made accessible</h2>
     <ul>
-      <li><b>One theme at a time, both accessible.</b> The site ships a dark theme and a light
-      theme, and every text and interface colour pair is checked against WCAG AA contrast in both.</li>
+      <li><b>Two themes and a high-contrast state.</b> The site ships a dark theme and a light
+      theme, and every text and interface colour pair is checked against WCAG AA contrast in both.
+      A high-contrast toggle in the header raises the same themes to AAA for text (7:1) and
+      strengthens the rules that outline controls. If your device asks for more contrast, the
+      site follows that setting unless you have chosen otherwise.</li>
       <li><b>Keyboard first.</b> Controls are reachable and usable with the keyboard, focus is
       always visible, and there is a "skip to content" link on every page.</li>
       <li><b>Named controls.</b> Every input, select, textarea and button has a programmatic name
@@ -94,9 +102,9 @@
       horizontal scrolling, and works with browser zoom.</li>
       <li><b>Motion.</b> Animation and transitions are reduced when your device asks for reduced
       motion.</li>
-      <li><b>Automated testing.</b> Every page is scanned with axe-core in both themes, and the
-      suite also checks heading order, landmark structure, duplicate ids, unlabelled controls and
-      overflow at phone and desktop widths.</li>
+      <li><b>Automated testing.</b> Every page is scanned with axe-core in both themes and both
+      contrast states, and the suite also checks heading order, landmark structure, duplicate ids,
+      unlabelled controls and overflow at phone and desktop widths.</li>
     </ul>
 
     <h2>4. Known limitations</h2>

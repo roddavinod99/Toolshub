@@ -450,7 +450,7 @@
         html.push(
           '<button type="button" class="chip" id="mp-zone-' + i + '" data-zone="' + TK.esc(z) + '"' +
           ' aria-pressed="' + (on ? "true" : "false") + '" style="cursor:pointer' +
-          (on ? ";border-color:var(--signal);color:var(--signal);background:var(--signal-soft)" : "") + '">' +
+          (on ? ";border-color:var(--signal);color:var(--signal-text);background:var(--signal-soft)" : "") + '">' +
           TK.esc(z) + "</button>"
         );
         shown++;

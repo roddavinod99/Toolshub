@@ -24,25 +24,9 @@ xml += `  <url><loc>${origin}/</loc><lastmod>${now}</lastmod><changefreq>weekly<
 
 // Site pages (excluding search and 404)
 const sitePages = [
-  "about.html", "articles.html", "contact.html", "all-tools.html",
+  "about.html", "contact.html", "all-tools.html",
   "privacy.html", "cookies.html", "terms.html",
-  "disclosures.html", "accessibility.html", "do-not-sell.html",
-  "how-loan-amortisation-works.html",
-  "percentage-change-sign-errors.html",
-  "cidr-subnet-masks.html",
-  "hash-lengths-explained.html",
-  "wcag-contrast-practice.html",
-  "cron-syntax-explained.html",
-  "password-entropy-explained.html",
-  "time-zones-and-daylight-saving.html",
-  "csv-vs-json-when-to-use-each.html",
-  "rgb-vs-hex-vs-oklch.html",
-  "emi-vs-bankrate.html",
-  "contrast-vs-webaim.html",
-  "subnet-vs-calculator-net.html",
-  "qr-vs-qr-code-monkey.html",
-  "uuid-vs-uuidtools.html",
-  "feed.atom"
+  "disclosures.html", "accessibility.html", "do-not-sell.html"
 ];
 for (const p of sitePages) {
   xml += `  <url><loc>${origin}/${p}</loc><lastmod>${now}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n`;

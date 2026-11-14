@@ -78,6 +78,7 @@ const THEMES = {
     ruleTarget: 1.4,
     ruleStrongTarget: 1.9,
     raisedTarget: 1.1,
+    inkTargets: { faint: 5.5, dim: 7.0, mid: 10.0 },
     signalSoftA: 0.1,
     signalLineA: 0.38,
     accentSoftA: 0.12,
@@ -99,6 +100,7 @@ const THEMES = {
     ruleTarget: 1.3,
     ruleStrongTarget: 1.6,
     raisedTarget: 1.12,
+    inkTargets: { faint: 4.6, dim: 7.0, mid: 10.0 },
     signalSoftA: 0.1,
     signalLineA: 0.34,
     accentSoftA: 0.12,
@@ -115,8 +117,11 @@ const THEMES = {
 };
 
 /* the ink tiers, weakest first. Every one clears its target on the worst
-   surface, so nothing quiet in the interface fails WCAG AA. */
-const INK = [["--ink-faint", 4.6], ["--ink-dim", 7.0], ["--ink-mid", 10.0]];
+   surface, so nothing quiet in the interface fails WCAG AA. The quietest
+   tier's target belongs to the theme, not to this list: on a dark ground
+   the faint tier needs the extra step to stay readable, and on a light
+   ground the same step would flatten the hierarchy. */
+const INK = [["--ink-faint", "faint"], ["--ink-dim", "dim"], ["--ink-mid", "mid"]];
 
 /* the status colours. The palette has no green and no red, so they are
    seeded in OKLCH and walked to their target like everything else. The
@@ -127,9 +132,11 @@ const STATUS = {
   bad: { L: 0.6, C: 0.14, h: 28 }
 };
 
-/* the six roles each theme has to name, plus the two optional ones */
+/* the six roles each theme has to name, plus the three optional ones.
+   primary-text is the text-safe step of the primary; a theme that omits
+   it uses the primary for text too. */
 const ROLES = ["canvas", "surface", "ink", "primary", "on-primary", "accent"];
-const OPTIONAL_ROLES = ["ok", "bad"];
+const OPTIONAL_ROLES = ["primary-text", "ok", "bad"];
 
 /* --------------------------------------------------------- the helpers --- */
 
@@ -211,7 +218,7 @@ function build(roles, opts) {
     var inks = { "--ink": ink };
     INK.forEach(function (row) {
       inks[row[0]] = TR.weakest(ink, t.inkDir, function (c) {
-        return contrast(c, worst) >= row[1];
+        return contrast(c, worst) >= t.inkTargets[row[1]];
       }) || ink;
     });
 
@@ -250,6 +257,24 @@ function build(roles, opts) {
       }
     }
     var signalSoft = tintOver(signal, signalSoftA, worst);
+
+    /* The primary has two jobs that pull in different directions. As a
+       fill it is the brand colour at full strength; as a label it is text,
+       and the dark theme's #f77f00 is thin at 13 px even though it is
+       legible as a button. The palette can name a text step of the same
+       hue: the solver takes it as given, and only walks it along that hue
+       if it misses the target on the worst surface or on the signal tint
+       it sits on. The light theme names no text step, because its primary
+       is already deep enough, so the text step is the primary itself. */
+    var signalText = mine["primary-text"] ? TCL.parse(mine["primary-text"]) : signal;
+    var textDir = t.inkDir === 1 ? -1 : 1;
+    function signalTextOk(c) {
+      return contrast(c, worst) >= 4.55 && contrast(c, signalSoft) >= 4.55;
+    }
+    if (!signalTextOk(signalText)) {
+      var saferText = TR.walk(signalText, textDir, signalTextOk);
+      if (saferText) signalText = saferText;
+    }
 
     /* The accent is for graphics, so it only needs 3:1 against the worst
        surface; accent-ink is the text safe version of the same hue.
@@ -303,6 +328,7 @@ function build(roles, opts) {
       });
       console.log("  --signal      " + hex(signal) + "   on panel-3 " + contrast(signal, worst).toFixed(2) + "   label " + contrast(signal, onSignal).toFixed(2));
       console.log("  --signal-soft " + rgba(TCL, signal, signalSoftA) + "   signal on it " + contrast(signal, signalSoft).toFixed(2));
+      console.log("  --signal-text " + hex(signalText) + "   on panel-3 " + contrast(signalText, worst).toFixed(2) + "   on the signal tint " + contrast(signalText, signalSoft).toFixed(2));
       console.log("  --on-signal   " + hex(onSignal) + "   on signal " + contrast(onSignal, signal).toFixed(2));
       console.log("  --accent      " + hex(accent) + "   on panel-3 " + contrast(accent, worst).toFixed(2));
       console.log("  --accent-ink  " + hex(accentInk) + "   on panel-3 " + contrast(accentInk, worst).toFixed(2) + "   on its tint " + contrast(accentInk, accentSoft).toFixed(2));
@@ -317,6 +343,7 @@ function build(roles, opts) {
       inkDim: hex(inks["--ink-dim"]), inkFaint: hex(inks["--ink-faint"]),
       signal: hex(signal), signalSoft: rgba(TCL, signal, signalSoftA),
       signalLine: rgba(TCL, signal, t.signalLineA), onSignal: hex(onSignal),
+      signalText: hex(signalText),
       accent: hex(accent), accentInk: hex(accentInk),
       accentSoft: rgba(TCL, accent, accentSoftA), accentLine: rgba(TCL, accent, t.accentLineA),
       ok: hex(ok), okSoft: rgba(TCL, ok, t.okSoftA),
@@ -336,6 +363,7 @@ const TOKEN_NAMES = {
   rule: "--rule", ruleStrong: "--rule-strong",
   ink: "--ink", inkMid: "--ink-mid", inkDim: "--ink-dim", inkFaint: "--ink-faint",
   signal: "--signal", signalSoft: "--signal-soft", signalLine: "--signal-line",
+  signalText: "--signal-text",
   onSignal: "--on-signal",
   accent: "--accent", accentInk: "--accent-ink", accentSoft: "--accent-soft",
   accentLine: "--accent-line",
@@ -365,6 +393,7 @@ function block(b, indent) {
     "--signal: " + b.signal + ";",
     "--signal-soft: " + b.signalSoft + ";",
     "--signal-line: " + b.signalLine + ";",
+    "--signal-text: " + b.signalText + ";",
     "--on-signal: " + b.onSignal + ";",
     "",
     "/* the secondary highlight: illustration and emphasis */",

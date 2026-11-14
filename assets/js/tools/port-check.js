@@ -336,7 +336,7 @@
         el.portState.style.color = "var(--bad)";
       } else {
         el.portState.textContent = isBlocked(port) ? "blocked by browsers" : "allowed";
-        el.portState.style.color = isBlocked(port) ? "var(--signal)" : "var(--ok)";
+        el.portState.style.color = isBlocked(port) ? "var(--signal-text)" : "var(--ok)";
       }
       el.timeoutState.textContent = el.timeout.value + " s";
       var shownHost = host || "host";

@@ -349,7 +349,7 @@
         row("wildcard in binary", a.binWild, "subnet-bin-wild");
 
       var clsTone =
-        a.cls.kind === "public" ? "" : ' style="color:var(--signal)"';
+        a.cls.kind === "public" ? "" : ' style="color:var(--signal-text)"';
       el.rows.innerHTML +=
         '<div class="out-line"><span>address class</span>' +
         '<b class="mono"' + clsTone + ' id="subnet-class">' +

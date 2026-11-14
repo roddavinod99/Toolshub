@@ -533,7 +533,7 @@
         var on = b.getAttribute("data-mode") === mode;
         b.setAttribute("aria-pressed", on ? "true" : "false");
         b.style.background = on ? "var(--signal-soft)" : "transparent";
-        b.style.color = on ? "var(--signal)" : "var(--ink-dim)";
+        b.style.color = on ? "var(--signal-text)" : "var(--ink-dim)";
         b.style.borderColor = on ? "var(--signal-line)" : "var(--rule)";
       });
       el.modeName.textContent = currentMode().label;

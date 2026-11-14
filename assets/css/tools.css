@@ -22,7 +22,7 @@
 }
 
 .crumb:hover {
-  color: var(--signal);
+  color: var(--signal-text);
 }
 
 .cat-head-row {
@@ -185,7 +185,7 @@ a.tool {
 }
 
 a.tool:hover .tool-name {
-  color: var(--signal);
+  color: var(--signal-text);
 }
 
 a.tool:focus-visible {

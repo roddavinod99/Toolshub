@@ -2,7 +2,7 @@
   "$description": "The Toolbench palette: 'Poster and Siren', from https://getcolors.so/generate/111111-394e6c-f77f00-fcc85b-f1faee. These five colours are the source of truth, and the two themes are built from them, not the other way round.",
   "$palette": ["#111111", "#394E6C", "#F77F00", "#FCC85B", "#F1FAEE"],
   "$rules": [
-    "A role keeps its hue across the two themes. Only its lightness and chroma move. This is how Material 3, Primer and the DTCG three-layer model pair a light theme with a dark one, and it is the reason the two themes read as one product.",
+    "A role keeps its hue across the two themes; only its lightness and chroma move. The one exception is the accent, which swaps to the poster's other colour so each theme gets one warm and one cool highlight. Keeping the ink and signal hues fixed is how Material 3, Primer and the DTCG three-layer model pair a light theme with a dark one, and it is the reason the two themes read as one product.",
     "The neutral ramp is inverted, not redrawn: the light ground is the light end of the same hue the dark ground sits on.",
     "A derived value stays as close to its seed as its contrast target allows. .shots/light-theme-solve.js walks the OKLCH lightness from the seed and stops at the first value that clears the target."
   ],
@@ -23,6 +23,10 @@
     "primary": {
       "$value": "#F77F00",
       "$description": "Brand colour for links, focus and primary actions. oklch(71.9% 0.179 54.4). The orange of the poster, at the lightness a saturated brand colour needs on a black ground."
+    },
+    "primary-text": {
+      "$value": "#FFA040",
+      "$description": "The text-safe step of the primary, used wherever the brand colour is a label rather than a fill. The same orange hue walked lighter until a 13 px link clears 7:1 on the raised surface, so the brand stays recognisable without asking small text to carry the full-strength fill colour."
     },
     "on-primary": {
       "$value": "#1D140E",

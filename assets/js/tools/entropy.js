@@ -467,7 +467,7 @@
       }
       el.verdict.textContent = verdict;
       el.verdict.style.color =
-        tone === "ok" ? "var(--ok)" : tone === "bad" ? "var(--bad)" : "var(--signal)";
+        tone === "ok" ? "var(--ok)" : tone === "bad" ? "var(--bad)" : "var(--signal-text)";
       el.chiNote.textContent =
         "The test asks whether the characters appear as often as they would if " +
         "the string were drawn uniformly from its own charset. A p value below " +

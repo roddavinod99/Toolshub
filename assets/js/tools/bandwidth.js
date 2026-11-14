@@ -327,7 +327,7 @@
         var t = bits * eff > 0 ? (bytes * 8) / (bits * eff) : Infinity;
         var mine = Math.abs(bits - linkBits) < 1;
         return (
-          "<tr" + (mine ? ' style="color:var(--signal)"' : "") + "><td>" + TK.esc(l.label) + "</td>" +
+          "<tr" + (mine ? ' style="color:var(--signal-text)"' : "") + "><td>" + TK.esc(l.label) + "</td>" +
           '<td class="num">' + l.speed + " Mbps</td>" +
           '<td class="num">' + (isFinite(t) ? formatTime(t) : "—") + "</td>" +
           '<td class="num">' + formatSize(bits * eff / 8) + "</td></tr>"

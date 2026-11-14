@@ -357,7 +357,7 @@
       el.table.innerHTML = bases
         .map(function (base) {
           var text = formatValue(parsed, base, limit);
-          var mark = base === toBase ? ' style="color:var(--signal);font-weight:600"' : "";
+          var mark = base === toBase ? ' style="color:var(--signal-text);font-weight:600"' : "";
           return (
             "<tr" + mark + "><td>" + baseLabel(base) + "</td><td class=\"mono\">" +
             TK.esc(text) + "</td><td class=\"num\">" + digitCount(parsed, base) + "</td></tr>"

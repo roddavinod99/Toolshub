@@ -7,7 +7,11 @@
    to hide in the other.
 
    It reads the tokens straight out of assets/css/base.css, so it
-   always checks what is actually shipping.
+   always checks what is actually shipping. That includes the high
+   contrast state, both ways it can be reached: the data-contrast
+   attribute and the prefers-contrast media query. The two copies are
+   compared token by token, because CSS cannot share a declaration list
+   across a media boundary.
 
      node .shots/verify-pairs.js
 */
@@ -32,6 +36,15 @@ function block(re) {
 
 const dark = block(/:root\s*\{([\s\S]*?)\n\}/);
 const light = block(/html\[data-theme="light"\]\s*\{([\s\S]*?)\n\}/);
+
+/* the high contrast state: the attribute blocks, and the media query that
+   applies the same values when the reader has not chosen */
+const HC = {
+  "dark high (attribute)": block(/html\[data-contrast="high"\]\s*\{([\s\S]*?)\n\}/),
+  "light high (attribute)": block(/html\[data-theme="light"\]\[data-contrast="high"\]\s*\{([\s\S]*?)\n\}/),
+  "dark high (media)": block(/@media \(prefers-contrast: more\)\s*\{\s*html:not\(\[data-contrast="normal"\]\)\s*\{([\s\S]*?)\n  \}/),
+  "light high (media)": block(/@media \(prefers-contrast: more\)\s*\{[\s\S]*?html\[data-theme="light"\]:not\(\[data-contrast="normal"\]\)\s*\{([\s\S]*?)\n  \}/)
+};
 
 /* --- the WCAG 2.2 maths, longhand --------------------------------------- */
 
@@ -95,6 +108,9 @@ const PAIRS = [
   ["signal on canvas", "--signal", "--panel", 4.5],
   ["signal on card", "--signal", "--panel-2", 4.5],
   ["signal on raised", "--signal", "--panel-3", 4.5],
+  ["signal-text on canvas", "--signal-text", "--panel", 4.5],
+  ["signal-text on card", "--signal-text", "--panel-2", 4.5],
+  ["signal-text on raised", "--signal-text", "--panel-3", 4.5],
   ["on-signal on signal", "--on-signal", "--signal", 4.5],
   ["accent-ink on raised", "--accent-ink", "--panel-3", 4.5],
   ["accent-ink on card", "--accent-ink", "--panel-2", 4.5],
@@ -106,10 +122,16 @@ const PAIRS = [
 /* a text colour on its own tinted background, and the surfaces that tint
    can land on. A translucent tint is composited over whatever is behind
    it, so each row names the surfaces its component actually sits on. */
-const TINTS = [
-  ["signal on its own tint", "--signal", "--signal-soft", ["--panel", "--panel-2", "--panel-3"]],
+const TEXT_TINTS = [
+  ["signal-text on the signal tint", "--signal-text", "--signal-soft", ["--panel", "--panel-2", "--panel-3"]],
   ["accent-ink on its own tint", "--accent-ink", "--accent-soft", ["--panel-2", "--panel-3"]],
   ["ok on its own tint", "--ok", "--ok-soft", ["--panel-2"]]
+];
+
+/* --signal is a fill, a border and a focus ring, never a label, so its
+   tint is held to the 3:1 non-text target even in high contrast. */
+const GRAPHIC_TINTS = [
+  ["signal fill on the signal tint", "--signal", "--signal-soft", ["--panel", "--panel-2", "--panel-3"]]
 ];
 
 /* a non-text element against a surface */
@@ -121,6 +143,18 @@ const NONTEXT = [
   ["raised on card", "--panel-3", "--panel-2", 1.05]
 ];
 
+/* high contrast is held to AAA for text and to the stronger UI target the
+   state exists for: a control's edge must be visible without leaning on
+   its label. */
+const NONTEXT_HC = [
+  ["focus ring on canvas", "--signal", "--panel", 3],
+  ["focus ring on card", "--signal", "--panel-2", 3],
+  ["rule on card", "--rule", "--panel-2", 3],
+  ["rule on raised", "--rule", "--panel-3", 3],
+  ["rule-strong on raised", "--rule-strong", "--panel-3", 4.5],
+  ["raised on card", "--panel-3", "--panel-2", 1.05]
+];
+
 let bad = 0;
 
 function check(label, fg, bg, target) {
@@ -128,47 +162,124 @@ function check(label, fg, bg, target) {
   const ok = ratio >= target;
   if (!ok) bad++;
   console.log(
-    "  " + (ok ? "ok  " : "FAIL") + " " + label.padEnd(28) +
+    "  " + (ok ? "ok  " : "FAIL") + " " + label.padEnd(32) +
     ratio.toFixed(2) + ":1   target " + target
   );
 }
 
-[["dark", dark], ["light", light]].forEach(function (row) {
-  const name = row[0];
-  const t = row[1];
-  console.log("\n=== " + name + " theme ===");
+/* measure one token map. `text` is the target for every text pair, so the
+   high contrast pass can ask for 7 without a second table. */
+function tintPair(tokens, p, target) {
+  const fg = parseColour(tokens[p[1]]);
+  const tint = parseColour(tokens[p[2]]);
+  const surfaces = p[3]
+    .map(function (key) { return parseColour(tokens[key]); })
+    .filter(Boolean);
+  if (!fg || !tint || !surfaces.length) {
+    console.log("  ?? " + p[0] + " (missing token)");
+    bad++;
+    return;
+  }
+  /* The tint is translucent, so it takes the surface behind it. Measure
+     it on the surface that gives the least contrast, not on the card
+     alone: the light theme's page and raised strip are darker than its
+     card, and that is where the old check was blind. */
+  const worst = surfaces
+    .map(function (bg) { return compositeOver(tint, bg); })
+    .reduce(function (a, b) { return contrast(fg, b) < contrast(fg, a) ? b : a; });
+  check(p[0], fg, worst, target);
+}
+
+function audit(name, tokens, text, nontext) {
+  console.log("\n=== " + name + " ===");
 
   PAIRS.forEach(function (p) {
-    const fg = parseColour(t[p[1]]);
-    const bg = parseColour(t[p[2]]);
-    if (!fg || !bg) { console.log("  ?? " + p[0] + " (missing token)"); return; }
-    check(p[0], fg, bg, p[3]);
+    const fg = parseColour(tokens[p[1]]);
+    const bg = parseColour(tokens[p[2]]);
+    if (!fg || !bg) { console.log("  ?? " + p[0] + " (missing token)"); bad++; return; }
+    check(p[0], fg, bg, Math.max(text, p[3]));
   });
 
-  TINTS.forEach(function (p) {
-    const fg = parseColour(t[p[1]]);
-    const tint = parseColour(t[p[2]]);
-    const surfaces = p[3]
-      .map(function (key) { return parseColour(t[key]); })
-      .filter(Boolean);
-    if (!fg || !tint || !surfaces.length) { console.log("  ?? " + p[0] + " (missing token)"); return; }
-    /* The tint is translucent, so it takes the surface behind it. Measure
-       it on the surface that gives the least contrast, not on the card
-       alone: the light theme's page and raised strip are darker than its
-       card, and that is where the old check was blind. */
-    const worst = surfaces
-      .map(function (bg) { return compositeOver(tint, bg); })
-      .reduce(function (a, b) { return contrast(fg, b) < contrast(fg, a) ? b : a; });
-    check(p[0], fg, worst, 4.5);
+  TEXT_TINTS.forEach(function (p) {
+    tintPair(tokens, p, text);
   });
 
-  NONTEXT.forEach(function (p) {
-    const fg = parseColour(t[p[1]]);
-    const bg = parseColour(t[p[2]]);
-    if (!fg || !bg) { console.log("  ?? " + p[0] + " (missing token)"); return; }
+  GRAPHIC_TINTS.forEach(function (p) {
+    tintPair(tokens, p, 3);
+  });
+
+  nontext.forEach(function (p) {
+    const fg = parseColour(tokens[p[1]]);
+    const bg = parseColour(tokens[p[2]]);
+    if (!fg || !bg) { console.log("  ?? " + p[0] + " (missing token)"); bad++; return; }
     check(p[0], fg, bg, p[3]);
   });
-});
+}
+
+/* the normal themes */
+audit("dark theme", dark, 4.5, NONTEXT);
+audit("light theme", light, 4.5, NONTEXT);
+
+/* --- the high contrast state --------------------------------------------- */
+
+const attrDark = HC["dark high (attribute)"];
+const attrLight = HC["light high (attribute)"];
+const mediaDark = HC["dark high (media)"];
+const mediaLight = HC["light high (media)"];
+
+function compareCopy(attr, media, label) {
+  const a = Object.keys(attr).sort();
+  const m = Object.keys(media).sort();
+  if (!a.length || !m.length) {
+    bad++;
+    console.log("FAIL " + label + ": a copy of the high contrast block is missing");
+    return;
+  }
+  if (a.join(",") !== m.join(",")) {
+    bad++;
+    console.log("FAIL " + label + ": the two copies define different tokens");
+    console.log("  attribute: " + a.join(" "));
+    console.log("  media    : " + m.join(" "));
+    return;
+  }
+  const drift = a.filter(function (k) {
+    return String(attr[k]).toLowerCase() !== String(media[k]).toLowerCase();
+  });
+  if (drift.length) {
+    bad++;
+    console.log("FAIL " + label + ": the media copy has drifted from the attribute copy");
+    drift.forEach(function (k) {
+      console.log("  " + k + ": attribute " + attr[k] + ", media " + media[k]);
+    });
+  } else {
+    console.log("ok   " + label + ": both paths define the same " + a.length + " tokens");
+  }
+}
+
+console.log("\n=== high contrast copies ===");
+compareCopy(attrDark, mediaDark, "dark");
+compareCopy(attrLight, mediaLight, "light");
+
+const darkKeys = Object.keys(attrDark).sort().join(",");
+const lightKeys = Object.keys(attrLight).sort().join(",");
+if (darkKeys !== lightKeys) {
+  bad++;
+  console.log("FAIL the dark and light high contrast blocks override different tokens");
+  console.log("  dark : " + darkKeys);
+  console.log("  light: " + lightKeys);
+} else if (darkKeys) {
+  console.log("ok   both high contrast themes override the same " + Object.keys(attrDark).length + " tokens");
+}
+
+function merge(base, over) {
+  const out = {};
+  Object.keys(base).forEach(function (k) { out[k] = base[k]; });
+  Object.keys(over).forEach(function (k) { out[k] = over[k]; });
+  return out;
+}
+
+audit("dark high", merge(dark, attrDark), 7, NONTEXT_HC);
+audit("light high", merge(light, attrLight), 7, NONTEXT_HC);
 
 console.log(
   bad

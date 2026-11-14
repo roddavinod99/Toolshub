@@ -34,7 +34,7 @@
               var weekend = dow === 0 || dow === 6;
               var style = "text-align:center";
               if (iso === self) {
-                style += ";background:var(--signal-soft);color:var(--signal);font-weight:600";
+                style += ";background:var(--signal-soft);color:var(--signal-text);font-weight:600";
               } else if (iso === otherIso) {
                 style += ";color:var(--ink);font-weight:600";
               } else if (weekend) {

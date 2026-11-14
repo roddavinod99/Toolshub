@@ -37,7 +37,7 @@ const P = JSON.parse(fs.readFileSync(path.join(root, ".shots/palette.json"), "ut
 
 /* the six roles each theme names, plus the optional ones */
 var ROLES = ["canvas", "surface", "ink", "primary", "on-primary", "accent"];
-var OPTIONAL = ["ok", "bad"];
+var OPTIONAL = ["primary-text", "ok", "bad"];
 
 function roles() {
   var out = {};

@@ -22,11 +22,16 @@
 <link rel="stylesheet" href="assets/css/page.css">
 <script>
   /* Dark is the default on every device. The reader can choose light or
-     dark, and the choice is remembered. Only the two known themes are
-     ever applied, so a stale or edited value cannot break the page. */
+     dark, and high contrast or normal. Only known values are applied, so a
+     stale or edited value cannot break the page. With no stored contrast
+     the stylesheet's prefers-contrast query decides. */
   try {
     var t = localStorage.getItem("tb-theme");
-    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    if (t === "light" || t === "dark")
+      document.documentElement.setAttribute("data-theme", t);
+    var c = localStorage.getItem("tb-contrast");
+    if (c === "high" || c === "normal")
+      document.documentElement.setAttribute("data-contrast", c);
   } catch (e) {}
 </script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'><rect width='22' height='22' rx='4' fill='%23111111'/><rect x='4' y='4' width='6' height='6' rx='1.5' fill='%23f77f00'/><rect x='12' y='4' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='4' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='12' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/></svg>">
@@ -142,10 +147,11 @@
     </ul>
 
     <h3>2.6 Local storage on your device</h3>
-    <p>The site stores one small value in your browser's <code>localStorage</code> so it can
-    remember your light-or-dark theme choice. It is called <code>tb-theme</code> and it never
-    leaves your device. It is not a cookie and it is not sent to any server. You can clear it at
-    any time through your browser settings.</p>
+    <p>The site stores two small values in your browser's <code>localStorage</code> so it can
+    remember your display choices. <code>tb-theme</code> records light or dark, and
+    <code>tb-contrast</code> records whether high contrast is on, off, or left to your device. They
+    never leave your device. They are not cookies and they are not sent to any server. You can
+    clear them at any time through your browser settings.</p>
 
     <h2>3. Why we process data, and our legal bases</h2>
     <p>Where the GDPR or UK GDPR applies, we rely on the following legal bases:</p>
@@ -184,7 +190,7 @@
       <li><b>Analytics:</b> retained according to the retention setting of our GA4 property, and
       then aggregated or deleted.</li>
       <li><b>Emails you send us:</b> kept only as long as needed to deal with your message.</li>
-      <li><b>Theme choice:</b> stored in your browser until you clear it.</li>
+      <li><b>Theme and contrast choices:</b> stored in your browser until you clear them.</li>
     </ul>
 
     <h2>7. Your rights</h2>

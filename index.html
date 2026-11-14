@@ -22,11 +22,16 @@
 <link rel="stylesheet" href="assets/css/home.css">
 <script>
   /* Dark is the default on every device. The reader can choose light or
-     dark, and the choice is remembered. Only the two known themes are
-     ever applied, so a stale or edited value cannot break the page. */
+     dark, and high contrast or normal. Only known values are applied, so a
+     stale or edited value cannot break the page. With no stored contrast
+     the stylesheet's prefers-contrast query decides. */
   try {
     var t = localStorage.getItem("tb-theme");
-    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    if (t === "light" || t === "dark")
+      document.documentElement.setAttribute("data-theme", t);
+    var c = localStorage.getItem("tb-contrast");
+    if (c === "high" || c === "normal")
+      document.documentElement.setAttribute("data-contrast", c);
   } catch (e) {}
 </script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'><rect width='22' height='22' rx='4' fill='%23111111'/><rect x='4' y='4' width='6' height='6' rx='1.5' fill='%23f77f00'/><rect x='12' y='4' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='4' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='12' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/></svg>">
@@ -100,33 +105,7 @@
     <div class="queue" id="queue-list"></div>
   </section>
 
-  <section class="wrap band" aria-labelledby="articles-title">
-    <div class="idx-head">
-      <div>
-        <h2 id="articles-title">Recent articles and comparisons</h2>
-        <p>Guides and head-to-head matchups from the bench.</p>
-      </div>
-      <a href="articles.html" class="btn">View all articles</a>
-    </div>
-    <ul class="page-crumb" style="list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:14px; font-family:var(--ff-mono); font-size:var(--step--1); color:var(--ink-dim);">
-      <li><a href="contrast-vs-webaim.html" style="color:var(--ink); text-decoration:none;">Contrast Checker vs WebAIM</a></li>
-      <li><a href="emi-vs-bankrate.html" style="color:var(--ink); text-decoration:none;">EMI Calculator vs Bankrate</a></li>
-      <li><a href="qr-vs-qr-code-monkey.html" style="color:var(--ink); text-decoration:none;">QR Generator vs QR Code Monkey</a></li>
-      <li><a href="subnet-vs-calculator-net.html" style="color:var(--ink); text-decoration:none;">Subnet Calculator vs Calculator.net</a></li>
-      <li><a href="uuid-vs-uuidtools.html" style="color:var(--ink); text-decoration:none;">UUID Generator vs uuid.tools</a></li>
-      <li><a href="cidr-subnet-masks.html" style="color:var(--ink); text-decoration:none;">CIDR and Subnet Masks Explained</a></li>
-      <li><a href="cron-syntax-explained.html" style="color:var(--ink); text-decoration:none;">Cron Syntax Explained</a></li>
-      <li><a href="csv-vs-json-when-to-use-each.html" style="color:var(--ink); text-decoration:none;">CSV vs JSON: When to Use Each</a></li>
-      <li><a href="hash-lengths-explained.html" style="color:var(--ink); text-decoration:none;">Hash Lengths Explained</a></li>
-      <li><a href="how-loan-amortisation-works.html" style="color:var(--ink); text-decoration:none;">How Loan Amortisation Works</a></li>
-      <li><a href="percentage-change-sign-errors.html" style="color:var(--ink); text-decoration:none;">Percentage Change Without Sign Errors</a></li>
-      <li><a href="password-entropy-explained.html" style="color:var(--ink); text-decoration:none;">Password Entropy Explained</a></li>
-      <li><a href="rgb-vs-hex-vs-oklch.html" style="color:var(--ink); text-decoration:none;">RGB vs HEX vs OKLCH</a></li>
-      <li><a href="time-zones-and-daylight-saving.html" style="color:var(--ink); text-decoration:none;">Time Zones and Daylight Saving</a></li>
-      <li><a href="wcag-contrast-practice.html" style="color:var(--ink); text-decoration:none;">WCAG Contrast in Practice</a></li>
-    </ul>
-  </section>
-
+  
   <section class="wrap note">
     <div>
       <h3>Stays on your machine</h3>

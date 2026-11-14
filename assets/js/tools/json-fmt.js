@@ -320,7 +320,7 @@
       ".jf-err-msg{font-family:var(--ff-mono);font-size:var(--step--2);" +
       "line-height:1.5;overflow-wrap:anywhere}" +
       ".jf-err-loc{font-family:var(--ff-mono);font-size:var(--step--2);" +
-      "color:var(--signal);margin-top:4px}" +
+      "color:var(--signal-text);margin-top:4px}" +
       ".jf-src{margin:9px 0 0;font-family:var(--ff-mono);font-size:var(--step--2);" +
       "line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}" +
       ".jf-ctx{color:var(--ink-faint);display:block}" +
@@ -331,7 +331,7 @@
       ".jf-ul{list-style:none;margin:0;padding:0 0 0 14px;" +
       "border-left:1px dotted var(--rule)}" +
       ".jf-root{padding-left:0;border-left:0}" +
-      ".jf-key{font-family:var(--ff-mono);font-size:var(--step--2);color:var(--signal);" +
+      ".jf-key{font-family:var(--ff-mono);font-size:var(--step--2);color:var(--signal-text);" +
       "background:transparent;border:0;padding:1px 4px;border-radius:2px;cursor:pointer;" +
       "max-width:100%;overflow-wrap:anywhere;text-align:left}" +
       ".jf-key:hover{background:var(--signal-soft)}" +

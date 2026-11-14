@@ -2,27 +2,6 @@
 
 > A bench of 141 free calculators and utility tools. Everything runs in your browser. Nothing you paste, drop or type is uploaded, logged or stored on a server.
 
-## Guides
-
-- [How Loan Amortisation Actually Works](/how-loan-amortisation-works.html): How each loan payment splits between interest and principal, why early payments are mostly interest, and how extra payments shorten your loan.
-- [Percentage Change Without Sign Errors](/percentage-change-sign-errors.html): The percentage change formula, the sign trap, worked examples, and why a 50% drop plus a 50% rise does not get you back to where you began.
-- [CIDR and Subnet Masks Explained](/cidr-subnet-masks.html): How to read CIDR notation (/24 = 255.255.255.0), count usable hosts, and why network and broadcast addresses are reserved.
-- [Hash Lengths and What They Tell You](/hash-lengths-explained.html): MD5, SHA-256, SHA-512, SHA-3 output lengths, why longer is not automatically better, and what not to use hashes for.
-- [WCAG Contrast in Practice](/wcag-contrast-practice.html): The 4.5:1 and 3:1 ratios, which text sizes need which threshold, and how to test colour pairs properly.
-- [Cron Syntax Explained](/cron-syntax-explained.html): The five cron fields, special characters (*, /, ,, -), common schedules, and time zone traps.
-- [Password Entropy Explained](/password-entropy-explained.html): How password entropy is calculated, why length beats complexity, and what entropy does not measure.
-- [Time Zones and Daylight Saving Explained](/time-zones-and-daylight-saving.html): UTC offsets, political time zones, daylight saving traps, and why you should store UTC.
-- [CSV vs JSON: When to Use Each](/csv-vs-json-when-to-use-each.html): How to choose between flat CSV tables and nested JSON for APIs.
-- [RGB vs HEX vs OKLCH: Which Colour Format to Use](/rgb-vs-hex-vs-oklch.html): Legacy HEX/RGB vs perceptual OKLCH for palette building and accessible colour steps.
-
-## Comparisons
-
-- [EMI Calculator vs Bankrate](/emi-vs-bankrate.html): Privacy, offline use, and full amortisation schedule vs ads and server round trips.
-- [Contrast Checker vs WebAIM](/contrast-vs-webaim.html): Offline use, theme support, and local processing vs static web page.
-- [Subnet Calculator vs Calculator.net](/subnet-vs-calculator-net.html): Offline use, no IP upload, and usable host ranges vs ads and server dependency.
-- [QR Generator vs QR Code Monkey](/qr-vs-qr-code-monkey.html): Offline generation, no data upload, and SVG copy vs server-based generation.
-- [UUID Generator vs uuid.tools](/uuid-vs-uuidtools.html): Cryptographic randomness in your browser, ULID and nanoid support vs server-dependent generation.
-
 ## Tools
 
 All 141 tools are grouped into 12 categories: Calculators, Networking, Security, Text, Character, Image, Developer, Color, Converters, Generators, Web and SEO, Productivity.

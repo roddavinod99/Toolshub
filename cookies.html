@@ -22,11 +22,16 @@
 <link rel="stylesheet" href="assets/css/page.css">
 <script>
   /* Dark is the default on every device. The reader can choose light or
-     dark, and the choice is remembered. Only the two known themes are
-     ever applied, so a stale or edited value cannot break the page. */
+     dark, and high contrast or normal. Only known values are applied, so a
+     stale or edited value cannot break the page. With no stored contrast
+     the stylesheet's prefers-contrast query decides. */
   try {
     var t = localStorage.getItem("tb-theme");
-    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    if (t === "light" || t === "dark")
+      document.documentElement.setAttribute("data-theme", t);
+    var c = localStorage.getItem("tb-contrast");
+    if (c === "high" || c === "normal")
+      document.documentElement.setAttribute("data-contrast", c);
   } catch (e) {}
 </script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'><rect width='22' height='22' rx='4' fill='%23111111'/><rect x='4' y='4' width='6' height='6' rx='1.5' fill='%23f77f00'/><rect x='12' y='4' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='4' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='12' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/></svg>">
@@ -73,7 +78,8 @@
 
     <div class="callout">
       <b>The short version.</b> Toolbench uses no advertising or tracking cookies of its own. It
-      keeps one value in your browser to remember your theme, and Google Analytics sets its own
+      keeps two values in your browser to remember your theme and contrast choices, and Google
+      Analytics sets its own
       cookies on the production site. If we display ads, the ad vendor may set further cookies, and
       in the EU, UK and Switzerland those are used only after you consent.
     </div>
@@ -95,6 +101,11 @@
       remembers whether you chose the light or dark theme. It holds one of the two values
       "light" or "dark", stays on your device, is never sent to a server, and lasts until you
       clear your browser storage. If you never touch the theme button, it is not written at all.</li>
+      <li><b><code>tb-contrast</code></b> — stored in <code>localStorage</code>, not a cookie. It
+      remembers whether you turned the high-contrast state on or off, so your choice survives the
+      next page. It holds "high" or "normal", stays on your device, is never sent to a server, and
+      lasts until you clear your browser storage. If you never touch the contrast button, it is not
+      written at all, and your device's own contrast setting decides.</li>
     </ul>
 
     <h3>2.2 Analytics (optional)</h3>

@@ -425,7 +425,7 @@
       el.table.innerHTML = cat.units
         .map(function (u) {
           var v = convert(cat, from.id, u.id, value);
-          var mark = u.id === to.id ? ' style="color:var(--signal);font-weight:600"' : "";
+          var mark = u.id === to.id ? ' style="color:var(--signal-text);font-weight:600"' : "";
           return (
             '<tr' +
             mark +

@@ -242,7 +242,7 @@
       ".mdh-preview table{margin:0 0 12px}" +
       ".mdh-preview ul,.mdh-preview ol{padding-left:22px}" +
       ".mdh-preview li{margin:3px 0}" +
-      ".mdh-preview a{color:var(--signal)}" +
+      ".mdh-preview a{color:var(--signal-text)}" +
       ".mdh-preview code{font-family:var(--ff-mono);font-size:.92em;background:var(--panel-3);" +
       "padding:1px 4px;border-radius:4px}" +
       ".mdh-preview pre{background:var(--panel-3);padding:12px 13px;border-radius:var(--radius);" +

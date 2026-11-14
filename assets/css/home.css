@@ -21,7 +21,7 @@
 }
 
 .hero-stat b {
-  color: var(--signal);
+  color: var(--signal-text);
   font-weight: 400;
 }
 
@@ -140,7 +140,7 @@
 }
 
 .cell-value.is-accent {
-  color: var(--signal);
+  color: var(--signal-text);
 }
 
 /* a running tape along the bottom of the display */
@@ -358,7 +358,7 @@
 
 .cat-row:hover .cat-arrow {
   transform: translateX(3px);
-  color: var(--signal);
+  color: var(--signal-text);
 }
 
 /* ------------------------------------------------------------ build queue */

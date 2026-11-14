@@ -459,7 +459,7 @@
       els.riskBox.hidden = false;
       els.result.textContent = TK.fmt(bmi, 1);
       els.category.textContent = band.name;
-      els.category.style.color = band.tone === "ok" ? "var(--ok)" : band.tone === "bad" ? "var(--bad)" : "var(--signal)";
+      els.category.style.color = band.tone === "ok" ? "var(--ok)" : band.tone === "bad" ? "var(--bad)" : "var(--signal-text)";
       els.prime.textContent = TK.fmt(prime, 2);
       els.healthySpan.textContent = TK.fmt(span.lo, 1) + " to " + TK.fmt(span.hi, 1) + " " + span.unit;
       els.waistRatioEl.textContent = waist ? TK.fmt(waist.ratio, 2) : "\u2014";
@@ -504,7 +504,7 @@
       var rows = els.bandRows.querySelectorAll("tr");
       for (var i = 0; i < rows.length; i++) {
         if (table[i].name === band.name) {
-          rows[i].style.color = "var(--signal)";
+          rows[i].style.color = "var(--signal-text)";
           rows[i].style.fontWeight = "600";
         } else {
           rows[i].style.color = "";

@@ -117,7 +117,7 @@
       '<span id="og-preview-domain" style="font-weight:600">example.com</span>' +
       '</div>' +
       '<div id="og-preview-image" style="width:100%;height:120px;background:var(--panel-2);border:var(--hairline);border-radius:var(--radius);margin-bottom:10px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink-faint);font-family:var(--ff-mono)">no image</div>' +
-      '<div id="og-preview-title" style="margin:0 0 4px;font-size:18px;line-height:1.3;color:var(--signal);font-weight:600;overflow-wrap:break-word">' +
+      '<div id="og-preview-title" style="margin:0 0 4px;font-size:18px;line-height:1.3;color:var(--signal-text);font-weight:600;overflow-wrap:break-word">' +
       'How to build a QR code from scratch' +
       '</div>' +
       '<p id="og-preview-desc" style="font-size:14px;line-height:1.5;color:var(--ink-mid);margin:0;max-width:600px;overflow-wrap:break-word">' +

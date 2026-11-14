@@ -129,23 +129,7 @@ function addIdsToHeadings(html) {
   });
 }
 
-const ARTICLES = [
-  { file: "contrast-vs-webaim.html", category: "color", type: "comparison", title: "Contrast Checker vs WebAIM", tags: ["contrast", "accessibility", "webaim", "design"], heroBadge: "Comparison" },
-  { file: "emi-vs-bankrate.html", category: "calculators", type: "comparison", title: "EMI Calculator vs Bankrate", tags: ["emi", "loan", "amortisation", "bankrate", "comparison", "privacy"], heroBadge: "Comparison" },
-  { file: "qr-vs-qr-code-monkey.html", category: "developer", type: "comparison", title: "QR Generator vs QR Code Monkey", tags: ["qr", "qr-code", "generator", "privacy", "comparison"], heroBadge: "Comparison" },
-  { file: "subnet-vs-calculator-net.html", category: "networking", type: "comparison", title: "Subnet Calculator vs Calculator.net", tags: ["subnet", "cidr", "networking", "calculator", "comparison", "privacy"], heroBadge: "Comparison" },
-  { file: "uuid-vs-uuidtools.html", category: "security", type: "comparison", title: "UUID Generator vs uuid.tools", tags: ["uuid", "ulid", "nanoid", "generator", "security", "comparison"], heroBadge: "Comparison" },
-  { file: "cidr-subnet-masks.html", category: "networking", type: "article", title: "CIDR and Subnet Masks Explained", tags: ["cidr", "subnet", "networking", "ip", "ipv4", "guide"], heroBadge: "Guide" },
-  { file: "cron-syntax-explained.html", category: "developer", type: "article", title: "Cron Syntax Explained", tags: ["cron", "scheduler", "automation", "guide", "developer"], heroBadge: "Guide" },
-  { file: "csv-vs-json-when-to-use-each.html", category: "text", type: "article", title: "CSV vs JSON: When to Use Each", tags: ["csv", "json", "data", "formats", "conversion", "guide"], heroBadge: "Guide" },
-  { file: "hash-lengths-explained.html", category: "security", type: "article", title: "Hash Lengths and What They Tell You", tags: ["hash", "md5", "sha", "cryptography", "security", "guide"], heroBadge: "Guide" },
-  { file: "how-loan-amortisation-works.html", category: "calculators", type: "article", title: "How Loan Amortisation Actually Works", tags: ["loan", "amortisation", "mortgage", "interest", "finance", "guide"], heroBadge: "Guide" },
-  { file: "percentage-change-sign-errors.html", category: "calculators", type: "article", title: "Percentage Change Without Sign Errors", tags: ["percentage", "change", "math", "calculation", "guide"], heroBadge: "Guide" },
-  { file: "password-entropy-explained.html", category: "security", type: "article", title: "Password Entropy Explained", tags: ["password", "entropy", "security", "authentication", "guide"], heroBadge: "Guide" },
-  { file: "rgb-vs-hex-vs-oklch.html", category: "color", type: "article", title: "RGB vs HEX vs OKLCH: Which Colour Format to Use", tags: ["color", "rgb", "hex", "oklch", "css", "design", "guide"], heroBadge: "Guide" },
-  { file: "time-zones-and-daylight-saving.html", category: "converters", type: "article", title: "Time Zones and Daylight Saving Explained", tags: ["timezone", "utc", "daylight-saving", "time", "guide"], heroBadge: "Guide" },
-  { file: "wcag-contrast-practice.html", category: "color", type: "article", title: "WCAG Contrast in Practice", tags: ["wcag", "contrast", "accessibility", "a11y", "design", "guide"], heroBadge: "Guide" },
-];
+const ARTICLES = [];
 
 function buildHero(article) {
   const badge = article.heroBadge || "Article";

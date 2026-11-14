@@ -52,7 +52,9 @@ function contrast(a, b) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-const INKS = ["--ink", "--ink-mid", "--ink-dim", "--ink-faint", "--accent-ink"];
+/* --signal-text is the text step of the brand hue; --signal itself is a
+   fill and a focus ring, so it is listed with the accents. */
+const INKS = ["--ink", "--ink-mid", "--ink-dim", "--ink-faint", "--signal-text", "--accent-ink"];
 const SURFACES = ["--panel", "--panel-2", "--panel-3"];
 const ACCENTS = ["--signal", "--ok", "--accent"];
 
@@ -110,7 +112,10 @@ function report(label, tokens) {
       contrast(hexToRgb(tokens["--ok"]), tint).toFixed(2) +
       "   --accent-ink on its tint " +
       contrast(hexToRgb(tokens["--accent-ink"]),
-        composite(tokens["--accent-soft"], hexToRgb(tokens["--panel-2"]))).toFixed(2)
+        composite(tokens["--accent-soft"], hexToRgb(tokens["--panel-2"]))).toFixed(2) +
+      "   --signal-text on its tint " +
+      contrast(hexToRgb(tokens["--signal-text"]),
+        composite(tokens["--signal-soft"], hexToRgb(tokens["--panel-2"]))).toFixed(2)
     );
   });
 }

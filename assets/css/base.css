@@ -160,12 +160,16 @@
   --ink: #f1faee;
   --ink-mid: #c8d1c6;
   --ink-dim: #a8b0a5;
-  --ink-faint: #858d83;
+  --ink-faint: #939b90;
 
   /* the brand colour: links, focus and primary actions */
   --signal: #f77f00;
   --signal-soft: rgba(247, 127, 0, 0.1);
   --signal-line: rgba(247, 127, 0, 0.38);
+  /* the text step of the brand hue: labels and links. --signal stays for
+     fills, borders and focus rings, where the hue need not carry a 13 px
+     glyph. */
+  --signal-text: #ffa040;
   --on-signal: #1d140e;
 
   /* the secondary highlight: illustration and emphasis */
@@ -242,6 +246,9 @@ html[data-theme="light"] {
   --signal: #a24a00;
   --signal-soft: rgba(162, 74, 0, 0.1);
   --signal-line: rgba(162, 74, 0, 0.34);
+  /* the text step of the brand hue: labels and links. It equals --signal
+     here, because the light primary is already deep enough to read. */
+  --signal-text: #a24a00;
   --on-signal: #f1faee;
 
   /* the secondary highlight: illustration and emphasis */
@@ -264,6 +271,153 @@ html[data-theme="light"] {
   /* depth */
   --shadow: rgba(17, 17, 17, 0.18);
   --display-inset: inset 0 1px 0 rgba(17, 17, 17, 0.05);
+}
+
+/* ------------------------------------------------------- high contrast -- */
+
+/* A state, not a third theme. The two themes above keep their identity;
+   this re-points the tokens that carry contrast, so the state is
+   measurably stronger rather than merely brighter. The targets are AAA
+   (7:1) for text and 3:1 for the rules that draw a control's edge. The
+   dev-only pair checker, verify-pairs.js, measures every pair in here and
+   checks that the media-query copy below has not drifted from the
+   attribute copy.
+
+   The attribute is the reader's explicit choice. The media query is the
+   operating system's, for a reader who has not chosen. `normal` is a real
+   value: a reader on a high-contrast OS who turns the state off keeps
+   their choice. */
+html[data-contrast="high"] {
+  /* the ink tiers collapse one step: faint becomes the old dim, and so on */
+  --ink-mid: #e4ebe1;
+  --ink-dim: #c8d1c6;
+  --ink-faint: #a8b0a5;
+
+  /* rules strong enough to draw a control edge on their own */
+  --rule: #6a6f75;
+  --rule-strong: #878c92;
+
+  /* the brand step, and a lighter step again for text on its own tint */
+  --signal: #ffa040;
+  --signal-soft: rgba(255, 160, 64, 0.1);
+  --signal-line: rgba(255, 160, 64, 0.5);
+  --signal-text: #ffb066;
+
+  --accent: #fcc85b;
+  --accent-ink: #fcc85b;
+  --accent-soft: rgba(252, 200, 91, 0.08);
+  --accent-line: rgba(252, 200, 91, 0.5);
+
+  --ok: #8ad598;
+  --ok-soft: rgba(138, 213, 152, 0.08);
+  --ok-soft-strong: rgba(138, 213, 152, 0.16);
+  --ok-line: rgba(138, 213, 152, 0.5);
+  --bad: #ff9d90;
+  --bad-soft: rgba(255, 157, 144, 0.08);
+  --bad-soft-strong: rgba(255, 157, 144, 0.14);
+  --bad-line: rgba(255, 157, 144, 0.5);
+}
+
+html[data-theme="light"][data-contrast="high"] {
+  --ink-mid: #111111;
+  --ink-dim: #3a3a3a;
+  --ink-faint: #505050;
+
+  --rule: #8a8a8a;
+  --rule-strong: #595959;
+
+  --signal: #6f3200;
+  --signal-soft: rgba(111, 50, 0, 0.08);
+  --signal-line: rgba(111, 50, 0, 0.5);
+  --signal-text: #6f3200;
+
+  --accent: #33465f;
+  --accent-ink: #33465f;
+  --accent-soft: rgba(51, 70, 95, 0.08);
+  --accent-line: rgba(51, 70, 95, 0.5);
+
+  --ok: #0a4d24;
+  --ok-soft: rgba(10, 77, 36, 0.08);
+  --ok-soft-strong: rgba(10, 77, 36, 0.16);
+  --ok-line: rgba(10, 77, 36, 0.5);
+  --bad: #7f2f28;
+  --bad-soft: rgba(127, 47, 40, 0.08);
+  --bad-soft-strong: rgba(127, 47, 40, 0.14);
+  --bad-line: rgba(127, 47, 40, 0.5);
+}
+
+/* the focus ring is the one shape that must never be missed */
+html[data-contrast="high"] :focus-visible {
+  outline-width: 3px;
+}
+
+/* The OS asks for more contrast and the reader has not said otherwise.
+   These are the same declarations as the attribute blocks above, because
+   CSS cannot share a declaration list across a media boundary.
+   verify-pairs.js compares the two maps token by token, so they
+   cannot drift apart unnoticed. */
+@media (prefers-contrast: more) {
+  html:not([data-contrast="normal"]) {
+    --ink-mid: #e4ebe1;
+    --ink-dim: #c8d1c6;
+    --ink-faint: #a8b0a5;
+
+    --rule: #6a6f75;
+    --rule-strong: #878c92;
+
+    --signal: #ffa040;
+    --signal-soft: rgba(255, 160, 64, 0.1);
+    --signal-line: rgba(255, 160, 64, 0.5);
+    --signal-text: #ffb066;
+
+    --accent: #fcc85b;
+    --accent-ink: #fcc85b;
+    --accent-soft: rgba(252, 200, 91, 0.08);
+    --accent-line: rgba(252, 200, 91, 0.5);
+
+    --ok: #8ad598;
+    --ok-soft: rgba(138, 213, 152, 0.08);
+    --ok-soft-strong: rgba(138, 213, 152, 0.16);
+    --ok-line: rgba(138, 213, 152, 0.5);
+    --bad: #ff9d90;
+    --bad-soft: rgba(255, 157, 144, 0.08);
+    --bad-soft-strong: rgba(255, 157, 144, 0.14);
+    --bad-line: rgba(255, 157, 144, 0.5);
+  }
+
+  html[data-theme="light"]:not([data-contrast="normal"]) {
+    --ink-mid: #111111;
+    --ink-dim: #3a3a3a;
+    --ink-faint: #505050;
+
+    --rule: #8a8a8a;
+    --rule-strong: #595959;
+
+    --signal: #6f3200;
+    --signal-soft: rgba(111, 50, 0, 0.08);
+    --signal-line: rgba(111, 50, 0, 0.5);
+    --signal-text: #6f3200;
+
+    --accent: #33465f;
+    --accent-ink: #33465f;
+    --accent-soft: rgba(51, 70, 95, 0.08);
+    --accent-line: rgba(51, 70, 95, 0.5);
+
+    --ok: #0a4d24;
+    --ok-soft: rgba(10, 77, 36, 0.08);
+    --ok-soft-strong: rgba(10, 77, 36, 0.16);
+    --ok-line: rgba(10, 77, 36, 0.5);
+    --bad: #7f2f28;
+    --bad-soft: rgba(127, 47, 40, 0.08);
+    --bad-soft-strong: rgba(127, 47, 40, 0.14);
+    --bad-line: rgba(127, 47, 40, 0.5);
+  }
+
+  /* the ring is a shape, not a token, so it needs its own copy under the
+     query; the attribute rule above cannot reach this path */
+  html:not([data-contrast="normal"]) :focus-visible {
+    outline-width: 3px;
+  }
 }
 
 /* --------------------------------------------------------------- reset -- */
@@ -469,7 +623,7 @@ code {
 
 .btn:hover {
   border-color: var(--signal-line);
-  color: var(--signal);
+  color: var(--signal-text);
 }
 
 .btn--primary {
@@ -481,7 +635,7 @@ code {
 
 .btn--primary:hover {
   background: transparent;
-  color: var(--signal);
+  color: var(--signal-text);
 }
 
 .btn--quiet {
@@ -491,7 +645,7 @@ code {
 }
 
 .btn--quiet:hover {
-  color: var(--signal);
+  color: var(--signal-text);
   border-color: var(--signal-line);
 }
 
@@ -608,14 +762,17 @@ code {
 }
 
 #head-search {
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 0;
   max-width: 460px;
 }
 
 .brand {
   display: inline-flex;
+  flex: none;
   align-items: center;
   gap: 10px;
+  white-space: nowrap;
   font-weight: 700;
   font-size: var(--step-1);
   letter-spacing: -0.03em;
@@ -647,6 +804,10 @@ code {
 }
 
 /* masthead navigation — horizontal list of key site pages */
+.masthead-nav {
+  flex: none;
+}
+
 .masthead-nav-list {
   display: flex;
   gap: 16px;
@@ -658,6 +819,7 @@ code {
 .masthead-nav-list a {
   display: block;
   padding: 6px 10px;
+  white-space: nowrap;
   font-family: var(--ff-mono);
   font-size: var(--step--2);
   color: var(--ink-dim);
@@ -668,7 +830,7 @@ code {
 
 .masthead-nav-list a:hover,
 .masthead-nav-list a:focus-visible {
-  color: var(--signal);
+  color: var(--signal-text);
   background: var(--panel-2);
 }
 
@@ -676,8 +838,10 @@ code {
   display: none;
 }
 
-/* hide masthead nav on small screens; the sidebar toggle covers tool browsing */
-@media (max-width: 640px) {
+/* Hide the masthead nav before the search and the two display buttons need
+   the room. The footer carries the same site links, and the sidebar toggle
+   covers tool browsing, so nothing becomes unreachable. */
+@media (max-width: 1000px) {
   .masthead-nav {
     display: none;
   }
@@ -865,7 +1029,7 @@ code {
 
 .result-name mark {
   background: var(--signal-soft);
-  color: var(--signal);
+  color: var(--signal-text);
   border-radius: 2px;
   padding: 0 1px;
 }
@@ -882,7 +1046,7 @@ code {
 
 .result-desc mark {
   background: transparent;
-  color: var(--signal);
+  color: var(--signal-text);
 }
 
 .result-meta {
@@ -894,6 +1058,13 @@ code {
 }
 
 /* theme toggle ---------------------------------------------------------- */
+
+.masthead-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
 
 .theme-btn {
   display: inline-flex;
@@ -913,6 +1084,12 @@ code {
 .theme-btn:hover {
   color: var(--ink);
   border-color: var(--rule-strong);
+}
+
+/* the high-contrast toggle is a pressed button, so it shows its state */
+.theme-btn[aria-pressed="true"] {
+  border-color: var(--signal-line);
+  color: var(--signal-text);
 }
 
 .theme-btn svg {
@@ -963,7 +1140,7 @@ html:not([data-theme="light"]) .icon-sun {
 }
 
 .footer a:hover {
-  color: var(--signal);
+  color: var(--signal-text);
 }
 
 .footer p {
@@ -1012,7 +1189,7 @@ html:not([data-theme="light"]) .icon-sun {
 
 /* ------------------------------------------------------------ responsive */
 
-@media (max-width: 900px) {
+@media (max-width: 1180px) {
   .masthead {
     min-height: 108px;
   }
@@ -1039,10 +1216,11 @@ html:not([data-theme="light"]) .icon-sun {
     max-width: none;
   }
 
-  /* The search moves to its own row, which leaves the theme button alone in
-     the flexible middle track. Left to itself it stretches across the whole
-     gap, so pin it to the last track and to the right edge. */
-  .theme-btn {
+  /* The search moves to its own row, which leaves the two masthead buttons
+     alone in the flexible middle track. Left to themselves they stretch
+     across the whole gap, so pin the group to the last track and to the
+     right edge. */
+  .masthead-actions {
     grid-column: 4;
     grid-row: 1;
     justify-self: end;
@@ -1121,12 +1299,12 @@ html:not([data-theme="light"]) .icon-sun {
 
 .tb-sidebar-toggle:hover {
   background: var(--panel-3);
-  color: var(--signal);
+  color: var(--signal-text);
 }
 
 .tb-sidebar-toggle[aria-expanded="true"] {
   background: var(--panel-3);
-  color: var(--signal);
+  color: var(--signal-text);
 }
 
 .tb-sidebar-head {

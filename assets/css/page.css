@@ -46,7 +46,7 @@
 }
 
 .page-crumb:hover {
-  color: var(--signal);
+  color: var(--signal-text);
 }
 
 /* --------------------------------------------------------------- prose */
@@ -147,7 +147,7 @@
 .sr-count mark,
 .sr-item mark {
   background: var(--signal-soft);
-  color: var(--signal);
+  color: var(--signal-text);
   border-radius: 2px;
   padding: 0 1px;
 }
@@ -294,7 +294,7 @@
 
 .share-toggle:hover {
   border-color: var(--signal-line);
-  color: var(--signal);
+  color: var(--signal-text);
 }
 
 .share-list {
@@ -334,7 +334,7 @@
 
 .share-link:hover {
   border-color: var(--signal-line);
-  color: var(--signal);
+  color: var(--signal-text);
 }
 
 /* reading progress bar */
@@ -412,7 +412,7 @@ nav.toc {
 }
 
 .toc-l1 a:hover {
-  color: var(--signal);
+  color: var(--signal-text);
 }
 
 .toc-sublist {
@@ -433,7 +433,7 @@ nav.toc {
 }
 
 .toc-l2 a:hover {
-  color: var(--signal);
+  color: var(--signal-text);
 }
 
 /* related posts */
@@ -474,7 +474,7 @@ nav.toc {
 
 .related-item a:hover {
   border-color: var(--signal-line);
-  color: var(--signal);
+  color: var(--signal-text);
 }
 
 /* author bio card */
@@ -526,7 +526,7 @@ nav.toc {
   align-items: center;
   gap: 4px;
   font-size: var(--step--2);
-  color: var(--signal);
+  color: var(--signal-text);
   text-decoration: none;
   font-family: var(--ff-mono);
 }

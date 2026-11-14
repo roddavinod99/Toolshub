@@ -6,6 +6,7 @@
 - [Project facts](#project-facts) — stack, registry, entry points, dev server
 - [Build status](#build-status) — what `live` / `wip` / `planned` mean
 - [Theme and colour](#theme-and-colour) — palette, tokens, the solver, accessibility
+- [The theme](#the-theme) · [High contrast](#high-contrast) · [The theme audit](#the-theme-audit)
 - [Layout](#layout) · [Self-hosted fonts](#self-hosted-fonts)
 - [Vendored libraries](#vendored-libraries) · [Library bundles](#library-bundles)
 - [Building a tool](#building-a-tool) · [Privacy rule](#privacy-rule) · [Analytics](#analytics)
@@ -114,7 +115,9 @@ the category index, the three-way grouped list on each category page, and the
 ## Theme and colour
 
 Two colour modes, `data-theme="dark"` and `data-theme="light"`, driven by the
-semantic tokens in `assets/css/base.css`.
+semantic tokens in `assets/css/base.css`, and a separate high-contrast state on
+top of either one (`data-contrast="high"`). The state is not a third theme: it
+re-points the contrast-carrying tokens of the theme in force.
 
 **The shipping palette is the "Poster and Siren" palette**, from
 `https://getcolors.so/generate/111111-394e6c-f77f00-fcc85b-f1faee`:
@@ -150,6 +153,16 @@ Two roles cannot be used verbatim, and the solver says so out loud:
   surface all clear 4.5:1.
 - the dark surface. `#111111` lifted toward the navy gives `#171a1e`.
 
+The primary has two jobs, so it has two tokens. `--signal` is the fill: buttons,
+borders, focus rings, the brand mark, exactly the palette orange in the dark
+theme. `--signal-text` is the same hue as a **label**, where a 13 px glyph has to
+carry more than a filled block does: `#ffa040` in the dark theme, 7.77:1 on the
+raised surface. The dark theme names it as the optional `primary-text` role in
+`palette.json`; the light theme does not, because its deepened primary already
+reads as text, so there `--signal-text` equals `--signal`. Every `color:
+var(--signal)` at text size points at `--signal-text`; `--signal` keeps the
+non-text jobs.
+
 `node .shots/light-theme-solve.js --check` compares the tokens in `base.css`
 against the ones the solver derives and fails if they have drifted. Run it
 after any change to the palette or the solver.
@@ -161,9 +174,11 @@ the line count, the theme blocks and the brace nesting all have to come out
 the same.
 
 `node .shots/original-check.js` compares both themes in `base.css` against the
-recorded original token set in `.shots/original-tokens.js`. It is the guard on
-any change to the theme: if a token moved, it says which one and what it
-became.
+recorded original token set in `.shots/original-tokens.js`, which is history and
+is never rewritten. Every intentional departure is listed in the check's
+`APPROVED` map with its reason: the D10 light-primary deepening (three tokens)
+and the D14 dark quiet tier. A token that moved without an entry fails, and so
+does an approved change that has quietly disappeared.
 
 **Do not restyle the palette without being asked.**
 
@@ -207,29 +222,75 @@ now `--bad` rather than a hex repeated in twenty tool files. The rendered
 value is unchanged.
 
 Two accents, with fixed jobs. `--signal` is the brand colour: links, focus
-rings, primary buttons, hover states, the brand mark. `--accent` is the
-secondary highlight: the `in build` state and anything that needs emphasis
-without claiming to be interactive. The status green `--ok` is pulled well
-away from the accent hue so a `live` pip and an `in build` pip never read as
-the same colour.
+rings, primary buttons, hover states, the brand mark. Its text step is
+`--signal-text`, so a link is not asked to read at the same weight as a filled
+button. `--accent` is the secondary highlight: the `in build` state and anything
+that needs emphasis without claiming to be interactive. The status green `--ok`
+is pulled well away from the accent hue so a `live` pip and an `in build` pip
+never read as the same colour.
+
+### High contrast
+
+A state on top of either theme, not a third theme. `html[data-contrast="high"]`
+re-points 21 tokens per theme — the ink tiers, rules, brand, accent and status
+steps — and leaves every other token to the theme in force. It is hand-authored
+rather than solver-derived: a raised target is a design decision, not a walk
+along a hue.
+
+Targets are AAA for text (7:1) and 3:1 for the rules that draw a control's edge.
+Tint alphas drop to 0.08 (0.1 for the dark signal) so text on its own tint still
+clears 7:1, and `:focus-visible` thickens to 3 px.
+
+It is reached two ways, and the reader is in charge of both:
+
+- **`@media (prefers-contrast: more)`** applies it when the reader has not
+  chosen. Using the attribute alone would ignore the OS; using the query alone
+  would give the reader no way to turn it off.
+- **the masthead's half-disc button** stores `high` or `normal` in `tb-contrast`,
+  and the head snippet applies it before first paint. `normal` is a real,
+  persisted value, so a reader on a high-contrast OS who turns the state off
+  keeps that choice. The button is a real toggle: `aria-pressed`, and a label
+  that says what the next click will do.
+
+CSS cannot share a declaration list across a media boundary, so the media copy
+of each block is a second copy. `verify-pairs.js` compares the attribute copy
+with the media copy token by token and fails on any drift; that is the only
+thing standing between the two paths and a silent divergence.
+
+The masthead had to make room for the second button: the nav hides at ≤1000 px
+(the footer carries the same links and the sidebar toggle covers tool browsing),
+and the search drops to its own row at ≤1180 px. Measured from 1440 down to 390:
+no overflow, no wrapping.
+
+The research, the measurements and the rejected alternatives are in
+`research/THEME-RESEARCH.md`; the decision is D14 in `TRACKER.md`.
+
+Measured with axe-core over 154 pages in all four states: 0 WCAG AA contrast
+failures. The high-contrast states leave 7 elements per state below AAA, and
+every one of them is a user-supplied colour inside the colour tools rather
+than a theme token.
 
 ### The theme audit
 
-`node .shots/theme-audit.js` runs the axe-core engine over every page in both
-themes and checks the token contract: every colour token defined in one theme
-is defined in the other, every `var()` resolves, `color-scheme` matches the
-mode, the toggle persists, and the two themes really paint different surfaces.
-axe-core 4.10.2 is vendored under `.shots/vendor/axe-core/` with its MPL-2.0
-licences, so the audit runs offline with no install and no temp path.
+`node .shots/theme-audit.js` runs the axe-core engine over every page in all
+four states — dark, light, dark high, light high — and checks the token
+contract: every colour token defined in one theme is defined in the other, every
+`var()` resolves, both high-contrast blocks override the same tokens and only
+tokens the themes already define, `color-scheme` matches the mode, both toggles
+persist, and the states really paint different surfaces. axe-core 4.10.2 is
+vendored under `.shots/vendor/axe-core/` with its MPL-2.0 licences, so the audit
+runs offline with no install and no temp path.
 
 `node .shots/contrast-matrix.js` prints the contrast of every ink tier against
-every surface in both themes.
+every surface in both themes, including the `--signal-text` step.
 
 `node .shots/verify-pairs.js` checks the shipping token pairs against WCAG 2.2
 with the raw sRGB relative-luminance formula, written out longhand with no
 colour library at all. It reads the tokens straight out of `base.css`, so it
 always checks what is shipping, and it is a genuinely different engine from the
-one that derived them.
+one that derived them. It holds the two normal themes to 4.5:1 and both high
+contrast states to 7:1 text / 3:1 rules, and it compares each high-contrast
+attribute block with its media-query copy token by token.
 
 ### Accessibility
 
@@ -238,20 +299,41 @@ holds every text pairing to its target on the worst surface it can land on:
 
 | token | dark | light |
 |---|---|---|
-| `--ink-faint` | 4.60:1 | 4.62:1 |
+| `--ink-faint` | 5.50:1 | 4.62:1 |
 | `--ink-dim` | 7.07:1 | 7.09:1 |
 | `--ink-mid` | 10.05:1 | 10.01:1 |
-| `--signal` on `--panel-3` | 6.00:1 | 5.25:1 |
-| `--signal` on its own tint | 5.18:1 | 4.57:1 |
-| `--signal` as its own label | 6.90:1 | 5.59:1 |
+| `--signal` on `--panel-3` (fill) | 6.00:1 | 5.25:1 |
+| `--signal-text` on `--panel-3` (label) | 7.77:1 | 5.25:1 |
+| `--signal-text` on its own tint | 6.71:1 | 4.57:1 |
+| `--signal` on its own tint (fill) | 5.18:1 | 4.57:1 |
+| `--on-signal` on `--signal` | 6.90:1 | 5.59:1 |
 | `--accent` on `--panel-3` | 10.17:1 | 7.45:1 |
 | `--ok` on `--panel-3` | 5.56:1 | 5.65:1 |
 | `--bad` on `--panel-3` | 4.61:1 | 4.62:1 |
 
-Below AAA (7:1) on the quiet tier is expected and is the same in both themes;
-AAA is optional. If a token ever has to move, change it in
-`.shots/palette.json` or in the solver and re-run
-`node .shots/light-theme-solve.js` — never by hand in `base.css`.
+The dark quiet tier was the one place below AAA in both the smallest text and
+the smallest measured ratio, so it alone was lifted. The light theme's 4.6:1 is
+deliberate: on a light ground a stronger faint would flatten the hierarchy, and
+AA is the requirement. AAA is optional, and the high-contrast state is where a
+reader who needs it gets 7:1.
+
+If a token ever has to move, change it in `.shots/palette.json` or in the solver
+and re-run `node .shots/light-theme-solve.js` — never by hand in `base.css`. The
+exception is the high-contrast blocks, which are state overrides rather than
+derived theme tokens; they are hand-authored and `verify-pairs.js` measures
+them.
+
+The high-contrast state is held to AAA on the same pairs, measured in
+`verify-pairs.js`:
+
+| token | dark high | light high |
+|---|---|---|
+| `--ink-faint` on `--panel-3` | 7.07:1 (`#a8b0a5`) | 7.09:1 (`#505050`) |
+| `--ink-dim` on `--panel-3` | 10.05:1 | 10.01:1 |
+| `--signal-text` on `--panel-3` | 8.75:1 (`#ffb066`) | 8.66:1 (`#6f3200`) |
+| `--signal-text` on its own tint | 7.25:1 | 7.59:1 |
+| `--rule` on `--panel-3` | 3.11:1 (`#6a6f75`) | 3.04:1 (`#8a8a8a`) |
+| `--rule-strong` on `--panel-3` | 4.65:1 | 6.16:1 |
 
 The `contrast` tool's sample chips deliberately show unreadable colour pairs,
 because that is what the tool is for. They are drawn as an SVG rather than as
@@ -265,11 +347,12 @@ light theme that tint lands on the mint page `#f1faee`, not on the white card,
 so the solver composites the tint over the worst surface the control can sit on
 and deepens the light primary along its own hue until it clears 4.5:1
 everywhere. That is why light `--signal` is `#a24a00`, not the palette's
-`#F77F00`. The dark theme is untouched, and `node .shots/verify-pairs.js`
-composites every translucent tint the same way so the blind spot cannot return.
+`#F77F00`. The dark theme's primary is untouched; the later readability pass
+moved only its quiet ink tier. `node .shots/verify-pairs.js` composites every
+translucent tint the same way so the blind spot cannot return.
 
 The full investigation, including the rejected restyles, is recorded in
-`TRACKER.md` under decision D10.
+`TRACKER.md` under decision D10; the readability and high-contrast work is D14.
 
 ## Layout
 
@@ -580,15 +663,15 @@ itself. The entry points:
 | `font-check.js` | the 13 self-hosted subsets, the `@font-face` rules and the preloads |
 | `analytics-check.js` | the production-only GA4 loader and the absence of AdSense |
 | `axe-runner.js` | helper: runs axe-core on a page through Playwright |
-| `theme-audit.js` | axe-core over every page in both themes, plus the token contract |
+| `theme-audit.js` | axe-core over every page in all four theme/contrast states, plus the token contract |
 | `token-contract.js` | both themes define the same tokens, every `var()` resolves |
-| `theme-snippet.js --check` | every page carries the same inline theme snippet |
-| `theme-probe.js` | the theme default, the stored choice and cross-tab behaviour |
+| `theme-snippet.js --check` | every page carries the same inline theme and contrast snippet |
+| `theme-probe.js` | the theme default, the stored choices, the OS contrast query and cross-tab behaviour |
 | `contrast-matrix.js` | the contrast of every ink tier on every surface |
-| `verify-pairs.js` | the shipping token pairs against WCAG 2.2, longhand |
+| `verify-pairs.js` | the shipping token pairs against WCAG 2.2, longhand, in both themes and both high-contrast paths |
 | `light-theme-solve.js` | derives the tokens from `palette.json` (`--check` / `--write`) |
 | `theme-tokens.js` | the one shared token derivation the CLI and checks call |
-| `original-check.js` / `original-tokens.js` | both themes against the recorded original set |
+| `original-check.js` / `original-tokens.js` | both themes against the recorded original set, plus the approved changes |
 | `color-oracle.js` | the colour library against `colord` (dev only) |
 | `build-state.js` | the true build state of every tool, without writing |
 | `sync-status.js` | measures the build state and writes the registry statuses |
@@ -618,7 +701,14 @@ registry now holds 141 tools across 12 categories, all with generated pages and 
 place in the inventory below. 141 have a QA spec and 0 are script-only. Run
 `node .shots/sync-status.js` to reconcile the registry with what is really built,
 then `node .shots/gen-pages.js`. The 13 fonts are self-hosted and the
-production-only GA4 loader covers all 181 shipping pages. The full suite is green.
+production-only GA4 loader covers all 165 shipping pages.
+
+The suite is green except for three pre-existing failures that are recorded in
+`TRACKER.md` under "Known failures". They were reproduced on a clean checkout of
+`HEAD` before the theme work, so they are not caused by it: the sidebar's
+`<h2>All tools</h2>` comes before each page's `<h1>` (165 `seo-check` failures),
+and seven tool specs fail (`emi`, `percentage`, `pct-change`, `pw-gen`,
+`pw-strength`, `image-pdf`, `timestamp`).
 
 Everything from the marker below is generated by `node .shots/gen-inventory.js`
 from `registry.js` and the files on disk. Do not hand-edit it; run the generator,

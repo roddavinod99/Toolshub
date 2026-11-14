@@ -23,13 +23,29 @@ const OLD = `<script>
   } catch (e) {}
 </script>`;
 
-const NEW = `<script>
+/* the theme-only snippet that shipped before high contrast existed */
+const PREV = `<script>
   /* Dark is the default on every device. The reader can choose light or
      dark, and the choice is remembered. Only the two known themes are
      ever applied, so a stale or edited value cannot break the page. */
   try {
     var t = localStorage.getItem("tb-theme");
     if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>`;
+
+const NEW = `<script>
+  /* Dark is the default on every device. The reader can choose light or
+     dark, and high contrast or normal. Only known values are applied, so a
+     stale or edited value cannot break the page. With no stored contrast
+     the stylesheet's prefers-contrast query decides. */
+  try {
+    var t = localStorage.getItem("tb-theme");
+    if (t === "light" || t === "dark")
+      document.documentElement.setAttribute("data-theme", t);
+    var c = localStorage.getItem("tb-contrast");
+    if (c === "high" || c === "normal")
+      document.documentElement.setAttribute("data-contrast", c);
   } catch (e) {}
 </script>`;
 
@@ -49,7 +65,7 @@ function pages() {
 
 function state(text) {
   if (text.indexOf(NEW) > -1) return "ok";
-  if (text.indexOf(OLD) > -1) return "drift";
+  if (text.indexOf(PREV) > -1 || text.indexOf(OLD) > -1) return "drift";
   return "missing";
 }
 
@@ -81,14 +97,14 @@ function writeAll() {
       console.log("  NO SNIPPET  " + path.relative(root, file));
       continue;
     }
-    fs.writeFileSync(file, text.split(OLD).join(NEW));
+    fs.writeFileSync(file, text.split(PREV).join(NEW).split(OLD).join(NEW));
     console.log("  written     " + path.relative(root, file));
   }
 
   const tpl = path.join(root, ".shots/gen-pages.js");
   const tplText = fs.readFileSync(tpl, "utf8");
   if (tplText.indexOf(NEW) < 0) {
-    fs.writeFileSync(tpl, tplText.split(OLD).join(NEW));
+    fs.writeFileSync(tpl, tplText.split(PREV).join(NEW).split(OLD).join(NEW));
     console.log("  written     .shots/gen-pages.js");
   }
 }
@@ -109,4 +125,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { pages, checkAll, writeAll, NEW };
+module.exports = { pages, checkAll, writeAll, NEW, PREV };

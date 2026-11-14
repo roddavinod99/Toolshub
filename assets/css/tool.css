@@ -29,7 +29,7 @@
 }
 
 .tp-crumb a:hover {
-  color: var(--signal);
+  color: var(--signal-text);
 }
 
 .tp-crumb i {
@@ -389,7 +389,7 @@
 
 .seg button[aria-pressed="true"] {
   background: var(--signal-soft);
-  color: var(--signal);
+  color: var(--signal-text);
   box-shadow: inset 0 0 0 1px var(--signal-line);
 }
 
@@ -563,7 +563,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--signal);
+  color: var(--signal-text);
   text-decoration: underline;
   font: inherit;
   cursor: pointer;
@@ -664,7 +664,7 @@ html[data-theme="light"] .out--well {
 }
 
 .copy:hover {
-  color: var(--signal);
+  color: var(--signal-text);
   border-color: var(--signal-line);
 }
 
@@ -741,7 +741,7 @@ html[data-theme="light"] .out--well {
 }
 
 .stat--sig b {
-  color: var(--signal);
+  color: var(--signal-text);
 }
 
 /* meter */
@@ -997,7 +997,7 @@ html[data-theme="light"] .out--well {
 
 a.chip:hover {
   border-color: var(--signal-line);
-  color: var(--signal);
+  color: var(--signal-text);
 }
 
 .chip--dead {
@@ -1100,7 +1100,7 @@ a.chip:hover {
 }
 
 .sig {
-  color: var(--signal);
+  color: var(--signal-text);
 }
 
 .ok {
@@ -1142,7 +1142,7 @@ a.chip:hover {
 }
 
 .samples button:hover {
-  color: var(--signal);
+  color: var(--signal-text);
   border-color: var(--signal-line);
 }
 
