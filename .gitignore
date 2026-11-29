@@ -28,3 +28,7 @@ opencode.jsonc
 .vscode/
 .idea/
 *.swp
+
+# Playwright test artifacts (screenshots, traces, videos)
+test-results/
+playwright-report/
