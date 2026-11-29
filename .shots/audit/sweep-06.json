@@ -4,7 +4,7 @@
   "desktop": {
    "url": "/tools/profit-margin.html",
    "vw": 1440,
-   "title": "Profit Margin Calculator — Toolbench",
+   "title": "Profit Margin Calculator — Devstackio Tools",
    "titleLen": 36,
    "desc": "Margin, markup, profit and the price that hits a target margin.",
    "descLen": 63,
@@ -127,7 +127,7 @@
   "mobile": {
    "url": "/tools/profit-margin.html",
    "vw": 500,
-   "title": "Profit Margin Calculator — Toolbench",
+   "title": "Profit Margin Calculator — Devstackio Tools",
    "titleLen": 36,
    "desc": "Margin, markup, profit and the price that hits a target margin.",
    "descLen": 63,
@@ -256,7 +256,7 @@
   "desktop": {
    "url": "/tools/pw-gen.html",
    "vw": 1440,
-   "title": "Password Generator — Toolbench",
+   "title": "Password Generator — Devstackio Tools",
    "titleLen": 30,
    "desc": "Random passwords with rules you control and entropy shown per character.",
    "descLen": 72,
@@ -413,7 +413,7 @@
   "mobile": {
    "url": "/tools/pw-gen.html",
    "vw": 500,
-   "title": "Password Generator — Toolbench",
+   "title": "Password Generator — Devstackio Tools",
    "titleLen": 30,
    "desc": "Random passwords with rules you control and entropy shown per character.",
    "descLen": 72,
@@ -576,7 +576,7 @@
   "desktop": {
    "url": "/tools/pw-strength.html",
    "vw": 1440,
-   "title": "Password Strength Tester — Toolbench",
+   "title": "Password Strength Tester — Devstackio Tools",
    "titleLen": 36,
    "desc": "Crack-time estimate from a real strength model, not a rule-of-thumb score.",
    "descLen": 74,
@@ -691,7 +691,7 @@
   "mobile": {
    "url": "/tools/pw-strength.html",
    "vw": 500,
-   "title": "Password Strength Tester — Toolbench",
+   "title": "Password Strength Tester — Devstackio Tools",
    "titleLen": 36,
    "desc": "Crack-time estimate from a real strength model, not a rule-of-thumb score.",
    "descLen": 74,
@@ -812,7 +812,7 @@
   "desktop": {
    "url": "/tools/qr.html",
    "vw": 1440,
-   "title": "QR Code Generator & Reader — Toolbench",
+   "title": "QR Code Generator & Reader — Devstackio Tools",
    "titleLen": 38,
    "desc": "Build a QR from text or a URL, or decode one from an image.",
    "descLen": 59,
@@ -940,7 +940,7 @@
   "mobile": {
    "url": "/tools/qr.html",
    "vw": 500,
-   "title": "QR Code Generator & Reader — Toolbench",
+   "title": "QR Code Generator & Reader — Devstackio Tools",
    "titleLen": 38,
    "desc": "Build a QR from text or a URL, or decode one from an image.",
    "descLen": 59,
@@ -1074,7 +1074,7 @@
   "desktop": {
    "url": "/tools/regex.html",
    "vw": 1440,
-   "title": "Regex Tester — Toolbench",
+   "title": "Regex Tester — Devstackio Tools",
    "titleLen": 24,
    "desc": "Test a pattern with capture groups and named groups explained.",
    "descLen": 62,
@@ -1226,7 +1226,7 @@
   "mobile": {
    "url": "/tools/regex.html",
    "vw": 500,
-   "title": "Regex Tester — Toolbench",
+   "title": "Regex Tester — Devstackio Tools",
    "titleLen": 24,
    "desc": "Test a pattern with capture groups and named groups explained.",
    "descLen": 62,
@@ -1384,7 +1384,7 @@
   "desktop": {
    "url": "/tools/resize.html",
    "vw": 1440,
-   "title": "Resize & Crop — Toolbench",
+   "title": "Resize & Crop — Devstackio Tools",
    "titleLen": 25,
    "desc": "Set exact dimensions, lock the aspect ratio or crop to a shape.",
    "descLen": 63,
@@ -1502,7 +1502,7 @@
   "mobile": {
    "url": "/tools/resize.html",
    "vw": 500,
-   "title": "Resize & Crop — Toolbench",
+   "title": "Resize & Crop — Devstackio Tools",
    "titleLen": 25,
    "desc": "Set exact dimensions, lock the aspect ratio or crop to a shape.",
    "descLen": 63,
@@ -1626,7 +1626,7 @@
   "desktop": {
    "url": "/tools/rssi.html",
    "vw": 1440,
-   "title": "Signal Strength Guide — Toolbench",
+   "title": "Signal Strength Guide — Devstackio Tools",
    "titleLen": 33,
    "desc": "Convert dBm and RSSI to a quality score and expected throughput.",
    "descLen": 64,
@@ -1745,7 +1745,7 @@
   "mobile": {
    "url": "/tools/rssi.html",
    "vw": 500,
-   "title": "Signal Strength Guide — Toolbench",
+   "title": "Signal Strength Guide — Devstackio Tools",
    "titleLen": 33,
    "desc": "Convert dBm and RSSI to a quality score and expected throughput.",
    "descLen": 64,
@@ -1935,7 +1935,7 @@
   "desktop": {
    "url": "/tools/salary.html",
    "vw": 1440,
-   "title": "Salary Converter — Toolbench",
+   "title": "Salary Converter — Devstackio Tools",
    "titleLen": 28,
    "desc": "Annual, monthly, weekly, daily and hourly pay in one view.",
    "descLen": 58,
@@ -2058,7 +2058,7 @@
   "mobile": {
    "url": "/tools/salary.html",
    "vw": 500,
-   "title": "Salary Converter — Toolbench",
+   "title": "Salary Converter — Devstackio Tools",
    "titleLen": 28,
    "desc": "Annual, monthly, weekly, daily and hourly pay in one view.",
    "descLen": 58,
@@ -2187,7 +2187,7 @@
   "desktop": {
    "url": "/tools/sha256.html",
    "vw": 1440,
-   "title": "SHA-256 Hasher — Toolbench",
+   "title": "SHA-256 Hasher — Devstackio Tools",
    "titleLen": 26,
    "desc": "SHA-256 and SHA-512 digests for text and files.",
    "descLen": 47,
@@ -2367,7 +2367,7 @@
   "mobile": {
    "url": "/tools/sha256.html",
    "vw": 500,
-   "title": "SHA-256 Hasher — Toolbench",
+   "title": "SHA-256 Hasher — Devstackio Tools",
    "titleLen": 26,
    "desc": "SHA-256 and SHA-512 digests for text and files.",
    "descLen": 47,
@@ -2553,7 +2553,7 @@
   "desktop": {
    "url": "/tools/simple-interest.html",
    "vw": 1440,
-   "title": "Simple Interest Calculator — Toolbench",
+   "title": "Simple Interest Calculator — Devstackio Tools",
    "titleLen": 38,
    "desc": "Interest and total from principal, annual rate and time, with a year-by-year breakdown.",
    "descLen": 87,
@@ -2676,7 +2676,7 @@
   "mobile": {
    "url": "/tools/simple-interest.html",
    "vw": 500,
-   "title": "Simple Interest Calculator — Toolbench",
+   "title": "Simple Interest Calculator — Devstackio Tools",
    "titleLen": 38,
    "desc": "Interest and total from principal, annual rate and time, with a year-by-year breakdown.",
    "descLen": 87,
@@ -2805,7 +2805,7 @@
   "desktop": {
    "url": "/tools/slug.html",
    "vw": 1440,
-   "title": "Slug & Title Generator — Toolbench",
+   "title": "Slug & Title Generator — Devstackio Tools",
    "titleLen": 34,
    "desc": "Clean URL slugs, permalinks and title-case headings.",
    "descLen": 52,
@@ -2945,7 +2945,7 @@
   "mobile": {
    "url": "/tools/slug.html",
    "vw": 500,
-   "title": "Slug & Title Generator — Toolbench",
+   "title": "Slug & Title Generator — Devstackio Tools",
    "titleLen": 34,
    "desc": "Clean URL slugs, permalinks and title-case headings.",
    "descLen": 52,
@@ -3156,7 +3156,7 @@
   "desktop": {
    "url": "/tools/sort-dedupe.html",
    "vw": 1440,
-   "title": "Sort & Deduplicate Lines — Toolbench",
+   "title": "Sort & Deduplicate Lines — Devstackio Tools",
    "titleLen": 36,
    "desc": "Clean up a list: sort, trim, drop blanks and remove duplicates.",
    "descLen": 63,
@@ -3301,7 +3301,7 @@
   "mobile": {
    "url": "/tools/sort-dedupe.html",
    "vw": 500,
-   "title": "Sort & Deduplicate Lines — Toolbench",
+   "title": "Sort & Deduplicate Lines — Devstackio Tools",
    "titleLen": 36,
    "desc": "Clean up a list: sort, trim, drop blanks and remove duplicates.",
    "descLen": 63,
@@ -3452,7 +3452,7 @@
   "desktop": {
    "url": "/tools/subnet.html",
    "vw": 1440,
-   "title": "Subnet & CIDR Calculator — Toolbench",
+   "title": "Subnet & CIDR Calculator — Devstackio Tools",
    "titleLen": 36,
    "desc": "Network, broadcast, host range and usable count from any prefix.",
    "descLen": 64,
@@ -3565,7 +3565,7 @@
   "mobile": {
    "url": "/tools/subnet.html",
    "vw": 500,
-   "title": "Subnet & CIDR Calculator — Toolbench",
+   "title": "Subnet & CIDR Calculator — Devstackio Tools",
    "titleLen": 36,
    "desc": "Network, broadcast, host range and usable count from any prefix.",
    "descLen": 64,
@@ -3684,7 +3684,7 @@
   "desktop": {
    "url": "/tools/text-stats.html",
    "vw": 1440,
-   "title": "Reading & Write Stats — Toolbench",
+   "title": "Reading & Write Stats — Devstackio Tools",
    "titleLen": 33,
    "desc": "Longest and shortest lines, average length and slowest-reading words.",
    "descLen": 69,
@@ -3811,7 +3811,7 @@
   "mobile": {
    "url": "/tools/text-stats.html",
    "vw": 500,
-   "title": "Reading & Write Stats — Toolbench",
+   "title": "Reading & Write Stats — Devstackio Tools",
    "titleLen": 33,
    "desc": "Longest and shortest lines, average length and slowest-reading words.",
    "descLen": 69,

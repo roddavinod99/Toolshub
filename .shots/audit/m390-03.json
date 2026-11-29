@@ -4,7 +4,7 @@
   "mobile": {
    "url": "/tools/entities.html",
    "vw": 390,
-   "title": "HTML Entity Encoder — Toolbench",
+   "title": "HTML Entity Encoder — Devstackio Tools",
    "titleLen": 31,
    "desc": "Escape text for HTML, XML, JS or a URL and back again.",
    "descLen": 54,
@@ -183,7 +183,7 @@
   "mobile": {
    "url": "/tools/entropy.html",
    "vw": 390,
-   "title": "Entropy & Randomness Meter — Toolbench",
+   "title": "Entropy & Randomness Meter — Devstackio Tools",
    "titleLen": 38,
    "desc": "Shannon entropy and charset analysis of any string.",
    "descLen": 51,
@@ -301,7 +301,7 @@
   "mobile": {
    "url": "/tools/exif.html",
    "vw": 390,
-   "title": "EXIF Viewer & Stripper — Toolbench",
+   "title": "EXIF Viewer & Stripper — Devstackio Tools",
    "titleLen": 34,
    "desc": "Read camera, GPS and timestamp data, then remove it from a file.",
    "descLen": 64,
@@ -422,7 +422,7 @@
   "mobile": {
    "url": "/tools/favicon.html",
    "vw": 390,
-   "title": "Favicon Generator — Toolbench",
+   "title": "Favicon Generator — Devstackio Tools",
    "titleLen": 29,
    "desc": "Every icon size plus the manifest snippet to paste in.",
    "descLen": 54,
@@ -543,7 +543,7 @@
   "mobile": {
    "url": "/tools/fees.html",
    "vw": 390,
-   "title": "Payment Fee Calculator — Toolbench",
+   "title": "Payment Fee Calculator — Devstackio Tools",
    "titleLen": 34,
    "desc": "Work out the fee on a payment, the net amount, or the gross needed to net a target.",
    "descLen": 83,
@@ -669,7 +669,7 @@
   "mobile": {
    "url": "/tools/find-replace.html",
    "vw": 390,
-   "title": "Find & Replace — Toolbench",
+   "title": "Find & Replace — Devstackio Tools",
    "titleLen": 26,
    "desc": "Replace text with literal or regex matches, case and whole-word controls.",
    "descLen": 73,
@@ -817,7 +817,7 @@
   "mobile": {
    "url": "/tools/fonts.html",
    "vw": 390,
-   "title": "Font & Glyph Tester — Toolbench",
+   "title": "Font & Glyph Tester — Devstackio Tools",
    "titleLen": 31,
    "desc": "Preview a string across installed fonts and check glyph coverage.",
    "descLen": 65,
@@ -943,7 +943,7 @@
   "mobile": {
    "url": "/tools/fuel.html",
    "vw": 390,
-   "title": "Fuel Cost Calculator — Toolbench",
+   "title": "Fuel Cost Calculator — Devstackio Tools",
    "titleLen": 32,
    "desc": "Cost per trip across several vehicles against real-world economy.",
    "descLen": 65,
@@ -1134,7 +1134,7 @@
   "mobile": {
    "url": "/tools/gitignore.html",
    "vw": 390,
-   "title": "gitignore Generator — Toolbench",
+   "title": "gitignore Generator — Devstackio Tools",
    "titleLen": 31,
    "desc": "A sane ignore file for the language and stack you pick.",
    "descLen": 55,
@@ -1295,7 +1295,7 @@
   "mobile": {
    "url": "/tools/gradient.html",
    "vw": 390,
-   "title": "Gradient Maker — Toolbench",
+   "title": "Gradient Maker — Devstackio Tools",
    "titleLen": 26,
    "desc": "Linear, radial and conic gradients with the CSS to copy.",
    "descLen": 56,
@@ -1415,7 +1415,7 @@
   "mobile": {
    "url": "/tools/hash-id.html",
    "vw": 390,
-   "title": "Hash Identifier — Toolbench",
+   "title": "Hash Identifier — Devstackio Tools",
    "titleLen": 27,
    "desc": "Name the algorithm behind an unknown-looking digest.",
    "descLen": 52,
@@ -1598,7 +1598,7 @@
   "mobile": {
    "url": "/tools/hex-rgb.html",
    "vw": 390,
-   "title": "HEX / RGB / HSL Converter — Toolbench",
+   "title": "HEX / RGB / HSL Converter — Devstackio Tools",
    "titleLen": 37,
    "desc": "Convert between HEX, RGB, HSL, HSV and OKLCH in either direction.",
    "descLen": 65,
@@ -1712,7 +1712,7 @@
   "mobile": {
    "url": "/tools/http-status.html",
    "vw": 390,
-   "title": "HTTP Status Reference — Toolbench",
+   "title": "HTTP Status Reference — Devstackio Tools",
    "titleLen": 33,
    "desc": "Every status code with what to actually do about it.",
    "descLen": 52,
@@ -1896,7 +1896,7 @@
   "mobile": {
    "url": "/tools/image.html",
    "vw": 390,
-   "title": "Image tools — Toolbench",
+   "title": "Image tools — Devstackio Tools",
    "titleLen": 23,
    "desc": "Compress, resize, convert and strip images locally.",
    "descLen": 51,

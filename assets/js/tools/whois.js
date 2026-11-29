@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — WHOIS lookup
+   Devstackio Tools — WHOIS lookup
    An opt-in RDAP query to the public redirector rdap.org, plus a local
    parser so a copied RDAP document can be read without asking anyone.
    ========================================================================== */

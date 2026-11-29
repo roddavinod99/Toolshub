@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — JSON Formatter Enhanced
+   Devstackio Tools — JSON Formatter Enhanced
    Format, validate, minify, repair, query (JSONPath), diff, schema validate,
    tree view, CSV export. Everything runs in this tab. Nothing is uploaded.
    ========================================================================== */
@@ -31,11 +31,11 @@
 
   function escapeHtml(s) {
     return String(s == null ? "" : s)
-      .replace(/&/g, "&")
-      .replace(/"/g, "")
-      .replace(/'/g, "'")
-      .replace(/</g, "<")
-      .replace(/>/g, ">");
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
   }
 
   function jsonToHtml(obj, depth, path) {

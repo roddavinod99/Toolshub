@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Tints & Shades
+   Devstackio Tools — Tints & Shades
    A ladder of lighter and darker steps from one colour. The steps can be
    spaced evenly in OKLCH lightness, where each jump looks the same, or
    evenly in sRGB, where each step moves the same distance in the channel

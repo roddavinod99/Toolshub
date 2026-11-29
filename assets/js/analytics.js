@@ -1,42 +1,37 @@
-/* ==========================================================================
-   Toolbench — page analytics
-
-   GA4 is loaded only on the production host. Local development, the QA
-   browser and file:// use never call Google, so the offline guarantee and
-   the test suite stay intact. The measurement ID is deliberately the only
-   third-party identifier in the project; AdSense is not loaded.
-
-   Google's gtag.js guide says to put the tag as high as possible in <head>
-   on every page. The local script is loaded there, and it appends the async
-   gtag.js script before the page has finished parsing.
-
-   GA4 does not log or store individual IP addresses, so the old Universal
-   Analytics "anonymize_ip" flag is not used. The two signal flags below are
-   the GA4 configuration controls that keep advertising personalisation and
-   Google signals off for this site.
-   ========================================================================== */
-
+/* Production-only, opt-in GA4. No ad network is loaded. */
 (function () {
   "use strict";
-
-  if (location.hostname !== "tools.devstackio.com") return;
-
+  if (location.hostname !== "www.devstackio.com") return;
+  var privacy = window.TB_PRIVACY;
+  if (!privacy) return; /* fail closed if consent script is missing */
   var ID = "G-TLJG5X1F8F";
-
+  var loaded = false;
   window.dataLayer = window.dataLayer || [];
-  function gtag() {
-    window.dataLayer.push(arguments);
-  }
+  function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
 
-  gtag("js", new Date());
-  gtag("config", ID, {
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false
+  function start() {
+    if (!privacy.analyticsAllowed() || loaded) return;
+    loaded = true;
+    gtag("js", new Date());
+    gtag("config", ID, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+    var script = document.createElement("script");
+    script.async = true;
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ID);
+    document.head.appendChild(script);
+  }
+  privacy.subscribe(function (allowed) {
+    if (allowed) {
+      window["ga-disable-" + ID] = false;
+      start();
+    }
+    else if (loaded) {
+      window["ga-disable-" + ID] = true;
+      /* Google may already have executed; prevent later pageviews/events. */
+    }
   });
-
-  var script = document.createElement("script");
-  script.async = true;
-  script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ID);
-  document.head.appendChild(script);
+  start();
 })();

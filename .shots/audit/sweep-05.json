@@ -4,7 +4,7 @@
   "desktop": {
    "url": "/tools/jwt.html",
    "vw": 1440,
-   "title": "JWT Decoder — Toolbench",
+   "title": "JWT Decoder — Devstackio Tools",
    "titleLen": 23,
    "desc": "Read header and payload of a token, check expiry, and spot alg:none.",
    "descLen": 68,
@@ -119,7 +119,7 @@
   "mobile": {
    "url": "/tools/jwt.html",
    "vw": 500,
-   "title": "JWT Decoder — Toolbench",
+   "title": "JWT Decoder — Devstackio Tools",
    "titleLen": 23,
    "desc": "Read header and payload of a token, check expiry, and spot alg:none.",
    "descLen": 68,
@@ -305,7 +305,7 @@
   "desktop": {
    "url": "/tools/lorem.html",
    "vw": 1440,
-   "title": "Lorem Ipsum Generator — Toolbench",
+   "title": "Lorem Ipsum Generator — Devstackio Tools",
    "titleLen": 33,
    "desc": "Placeholder paragraphs by sentence, word or paragraph count.",
    "descLen": 60,
@@ -432,7 +432,7 @@
   "mobile": {
    "url": "/tools/lorem.html",
    "vw": 500,
-   "title": "Lorem Ipsum Generator — Toolbench",
+   "title": "Lorem Ipsum Generator — Devstackio Tools",
    "titleLen": 33,
    "desc": "Placeholder paragraphs by sentence, word or paragraph count.",
    "descLen": 60,
@@ -565,7 +565,7 @@
   "desktop": {
    "url": "/tools/mac.html",
    "vw": 1440,
-   "title": "MAC Address Info — Toolbench",
+   "title": "MAC Address Info — Devstackio Tools",
    "titleLen": 28,
    "desc": "Vendor lookup, OUI split and oui.link for any hardware address.",
    "descLen": 63,
@@ -678,7 +678,7 @@
   "mobile": {
    "url": "/tools/mac.html",
    "vw": 500,
-   "title": "MAC Address Info — Toolbench",
+   "title": "MAC Address Info — Devstackio Tools",
    "titleLen": 28,
    "desc": "Vendor lookup, OUI split and oui.link for any hardware address.",
    "descLen": 63,
@@ -797,7 +797,7 @@
   "desktop": {
    "url": "/tools/markdown-table.html",
    "vw": 1440,
-   "title": "Markdown Table Builder — Toolbench",
+   "title": "Markdown Table Builder — Devstackio Tools",
    "titleLen": 34,
    "desc": "Turn tab-separated data into a formatted Markdown table.",
    "descLen": 56,
@@ -943,7 +943,7 @@
   "mobile": {
    "url": "/tools/markdown-table.html",
    "vw": 500,
-   "title": "Markdown Table Builder — Toolbench",
+   "title": "Markdown Table Builder — Devstackio Tools",
    "titleLen": 34,
    "desc": "Turn tab-separated data into a formatted Markdown table.",
    "descLen": 56,
@@ -1095,7 +1095,7 @@
   "desktop": {
    "url": "/tools/md5.html",
    "vw": 1440,
-   "title": "MD5 Hasher — Toolbench",
+   "title": "MD5 Hasher — Devstackio Tools",
    "titleLen": 22,
    "desc": "MD5 digest of text or a file. Unsuitable for new systems.",
    "descLen": 57,
@@ -1210,7 +1210,7 @@
   "mobile": {
    "url": "/tools/md5.html",
    "vw": 500,
-   "title": "MD5 Hasher — Toolbench",
+   "title": "MD5 Hasher — Devstackio Tools",
    "titleLen": 22,
    "desc": "MD5 digest of text or a file. Unsuitable for new systems.",
    "descLen": 57,
@@ -1331,7 +1331,7 @@
   "desktop": {
    "url": "/tools/mix.html",
    "vw": 1440,
-   "title": "Colour Mixer — Toolbench",
+   "title": "Colour Mixer — Devstackio Tools",
    "titleLen": 24,
    "desc": "Blend two colours and read the result in every notation.",
    "descLen": 56,
@@ -1448,7 +1448,7 @@
   "mobile": {
    "url": "/tools/mix.html",
    "vw": 500,
-   "title": "Colour Mixer — Toolbench",
+   "title": "Colour Mixer — Devstackio Tools",
    "titleLen": 24,
    "desc": "Blend two colours and read the result in every notation.",
    "descLen": 56,
@@ -1571,7 +1571,7 @@
   "desktop": {
    "url": "/tools/morse.html",
    "vw": 1440,
-   "title": "Morse Code Translator — Toolbench",
+   "title": "Morse Code Translator — Devstackio Tools",
    "titleLen": 33,
    "desc": "Encode and decode Morse, with sound playback on each symbol.",
    "descLen": 60,
@@ -1688,7 +1688,7 @@
   "mobile": {
    "url": "/tools/morse.html",
    "vw": 500,
-   "title": "Morse Code Translator — Toolbench",
+   "title": "Morse Code Translator — Devstackio Tools",
    "titleLen": 33,
    "desc": "Encode and decode Morse, with sound playback on each symbol.",
    "descLen": 60,
@@ -1811,7 +1811,7 @@
   "desktop": {
    "url": "/tools/palette.html",
    "vw": 1440,
-   "title": "Palette Extractor — Toolbench",
+   "title": "Palette Extractor — Devstackio Tools",
    "titleLen": 29,
    "desc": "Pull a dominant palette from a photo and export it as CSS.",
    "descLen": 58,
@@ -1935,7 +1935,7 @@
   "mobile": {
    "url": "/tools/palette.html",
    "vw": 500,
-   "title": "Palette Extractor — Toolbench",
+   "title": "Palette Extractor — Devstackio Tools",
    "titleLen": 29,
    "desc": "Pull a dominant palette from a photo and export it as CSS.",
    "descLen": 58,
@@ -2065,7 +2065,7 @@
   "desktop": {
    "url": "/tools/palette-gen.html",
    "vw": 1440,
-   "title": "Palette Generator — Toolbench",
+   "title": "Palette Generator — Devstackio Tools",
    "titleLen": 29,
    "desc": "Build a balanced palette from one seed colour, export as CSS.",
    "descLen": 61,
@@ -2176,7 +2176,7 @@
   "mobile": {
    "url": "/tools/palette-gen.html",
    "vw": 500,
-   "title": "Palette Generator — Toolbench",
+   "title": "Palette Generator — Devstackio Tools",
    "titleLen": 29,
    "desc": "Build a balanced palette from one seed colour, export as CSS.",
    "descLen": 61,
@@ -2362,7 +2362,7 @@
   "desktop": {
    "url": "/tools/pct-change.html",
    "vw": 1440,
-   "title": "Percentage Change — Toolbench",
+   "title": "Percentage Change — Devstackio Tools",
    "titleLen": 29,
    "desc": "Growth or drop between two values, in either direction.",
    "descLen": 55,
@@ -2485,7 +2485,7 @@
   "mobile": {
    "url": "/tools/pct-change.html",
    "vw": 500,
-   "title": "Percentage Change — Toolbench",
+   "title": "Percentage Change — Devstackio Tools",
    "titleLen": 29,
    "desc": "Growth or drop between two values, in either direction.",
    "descLen": 55,
@@ -2614,7 +2614,7 @@
   "desktop": {
    "url": "/tools/percentage.html",
    "vw": 1440,
-   "title": "Percentage Calculator — Toolbench",
+   "title": "Percentage Calculator — Devstackio Tools",
    "titleLen": 33,
    "desc": "What is 15% of a number, what percentage is A of B, and the rest.",
    "descLen": 65,
@@ -2737,7 +2737,7 @@
   "mobile": {
    "url": "/tools/percentage.html",
    "vw": 500,
-   "title": "Percentage Calculator — Toolbench",
+   "title": "Percentage Calculator — Devstackio Tools",
    "titleLen": 33,
    "desc": "What is 15% of a number, what percentage is A of B, and the rest.",
    "descLen": 65,
@@ -2866,7 +2866,7 @@
   "desktop": {
    "url": "/tools/picker.html",
    "vw": 1440,
-   "title": "Colour Picker from Image — Toolbench",
+   "title": "Colour Picker from Image — Devstackio Tools",
    "titleLen": 36,
    "desc": "Click any pixel to read its exact hex, RGB and HSL value.",
    "descLen": 57,
@@ -2984,7 +2984,7 @@
   "mobile": {
    "url": "/tools/picker.html",
    "vw": 500,
-   "title": "Colour Picker from Image — Toolbench",
+   "title": "Colour Picker from Image — Devstackio Tools",
    "titleLen": 36,
    "desc": "Click any pixel to read its exact hex, RGB and HSL value.",
    "descLen": 57,
@@ -3108,7 +3108,7 @@
   "desktop": {
    "url": "/tools/placeholder.html",
    "vw": 1440,
-   "title": "Placeholder Image Generator — Toolbench",
+   "title": "Placeholder Image Generator — Devstackio Tools",
    "titleLen": 39,
    "desc": "Sized SVG or base64 placeholders with your own text and colour.",
    "descLen": 63,
@@ -3238,7 +3238,7 @@
   "mobile": {
    "url": "/tools/placeholder.html",
    "vw": 500,
-   "title": "Placeholder Image Generator — Toolbench",
+   "title": "Placeholder Image Generator — Devstackio Tools",
    "titleLen": 39,
    "desc": "Sized SVG or base64 placeholders with your own text and colour.",
    "descLen": 63,
@@ -3374,7 +3374,7 @@
   "desktop": {
    "url": "/tools/port-check.html",
    "vw": 1440,
-   "title": "Port Checker — Toolbench",
+   "title": "Port Checker — Devstackio Tools",
    "titleLen": 24,
    "desc": "Test whether a TCP port on a host is reachable from your browser.",
    "descLen": 65,
@@ -3493,7 +3493,7 @@
   "mobile": {
    "url": "/tools/port-check.html",
    "vw": 500,
-   "title": "Port Checker — Toolbench",
+   "title": "Port Checker — Devstackio Tools",
    "titleLen": 24,
    "desc": "Test whether a TCP port on a host is reachable from your browser.",
    "descLen": 65,

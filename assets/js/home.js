@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — homepage
+   Devstackio Tools — homepage
    Renders the stat rail, the live bench readout, the category index and the
    build queue. Every number on this page comes from the registry, so the
    page can never disagree with itself.
@@ -96,7 +96,7 @@
       view: window.innerWidth + "×" + window.innerHeight,
       dpr: window.devicePixelRatio.toFixed(2) + "×",
       lang: (navigator.language || "—"),
-      digest: "0x" + fnv1a("toolbench:" + now.getTime())
+      digest: "0x" + fnv1a("Devstackio Tools:" + now.getTime())
     };
     return vals;
   }

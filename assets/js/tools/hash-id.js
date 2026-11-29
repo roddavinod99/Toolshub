@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — hash identifier
+   Devstackio Tools — hash identifier
    Name the algorithm behind a digest. Give the original input and every
    candidate is recomputed; give only the digest and the length narrows the
    field on its own.

@@ -1,4 +1,4 @@
-# Toolbench — ads.txt
+# Devstackio Tools — ads.txt
 #
 # AdSense is not enabled yet. No advertising tag is loaded on the site and no
 # publisher ID exists in the code. After Google approves the account, replace

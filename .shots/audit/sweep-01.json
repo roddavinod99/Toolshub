@@ -4,7 +4,7 @@
   "desktop": {
    "url": "/",
    "vw": 1440,
-   "title": "Toolbench — free online calculators and utility tools",
+   "title": "Devstackio Tools — free online calculators and utility tools",
    "titleLen": 53,
    "desc": "A bench of free calculators, networking, security, text, character, image, developer and colour tools. Everything runs in your browser.",
    "descLen": 135,
@@ -90,7 +90,7 @@
   "mobile": {
    "url": "/",
    "vw": 500,
-   "title": "Toolbench — free online calculators and utility tools",
+   "title": "Devstackio Tools — free online calculators and utility tools",
    "titleLen": 53,
    "desc": "A bench of free calculators, networking, security, text, character, image, developer and colour tools. Everything runs in your browser.",
    "descLen": 135,
@@ -182,7 +182,7 @@
   "desktop": {
    "url": "/tools/calculators.html",
    "vw": 1440,
-   "title": "Calculators tools — Toolbench",
+   "title": "Calculators tools — Devstackio Tools",
    "titleLen": 29,
    "desc": "Percentage, finance, health, dates and unit calculators.",
    "descLen": 56,
@@ -308,7 +308,7 @@
   "mobile": {
    "url": "/tools/calculators.html",
    "vw": 500,
-   "title": "Calculators tools — Toolbench",
+   "title": "Calculators tools — Devstackio Tools",
    "titleLen": 29,
    "desc": "Percentage, finance, health, dates and unit calculators.",
    "descLen": 56,
@@ -440,7 +440,7 @@
   "desktop": {
    "url": "/tools/networking.html",
    "vw": 1440,
-   "title": "Networking tools — Toolbench",
+   "title": "Networking tools — Devstackio Tools",
    "titleLen": 28,
    "desc": "Subnets, IP addresses, ports, DNS, WHOIS and signal tools.",
    "descLen": 58,
@@ -556,7 +556,7 @@
   "mobile": {
    "url": "/tools/networking.html",
    "vw": 500,
-   "title": "Networking tools — Toolbench",
+   "title": "Networking tools — Devstackio Tools",
    "titleLen": 28,
    "desc": "Subnets, IP addresses, ports, DNS, WHOIS and signal tools.",
    "descLen": 58,
@@ -678,7 +678,7 @@
   "desktop": {
    "url": "/tools/security.html",
    "vw": 1440,
-   "title": "Security tools — Toolbench",
+   "title": "Security tools — Devstackio Tools",
    "titleLen": 26,
    "desc": "Passwords, hashes, encoding, tokens and entropy tools.",
    "descLen": 54,
@@ -796,7 +796,7 @@
   "mobile": {
    "url": "/tools/security.html",
    "vw": 500,
-   "title": "Security tools — Toolbench",
+   "title": "Security tools — Devstackio Tools",
    "titleLen": 26,
    "desc": "Passwords, hashes, encoding, tokens and entropy tools.",
    "descLen": 54,
@@ -920,7 +920,7 @@
   "desktop": {
    "url": "/tools/text.html",
    "vw": 1440,
-   "title": "Text tools — Toolbench",
+   "title": "Text tools — Devstackio Tools",
    "titleLen": 22,
    "desc": "Word counts, case changes, JSON, diffing and cleanup.",
    "descLen": 53,
@@ -1038,7 +1038,7 @@
   "mobile": {
    "url": "/tools/text.html",
    "vw": 500,
-   "title": "Text tools — Toolbench",
+   "title": "Text tools — Devstackio Tools",
    "titleLen": 22,
    "desc": "Word counts, case changes, JSON, diffing and cleanup.",
    "descLen": 53,
@@ -1162,7 +1162,7 @@
   "desktop": {
    "url": "/tools/character.html",
    "vw": 1440,
-   "title": "Character tools — Toolbench",
+   "title": "Character tools — Devstackio Tools",
    "titleLen": 27,
    "desc": "Unicode code points, ASCII, emoji and invisible marks.",
    "descLen": 54,
@@ -1276,7 +1276,7 @@
   "mobile": {
    "url": "/tools/character.html",
    "vw": 500,
-   "title": "Character tools — Toolbench",
+   "title": "Character tools — Devstackio Tools",
    "titleLen": 27,
    "desc": "Unicode code points, ASCII, emoji and invisible marks.",
    "descLen": 54,
@@ -1396,7 +1396,7 @@
   "desktop": {
    "url": "/tools/image.html",
    "vw": 1440,
-   "title": "Image tools — Toolbench",
+   "title": "Image tools — Devstackio Tools",
    "titleLen": 23,
    "desc": "Compress, resize, convert and strip images locally.",
    "descLen": 51,
@@ -1511,7 +1511,7 @@
   "mobile": {
    "url": "/tools/image.html",
    "vw": 500,
-   "title": "Image tools — Toolbench",
+   "title": "Image tools — Devstackio Tools",
    "titleLen": 23,
    "desc": "Compress, resize, convert and strip images locally.",
    "descLen": 51,
@@ -1632,7 +1632,7 @@
   "desktop": {
    "url": "/tools/developer.html",
    "vw": 1440,
-   "title": "Developer tools — Toolbench",
+   "title": "Developer tools — Devstackio Tools",
    "titleLen": 27,
    "desc": "Regex, cron, timestamps, QR codes and reference tables.",
    "descLen": 55,
@@ -1751,7 +1751,7 @@
   "mobile": {
    "url": "/tools/developer.html",
    "vw": 500,
-   "title": "Developer tools — Toolbench",
+   "title": "Developer tools — Devstackio Tools",
    "titleLen": 27,
    "desc": "Regex, cron, timestamps, QR codes and reference tables.",
    "descLen": 55,
@@ -1876,7 +1876,7 @@
   "desktop": {
    "url": "/tools/color.html",
    "vw": 1440,
-   "title": "Color tools — Toolbench",
+   "title": "Color tools — Devstackio Tools",
    "titleLen": 23,
    "desc": "Colour conversion, WCAG contrast, palettes and gradients.",
    "descLen": 57,
@@ -1990,7 +1990,7 @@
   "mobile": {
    "url": "/tools/color.html",
    "vw": 500,
-   "title": "Color tools — Toolbench",
+   "title": "Color tools — Devstackio Tools",
    "titleLen": 23,
    "desc": "Colour conversion, WCAG contrast, palettes and gradients.",
    "descLen": 57,
@@ -2110,7 +2110,7 @@
   "desktop": {
    "url": "/tools/mime.html",
    "vw": 1440,
-   "title": "MIME Type Lookup — Toolbench",
+   "title": "MIME Type Lookup — Devstackio Tools",
    "titleLen": 28,
    "desc": "Find the MIME type for an extension, or the extensions for a MIME type.",
    "descLen": 71,
@@ -2226,7 +2226,7 @@
   "mobile": {
    "url": "/tools/mime.html",
    "vw": 500,
-   "title": "MIME Type Lookup — Toolbench",
+   "title": "MIME Type Lookup — Devstackio Tools",
    "titleLen": 28,
    "desc": "Find the MIME type for an extension, or the extensions for a MIME type.",
    "descLen": 71,

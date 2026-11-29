@@ -4,7 +4,7 @@
   "mobile": {
    "url": "/tools/rssi.html",
    "vw": 390,
-   "title": "Signal Strength Guide — Toolbench",
+   "title": "Signal Strength Guide — Devstackio Tools",
    "titleLen": 33,
    "desc": "Convert dBm and RSSI to a quality score and expected throughput.",
    "descLen": 64,
@@ -191,7 +191,7 @@
   "mobile": {
    "url": "/tools/salary.html",
    "vw": 390,
-   "title": "Salary Converter — Toolbench",
+   "title": "Salary Converter — Devstackio Tools",
    "titleLen": 28,
    "desc": "Annual, monthly, weekly, daily and hourly pay in one view.",
    "descLen": 58,
@@ -317,7 +317,7 @@
   "mobile": {
    "url": "/tools/security.html",
    "vw": 390,
-   "title": "Security tools — Toolbench",
+   "title": "Security tools — Devstackio Tools",
    "titleLen": 26,
    "desc": "Passwords, hashes, encoding, tokens and entropy tools.",
    "descLen": 54,
@@ -438,7 +438,7 @@
   "mobile": {
    "url": "/tools/sha256.html",
    "vw": 390,
-   "title": "SHA-256 Hasher — Toolbench",
+   "title": "SHA-256 Hasher — Devstackio Tools",
    "titleLen": 26,
    "desc": "SHA-256 and SHA-512 digests for text and files.",
    "descLen": 47,
@@ -621,7 +621,7 @@
   "mobile": {
    "url": "/tools/simple-interest.html",
    "vw": 390,
-   "title": "Simple Interest Calculator — Toolbench",
+   "title": "Simple Interest Calculator — Devstackio Tools",
    "titleLen": 38,
    "desc": "Interest and total from principal, annual rate and time, with a year-by-year breakdown.",
    "descLen": 87,
@@ -747,7 +747,7 @@
   "mobile": {
    "url": "/tools/slug.html",
    "vw": 390,
-   "title": "Slug & Title Generator — Toolbench",
+   "title": "Slug & Title Generator — Devstackio Tools",
    "titleLen": 34,
    "desc": "Clean URL slugs, permalinks and title-case headings.",
    "descLen": 52,
@@ -955,7 +955,7 @@
   "mobile": {
    "url": "/tools/sort-dedupe.html",
    "vw": 390,
-   "title": "Sort & Deduplicate Lines — Toolbench",
+   "title": "Sort & Deduplicate Lines — Devstackio Tools",
    "titleLen": 36,
    "desc": "Clean up a list: sort, trim, drop blanks and remove duplicates.",
    "descLen": 63,
@@ -1103,7 +1103,7 @@
   "mobile": {
    "url": "/tools/subnet.html",
    "vw": 390,
-   "title": "Subnet & CIDR Calculator — Toolbench",
+   "title": "Subnet & CIDR Calculator — Devstackio Tools",
    "titleLen": 36,
    "desc": "Network, broadcast, host range and usable count from any prefix.",
    "descLen": 64,
@@ -1219,7 +1219,7 @@
   "mobile": {
    "url": "/tools/text-stats.html",
    "vw": 390,
-   "title": "Reading & Write Stats — Toolbench",
+   "title": "Reading & Write Stats — Devstackio Tools",
    "titleLen": 33,
    "desc": "Longest and shortest lines, average length and slowest-reading words.",
    "descLen": 69,
@@ -1349,7 +1349,7 @@
   "mobile": {
    "url": "/tools/text.html",
    "vw": 390,
-   "title": "Text tools — Toolbench",
+   "title": "Text tools — Devstackio Tools",
    "titleLen": 22,
    "desc": "Word counts, case changes, JSON, diffing and cleanup.",
    "descLen": 53,
@@ -1470,7 +1470,7 @@
   "mobile": {
    "url": "/tools/time-duration.html",
    "vw": 390,
-   "title": "Time Duration Calculator — Toolbench",
+   "title": "Time Duration Calculator — Devstackio Tools",
    "titleLen": 36,
    "desc": "Hours and minutes between two times, across midnight, with a break deducted.",
    "descLen": 76,
@@ -1602,7 +1602,7 @@
   "mobile": {
    "url": "/tools/timestamp.html",
    "vw": 390,
-   "title": "Timestamp Converter — Toolbench",
+   "title": "Timestamp Converter — Devstackio Tools",
    "titleLen": 31,
    "desc": "Unix epoch, milliseconds and ISO 8601 in both directions.",
    "descLen": 57,
@@ -1721,7 +1721,7 @@
   "mobile": {
    "url": "/tools/tints.html",
    "vw": 390,
-   "title": "Tints & Shades — Toolbench",
+   "title": "Tints & Shades — Devstackio Tools",
    "titleLen": 26,
    "desc": "A ladder of lighter and darker steps from one colour.",
    "descLen": 53,
@@ -1900,7 +1900,7 @@
   "mobile": {
    "url": "/tools/tip.html",
    "vw": 390,
-   "title": "Tip Calculator — Toolbench",
+   "title": "Tip Calculator — Devstackio Tools",
    "titleLen": 26,
    "desc": "Split a bill by head count with a tip percentage.",
    "descLen": 49,

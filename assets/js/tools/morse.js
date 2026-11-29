@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Morse code translator
+   Devstackio Tools — Morse code translator
    Encode text to International Morse, decode it back, and play it through
    the Web Audio API at the correct dot and dash timings.
    ========================================================================== */

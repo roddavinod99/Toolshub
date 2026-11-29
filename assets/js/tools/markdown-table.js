@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Markdown Table Builder
+   Devstackio Tools — Markdown Table Builder
    Turn tabs or pasted CSV into a GitHub flavoured Markdown table, with a
    live preview of how it will render.
    ========================================================================== */

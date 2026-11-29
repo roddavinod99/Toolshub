@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Placeholder Image Generator
+   Devstackio Tools — Placeholder Image Generator
    Build a sized SVG placeholder with your own text and colours, hand back the
    source, a data URI and a CSS rule.
    ========================================================================== */

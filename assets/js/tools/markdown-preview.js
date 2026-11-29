@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Markdown Preview
+   Devstackio Tools — Markdown Preview
    Convert Markdown to HTML with a live sandboxed iframe preview. Uses the
    vendored marked library. Everything runs in this tab. Nothing is uploaded.
    ========================================================================== */

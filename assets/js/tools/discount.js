@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — discount and tax
+   Devstackio Tools — discount and tax
    A percentage discount and a fixed discount, then tax on what is left.
    ========================================================================== */
 

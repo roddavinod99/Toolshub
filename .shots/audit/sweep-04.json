@@ -4,7 +4,7 @@
   "desktop": {
    "url": "/tools/find-replace.html",
    "vw": 1440,
-   "title": "Find & Replace — Toolbench",
+   "title": "Find & Replace — Devstackio Tools",
    "titleLen": 26,
    "desc": "Replace text with literal or regex matches, case and whole-word controls.",
    "descLen": 73,
@@ -149,7 +149,7 @@
   "mobile": {
    "url": "/tools/find-replace.html",
    "vw": 500,
-   "title": "Find & Replace — Toolbench",
+   "title": "Find & Replace — Devstackio Tools",
    "titleLen": 26,
    "desc": "Replace text with literal or regex matches, case and whole-word controls.",
    "descLen": 73,
@@ -300,7 +300,7 @@
   "desktop": {
    "url": "/tools/fonts.html",
    "vw": 1440,
-   "title": "Font & Glyph Tester — Toolbench",
+   "title": "Font & Glyph Tester — Devstackio Tools",
    "titleLen": 31,
    "desc": "Preview a string across installed fonts and check glyph coverage.",
    "descLen": 65,
@@ -423,7 +423,7 @@
   "mobile": {
    "url": "/tools/fonts.html",
    "vw": 500,
-   "title": "Font & Glyph Tester — Toolbench",
+   "title": "Font & Glyph Tester — Devstackio Tools",
    "titleLen": 31,
    "desc": "Preview a string across installed fonts and check glyph coverage.",
    "descLen": 65,
@@ -552,7 +552,7 @@
   "desktop": {
    "url": "/tools/fuel.html",
    "vw": 1440,
-   "title": "Fuel Cost Calculator — Toolbench",
+   "title": "Fuel Cost Calculator — Devstackio Tools",
    "titleLen": 32,
    "desc": "Cost per trip across several vehicles against real-world economy.",
    "descLen": 65,
@@ -675,7 +675,7 @@
   "mobile": {
    "url": "/tools/fuel.html",
    "vw": 500,
-   "title": "Fuel Cost Calculator — Toolbench",
+   "title": "Fuel Cost Calculator — Devstackio Tools",
    "titleLen": 32,
    "desc": "Cost per trip across several vehicles against real-world economy.",
    "descLen": 65,
@@ -869,7 +869,7 @@
   "desktop": {
    "url": "/tools/gitignore.html",
    "vw": 1440,
-   "title": "gitignore Generator — Toolbench",
+   "title": "gitignore Generator — Devstackio Tools",
    "titleLen": 31,
    "desc": "A sane ignore file for the language and stack you pick.",
    "descLen": 55,
@@ -1027,7 +1027,7 @@
   "mobile": {
    "url": "/tools/gitignore.html",
    "vw": 500,
-   "title": "gitignore Generator — Toolbench",
+   "title": "gitignore Generator — Devstackio Tools",
    "titleLen": 31,
    "desc": "A sane ignore file for the language and stack you pick.",
    "descLen": 55,
@@ -1191,7 +1191,7 @@
   "desktop": {
    "url": "/tools/gradient.html",
    "vw": 1440,
-   "title": "Gradient Maker — Toolbench",
+   "title": "Gradient Maker — Devstackio Tools",
    "titleLen": 26,
    "desc": "Linear, radial and conic gradients with the CSS to copy.",
    "descLen": 56,
@@ -1308,7 +1308,7 @@
   "mobile": {
    "url": "/tools/gradient.html",
    "vw": 500,
-   "title": "Gradient Maker — Toolbench",
+   "title": "Gradient Maker — Devstackio Tools",
    "titleLen": 26,
    "desc": "Linear, radial and conic gradients with the CSS to copy.",
    "descLen": 56,
@@ -1435,7 +1435,7 @@
   "desktop": {
    "url": "/tools/hash-id.html",
    "vw": 1440,
-   "title": "Hash Identifier — Toolbench",
+   "title": "Hash Identifier — Devstackio Tools",
    "titleLen": 27,
    "desc": "Name the algorithm behind an unknown-looking digest.",
    "descLen": 52,
@@ -1550,7 +1550,7 @@
   "mobile": {
    "url": "/tools/hash-id.html",
    "vw": 500,
-   "title": "Hash Identifier — Toolbench",
+   "title": "Hash Identifier — Devstackio Tools",
    "titleLen": 27,
    "desc": "Name the algorithm behind an unknown-looking digest.",
    "descLen": 52,
@@ -1671,7 +1671,7 @@
   "desktop": {
    "url": "/tools/hex-rgb.html",
    "vw": 1440,
-   "title": "HEX / RGB / HSL Converter — Toolbench",
+   "title": "HEX / RGB / HSL Converter — Devstackio Tools",
    "titleLen": 37,
    "desc": "Convert between HEX, RGB, HSL, HSV and OKLCH in either direction.",
    "descLen": 65,
@@ -1782,7 +1782,7 @@
   "mobile": {
    "url": "/tools/hex-rgb.html",
    "vw": 500,
-   "title": "HEX / RGB / HSL Converter — Toolbench",
+   "title": "HEX / RGB / HSL Converter — Devstackio Tools",
    "titleLen": 37,
    "desc": "Convert between HEX, RGB, HSL, HSV and OKLCH in either direction.",
    "descLen": 65,
@@ -1899,7 +1899,7 @@
   "desktop": {
    "url": "/tools/http-status.html",
    "vw": 1440,
-   "title": "HTTP Status Reference — Toolbench",
+   "title": "HTTP Status Reference — Devstackio Tools",
    "titleLen": 33,
    "desc": "Every status code with what to actually do about it.",
    "descLen": 52,
@@ -2080,7 +2080,7 @@
   "mobile": {
    "url": "/tools/http-status.html",
    "vw": 500,
-   "title": "HTTP Status Reference — Toolbench",
+   "title": "HTTP Status Reference — Devstackio Tools",
    "titleLen": 33,
    "desc": "Every status code with what to actually do about it.",
    "descLen": 52,
@@ -2267,7 +2267,7 @@
   "desktop": {
    "url": "/tools/invisible.html",
    "vw": 1440,
-   "title": "Invisible Character Detector — Toolbench",
+   "title": "Invisible Character Detector — Devstackio Tools",
    "titleLen": 40,
    "desc": "Find zero-width and direction marks hiding in pasted text.",
    "descLen": 58,
@@ -2378,7 +2378,7 @@
   "mobile": {
    "url": "/tools/invisible.html",
    "vw": 500,
-   "title": "Invisible Character Detector — Toolbench",
+   "title": "Invisible Character Detector — Devstackio Tools",
    "titleLen": 40,
    "desc": "Find zero-width and direction marks hiding in pasted text.",
    "descLen": 58,
@@ -2495,7 +2495,7 @@
   "desktop": {
    "url": "/tools/ip-check.html",
    "vw": 1440,
-   "title": "IP Address Validator — Toolbench",
+   "title": "IP Address Validator — Devstackio Tools",
    "titleLen": 32,
    "desc": "IPv4 and IPv6 syntax check, class, scope and reserved range.",
    "descLen": 60,
@@ -2608,7 +2608,7 @@
   "mobile": {
    "url": "/tools/ip-check.html",
    "vw": 500,
-   "title": "IP Address Validator — Toolbench",
+   "title": "IP Address Validator — Devstackio Tools",
    "titleLen": 32,
    "desc": "IPv4 and IPv6 syntax check, class, scope and reserved range.",
    "descLen": 60,
@@ -2727,7 +2727,7 @@
   "desktop": {
    "url": "/tools/json-fmt.html",
    "vw": 1440,
-   "title": "JSON Formatter — Toolbench",
+   "title": "JSON Formatter — Devstackio Tools",
    "titleLen": 26,
    "desc": "Pretty-print, minify and validate JSON with the error line number.",
    "descLen": 66,
@@ -2884,7 +2884,7 @@
   "mobile": {
    "url": "/tools/json-fmt.html",
    "vw": 500,
-   "title": "JSON Formatter — Toolbench",
+   "title": "JSON Formatter — Devstackio Tools",
    "titleLen": 26,
    "desc": "Pretty-print, minify and validate JSON with the error line number.",
    "descLen": 66,
@@ -3047,7 +3047,7 @@
   "desktop": {
    "url": "/tools/json-schema.html",
    "vw": 1440,
-   "title": "JSON to JSON Schema — Toolbench",
+   "title": "JSON to JSON Schema — Devstackio Tools",
    "titleLen": 31,
    "desc": "Generate a draft 2020-12 schema from a JSON sample.",
    "descLen": 51,
@@ -3181,7 +3181,7 @@
   "mobile": {
    "url": "/tools/json-schema.html",
    "vw": 500,
-   "title": "JSON to JSON Schema — Toolbench",
+   "title": "JSON to JSON Schema — Devstackio Tools",
    "titleLen": 31,
    "desc": "Generate a draft 2020-12 schema from a JSON sample.",
    "descLen": 51,
@@ -3321,7 +3321,7 @@
   "desktop": {
    "url": "/tools/json-ts.html",
    "vw": 1440,
-   "title": "JSON to TypeScript — Toolbench",
+   "title": "JSON to TypeScript — Devstackio Tools",
    "titleLen": 30,
    "desc": "Turn a JSON sample into TypeScript interfaces, with optional and readonly fields.",
    "descLen": 81,
@@ -3455,7 +3455,7 @@
   "mobile": {
    "url": "/tools/json-ts.html",
    "vw": 500,
-   "title": "JSON to TypeScript — Toolbench",
+   "title": "JSON to TypeScript — Devstackio Tools",
    "titleLen": 30,
    "desc": "Turn a JSON sample into TypeScript interfaces, with optional and readonly fields.",
    "descLen": 81,
@@ -3595,7 +3595,7 @@
   "desktop": {
    "url": "/tools/json-xml.html",
    "vw": 1440,
-   "title": "JSON ↔ XML & YAML — Toolbench",
+   "title": "JSON ↔ XML & YAML — Devstackio Tools",
    "titleLen": 29,
    "desc": "Convert between structured formats without losing the key order.",
    "descLen": 64,
@@ -3723,7 +3723,7 @@
   "mobile": {
    "url": "/tools/json-xml.html",
    "vw": 500,
-   "title": "JSON ↔ XML & YAML — Toolbench",
+   "title": "JSON ↔ XML & YAML — Devstackio Tools",
    "titleLen": 29,
    "desc": "Convert between structured formats without losing the key order.",
    "descLen": 64,

@@ -8,50 +8,50 @@ theme-color 93 favicon 0 robots { null: 93 }
 -- titles --
 duplicate titles []
 title len outside 30-60 44
-/tools/calculators.html | 29 | Calculators tools — Toolbench
-/tools/networking.html | 28 | Networking tools — Toolbench
-/tools/security.html | 26 | Security tools — Toolbench
-/tools/text.html | 22 | Text tools — Toolbench
-/tools/character.html | 27 | Character tools — Toolbench
-/tools/image.html | 23 | Image tools — Toolbench
-/tools/developer.html | 27 | Developer tools — Toolbench
-/tools/color.html | 23 | Color tools — Toolbench
-/tools/mime.html | 28 | MIME Type Lookup — Toolbench
-/tools/age.html | 26 | Age Calculator — Toolbench
-/tools/ascii.html | 23 | ASCII Table — Toolbench
-/tools/bmi.html | 26 | BMI Calculator — Toolbench
-/tools/case.html | 26 | Case Converter — Toolbench
-/tools/compound.html | 29 | Compound Interest — Toolbench
-/tools/compress.html | 28 | Image Compressor — Toolbench
-/tools/csv-json.html | 22 | CSV ↔ JSON — Toolbench
-/tools/date-diff.html | 27 | Date Difference — Toolbench
-/tools/diff.html | 21 | Text Diff — Toolbench
-/tools/discount.html | 26 | Discount & Tax — Toolbench
-/tools/dns.html | 22 | DNS Lookup — Toolbench
-/tools/favicon.html | 29 | Favicon Generator — Toolbench
-/tools/find-replace.html | 26 | Find & Replace — Toolbench
-/tools/gradient.html | 26 | Gradient Maker — Toolbench
-/tools/hash-id.html | 27 | Hash Identifier — Toolbench
-/tools/json-fmt.html | 26 | JSON Formatter — Toolbench
-/tools/json-xml.html | 29 | JSON ↔ XML & YAML — Toolbench
-/tools/jwt.html | 23 | JWT Decoder — Toolbench
-/tools/mac.html | 28 | MAC Address Info — Toolbench
-/tools/md5.html | 22 | MD5 Hasher — Toolbench
-/tools/mix.html | 24 | Colour Mixer — Toolbench
-/tools/palette.html | 29 | Palette Extractor — Toolbench
-/tools/palette-gen.html | 29 | Palette Generator — Toolbench
-/tools/pct-change.html | 29 | Percentage Change — Toolbench
-/tools/port-check.html | 24 | Port Checker — Toolbench
-/tools/regex.html | 24 | Regex Tester — Toolbench
-/tools/resize.html | 25 | Resize & Crop — Toolbench
-/tools/salary.html | 28 | Salary Converter — Toolbench
-/tools/sha256.html | 26 | SHA-256 Hasher — Toolbench
-/tools/tints.html | 26 | Tints & Shades — Toolbench
-/tools/tip.html | 26 | Tip Calculator — Toolbench
-/tools/unicode.html | 29 | Unicode Inspector — Toolbench
-/tools/units.html | 26 | Unit Converter — Toolbench
-/tools/whois.html | 24 | WHOIS Lookup — Toolbench
-/tools/word-count.html | 24 | Word Counter — Toolbench
+/tools/calculators.html | 29 | Calculators tools — Devstackio Tools
+/tools/networking.html | 28 | Networking tools — Devstackio Tools
+/tools/security.html | 26 | Security tools — Devstackio Tools
+/tools/text.html | 22 | Text tools — Devstackio Tools
+/tools/character.html | 27 | Character tools — Devstackio Tools
+/tools/image.html | 23 | Image tools — Devstackio Tools
+/tools/developer.html | 27 | Developer tools — Devstackio Tools
+/tools/color.html | 23 | Color tools — Devstackio Tools
+/tools/mime.html | 28 | MIME Type Lookup — Devstackio Tools
+/tools/age.html | 26 | Age Calculator — Devstackio Tools
+/tools/ascii.html | 23 | ASCII Table — Devstackio Tools
+/tools/bmi.html | 26 | BMI Calculator — Devstackio Tools
+/tools/case.html | 26 | Case Converter — Devstackio Tools
+/tools/compound.html | 29 | Compound Interest — Devstackio Tools
+/tools/compress.html | 28 | Image Compressor — Devstackio Tools
+/tools/csv-json.html | 22 | CSV ↔ JSON — Devstackio Tools
+/tools/date-diff.html | 27 | Date Difference — Devstackio Tools
+/tools/diff.html | 21 | Text Diff — Devstackio Tools
+/tools/discount.html | 26 | Discount & Tax — Devstackio Tools
+/tools/dns.html | 22 | DNS Lookup — Devstackio Tools
+/tools/favicon.html | 29 | Favicon Generator — Devstackio Tools
+/tools/find-replace.html | 26 | Find & Replace — Devstackio Tools
+/tools/gradient.html | 26 | Gradient Maker — Devstackio Tools
+/tools/hash-id.html | 27 | Hash Identifier — Devstackio Tools
+/tools/json-fmt.html | 26 | JSON Formatter — Devstackio Tools
+/tools/json-xml.html | 29 | JSON ↔ XML & YAML — Devstackio Tools
+/tools/jwt.html | 23 | JWT Decoder — Devstackio Tools
+/tools/mac.html | 28 | MAC Address Info — Devstackio Tools
+/tools/md5.html | 22 | MD5 Hasher — Devstackio Tools
+/tools/mix.html | 24 | Colour Mixer — Devstackio Tools
+/tools/palette.html | 29 | Palette Extractor — Devstackio Tools
+/tools/palette-gen.html | 29 | Palette Generator — Devstackio Tools
+/tools/pct-change.html | 29 | Percentage Change — Devstackio Tools
+/tools/port-check.html | 24 | Port Checker — Devstackio Tools
+/tools/regex.html | 24 | Regex Tester — Devstackio Tools
+/tools/resize.html | 25 | Resize & Crop — Devstackio Tools
+/tools/salary.html | 28 | Salary Converter — Devstackio Tools
+/tools/sha256.html | 26 | SHA-256 Hasher — Devstackio Tools
+/tools/tints.html | 26 | Tints & Shades — Devstackio Tools
+/tools/tip.html | 26 | Tip Calculator — Devstackio Tools
+/tools/unicode.html | 29 | Unicode Inspector — Devstackio Tools
+/tools/units.html | 26 | Unit Converter — Devstackio Tools
+/tools/whois.html | 24 | WHOIS Lookup — Devstackio Tools
+/tools/word-count.html | 24 | Word Counter — Devstackio Tools
 desc len <50 or >160 5
 /tools/convert.html | 46
 /tools/discount.html | 43

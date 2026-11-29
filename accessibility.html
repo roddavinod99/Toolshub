@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/js/consent.js"></script>
 <script src="assets/js/analytics.js"></script>
-<title>Accessibility — Toolbench</title>
-<meta name="description" content="Toolbench's accessibility commitment: our WCAG 2.2 AA target, how the site is tested, known limits, and how to send feedback.">
+<title>Accessibility — devstackio tools</title>
+<meta name="description" content="devstackio tools's accessibility commitment: our WCAG 2.2 AA target, how the site is tested, known limits, and how to send feedback.">
 <meta name="color-scheme" content="dark light">
-<link rel="canonical" href="https://tools.devstackio.com/accessibility.html">
+<link rel="canonical" href="https://www.devstackio.com/accessibility.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Accessibility — Toolbench">
-<meta property="og:description" content="Toolbench's accessibility commitment: our WCAG 2.2 AA target, how the site is tested, known limits, and how to send feedback.">
-<meta property="og:url" content="https://tools.devstackio.com/accessibility.html">
-<meta property="og:site_name" content="Toolbench">
+<meta property="og:title" content="Accessibility — devstackio tools">
+<meta property="og:description" content="devstackio tools's accessibility commitment: our WCAG 2.2 AA target, how the site is tested, known limits, and how to send feedback.">
+<meta property="og:url" content="https://www.devstackio.com/accessibility.html">
+<meta property="og:site_name" content="Devstackio Tools">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Accessibility — Toolbench">
-<meta name="twitter:description" content="Toolbench's accessibility commitment: our WCAG 2.2 AA target, how the site is tested, known limits, and how to send feedback.">
+<meta name="twitter:title" content="Accessibility — devstackio tools">
+<meta name="twitter:description" content="devstackio tools's accessibility commitment: our WCAG 2.2 AA target, how the site is tested, known limits, and how to send feedback.">
 <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/page.css">
@@ -39,16 +40,16 @@
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "Accessibility — Toolbench",
-  "description": "Toolbench's accessibility commitment: our WCAG 2.2 AA target, how the site is tested, known limits, and how to send feedback.",
-  "url": "https://tools.devstackio.com/accessibility.html",
+  "name": "Accessibility — devstackio tools",
+  "description": "devstackio tools's accessibility commitment: our WCAG 2.2 AA target, how the site is tested, known limits, and how to send feedback.",
+  "url": "https://www.devstackio.com/accessibility.html",
   "inLanguage": "en-GB",
   "isAccessibleForFree": true,
-  "publisher": { "@type": "Organization", "name": "Toolbench", "url": "https://tools.devstackio.com/", "email": "contact@devstackio.com" },
+  "publisher": { "@type": "Organization", "name": "devstackio tools", "url": "https://www.devstackio.com/", "email": "contact@devstackio.com" },
   "breadcrumbs": {
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "All tools", "item": "https://tools.devstackio.com/" },
+      { "@type": "ListItem", "position": 1, "name": "All tools", "item": "https://www.devstackio.com/" },
       { "@type": "ListItem", "position": 2, "name": "Accessibility" }
     ]
   }
@@ -67,23 +68,23 @@
       <div>
         <a class="page-crumb" href="index.html">&larr; all tools</a>
         <h1>Accessibility</h1>
-        <p>How Toolbench aims to work for everyone, and how to tell us when it does not.</p>
+        <p>How devstackio tools aims to work for everyone, and how to tell us when it does not.</p>
       </div>
     </div>
   </div>
 
   <div class="wrap page-body prose" id="main-content">
-    <p class="hint">Last updated: 26 October 2026.</p>
+    <p class="hint">Last updated: 30 November 2026.</p>
 
     <h2>1. Our commitment</h2>
-    <p>Toolbench should be usable by as many people as possible, including people who use a
+    <p>devstackio tools should be usable by as many people as possible, including people who use a
     keyboard, a screen reader, a screen magnifier, or a colour scheme of their own. Accessibility
     is part of how each tool is built and tested, not an afterthought.</p>
 
     <h2>2. Conformance target</h2>
-    <p>We aim to meet the <b>Web Content Accessibility Guidelines (WCAG) 2.2, Level AA</b>, which is
-    also the basis of the European standard EN&nbsp;301&nbsp;549. We treat this as a target we keep
-    working towards, not a one-time badge.</p>
+    <p>We aim to meet the <b>Web Content Accessibility Guidelines (WCAG) 2.2,
+    Level AA</b>. This is a target, not a claim of audited conformance or
+    certification. Applicable accessibility rules differ by country and service.</p>
 
     <h2>3. How the site is made accessible</h2>
     <ul>
@@ -102,9 +103,9 @@
       horizontal scrolling, and works with browser zoom.</li>
       <li><b>Motion.</b> Animation and transitions are reduced when your device asks for reduced
       motion.</li>
-      <li><b>Automated testing.</b> Every page is scanned with axe-core in both themes and both
-      contrast states, and the suite also checks heading order, landmark structure, duplicate ids,
-      unlabelled controls and overflow at phone and desktop widths.</li>
+      <li><b>Automated testing.</b> The repository includes axe-core and browser
+      checks. Automated checks do not prove that every page or future third-party
+      advertisement is accessible; manual assistive-technology testing is still needed.</li>
     </ul>
 
     <h2>4. Known limitations</h2>
@@ -143,7 +144,7 @@
 
 <noscript>
   <div class="wrap" style="padding-block:40px;color:var(--ink-dim)">
-    Toolbench builds its tool index in the browser, so it needs JavaScript enabled.
+    devstackio tools builds its tool index in the browser, so it needs JavaScript enabled.
   </div>
 </noscript>
 

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Unicode Inspector
+   Devstackio Tools — Unicode Inspector
    Code point, block, UTF-8 bytes, UTF-16 units, escapes and normalisation
    for one character or for every character in a pasted string.
    ========================================================================== */

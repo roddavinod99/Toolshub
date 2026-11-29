@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — CSP Header Generator
+   Devstackio Tools — CSP Header Generator
    Builds a Content Security Policy header with script, style, image and
    connect sources. Output is copyable and downloadable. Everything runs in
    this tab. Nothing is uploaded.

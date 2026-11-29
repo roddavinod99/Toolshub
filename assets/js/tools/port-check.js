@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Port checker
+   Devstackio Tools — Port checker
    One opt-in HTTP request to the target host and port, plus a local table of
    the well known port numbers and what they are used for.
    ========================================================================== */

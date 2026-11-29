@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — category page
+   Devstackio Tools — category page
    Renders the category header, a local filter, and its tool list.
    ========================================================================== */
 
@@ -66,7 +66,7 @@
     var wip = tools.filter(function (t) { return t.status === "wip"; });
     var planned = tools.filter(function (t) { return t.status === "planned"; });
 
-    document.title = cat.name + " tools — Toolbench";
+    document.title = cat.name + " tools — Devstackio Tools";
 
     /* header */
     document.getElementById("cat-head").innerHTML =

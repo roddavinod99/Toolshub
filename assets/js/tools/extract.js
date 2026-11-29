@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Email and URL Extractor
+   Devstackio Tools — Email and URL Extractor
    Extract email addresses and URLs from pasted text. Shows matches with
    context, de-duplicated lists, and copy/download for each kind. Everything
    runs in this tab. Nothing is uploaded.

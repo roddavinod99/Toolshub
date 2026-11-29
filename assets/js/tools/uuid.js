@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — UUID and ULID generator
+   Devstackio Tools — UUID and ULID generator
    UUID v4, UUID v7, ULID and nanoid-style identifiers, in bulk, from the
    browser's crypto source. The raw random bytes are shown before they are
    encoded, so you can see what the identifier is made of.

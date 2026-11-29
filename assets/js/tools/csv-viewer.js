@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — CSV Viewer
+   Devstackio Tools — CSV Viewer
    Parse CSV with delimiter and quoting controls, show a table with row and
    column counts, and copy or download the parsed rows. Everything runs in
    this tab. Nothing is uploaded.

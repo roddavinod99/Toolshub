@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Typing Speed Test
+   Devstackio Tools — Typing Speed Test
    Measure typing speed in words per minute with accuracy tracking.
    Type the displayed passage as quickly and accurately as possible.
    Everything runs in this tab. Nothing is uploaded.

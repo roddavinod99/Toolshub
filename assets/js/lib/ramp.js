@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — tonal ramp  (global: TR)
+   Devstackio Tools — tonal ramp  (global: TR)
    The ramp the Palette Generator tool is built on, pulled out of the tool
    so the site theme and the tool walk colour the same way: OKLCH
    lightness, the seed's own hue and chroma, gamut mapped to sRGB.

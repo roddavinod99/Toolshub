@@ -5,7 +5,7 @@
   "desktop": {
    "url": "/",
    "vw": 1440,
-   "title": "Toolbench — free online calculators and utility tools",
+   "title": "Devstackio Tools — free online calculators and utility tools",
    "titleLen": 53,
    "desc": "A bench of free calculators, converters, networking, security, text, character, image, developer and colour tools. Everything runs in your browser.",
    "descLen": 147,
@@ -96,7 +96,7 @@
   "mobile": {
    "url": "/",
    "vw": 390,
-   "title": "Toolbench — free online calculators and utility tools",
+   "title": "Devstackio Tools — free online calculators and utility tools",
    "titleLen": 53,
    "desc": "A bench of free calculators, converters, networking, security, text, character, image, developer and colour tools. Everything runs in your browser.",
    "descLen": 147,
@@ -208,7 +208,7 @@
   "desktop": {
    "url": "/tools/calculators.html",
    "vw": 1440,
-   "title": "Calculators tools — Toolbench",
+   "title": "Calculators tools — Devstackio Tools",
    "titleLen": 29,
    "desc": "Percentage, finance, health, dates and unit calculators.",
    "descLen": 56,
@@ -337,7 +337,7 @@
   "mobile": {
    "url": "/tools/calculators.html",
    "vw": 390,
-   "title": "Calculators tools — Toolbench",
+   "title": "Calculators tools — Devstackio Tools",
    "titleLen": 29,
    "desc": "Percentage, finance, health, dates and unit calculators.",
    "descLen": 56,
@@ -478,7 +478,7 @@
   "desktop": {
    "url": "/tools/networking.html",
    "vw": 1440,
-   "title": "Networking tools — Toolbench",
+   "title": "Networking tools — Devstackio Tools",
    "titleLen": 28,
    "desc": "Subnets, IP addresses, ports, DNS, WHOIS and signal tools.",
    "descLen": 58,
@@ -597,7 +597,7 @@
   "mobile": {
    "url": "/tools/networking.html",
    "vw": 390,
-   "title": "Networking tools — Toolbench",
+   "title": "Networking tools — Devstackio Tools",
    "titleLen": 28,
    "desc": "Subnets, IP addresses, ports, DNS, WHOIS and signal tools.",
    "descLen": 58,
@@ -728,7 +728,7 @@
   "desktop": {
    "url": "/tools/security.html",
    "vw": 1440,
-   "title": "Security tools — Toolbench",
+   "title": "Security tools — Devstackio Tools",
    "titleLen": 26,
    "desc": "Passwords, hashes, encoding, tokens and entropy tools.",
    "descLen": 54,
@@ -849,7 +849,7 @@
   "mobile": {
    "url": "/tools/security.html",
    "vw": 390,
-   "title": "Security tools — Toolbench",
+   "title": "Security tools — Devstackio Tools",
    "titleLen": 26,
    "desc": "Passwords, hashes, encoding, tokens and entropy tools.",
    "descLen": 54,
@@ -982,7 +982,7 @@
   "desktop": {
    "url": "/tools/text.html",
    "vw": 1440,
-   "title": "Text tools — Toolbench",
+   "title": "Text tools — Devstackio Tools",
    "titleLen": 22,
    "desc": "Word counts, case changes, JSON, diffing and cleanup.",
    "descLen": 53,
@@ -1103,7 +1103,7 @@
   "mobile": {
    "url": "/tools/text.html",
    "vw": 390,
-   "title": "Text tools — Toolbench",
+   "title": "Text tools — Devstackio Tools",
    "titleLen": 22,
    "desc": "Word counts, case changes, JSON, diffing and cleanup.",
    "descLen": 53,
@@ -1236,7 +1236,7 @@
   "desktop": {
    "url": "/tools/character.html",
    "vw": 1440,
-   "title": "Character tools — Toolbench",
+   "title": "Character tools — Devstackio Tools",
    "titleLen": 27,
    "desc": "Unicode code points, ASCII, emoji and invisible marks.",
    "descLen": 54,
@@ -1353,7 +1353,7 @@
   "mobile": {
    "url": "/tools/character.html",
    "vw": 390,
-   "title": "Character tools — Toolbench",
+   "title": "Character tools — Devstackio Tools",
    "titleLen": 27,
    "desc": "Unicode code points, ASCII, emoji and invisible marks.",
    "descLen": 54,
@@ -1482,7 +1482,7 @@
   "desktop": {
    "url": "/tools/image.html",
    "vw": 1440,
-   "title": "Image tools — Toolbench",
+   "title": "Image tools — Devstackio Tools",
    "titleLen": 23,
    "desc": "Compress, resize, convert and strip images locally.",
    "descLen": 51,
@@ -1600,7 +1600,7 @@
   "mobile": {
    "url": "/tools/image.html",
    "vw": 390,
-   "title": "Image tools — Toolbench",
+   "title": "Image tools — Devstackio Tools",
    "titleLen": 23,
    "desc": "Compress, resize, convert and strip images locally.",
    "descLen": 51,
@@ -1730,7 +1730,7 @@
   "desktop": {
    "url": "/tools/developer.html",
    "vw": 1440,
-   "title": "Developer tools — Toolbench",
+   "title": "Developer tools — Devstackio Tools",
    "titleLen": 27,
    "desc": "Regex, cron, timestamps, QR codes and reference tables.",
    "descLen": 55,
@@ -1852,7 +1852,7 @@
   "mobile": {
    "url": "/tools/developer.html",
    "vw": 390,
-   "title": "Developer tools — Toolbench",
+   "title": "Developer tools — Devstackio Tools",
    "titleLen": 27,
    "desc": "Regex, cron, timestamps, QR codes and reference tables.",
    "descLen": 55,
@@ -1986,7 +1986,7 @@
   "desktop": {
    "url": "/tools/color.html",
    "vw": 1440,
-   "title": "Color tools — Toolbench",
+   "title": "Color tools — Devstackio Tools",
    "titleLen": 23,
    "desc": "Colour conversion, WCAG contrast, palettes and gradients.",
    "descLen": 57,
@@ -2103,7 +2103,7 @@
   "mobile": {
    "url": "/tools/color.html",
    "vw": 390,
-   "title": "Color tools — Toolbench",
+   "title": "Color tools — Devstackio Tools",
    "titleLen": 23,
    "desc": "Colour conversion, WCAG contrast, palettes and gradients.",
    "descLen": 57,
@@ -2232,7 +2232,7 @@
   "desktop": {
    "url": "/tools/converters.html",
    "vw": 1440,
-   "title": "Converters tools — Toolbench",
+   "title": "Converters tools — Devstackio Tools",
    "titleLen": 28,
    "desc": "Number bases, Roman numerals, fractions, scientific notation, dates, time zones, images and Markdown.",
    "descLen": 101,
@@ -2350,7 +2350,7 @@
   "mobile": {
    "url": "/tools/converters.html",
    "vw": 390,
-   "title": "Converters tools — Toolbench",
+   "title": "Converters tools — Devstackio Tools",
    "titleLen": 28,
    "desc": "Number bases, Roman numerals, fractions, scientific notation, dates, time zones, images and Markdown.",
    "descLen": 101,
@@ -2480,7 +2480,7 @@
   "desktop": {
    "url": "/tools/bmi.html",
    "vw": 1440,
-   "title": "BMI Calculator — Toolbench",
+   "title": "BMI Calculator — Devstackio Tools",
    "titleLen": 26,
    "desc": "Body mass index in metric or imperial, with the healthy range for your height.",
    "descLen": 78,
@@ -2608,7 +2608,7 @@
   "mobile": {
    "url": "/tools/bmi.html",
    "vw": 390,
-   "title": "BMI Calculator — Toolbench",
+   "title": "BMI Calculator — Devstackio Tools",
    "titleLen": 26,
    "desc": "Body mass index in metric or imperial, with the healthy range for your height.",
    "descLen": 78,
@@ -2748,7 +2748,7 @@
   "desktop": {
    "url": "/tools/emi.html",
    "vw": 1440,
-   "title": "Loan & EMI Calculator — Toolbench",
+   "title": "Loan & EMI Calculator — Devstackio Tools",
    "titleLen": 33,
    "desc": "Monthly payment, total interest and full amortisation schedule.",
    "descLen": 63,
@@ -2876,7 +2876,7 @@
   "mobile": {
    "url": "/tools/emi.html",
    "vw": 390,
-   "title": "Loan & EMI Calculator — Toolbench",
+   "title": "Loan & EMI Calculator — Devstackio Tools",
    "titleLen": 33,
    "desc": "Monthly payment, total interest and full amortisation schedule.",
    "descLen": 63,
@@ -3081,7 +3081,7 @@
   "desktop": {
    "url": "/tools/percentage.html",
    "vw": 1440,
-   "title": "Percentage Calculator — Toolbench",
+   "title": "Percentage Calculator — Devstackio Tools",
    "titleLen": 33,
    "desc": "What is 15% of a number, what percentage is A of B, and the rest.",
    "descLen": 65,
@@ -3209,7 +3209,7 @@
   "mobile": {
    "url": "/tools/percentage.html",
    "vw": 390,
-   "title": "Percentage Calculator — Toolbench",
+   "title": "Percentage Calculator — Devstackio Tools",
    "titleLen": 33,
    "desc": "What is 15% of a number, what percentage is A of B, and the rest.",
    "descLen": 65,
@@ -3349,7 +3349,7 @@
   "desktop": {
    "url": "/tools/pct-change.html",
    "vw": 1440,
-   "title": "Percentage Change — Toolbench",
+   "title": "Percentage Change — Devstackio Tools",
    "titleLen": 29,
    "desc": "Growth or drop between two values, in either direction.",
    "descLen": 55,
@@ -3477,7 +3477,7 @@
   "mobile": {
    "url": "/tools/pct-change.html",
    "vw": 390,
-   "title": "Percentage Change — Toolbench",
+   "title": "Percentage Change — Devstackio Tools",
    "titleLen": 29,
    "desc": "Growth or drop between two values, in either direction.",
    "descLen": 55,
@@ -3617,7 +3617,7 @@
   "desktop": {
    "url": "/tools/age.html",
    "vw": 1440,
-   "title": "Age Calculator — Toolbench",
+   "title": "Age Calculator — Devstackio Tools",
    "titleLen": 26,
    "desc": "Exact age in years, months and days, plus the next birthday.",
    "descLen": 60,
@@ -3745,7 +3745,7 @@
   "mobile": {
    "url": "/tools/age.html",
    "vw": 390,
-   "title": "Age Calculator — Toolbench",
+   "title": "Age Calculator — Devstackio Tools",
    "titleLen": 26,
    "desc": "Exact age in years, months and days, plus the next birthday.",
    "descLen": 60,
@@ -3885,7 +3885,7 @@
   "desktop": {
    "url": "/tools/date-diff.html",
    "vw": 1440,
-   "title": "Date Difference — Toolbench",
+   "title": "Date Difference — Devstackio Tools",
    "titleLen": 27,
    "desc": "Days, weeks and working days between any two dates.",
    "descLen": 51,
@@ -4013,7 +4013,7 @@
   "mobile": {
    "url": "/tools/date-diff.html",
    "vw": 390,
-   "title": "Date Difference — Toolbench",
+   "title": "Date Difference — Devstackio Tools",
    "titleLen": 27,
    "desc": "Days, weeks and working days between any two dates.",
    "descLen": 51,
@@ -4218,7 +4218,7 @@
   "desktop": {
    "url": "/tools/compound.html",
    "vw": 1440,
-   "title": "Compound Interest — Toolbench",
+   "title": "Compound Interest — Devstackio Tools",
    "titleLen": 29,
    "desc": "Projected balance with monthly or annual compounding.",
    "descLen": 53,
@@ -4346,7 +4346,7 @@
   "mobile": {
    "url": "/tools/compound.html",
    "vw": 390,
-   "title": "Compound Interest — Toolbench",
+   "title": "Compound Interest — Devstackio Tools",
    "titleLen": 29,
    "desc": "Projected balance with monthly or annual compounding.",
    "descLen": 53,
@@ -4551,7 +4551,7 @@
   "desktop": {
    "url": "/tools/discount.html",
    "vw": 1440,
-   "title": "Discount & Tax — Toolbench",
+   "title": "Discount & Tax — Devstackio Tools",
    "titleLen": 26,
    "desc": "Stacked discounts and sales tax on a price.",
    "descLen": 43,
@@ -4679,7 +4679,7 @@
   "mobile": {
    "url": "/tools/discount.html",
    "vw": 390,
-   "title": "Discount & Tax — Toolbench",
+   "title": "Discount & Tax — Devstackio Tools",
    "titleLen": 26,
    "desc": "Stacked discounts and sales tax on a price.",
    "descLen": 43,
@@ -4819,7 +4819,7 @@
   "desktop": {
    "url": "/tools/tip.html",
    "vw": 1440,
-   "title": "Tip Calculator — Toolbench",
+   "title": "Tip Calculator — Devstackio Tools",
    "titleLen": 26,
    "desc": "Split a bill by head count with a tip percentage.",
    "descLen": 49,
@@ -4947,7 +4947,7 @@
   "mobile": {
    "url": "/tools/tip.html",
    "vw": 390,
-   "title": "Tip Calculator — Toolbench",
+   "title": "Tip Calculator — Devstackio Tools",
    "titleLen": 26,
    "desc": "Split a bill by head count with a tip percentage.",
    "descLen": 49,
@@ -5087,7 +5087,7 @@
   "desktop": {
    "url": "/tools/units.html",
    "vw": 1440,
-   "title": "Unit Converter — Toolbench",
+   "title": "Unit Converter — Devstackio Tools",
    "titleLen": 26,
    "desc": "Length, mass, temperature, area, volume, speed and data size.",
    "descLen": 61,
@@ -5215,7 +5215,7 @@
   "mobile": {
    "url": "/tools/units.html",
    "vw": 390,
-   "title": "Unit Converter — Toolbench",
+   "title": "Unit Converter — Devstackio Tools",
    "titleLen": 26,
    "desc": "Length, mass, temperature, area, volume, speed and data size.",
    "descLen": 61,
@@ -5355,7 +5355,7 @@
   "desktop": {
    "url": "/tools/bmr.html",
    "vw": 1440,
-   "title": "BMR & Macro Calculator — Toolbench",
+   "title": "BMR & Macro Calculator — Devstackio Tools",
    "titleLen": 34,
    "desc": "Basal metabolic rate, activity multiplier and daily macro targets.",
    "descLen": 66,
@@ -5483,7 +5483,7 @@
   "mobile": {
    "url": "/tools/bmr.html",
    "vw": 390,
-   "title": "BMR & Macro Calculator — Toolbench",
+   "title": "BMR & Macro Calculator — Devstackio Tools",
    "titleLen": 34,
    "desc": "Basal metabolic rate, activity multiplier and daily macro targets.",
    "descLen": 66,
@@ -5623,7 +5623,7 @@
   "desktop": {
    "url": "/tools/fuel.html",
    "vw": 1440,
-   "title": "Fuel Cost Calculator — Toolbench",
+   "title": "Fuel Cost Calculator — Devstackio Tools",
    "titleLen": 32,
    "desc": "Cost per trip across several vehicles against real-world economy.",
    "descLen": 65,
@@ -5751,7 +5751,7 @@
   "mobile": {
    "url": "/tools/fuel.html",
    "vw": 390,
-   "title": "Fuel Cost Calculator — Toolbench",
+   "title": "Fuel Cost Calculator — Devstackio Tools",
    "titleLen": 32,
    "desc": "Cost per trip across several vehicles against real-world economy.",
    "descLen": 65,
@@ -5956,7 +5956,7 @@
   "desktop": {
    "url": "/tools/simple-interest.html",
    "vw": 1440,
-   "title": "Simple Interest Calculator — Toolbench",
+   "title": "Simple Interest Calculator — Devstackio Tools",
    "titleLen": 38,
    "desc": "Interest and total from principal, annual rate and time, with a year-by-year breakdown.",
    "descLen": 87,
@@ -6084,7 +6084,7 @@
   "mobile": {
    "url": "/tools/simple-interest.html",
    "vw": 390,
-   "title": "Simple Interest Calculator — Toolbench",
+   "title": "Simple Interest Calculator — Devstackio Tools",
    "titleLen": 38,
    "desc": "Interest and total from principal, annual rate and time, with a year-by-year breakdown.",
    "descLen": 87,
@@ -6224,7 +6224,7 @@
   "desktop": {
    "url": "/tools/profit-margin.html",
    "vw": 1440,
-   "title": "Profit Margin Calculator — Toolbench",
+   "title": "Profit Margin Calculator — Devstackio Tools",
    "titleLen": 36,
    "desc": "Margin, markup, profit and the price that hits a target margin.",
    "descLen": 63,
@@ -6352,7 +6352,7 @@
   "mobile": {
    "url": "/tools/profit-margin.html",
    "vw": 390,
-   "title": "Profit Margin Calculator — Toolbench",
+   "title": "Profit Margin Calculator — Devstackio Tools",
    "titleLen": 36,
    "desc": "Margin, markup, profit and the price that hits a target margin.",
    "descLen": 63,
@@ -6492,7 +6492,7 @@
   "desktop": {
    "url": "/tools/salary.html",
    "vw": 1440,
-   "title": "Salary Converter — Toolbench",
+   "title": "Salary Converter — Devstackio Tools",
    "titleLen": 28,
    "desc": "Annual, monthly, weekly, daily and hourly pay in one view.",
    "descLen": 58,
@@ -6620,7 +6620,7 @@
   "mobile": {
    "url": "/tools/salary.html",
    "vw": 390,
-   "title": "Salary Converter — Toolbench",
+   "title": "Salary Converter — Devstackio Tools",
    "titleLen": 28,
    "desc": "Annual, monthly, weekly, daily and hourly pay in one view.",
    "descLen": 58,
@@ -6760,7 +6760,7 @@
   "desktop": {
    "url": "/tools/fees.html",
    "vw": 1440,
-   "title": "Payment Fee Calculator — Toolbench",
+   "title": "Payment Fee Calculator — Devstackio Tools",
    "titleLen": 34,
    "desc": "Work out the fee on a payment, the net amount, or the gross needed to net a target.",
    "descLen": 83,
@@ -6888,7 +6888,7 @@
   "mobile": {
    "url": "/tools/fees.html",
    "vw": 390,
-   "title": "Payment Fee Calculator — Toolbench",
+   "title": "Payment Fee Calculator — Devstackio Tools",
    "titleLen": 34,
    "desc": "Work out the fee on a payment, the net amount, or the gross needed to net a target.",
    "descLen": 83,
@@ -7028,7 +7028,7 @@
   "desktop": {
    "url": "/tools/break-even.html",
    "vw": 1440,
-   "title": "Break-Even Calculator — Toolbench",
+   "title": "Break-Even Calculator — Devstackio Tools",
    "titleLen": 33,
    "desc": "Units and revenue needed to cover fixed costs, with profit at any volume.",
    "descLen": 73,
@@ -7156,7 +7156,7 @@
   "mobile": {
    "url": "/tools/break-even.html",
    "vw": 390,
-   "title": "Break-Even Calculator — Toolbench",
+   "title": "Break-Even Calculator — Devstackio Tools",
    "titleLen": 33,
    "desc": "Units and revenue needed to cover fixed costs, with profit at any volume.",
    "descLen": 73,
@@ -7296,7 +7296,7 @@
   "desktop": {
    "url": "/tools/time-duration.html",
    "vw": 1440,
-   "title": "Time Duration Calculator — Toolbench",
+   "title": "Time Duration Calculator — Devstackio Tools",
    "titleLen": 36,
    "desc": "Hours and minutes between two times, across midnight, with a break deducted.",
    "descLen": 76,
@@ -7430,7 +7430,7 @@
   "mobile": {
    "url": "/tools/time-duration.html",
    "vw": 390,
-   "title": "Time Duration Calculator — Toolbench",
+   "title": "Time Duration Calculator — Devstackio Tools",
    "titleLen": 36,
    "desc": "Hours and minutes between two times, across midnight, with a break deducted.",
    "descLen": 76,
@@ -7576,7 +7576,7 @@
   "desktop": {
    "url": "/tools/electricity.html",
    "vw": 1440,
-   "title": "Electricity Cost Calculator — Toolbench",
+   "title": "Electricity Cost Calculator — Devstackio Tools",
    "titleLen": 39,
    "desc": "Daily, monthly and yearly kWh and cost for any appliance.",
    "descLen": 57,
@@ -7704,7 +7704,7 @@
   "mobile": {
    "url": "/tools/electricity.html",
    "vw": 390,
-   "title": "Electricity Cost Calculator — Toolbench",
+   "title": "Electricity Cost Calculator — Devstackio Tools",
    "titleLen": 39,
    "desc": "Daily, monthly and yearly kWh and cost for any appliance.",
    "descLen": 57,
@@ -7844,7 +7844,7 @@
   "desktop": {
    "url": "/tools/subnet.html",
    "vw": 1440,
-   "title": "Subnet & CIDR Calculator — Toolbench",
+   "title": "Subnet & CIDR Calculator — Devstackio Tools",
    "titleLen": 36,
    "desc": "Network, broadcast, host range and usable count from any prefix.",
    "descLen": 64,
@@ -7962,7 +7962,7 @@
   "mobile": {
    "url": "/tools/subnet.html",
    "vw": 390,
-   "title": "Subnet & CIDR Calculator — Toolbench",
+   "title": "Subnet & CIDR Calculator — Devstackio Tools",
    "titleLen": 36,
    "desc": "Network, broadcast, host range and usable count from any prefix.",
    "descLen": 64,
@@ -8092,7 +8092,7 @@
   "desktop": {
    "url": "/tools/ip-check.html",
    "vw": 1440,
-   "title": "IP Address Validator — Toolbench",
+   "title": "IP Address Validator — Devstackio Tools",
    "titleLen": 32,
    "desc": "IPv4 and IPv6 syntax check, class, scope and reserved range.",
    "descLen": 60,
@@ -8210,7 +8210,7 @@
   "mobile": {
    "url": "/tools/ip-check.html",
    "vw": 390,
-   "title": "IP Address Validator — Toolbench",
+   "title": "IP Address Validator — Devstackio Tools",
    "titleLen": 32,
    "desc": "IPv4 and IPv6 syntax check, class, scope and reserved range.",
    "descLen": 60,
@@ -8340,7 +8340,7 @@
   "desktop": {
    "url": "/tools/port-check.html",
    "vw": 1440,
-   "title": "Port Checker — Toolbench",
+   "title": "Port Checker — Devstackio Tools",
    "titleLen": 24,
    "desc": "Test whether a TCP port on a host is reachable from your browser.",
    "descLen": 65,
@@ -8464,7 +8464,7 @@
   "mobile": {
    "url": "/tools/port-check.html",
    "vw": 390,
-   "title": "Port Checker — Toolbench",
+   "title": "Port Checker — Devstackio Tools",
    "titleLen": 24,
    "desc": "Test whether a TCP port on a host is reachable from your browser.",
    "descLen": 65,
@@ -8665,7 +8665,7 @@
   "desktop": {
    "url": "/tools/mac.html",
    "vw": 1440,
-   "title": "MAC Address Info — Toolbench",
+   "title": "MAC Address Info — Devstackio Tools",
    "titleLen": 28,
    "desc": "Vendor lookup, OUI split and oui.link for any hardware address.",
    "descLen": 63,
@@ -8783,7 +8783,7 @@
   "mobile": {
    "url": "/tools/mac.html",
    "vw": 390,
-   "title": "MAC Address Info — Toolbench",
+   "title": "MAC Address Info — Devstackio Tools",
    "titleLen": 28,
    "desc": "Vendor lookup, OUI split and oui.link for any hardware address.",
    "descLen": 63,
@@ -8913,7 +8913,7 @@
   "desktop": {
    "url": "/tools/dns.html",
    "vw": 1440,
-   "title": "DNS Lookup — Toolbench",
+   "title": "DNS Lookup — Devstackio Tools",
    "titleLen": 22,
    "desc": "A, AAAA, MX, TXT and NS records for any hostname.",
    "descLen": 49,
@@ -9031,7 +9031,7 @@
   "mobile": {
    "url": "/tools/dns.html",
    "vw": 390,
-   "title": "DNS Lookup — Toolbench",
+   "title": "DNS Lookup — Devstackio Tools",
    "titleLen": 22,
    "desc": "A, AAAA, MX, TXT and NS records for any hostname.",
    "descLen": 49,
@@ -9161,7 +9161,7 @@
   "desktop": {
    "url": "/tools/whois.html",
    "vw": 1440,
-   "title": "WHOIS Lookup — Toolbench",
+   "title": "WHOIS Lookup — Devstackio Tools",
    "titleLen": 24,
    "desc": "Registrar, creation date and contacts for any domain.",
    "descLen": 53,
@@ -9279,7 +9279,7 @@
   "mobile": {
    "url": "/tools/whois.html",
    "vw": 390,
-   "title": "WHOIS Lookup — Toolbench",
+   "title": "WHOIS Lookup — Devstackio Tools",
    "titleLen": 24,
    "desc": "Registrar, creation date and contacts for any domain.",
    "descLen": 53,
@@ -9409,7 +9409,7 @@
   "desktop": {
    "url": "/tools/bandwidth.html",
    "vw": 1440,
-   "title": "Data Transfer Calculator — Toolbench",
+   "title": "Data Transfer Calculator — Devstackio Tools",
    "titleLen": 36,
    "desc": "Time to move a given volume at a given throughput.",
    "descLen": 50,
@@ -9533,7 +9533,7 @@
   "mobile": {
    "url": "/tools/bandwidth.html",
    "vw": 390,
-   "title": "Data Transfer Calculator — Toolbench",
+   "title": "Data Transfer Calculator — Devstackio Tools",
    "titleLen": 36,
    "desc": "Time to move a given volume at a given throughput.",
    "descLen": 50,
@@ -9669,7 +9669,7 @@
   "desktop": {
    "url": "/tools/traceroute.html",
    "vw": 1440,
-   "title": "Traceroute Visualiser — Toolbench",
+   "title": "Traceroute Visualiser — Devstackio Tools",
    "titleLen": 33,
    "desc": "Hop-by-hop path to a host, drawn as an ascending ladder of hops.",
    "descLen": 64,
@@ -9787,7 +9787,7 @@
   "mobile": {
    "url": "/tools/traceroute.html",
    "vw": 390,
-   "title": "Traceroute Visualiser — Toolbench",
+   "title": "Traceroute Visualiser — Devstackio Tools",
    "titleLen": 33,
    "desc": "Hop-by-hop path to a host, drawn as an ascending ladder of hops.",
    "descLen": 64,
@@ -9917,7 +9917,7 @@
   "desktop": {
    "url": "/tools/rssi.html",
    "vw": 1440,
-   "title": "Signal Strength Guide — Toolbench",
+   "title": "Signal Strength Guide — Devstackio Tools",
    "titleLen": 33,
    "desc": "Convert dBm and RSSI to a quality score and expected throughput.",
    "descLen": 64,
@@ -10041,7 +10041,7 @@
   "mobile": {
    "url": "/tools/rssi.html",
    "vw": 390,
-   "title": "Signal Strength Guide — Toolbench",
+   "title": "Signal Strength Guide — Devstackio Tools",
    "titleLen": 33,
    "desc": "Convert dBm and RSSI to a quality score and expected throughput.",
    "descLen": 64,
@@ -10242,7 +10242,7 @@
   "desktop": {
    "url": "/tools/pw-gen.html",
    "vw": 1440,
-   "title": "Password Generator — Toolbench",
+   "title": "Password Generator — Devstackio Tools",
    "titleLen": 30,
    "desc": "Random passwords with rules you control and entropy shown per character.",
    "descLen": 72,
@@ -10404,7 +10404,7 @@
   "mobile": {
    "url": "/tools/pw-gen.html",
    "vw": 390,
-   "title": "Password Generator — Toolbench",
+   "title": "Password Generator — Devstackio Tools",
    "titleLen": 30,
    "desc": "Random passwords with rules you control and entropy shown per character.",
    "descLen": 72,
@@ -10578,7 +10578,7 @@
   "desktop": {
    "url": "/tools/pw-strength.html",
    "vw": 1440,
-   "title": "Password Strength Tester — Toolbench",
+   "title": "Password Strength Tester — Devstackio Tools",
    "titleLen": 36,
    "desc": "Crack-time estimate from a real strength model, not a rule-of-thumb score.",
    "descLen": 74,
@@ -10698,7 +10698,7 @@
   "mobile": {
    "url": "/tools/pw-strength.html",
    "vw": 390,
-   "title": "Password Strength Tester — Toolbench",
+   "title": "Password Strength Tester — Devstackio Tools",
    "titleLen": 36,
    "desc": "Crack-time estimate from a real strength model, not a rule-of-thumb score.",
    "descLen": 74,
@@ -10895,7 +10895,7 @@
   "desktop": {
    "url": "/tools/md5.html",
    "vw": 1440,
-   "title": "MD5 Hasher — Toolbench",
+   "title": "MD5 Hasher — Devstackio Tools",
    "titleLen": 22,
    "desc": "MD5 digest of text or a file. Unsuitable for new systems.",
    "descLen": 57,
@@ -11015,7 +11015,7 @@
   "mobile": {
    "url": "/tools/md5.html",
    "vw": 390,
-   "title": "MD5 Hasher — Toolbench",
+   "title": "MD5 Hasher — Devstackio Tools",
    "titleLen": 22,
    "desc": "MD5 digest of text or a file. Unsuitable for new systems.",
    "descLen": 57,
@@ -11147,7 +11147,7 @@
   "desktop": {
    "url": "/tools/sha256.html",
    "vw": 1440,
-   "title": "SHA-256 Hasher — Toolbench",
+   "title": "SHA-256 Hasher — Devstackio Tools",
    "titleLen": 26,
    "desc": "SHA-256 and SHA-512 digests for text and files.",
    "descLen": 47,
@@ -11332,7 +11332,7 @@
   "mobile": {
    "url": "/tools/sha256.html",
    "vw": 390,
-   "title": "SHA-256 Hasher — Toolbench",
+   "title": "SHA-256 Hasher — Devstackio Tools",
    "titleLen": 26,
    "desc": "SHA-256 and SHA-512 digests for text and files.",
    "descLen": 47,
@@ -11529,7 +11529,7 @@
   "desktop": {
    "url": "/tools/b64.html",
    "vw": 1440,
-   "title": "Base64 Encode & Decode — Toolbench",
+   "title": "Base64 Encode & Decode — Devstackio Tools",
    "titleLen": 34,
    "desc": "Base64 and Base64URL in both directions, with URL-safe output.",
    "descLen": 62,
@@ -11655,7 +11655,7 @@
   "mobile": {
    "url": "/tools/b64.html",
    "vw": 390,
-   "title": "Base64 Encode & Decode — Toolbench",
+   "title": "Base64 Encode & Decode — Devstackio Tools",
    "titleLen": 34,
    "desc": "Base64 and Base64URL in both directions, with URL-safe output.",
    "descLen": 62,
@@ -11793,7 +11793,7 @@
   "desktop": {
    "url": "/tools/uuid.html",
    "vw": 1440,
-   "title": "UUID & ULID Generator — Toolbench",
+   "title": "UUID & ULID Generator — Devstackio Tools",
    "titleLen": 33,
    "desc": "Random UUIDs, ULIDs and nanoid-style identifiers in bulk.",
    "descLen": 57,
@@ -11919,7 +11919,7 @@
   "mobile": {
    "url": "/tools/uuid.html",
    "vw": 390,
-   "title": "UUID & ULID Generator — Toolbench",
+   "title": "UUID & ULID Generator — Devstackio Tools",
    "titleLen": 33,
    "desc": "Random UUIDs, ULIDs and nanoid-style identifiers in bulk.",
    "descLen": 57,
@@ -12057,7 +12057,7 @@
   "desktop": {
    "url": "/tools/jwt.html",
    "vw": 1440,
-   "title": "JWT Decoder — Toolbench",
+   "title": "JWT Decoder — Devstackio Tools",
    "titleLen": 23,
    "desc": "Read header and payload of a token, check expiry, and spot alg:none.",
    "descLen": 68,
@@ -12177,7 +12177,7 @@
   "mobile": {
    "url": "/tools/jwt.html",
    "vw": 390,
-   "title": "JWT Decoder — Toolbench",
+   "title": "JWT Decoder — Devstackio Tools",
    "titleLen": 23,
    "desc": "Read header and payload of a token, check expiry, and spot alg:none.",
    "descLen": 68,
@@ -12374,7 +12374,7 @@
   "desktop": {
    "url": "/tools/hash-id.html",
    "vw": 1440,
-   "title": "Hash Identifier — Toolbench",
+   "title": "Hash Identifier — Devstackio Tools",
    "titleLen": 27,
    "desc": "Name the algorithm behind an unknown-looking digest.",
    "descLen": 52,
@@ -12494,7 +12494,7 @@
   "mobile": {
    "url": "/tools/hash-id.html",
    "vw": 390,
-   "title": "Hash Identifier — Toolbench",
+   "title": "Hash Identifier — Devstackio Tools",
    "titleLen": 27,
    "desc": "Name the algorithm behind an unknown-looking digest.",
    "descLen": 52,
@@ -12691,7 +12691,7 @@
   "desktop": {
    "url": "/tools/entropy.html",
    "vw": 1440,
-   "title": "Entropy & Randomness Meter — Toolbench",
+   "title": "Entropy & Randomness Meter — Devstackio Tools",
    "titleLen": 38,
    "desc": "Shannon entropy and charset analysis of any string.",
    "descLen": 51,
@@ -12811,7 +12811,7 @@
   "mobile": {
    "url": "/tools/entropy.html",
    "vw": 390,
-   "title": "Entropy & Randomness Meter — Toolbench",
+   "title": "Entropy & Randomness Meter — Devstackio Tools",
    "titleLen": 38,
    "desc": "Shannon entropy and charset analysis of any string.",
    "descLen": 51,
@@ -12943,7 +12943,7 @@
   "desktop": {
    "url": "/tools/totp.html",
    "vw": 1440,
-   "title": "TOTP Code Generator — Toolbench",
+   "title": "TOTP Code Generator — Devstackio Tools",
    "titleLen": 31,
    "desc": "Six-digit codes from your own secret. The secret never leaves this tab.",
    "descLen": 71,
@@ -13063,7 +13063,7 @@
   "mobile": {
    "url": "/tools/totp.html",
    "vw": 390,
-   "title": "TOTP Code Generator — Toolbench",
+   "title": "TOTP Code Generator — Devstackio Tools",
    "titleLen": 31,
    "desc": "Six-digit codes from your own secret. The secret never leaves this tab.",
    "descLen": 71,
@@ -13195,7 +13195,7 @@
   "desktop": {
    "url": "/tools/auth-check.html",
    "vw": 1440,
-   "title": "Password Policy Builder — Toolbench",
+   "title": "Password Policy Builder — Devstackio Tools",
    "titleLen": 35,
    "desc": "Turn a policy into something you can paste into your user-facing copy.",
    "descLen": 70,
@@ -13357,7 +13357,7 @@
   "mobile": {
    "url": "/tools/auth-check.html",
    "vw": 390,
-   "title": "Password Policy Builder — Toolbench",
+   "title": "Password Policy Builder — Devstackio Tools",
    "titleLen": 35,
    "desc": "Turn a policy into something you can paste into your user-facing copy.",
    "descLen": 70,
@@ -13531,7 +13531,7 @@
   "desktop": {
    "url": "/tools/word-count.html",
    "vw": 1440,
-   "title": "Word Counter — Toolbench",
+   "title": "Word Counter — Devstackio Tools",
    "titleLen": 24,
    "desc": "Words, characters, sentences, paragraphs and reading time.",
    "descLen": 58,
@@ -13657,7 +13657,7 @@
   "mobile": {
    "url": "/tools/word-count.html",
    "vw": 390,
-   "title": "Word Counter — Toolbench",
+   "title": "Word Counter — Devstackio Tools",
    "titleLen": 24,
    "desc": "Words, characters, sentences, paragraphs and reading time.",
    "descLen": 58,
@@ -13795,7 +13795,7 @@
   "desktop": {
    "url": "/tools/case.html",
    "vw": 1440,
-   "title": "Case Converter — Toolbench",
+   "title": "Case Converter — Devstackio Tools",
    "titleLen": 26,
    "desc": "Upper, lower, title, camel, snake, kebab and sentence case.",
    "descLen": 59,
@@ -13921,7 +13921,7 @@
   "mobile": {
    "url": "/tools/case.html",
    "vw": 390,
-   "title": "Case Converter — Toolbench",
+   "title": "Case Converter — Devstackio Tools",
    "titleLen": 26,
    "desc": "Upper, lower, title, camel, snake, kebab and sentence case.",
    "descLen": 59,
@@ -14059,7 +14059,7 @@
   "desktop": {
    "url": "/tools/json-fmt.html",
    "vw": 1440,
-   "title": "JSON Formatter — Toolbench",
+   "title": "JSON Formatter — Devstackio Tools",
    "titleLen": 26,
    "desc": "Pretty-print, minify and validate JSON with the error line number.",
    "descLen": 66,
@@ -14221,7 +14221,7 @@
   "mobile": {
    "url": "/tools/json-fmt.html",
    "vw": 390,
-   "title": "JSON Formatter — Toolbench",
+   "title": "JSON Formatter — Devstackio Tools",
    "titleLen": 26,
    "desc": "Pretty-print, minify and validate JSON with the error line number.",
    "descLen": 66,
@@ -14395,7 +14395,7 @@
   "desktop": {
    "url": "/tools/diff.html",
    "vw": 1440,
-   "title": "Text Diff — Toolbench",
+   "title": "Text Diff — Devstackio Tools",
    "titleLen": 21,
    "desc": "Line-by-line difference between two blocks of text.",
    "descLen": 51,
@@ -14521,7 +14521,7 @@
   "mobile": {
    "url": "/tools/diff.html",
    "vw": 390,
-   "title": "Text Diff — Toolbench",
+   "title": "Text Diff — Devstackio Tools",
    "titleLen": 21,
    "desc": "Line-by-line difference between two blocks of text.",
    "descLen": 51,
@@ -14659,7 +14659,7 @@
   "desktop": {
    "url": "/tools/sort-dedupe.html",
    "vw": 1440,
-   "title": "Sort & Deduplicate Lines — Toolbench",
+   "title": "Sort & Deduplicate Lines — Devstackio Tools",
    "titleLen": 36,
    "desc": "Clean up a list: sort, trim, drop blanks and remove duplicates.",
    "descLen": 63,
@@ -14809,7 +14809,7 @@
   "mobile": {
    "url": "/tools/sort-dedupe.html",
    "vw": 390,
-   "title": "Sort & Deduplicate Lines — Toolbench",
+   "title": "Sort & Deduplicate Lines — Devstackio Tools",
    "titleLen": 36,
    "desc": "Clean up a list: sort, trim, drop blanks and remove duplicates.",
    "descLen": 63,
@@ -14971,7 +14971,7 @@
   "desktop": {
    "url": "/tools/csv-json.html",
    "vw": 1440,
-   "title": "CSV ↔ JSON — Toolbench",
+   "title": "CSV ↔ JSON — Devstackio Tools",
    "titleLen": 22,
    "desc": "Convert both ways with delimiter and quoting controls.",
    "descLen": 54,
@@ -15103,7 +15103,7 @@
   "mobile": {
    "url": "/tools/csv-json.html",
    "vw": 390,
-   "title": "CSV ↔ JSON — Toolbench",
+   "title": "CSV ↔ JSON — Devstackio Tools",
    "titleLen": 22,
    "desc": "Convert both ways with delimiter and quoting controls.",
    "descLen": 54,
@@ -15247,7 +15247,7 @@
   "desktop": {
    "url": "/tools/lorem.html",
    "vw": 1440,
-   "title": "Lorem Ipsum Generator — Toolbench",
+   "title": "Lorem Ipsum Generator — Devstackio Tools",
    "titleLen": 33,
    "desc": "Placeholder paragraphs by sentence, word or paragraph count.",
    "descLen": 60,
@@ -15379,7 +15379,7 @@
   "mobile": {
    "url": "/tools/lorem.html",
    "vw": 390,
-   "title": "Lorem Ipsum Generator — Toolbench",
+   "title": "Lorem Ipsum Generator — Devstackio Tools",
    "titleLen": 33,
    "desc": "Placeholder paragraphs by sentence, word or paragraph count.",
    "descLen": 60,
@@ -15523,7 +15523,7 @@
   "desktop": {
    "url": "/tools/url-encode.html",
    "vw": 1440,
-   "title": "URL Encode & Decode — Toolbench",
+   "title": "URL Encode & Decode — Devstackio Tools",
    "titleLen": 31,
    "desc": "Percent-encoding plus query-string parsing into readable pairs.",
    "descLen": 63,
@@ -15685,7 +15685,7 @@
   "mobile": {
    "url": "/tools/url-encode.html",
    "vw": 390,
-   "title": "URL Encode & Decode — Toolbench",
+   "title": "URL Encode & Decode — Devstackio Tools",
    "titleLen": 31,
    "desc": "Percent-encoding plus query-string parsing into readable pairs.",
    "descLen": 63,
@@ -15859,7 +15859,7 @@
   "desktop": {
    "url": "/tools/text-stats.html",
    "vw": 1440,
-   "title": "Reading & Write Stats — Toolbench",
+   "title": "Reading & Write Stats — Devstackio Tools",
    "titleLen": 33,
    "desc": "Longest and shortest lines, average length and slowest-reading words.",
    "descLen": 69,
@@ -15991,7 +15991,7 @@
   "mobile": {
    "url": "/tools/text-stats.html",
    "vw": 390,
-   "title": "Reading & Write Stats — Toolbench",
+   "title": "Reading & Write Stats — Devstackio Tools",
    "titleLen": 33,
    "desc": "Longest and shortest lines, average length and slowest-reading words.",
    "descLen": 69,
@@ -16135,7 +16135,7 @@
   "desktop": {
    "url": "/tools/find-replace.html",
    "vw": 1440,
-   "title": "Find & Replace — Toolbench",
+   "title": "Find & Replace — Devstackio Tools",
    "titleLen": 26,
    "desc": "Replace text with literal or regex matches, case and whole-word controls.",
    "descLen": 73,
@@ -16285,7 +16285,7 @@
   "mobile": {
    "url": "/tools/find-replace.html",
    "vw": 390,
-   "title": "Find & Replace — Toolbench",
+   "title": "Find & Replace — Devstackio Tools",
    "titleLen": 26,
    "desc": "Replace text with literal or regex matches, case and whole-word controls.",
    "descLen": 73,
@@ -16447,7 +16447,7 @@
   "desktop": {
    "url": "/tools/whitespace.html",
    "vw": 1440,
-   "title": "Whitespace Cleaner — Toolbench",
+   "title": "Whitespace Cleaner — Devstackio Tools",
    "titleLen": 30,
    "desc": "Trim lines, collapse spaces, remove blank lines and strip invisible whitespace.",
    "descLen": 79,
@@ -16609,7 +16609,7 @@
   "mobile": {
    "url": "/tools/whitespace.html",
    "vw": 390,
-   "title": "Whitespace Cleaner — Toolbench",
+   "title": "Whitespace Cleaner — Devstackio Tools",
    "titleLen": 30,
    "desc": "Trim lines, collapse spaces, remove blank lines and strip invisible whitespace.",
    "descLen": 79,
@@ -16783,7 +16783,7 @@
   "desktop": {
    "url": "/tools/unicode.html",
    "vw": 1440,
-   "title": "Unicode Inspector — Toolbench",
+   "title": "Unicode Inspector — Devstackio Tools",
    "titleLen": 29,
    "desc": "Code point, block, decimal and UTF-16 pair for any character.",
    "descLen": 61,
@@ -16905,7 +16905,7 @@
   "mobile": {
    "url": "/tools/unicode.html",
    "vw": 390,
-   "title": "Unicode Inspector — Toolbench",
+   "title": "Unicode Inspector — Devstackio Tools",
    "titleLen": 29,
    "desc": "Code point, block, decimal and UTF-16 pair for any character.",
    "descLen": 61,
@@ -17104,7 +17104,7 @@
   "desktop": {
    "url": "/tools/ascii.html",
    "vw": 1440,
-   "title": "ASCII Table — Toolbench",
+   "title": "ASCII Table — Devstackio Tools",
    "titleLen": 23,
    "desc": "Printable and control characters, decimal, hex and octal.",
    "descLen": 57,
@@ -17220,7 +17220,7 @@
   "mobile": {
    "url": "/tools/ascii.html",
    "vw": 390,
-   "title": "ASCII Table — Toolbench",
+   "title": "ASCII Table — Devstackio Tools",
    "titleLen": 23,
    "desc": "Printable and control characters, decimal, hex and octal.",
    "descLen": 57,
@@ -17413,7 +17413,7 @@
   "desktop": {
    "url": "/tools/emoji.html",
    "vw": 1440,
-   "title": "Emoji & Symbol Picker — Toolbench",
+   "title": "Emoji & Symbol Picker — Devstackio Tools",
    "titleLen": 33,
    "desc": "Search by name across emoji, punctuation, arrows and symbols.",
    "descLen": 61,
@@ -17529,7 +17529,7 @@
   "mobile": {
    "url": "/tools/emoji.html",
    "vw": 390,
-   "title": "Emoji & Symbol Picker — Toolbench",
+   "title": "Emoji & Symbol Picker — Devstackio Tools",
    "titleLen": 33,
    "desc": "Search by name across emoji, punctuation, arrows and symbols.",
    "descLen": 61,
@@ -17657,7 +17657,7 @@
   "desktop": {
    "url": "/tools/entities.html",
    "vw": 1440,
-   "title": "HTML Entity Encoder — Toolbench",
+   "title": "HTML Entity Encoder — Devstackio Tools",
    "titleLen": 31,
    "desc": "Escape text for HTML, XML, JS or a URL and back again.",
    "descLen": 54,
@@ -17773,7 +17773,7 @@
   "mobile": {
    "url": "/tools/entities.html",
    "vw": 390,
-   "title": "HTML Entity Encoder — Toolbench",
+   "title": "HTML Entity Encoder — Devstackio Tools",
    "titleLen": 31,
    "desc": "Escape text for HTML, XML, JS or a URL and back again.",
    "descLen": 54,
@@ -17966,7 +17966,7 @@
   "desktop": {
    "url": "/tools/invisible.html",
    "vw": 1440,
-   "title": "Invisible Character Detector — Toolbench",
+   "title": "Invisible Character Detector — Devstackio Tools",
    "titleLen": 40,
    "desc": "Find zero-width and direction marks hiding in pasted text.",
    "descLen": 58,
@@ -18082,7 +18082,7 @@
   "mobile": {
    "url": "/tools/invisible.html",
    "vw": 390,
-   "title": "Invisible Character Detector — Toolbench",
+   "title": "Invisible Character Detector — Devstackio Tools",
    "titleLen": 40,
    "desc": "Find zero-width and direction marks hiding in pasted text.",
    "descLen": 58,
@@ -18267,7 +18267,7 @@
   "desktop": {
    "url": "/tools/morse.html",
    "vw": 1440,
-   "title": "Morse Code Translator — Toolbench",
+   "title": "Morse Code Translator — Devstackio Tools",
    "titleLen": 33,
    "desc": "Encode and decode Morse, with sound playback on each symbol.",
    "descLen": 60,
@@ -18389,7 +18389,7 @@
   "mobile": {
    "url": "/tools/morse.html",
    "vw": 390,
-   "title": "Morse Code Translator — Toolbench",
+   "title": "Morse Code Translator — Devstackio Tools",
    "titleLen": 33,
    "desc": "Encode and decode Morse, with sound playback on each symbol.",
    "descLen": 60,
@@ -18523,7 +18523,7 @@
   "desktop": {
    "url": "/tools/fonts.html",
    "vw": 1440,
-   "title": "Font & Glyph Tester — Toolbench",
+   "title": "Font & Glyph Tester — Devstackio Tools",
    "titleLen": 31,
    "desc": "Preview a string across installed fonts and check glyph coverage.",
    "descLen": 65,
@@ -18651,7 +18651,7 @@
   "mobile": {
    "url": "/tools/fonts.html",
    "vw": 390,
-   "title": "Font & Glyph Tester — Toolbench",
+   "title": "Font & Glyph Tester — Devstackio Tools",
    "titleLen": 31,
    "desc": "Preview a string across installed fonts and check glyph coverage.",
    "descLen": 65,
@@ -18791,7 +18791,7 @@
   "desktop": {
    "url": "/tools/compress.html",
    "vw": 1440,
-   "title": "Image Compressor — Toolbench",
+   "title": "Image Compressor — Devstackio Tools",
    "titleLen": 28,
    "desc": "Shrink a photo with a visible size and quality trade-off.",
    "descLen": 57,
@@ -18920,7 +18920,7 @@
   "mobile": {
    "url": "/tools/compress.html",
    "vw": 390,
-   "title": "Image Compressor — Toolbench",
+   "title": "Image Compressor — Devstackio Tools",
    "titleLen": 28,
    "desc": "Shrink a photo with a visible size and quality trade-off.",
    "descLen": 57,
@@ -19061,7 +19061,7 @@
   "desktop": {
    "url": "/tools/resize.html",
    "vw": 1440,
-   "title": "Resize & Crop — Toolbench",
+   "title": "Resize & Crop — Devstackio Tools",
    "titleLen": 25,
    "desc": "Set exact dimensions, lock the aspect ratio or crop to a shape.",
    "descLen": 63,
@@ -19184,7 +19184,7 @@
   "mobile": {
    "url": "/tools/resize.html",
    "vw": 390,
-   "title": "Resize & Crop — Toolbench",
+   "title": "Resize & Crop — Devstackio Tools",
    "titleLen": 25,
    "desc": "Set exact dimensions, lock the aspect ratio or crop to a shape.",
    "descLen": 63,
@@ -19319,7 +19319,7 @@
   "desktop": {
    "url": "/tools/convert.html",
    "vw": 1440,
-   "title": "Image Format Converter — Toolbench",
+   "title": "Image Format Converter — Devstackio Tools",
    "titleLen": 34,
    "desc": "Convert between PNG, JPEG, WebP, AVIF and GIF.",
    "descLen": 46,
@@ -19448,7 +19448,7 @@
   "mobile": {
    "url": "/tools/convert.html",
    "vw": 390,
-   "title": "Image Format Converter — Toolbench",
+   "title": "Image Format Converter — Devstackio Tools",
    "titleLen": 34,
    "desc": "Convert between PNG, JPEG, WebP, AVIF and GIF.",
    "descLen": 46,
@@ -19654,7 +19654,7 @@
   "desktop": {
    "url": "/tools/exif.html",
    "vw": 1440,
-   "title": "EXIF Viewer & Stripper — Toolbench",
+   "title": "EXIF Viewer & Stripper — Devstackio Tools",
    "titleLen": 34,
    "desc": "Read camera, GPS and timestamp data, then remove it from a file.",
    "descLen": 64,
@@ -19777,7 +19777,7 @@
   "mobile": {
    "url": "/tools/exif.html",
    "vw": 390,
-   "title": "EXIF Viewer & Stripper — Toolbench",
+   "title": "EXIF Viewer & Stripper — Devstackio Tools",
    "titleLen": 34,
    "desc": "Read camera, GPS and timestamp data, then remove it from a file.",
    "descLen": 64,
@@ -19912,7 +19912,7 @@
   "desktop": {
    "url": "/tools/picker.html",
    "vw": 1440,
-   "title": "Colour Picker from Image — Toolbench",
+   "title": "Colour Picker from Image — Devstackio Tools",
    "titleLen": 36,
    "desc": "Click any pixel to read its exact hex, RGB and HSL value.",
    "descLen": 57,
@@ -20035,7 +20035,7 @@
   "mobile": {
    "url": "/tools/picker.html",
    "vw": 390,
-   "title": "Colour Picker from Image — Toolbench",
+   "title": "Colour Picker from Image — Devstackio Tools",
    "titleLen": 36,
    "desc": "Click any pixel to read its exact hex, RGB and HSL value.",
    "descLen": 57,
@@ -20170,7 +20170,7 @@
   "desktop": {
    "url": "/tools/palette.html",
    "vw": 1440,
-   "title": "Palette Extractor — Toolbench",
+   "title": "Palette Extractor — Devstackio Tools",
    "titleLen": 29,
    "desc": "Pull a dominant palette from a photo and export it as CSS.",
    "descLen": 58,
@@ -20299,7 +20299,7 @@
   "mobile": {
    "url": "/tools/palette.html",
    "vw": 390,
-   "title": "Palette Extractor — Toolbench",
+   "title": "Palette Extractor — Devstackio Tools",
    "titleLen": 29,
    "desc": "Pull a dominant palette from a photo and export it as CSS.",
    "descLen": 58,
@@ -20440,7 +20440,7 @@
   "desktop": {
    "url": "/tools/favicon.html",
    "vw": 1440,
-   "title": "Favicon Generator — Toolbench",
+   "title": "Favicon Generator — Devstackio Tools",
    "titleLen": 29,
    "desc": "Every icon size plus the manifest snippet to paste in.",
    "descLen": 54,
@@ -20563,7 +20563,7 @@
   "mobile": {
    "url": "/tools/favicon.html",
    "vw": 390,
-   "title": "Favicon Generator — Toolbench",
+   "title": "Favicon Generator — Devstackio Tools",
    "titleLen": 29,
    "desc": "Every icon size plus the manifest snippet to paste in.",
    "descLen": 54,
@@ -20698,7 +20698,7 @@
   "desktop": {
    "url": "/tools/placeholder.html",
    "vw": 1440,
-   "title": "Placeholder Image Generator — Toolbench",
+   "title": "Placeholder Image Generator — Devstackio Tools",
    "titleLen": 39,
    "desc": "Sized SVG or base64 placeholders with your own text and colour.",
    "descLen": 63,
@@ -20833,7 +20833,7 @@
   "mobile": {
    "url": "/tools/placeholder.html",
    "vw": 390,
-   "title": "Placeholder Image Generator — Toolbench",
+   "title": "Placeholder Image Generator — Devstackio Tools",
    "titleLen": 39,
    "desc": "Sized SVG or base64 placeholders with your own text and colour.",
    "descLen": 63,
@@ -20980,7 +20980,7 @@
   "desktop": {
    "url": "/tools/qr.html",
    "vw": 1440,
-   "title": "QR Code Generator & Reader — Toolbench",
+   "title": "QR Code Generator & Reader — Devstackio Tools",
    "titleLen": 38,
    "desc": "Build a QR from text or a URL, or decode one from an image.",
    "descLen": 59,
@@ -21113,7 +21113,7 @@
   "mobile": {
    "url": "/tools/qr.html",
    "vw": 390,
-   "title": "QR Code Generator & Reader — Toolbench",
+   "title": "QR Code Generator & Reader — Devstackio Tools",
    "titleLen": 38,
    "desc": "Build a QR from text or a URL, or decode one from an image.",
    "descLen": 59,
@@ -21258,7 +21258,7 @@
   "desktop": {
    "url": "/tools/timestamp.html",
    "vw": 1440,
-   "title": "Timestamp Converter — Toolbench",
+   "title": "Timestamp Converter — Devstackio Tools",
    "titleLen": 31,
    "desc": "Unix epoch, milliseconds and ISO 8601 in both directions, live by default and fixed when you type a value.",
    "descLen": 106,
@@ -21379,7 +21379,7 @@
   "mobile": {
    "url": "/tools/timestamp.html",
    "vw": 390,
-   "title": "Timestamp Converter — Toolbench",
+   "title": "Timestamp Converter — Devstackio Tools",
    "titleLen": 31,
    "desc": "Unix epoch, milliseconds and ISO 8601 in both directions, live by default and fixed when you type a value.",
    "descLen": 106,
@@ -21512,7 +21512,7 @@
   "desktop": {
    "url": "/tools/regex.html",
    "vw": 1440,
-   "title": "Regex Tester — Toolbench",
+   "title": "Regex Tester — Devstackio Tools",
    "titleLen": 24,
    "desc": "Test a pattern with capture groups and named groups explained.",
    "descLen": 62,
@@ -21669,7 +21669,7 @@
   "mobile": {
    "url": "/tools/regex.html",
    "vw": 390,
-   "title": "Regex Tester — Toolbench",
+   "title": "Regex Tester — Devstackio Tools",
    "titleLen": 24,
    "desc": "Test a pattern with capture groups and named groups explained.",
    "descLen": 62,
@@ -21838,7 +21838,7 @@
   "desktop": {
    "url": "/tools/cron.html",
    "vw": 1440,
-   "title": "Cron Expression Parser — Toolbench",
+   "title": "Cron Expression Parser — Devstackio Tools",
    "titleLen": 34,
    "desc": "Plain-English reading of a cron string plus the next ten run times.",
    "descLen": 67,
@@ -22024,7 +22024,7 @@
   "mobile": {
    "url": "/tools/cron.html",
    "vw": 390,
-   "title": "Cron Expression Parser — Toolbench",
+   "title": "Cron Expression Parser — Devstackio Tools",
    "titleLen": 34,
    "desc": "Plain-English reading of a cron string plus the next ten run times.",
    "descLen": 67,
@@ -22222,7 +22222,7 @@
   "desktop": {
    "url": "/tools/json-xml.html",
    "vw": 1440,
-   "title": "JSON ↔ XML & YAML — Toolbench",
+   "title": "JSON ↔ XML & YAML — Devstackio Tools",
    "titleLen": 29,
    "desc": "Convert between structured formats without losing the key order.",
    "descLen": 64,
@@ -22355,7 +22355,7 @@
   "mobile": {
    "url": "/tools/json-xml.html",
    "vw": 390,
-   "title": "JSON ↔ XML & YAML — Toolbench",
+   "title": "JSON ↔ XML & YAML — Devstackio Tools",
    "titleLen": 29,
    "desc": "Convert between structured formats without losing the key order.",
    "descLen": 64,
@@ -22500,7 +22500,7 @@
   "desktop": {
    "url": "/tools/slug.html",
    "vw": 1440,
-   "title": "Slug & Title Generator — Toolbench",
+   "title": "Slug & Title Generator — Devstackio Tools",
    "titleLen": 34,
    "desc": "Clean URL slugs, permalinks and title-case headings.",
    "descLen": 52,
@@ -22645,7 +22645,7 @@
   "mobile": {
    "url": "/tools/slug.html",
    "vw": 390,
-   "title": "Slug & Title Generator — Toolbench",
+   "title": "Slug & Title Generator — Devstackio Tools",
    "titleLen": 34,
    "desc": "Clean URL slugs, permalinks and title-case headings.",
    "descLen": 52,
@@ -22867,7 +22867,7 @@
   "desktop": {
    "url": "/tools/gitignore.html",
    "vw": 1440,
-   "title": "gitignore Generator — Toolbench",
+   "title": "gitignore Generator — Devstackio Tools",
    "titleLen": 31,
    "desc": "A sane ignore file for the language and stack you pick.",
    "descLen": 55,
@@ -23030,7 +23030,7 @@
   "mobile": {
    "url": "/tools/gitignore.html",
    "vw": 390,
-   "title": "gitignore Generator — Toolbench",
+   "title": "gitignore Generator — Devstackio Tools",
    "titleLen": 31,
    "desc": "A sane ignore file for the language and stack you pick.",
    "descLen": 55,
@@ -23205,7 +23205,7 @@
   "desktop": {
    "url": "/tools/http-status.html",
    "vw": 1440,
-   "title": "HTTP Status Reference — Toolbench",
+   "title": "HTTP Status Reference — Devstackio Tools",
    "titleLen": 33,
    "desc": "Every status code with what to actually do about it.",
    "descLen": 52,
@@ -23391,7 +23391,7 @@
   "mobile": {
    "url": "/tools/http-status.html",
    "vw": 390,
-   "title": "HTTP Status Reference — Toolbench",
+   "title": "HTTP Status Reference — Devstackio Tools",
    "titleLen": 33,
    "desc": "Every status code with what to actually do about it.",
    "descLen": 52,
@@ -23589,7 +23589,7 @@
   "desktop": {
    "url": "/tools/markdown-table.html",
    "vw": 1440,
-   "title": "Markdown Table Builder — Toolbench",
+   "title": "Markdown Table Builder — Devstackio Tools",
    "titleLen": 34,
    "desc": "Turn tab-separated data into a formatted Markdown table.",
    "descLen": 56,
@@ -23740,7 +23740,7 @@
   "mobile": {
    "url": "/tools/markdown-table.html",
    "vw": 390,
-   "title": "Markdown Table Builder — Toolbench",
+   "title": "Markdown Table Builder — Devstackio Tools",
    "titleLen": 34,
    "desc": "Turn tab-separated data into a formatted Markdown table.",
    "descLen": 56,
@@ -23903,7 +23903,7 @@
   "desktop": {
    "url": "/tools/json-ts.html",
    "vw": 1440,
-   "title": "JSON to TypeScript — Toolbench",
+   "title": "JSON to TypeScript — Devstackio Tools",
    "titleLen": 30,
    "desc": "Turn a JSON sample into TypeScript interfaces, with optional and readonly fields.",
    "descLen": 81,
@@ -24042,7 +24042,7 @@
   "mobile": {
    "url": "/tools/json-ts.html",
    "vw": 390,
-   "title": "JSON to TypeScript — Toolbench",
+   "title": "JSON to TypeScript — Devstackio Tools",
    "titleLen": 30,
    "desc": "Turn a JSON sample into TypeScript interfaces, with optional and readonly fields.",
    "descLen": 81,
@@ -24193,7 +24193,7 @@
   "desktop": {
    "url": "/tools/json-schema.html",
    "vw": 1440,
-   "title": "JSON to JSON Schema — Toolbench",
+   "title": "JSON to JSON Schema — Devstackio Tools",
    "titleLen": 31,
    "desc": "Generate a draft 2020-12 schema from a JSON sample.",
    "descLen": 51,
@@ -24332,7 +24332,7 @@
   "mobile": {
    "url": "/tools/json-schema.html",
    "vw": 390,
-   "title": "JSON to JSON Schema — Toolbench",
+   "title": "JSON to JSON Schema — Devstackio Tools",
    "titleLen": 31,
    "desc": "Generate a draft 2020-12 schema from a JSON sample.",
    "descLen": 51,
@@ -24483,7 +24483,7 @@
   "desktop": {
    "url": "/tools/mime.html",
    "vw": 1440,
-   "title": "MIME Type Lookup — Toolbench",
+   "title": "MIME Type Lookup — Devstackio Tools",
    "titleLen": 28,
    "desc": "Find the MIME type for an extension, or the extensions for a MIME type.",
    "descLen": 71,
@@ -24604,7 +24604,7 @@
   "mobile": {
    "url": "/tools/mime.html",
    "vw": 390,
-   "title": "MIME Type Lookup — Toolbench",
+   "title": "MIME Type Lookup — Devstackio Tools",
    "titleLen": 28,
    "desc": "Find the MIME type for an extension, or the extensions for a MIME type.",
    "descLen": 71,
@@ -24794,7 +24794,7 @@
   "desktop": {
    "url": "/tools/hex-rgb.html",
    "vw": 1440,
-   "title": "HEX / RGB / HSL Converter — Toolbench",
+   "title": "HEX / RGB / HSL Converter — Devstackio Tools",
    "titleLen": 37,
    "desc": "Convert between HEX, RGB, HSL, HSV and OKLCH in either direction.",
    "descLen": 65,
@@ -24910,7 +24910,7 @@
   "mobile": {
    "url": "/tools/hex-rgb.html",
    "vw": 390,
-   "title": "HEX / RGB / HSL Converter — Toolbench",
+   "title": "HEX / RGB / HSL Converter — Devstackio Tools",
    "titleLen": 37,
    "desc": "Convert between HEX, RGB, HSL, HSV and OKLCH in either direction.",
    "descLen": 65,
@@ -25038,7 +25038,7 @@
   "desktop": {
    "url": "/tools/contrast.html",
    "vw": 1440,
-   "title": "WCAG Contrast Checker — Toolbench",
+   "title": "WCAG Contrast Checker — Devstackio Tools",
    "titleLen": 33,
    "desc": "Contrast ratio and AA/AAA pass marks for text on any background.",
    "descLen": 64,
@@ -25196,7 +25196,7 @@
   "mobile": {
    "url": "/tools/contrast.html",
    "vw": 390,
-   "title": "WCAG Contrast Checker — Toolbench",
+   "title": "WCAG Contrast Checker — Devstackio Tools",
    "titleLen": 33,
    "desc": "Contrast ratio and AA/AAA pass marks for text on any background.",
    "descLen": 64,
@@ -25431,7 +25431,7 @@
   "desktop": {
    "url": "/tools/palette-gen.html",
    "vw": 1440,
-   "title": "Palette Generator — Toolbench",
+   "title": "Palette Generator — Devstackio Tools",
    "titleLen": 29,
    "desc": "Build a balanced palette from one seed colour, export as CSS.",
    "descLen": 61,
@@ -25547,7 +25547,7 @@
   "mobile": {
    "url": "/tools/palette-gen.html",
    "vw": 390,
-   "title": "Palette Generator — Toolbench",
+   "title": "Palette Generator — Devstackio Tools",
    "titleLen": 29,
    "desc": "Build a balanced palette from one seed colour, export as CSS.",
    "descLen": 61,
@@ -25740,7 +25740,7 @@
   "desktop": {
    "url": "/tools/gradient.html",
    "vw": 1440,
-   "title": "Gradient Maker — Toolbench",
+   "title": "Gradient Maker — Devstackio Tools",
    "titleLen": 26,
    "desc": "Linear, radial and conic gradients with the CSS to copy.",
    "descLen": 56,
@@ -25862,7 +25862,7 @@
   "mobile": {
    "url": "/tools/gradient.html",
    "vw": 390,
-   "title": "Gradient Maker — Toolbench",
+   "title": "Gradient Maker — Devstackio Tools",
    "titleLen": 26,
    "desc": "Linear, radial and conic gradients with the CSS to copy.",
    "descLen": 56,
@@ -25996,7 +25996,7 @@
   "desktop": {
    "url": "/tools/cb-sim.html",
    "vw": 1440,
-   "title": "Colour Blindness Simulator — Toolbench",
+   "title": "Colour Blindness Simulator — Devstackio Tools",
    "titleLen": 38,
    "desc": "Preview a design through protanopia, deuteranopia and tritanopia.",
    "descLen": 65,
@@ -26112,7 +26112,7 @@
   "mobile": {
    "url": "/tools/cb-sim.html",
    "vw": 390,
-   "title": "Colour Blindness Simulator — Toolbench",
+   "title": "Colour Blindness Simulator — Devstackio Tools",
    "titleLen": 38,
    "desc": "Preview a design through protanopia, deuteranopia and tritanopia.",
    "descLen": 65,
@@ -26305,7 +26305,7 @@
   "desktop": {
    "url": "/tools/tints.html",
    "vw": 1440,
-   "title": "Tints & Shades — Toolbench",
+   "title": "Tints & Shades — Devstackio Tools",
    "titleLen": 26,
    "desc": "A ladder of lighter and darker steps from one colour.",
    "descLen": 53,
@@ -26421,7 +26421,7 @@
   "mobile": {
    "url": "/tools/tints.html",
    "vw": 390,
-   "title": "Tints & Shades — Toolbench",
+   "title": "Tints & Shades — Devstackio Tools",
    "titleLen": 26,
    "desc": "A ladder of lighter and darker steps from one colour.",
    "descLen": 53,
@@ -26614,7 +26614,7 @@
   "desktop": {
    "url": "/tools/mix.html",
    "vw": 1440,
-   "title": "Colour Mixer — Toolbench",
+   "title": "Colour Mixer — Devstackio Tools",
    "titleLen": 24,
    "desc": "Blend two colours and read the result in every notation.",
    "descLen": 56,
@@ -26736,7 +26736,7 @@
   "mobile": {
    "url": "/tools/mix.html",
    "vw": 390,
-   "title": "Colour Mixer — Toolbench",
+   "title": "Colour Mixer — Devstackio Tools",
    "titleLen": 24,
    "desc": "Blend two colours and read the result in every notation.",
    "descLen": 56,
@@ -26870,7 +26870,7 @@
   "desktop": {
    "url": "/tools/number-base.html",
    "vw": 1440,
-   "title": "Number Base Converter — Toolbench",
+   "title": "Number Base Converter — Devstackio Tools",
    "titleLen": 33,
    "desc": "Convert integers and fractions between binary, octal, decimal, hex and any base from 2 to 36.",
    "descLen": 93,
@@ -27005,7 +27005,7 @@
   "mobile": {
    "url": "/tools/number-base.html",
    "vw": 390,
-   "title": "Number Base Converter — Toolbench",
+   "title": "Number Base Converter — Devstackio Tools",
    "titleLen": 33,
    "desc": "Convert integers and fractions between binary, octal, decimal, hex and any base from 2 to 36.",
    "descLen": 93,
@@ -27152,7 +27152,7 @@
   "desktop": {
    "url": "/tools/roman.html",
    "vw": 1440,
-   "title": "Roman Numeral Converter — Toolbench",
+   "title": "Roman Numeral Converter — Devstackio Tools",
    "titleLen": 35,
    "desc": "Read and write Roman numerals from 1 to 3999, with the symbol breakdown.",
    "descLen": 72,
@@ -27269,7 +27269,7 @@
   "mobile": {
    "url": "/tools/roman.html",
    "vw": 390,
-   "title": "Roman Numeral Converter — Toolbench",
+   "title": "Roman Numeral Converter — Devstackio Tools",
    "titleLen": 35,
    "desc": "Read and write Roman numerals from 1 to 3999, with the symbol breakdown.",
    "descLen": 72,
@@ -27398,7 +27398,7 @@
   "desktop": {
    "url": "/tools/fraction.html",
    "vw": 1440,
-   "title": "Fraction and Decimal — Toolbench",
+   "title": "Fraction and Decimal — Devstackio Tools",
    "titleLen": 32,
    "desc": "Turn decimals into exact fractions and fractions into decimals, including repeating cycles.",
    "descLen": 91,
@@ -27521,7 +27521,7 @@
   "mobile": {
    "url": "/tools/fraction.html",
    "vw": 390,
-   "title": "Fraction and Decimal — Toolbench",
+   "title": "Fraction and Decimal — Devstackio Tools",
    "titleLen": 32,
    "desc": "Turn decimals into exact fractions and fractions into decimals, including repeating cycles.",
    "descLen": 91,
@@ -27656,7 +27656,7 @@
   "desktop": {
    "url": "/tools/scientific.html",
    "vw": 1440,
-   "title": "Scientific Notation — Toolbench",
+   "title": "Scientific Notation — Devstackio Tools",
    "titleLen": 31,
    "desc": "Scientific, engineering and plain notation with significant figures and SI prefixes.",
    "descLen": 84,
@@ -27779,7 +27779,7 @@
   "mobile": {
    "url": "/tools/scientific.html",
    "vw": 390,
-   "title": "Scientific Notation — Toolbench",
+   "title": "Scientific Notation — Devstackio Tools",
    "titleLen": 31,
    "desc": "Scientific, engineering and plain notation with significant figures and SI prefixes.",
    "descLen": 84,
@@ -27914,7 +27914,7 @@
   "desktop": {
    "url": "/tools/date-format.html",
    "vw": 1440,
-   "title": "Date Format Converter — Toolbench",
+   "title": "Date Format Converter — Devstackio Tools",
    "titleLen": 33,
    "desc": "Parse a date or the live clock as ISO, RFC, US, long, custom tokens and Unix time.",
    "descLen": 82,
@@ -28031,7 +28031,7 @@
   "mobile": {
    "url": "/tools/date-format.html",
    "vw": 390,
-   "title": "Date Format Converter — Toolbench",
+   "title": "Date Format Converter — Devstackio Tools",
    "titleLen": 33,
    "desc": "Parse a date or the live clock as ISO, RFC, US, long, custom tokens and Unix time.",
    "descLen": 82,
@@ -28160,7 +28160,7 @@
   "desktop": {
    "url": "/tools/timezone.html",
    "vw": 1440,
-   "title": "Time Zone Converter — Toolbench",
+   "title": "Time Zone Converter — Devstackio Tools",
    "titleLen": 31,
    "desc": "Compare one moment across time zones, with live clocks, offsets, abbreviations and day changes.",
    "descLen": 95,
@@ -28277,7 +28277,7 @@
   "mobile": {
    "url": "/tools/timezone.html",
    "vw": 390,
-   "title": "Time Zone Converter — Toolbench",
+   "title": "Time Zone Converter — Devstackio Tools",
    "titleLen": 31,
    "desc": "Compare one moment across time zones, with live clocks, offsets, abbreviations and day changes.",
    "descLen": 95,
@@ -28406,7 +28406,7 @@
   "desktop": {
    "url": "/tools/image-base64.html",
    "vw": 1440,
-   "title": "Image and Base64 — Toolbench",
+   "title": "Image and Base64 — Devstackio Tools",
    "titleLen": 28,
    "desc": "Turn an image into a data URL or decode Base64 back into a downloadable image.",
    "descLen": 78,
@@ -28535,7 +28535,7 @@
   "mobile": {
    "url": "/tools/image-base64.html",
    "vw": 390,
-   "title": "Image and Base64 — Toolbench",
+   "title": "Image and Base64 — Devstackio Tools",
    "titleLen": 28,
    "desc": "Turn an image into a data URL or decode Base64 back into a downloadable image.",
    "descLen": 78,
@@ -28676,7 +28676,7 @@
   "desktop": {
    "url": "/tools/markdown-html.html",
    "vw": 1440,
-   "title": "Markdown and HTML — Toolbench",
+   "title": "Markdown and HTML — Devstackio Tools",
    "titleLen": 29,
    "desc": "Convert Markdown to HTML and back, with a live preview and a sanitised output.",
    "descLen": 78,
@@ -28832,7 +28832,7 @@
   "mobile": {
    "url": "/tools/markdown-html.html",
    "vw": 390,
-   "title": "Markdown and HTML — Toolbench",
+   "title": "Markdown and HTML — Devstackio Tools",
    "titleLen": 29,
    "desc": "Convert Markdown to HTML and back, with a live preview and a sanitised output.",
    "descLen": 78,

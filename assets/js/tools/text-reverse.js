@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Text Reverser
+   Devstackio Tools — Text Reverser
    Reverse text in several ways: whole text, word order, line order, or per
    word. Grapheme-aware so emoji, surrogate pairs and combining characters
    stay intact. Everything runs in this tab. Nothing is uploaded.

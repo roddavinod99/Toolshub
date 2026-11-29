@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — HTML entity encoder
+   Devstackio Tools — HTML entity encoder
    Escape text for HTML, XML, JavaScript, a URL, a shell command, a CSV cell
    or a JSON string, and decode entity references back to plain text.
    ========================================================================== */

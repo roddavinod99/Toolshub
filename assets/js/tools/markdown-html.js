@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Markdown and HTML
+   Devstackio Tools — Markdown and HTML
    Markdown to HTML with marked, HTML to Markdown with turndown, a live
    sanitised preview and an allowlist sanitiser on every path.
    ========================================================================== */

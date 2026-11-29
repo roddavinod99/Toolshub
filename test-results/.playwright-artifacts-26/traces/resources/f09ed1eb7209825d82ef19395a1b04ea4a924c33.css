@@ -1,0 +1,645 @@
+/* ==========================================================================
+   Devstackio Tools — site pages
+   Prose, legal pages, page headers and tables of contents for about,
+   contact, 404, all-tools and search. Colour tokens only, no hard-coded
+   colours.
+   ========================================================================== */
+
+/* --------------------------------------------------------------- page shell */
+
+.page {
+  padding-bottom: clamp(48px, 7vw, 88px);
+}
+
+.page-head {
+  padding-block: clamp(40px, 5vw, 72px) 34px;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.page-head-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.page-head h1 {
+  font-size: clamp(2rem, 4.6vw, 2.9rem);
+}
+
+.page-head p {
+  margin-top: 14px;
+  font-size: var(--step-1);
+  color: var(--ink-mid);
+  max-width: 58ch;
+}
+
+/* crumb trail — one level deep for site pages */
+.page-crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--ff-mono);
+  font-size: var(--step--2);
+  color: var(--ink-faint);
+  margin-bottom: 26px;
+}
+
+.page-crumb:hover {
+  color: var(--signal-text);
+}
+
+/* --------------------------------------------------------------- prose */
+
+.page-body {
+  margin-top: 28px;
+}
+
+.page-body h2 {
+  font-size: var(--step-2);
+  margin-top: 44px;
+  margin-bottom: 12px;
+  color: var(--ink);
+  scroll-margin-top: 76px;
+}
+
+.page-body h3 {
+  font-size: var(--step-1);
+  margin-top: 30px;
+  margin-bottom: 8px;
+  color: var(--ink-mid);
+  scroll-margin-top: 76px;
+}
+
+.page-body p {
+  margin-top: 16px;
+  color: var(--ink-dim);
+}
+
+/* Long-form prose keeps a readable measure. The index and search pages share
+   .page-body but need the full width, so this is opt-in rather than global. */
+.page-body.prose {
+  max-width: calc(72ch + 2 * var(--gutter));
+}
+
+.page-body ul,
+.page-body ol {
+  margin-top: 16px;
+  padding-left: 22px;
+  color: var(--ink-dim);
+}
+
+/* base.css removes list markers for the app shell; prose puts them back. */
+.page-body ul {
+  list-style: disc;
+}
+
+.page-body ol {
+  list-style: decimal;
+}
+
+.page-body li::marker {
+  color: var(--ink-faint);
+}
+
+.page-body li {
+  margin-top: 6px;
+}
+
+.page-body li b {
+  color: var(--ink);
+}
+
+.page-body code {
+  background: var(--panel-2);
+  border: var(--hairline);
+  border-radius: var(--radius);
+  padding: 0.1em 0.36em;
+  font-size: 0.92em;
+}
+
+.page-body pre {
+  background: var(--panel-2);
+  border: var(--hairline);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-top: 16px;
+  overflow-x: auto;
+  font-size: var(--step--1);
+}
+
+.page-body pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* ------------------------------------------------------------ search page */
+
+.sr-count {
+  margin-top: 6px;
+  font-family: var(--ff-mono);
+  font-size: var(--step--2);
+  color: var(--ink-faint);
+}
+
+.sr-count mark,
+.sr-item mark {
+  background: var(--signal-soft);
+  color: var(--signal-text);
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+.sr-group {
+  margin-top: 26px;
+}
+
+.sr-group h3 {
+  font-family: var(--ff-mono);
+  font-size: var(--step--2);
+  font-weight: 400;
+  color: var(--ink-faint);
+  margin-bottom: 10px;
+}
+
+.sr-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  border: var(--hairline);
+  border-radius: var(--radius);
+  background: var(--panel-2);
+}
+
+.sr-item:hover {
+  border-color: var(--rule-strong);
+}
+
+.sr-link {
+  display: block;
+  color: inherit;
+}
+
+.sr-item-name {
+  display: block;
+  font-size: var(--step-0);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.sr-item-desc {
+  display: block;
+  margin-top: 2px;
+  max-width: 64ch;
+  font-size: var(--step--1);
+  color: var(--ink-dim);
+}
+
+/* --------------------------------------------------------------- callout */
+
+.callout {
+  margin-top: 26px;
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--signal-line);
+  border-radius: var(--radius);
+  background: var(--panel-2);
+  font-size: var(--step--1);
+  color: var(--ink-dim);
+}
+
+.callout b {
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------- buttons */
+/* .btn, .btn--primary, .btn--quiet and .btn-row live in base.css, because
+   tool.css used to define the same set and the two copies drifted apart. */
+
+/* --------------------------------------------------------------- blog features */
+
+/* reading time line under the intro */
+.reading-time {
+  font-size: var(--step--2);
+  color: var(--ink-faint);
+  font-family: var(--ff-mono);
+  letter-spacing: 0.02em;
+}
+
+/* article hero — badge + dek above the content */
+.article-hero {
+  margin: 26px auto 0;
+  padding: 16px 24px;
+  max-width: 1180px;
+  width: 100%;
+  border: var(--hairline);
+  border-radius: var(--radius);
+  background: var(--panel-2);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--step--1);
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: calc(var(--radius) * 2);
+  background: var(--panel-3);
+  border: 1px solid var(--rule);
+  color: var(--ink-dim);
+  font-family: var(--ff-mono);
+  font-size: var(--step--2);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.hero-dek {
+  margin: 0;
+  color: var(--ink-dim);
+  font-size: var(--step--1);
+}
+
+/* social share */
+.article-share {
+  margin: 26px auto 0;
+  padding: 0 24px;
+  max-width: 1180px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.share-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--panel-3);
+  color: var(--ink);
+  font-family: var(--ff-mono);
+  font-size: var(--step--2);
+  cursor: pointer;
+  transition: border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.share-toggle:hover {
+  border-color: var(--signal-line);
+  color: var(--signal-text);
+}
+
+.share-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--panel-3);
+}
+
+.share-list[hidden] {
+  display: none;
+}
+
+.share-item {
+  margin: 0;
+}
+
+.share-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--rule);
+  border-radius: calc(var(--radius) * 2);
+  background: transparent;
+  color: var(--ink-dim);
+  font-family: var(--ff-mono);
+  font-size: var(--step--2);
+  text-decoration: none;
+  transition: border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.share-link:hover {
+  border-color: var(--signal-line);
+  color: var(--signal-text);
+}
+
+/* reading progress bar */
+.reading-progress {
+  position: sticky;
+  top: 0;
+  height: 3px;
+  background: var(--panel-2);
+  z-index: 50;
+}
+
+.reading-progress-bar {
+  height: 100%;
+  background: var(--signal);
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+/* article main content — grid layout with TOC sidebar */
+article#main-content.page-body.prose {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: 24px;
+  width: 100%;
+  /* min-width: 0 lets the grid shrink below its content instead of forcing
+     the TOC column wider than the viewport on phones. */
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 260px) 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+article#main-content > *:not(nav.toc) {
+  grid-column: 2;
+  max-width: 672px;
+}
+
+/* table of contents — sticky sidebar on desktop, inline on mobile */
+nav.toc {
+  grid-column: 1;
+  position: sticky;
+  top: 100px;
+  width: 260px;
+  margin: 0;
+  padding: 16px 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  font-size: var(--step--1);
+}
+
+.toc-title {
+  font-size: var(--step-0);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 10px;
+  padding: 0;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-l1 {
+  margin: 0 0 6px;
+}
+
+.toc-l1 a {
+  color: var(--ink-dim);
+  text-decoration: none;
+}
+
+.toc-l1 a:hover {
+  color: var(--signal-text);
+}
+
+.toc-sublist {
+  list-style: none;
+  margin: 4px 0 8px 16px;
+  padding: 0;
+  border-left: 1px solid var(--rule);
+}
+
+.toc-l2 {
+  margin: 0 0 4px;
+  font-size: var(--step--2);
+}
+
+.toc-l2 a {
+  color: var(--ink-faint);
+  text-decoration: none;
+}
+
+.toc-l2 a:hover {
+  color: var(--signal-text);
+}
+
+/* related posts */
+.related-posts {
+  margin-top: 40px;
+  padding-top: 26px;
+  border-top: var(--hairline);
+}
+
+.related-heading {
+  font-size: var(--step-0);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+
+.related-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.related-item a {
+  display: block;
+  padding: 10px 12px;
+  border: var(--hairline);
+  border-radius: var(--radius);
+  background: var(--panel-2);
+  color: var(--ink-dim);
+  text-decoration: none;
+  font-size: var(--step--1);
+  transition: border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.related-item a:hover {
+  border-color: var(--signal-line);
+  color: var(--signal-text);
+}
+
+/* author bio card */
+.author-bio {
+  margin-top: 40px;
+  padding-top: 26px;
+  border-top: var(--hairline);
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.author-heading {
+  font-size: var(--step-0);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+
+.author-content {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.author-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--panel-2);
+  flex-shrink: 0;
+}
+
+.author-info h3 {
+  margin: 0 0 4px;
+  font-size: var(--step-0);
+  color: var(--ink);
+}
+
+.author-bio {
+  margin: 0 0 8px;
+  font-size: var(--step--1);
+  color: var(--ink-dim);
+}
+
+.author-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--step--2);
+  color: var(--signal-text);
+  text-decoration: none;
+  font-family: var(--ff-mono);
+}
+
+.author-link:hover {
+  text-decoration: underline;
+}
+
+/* callout box variants */
+.callout {
+  margin-top: 26px;
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--signal-line);
+  border-radius: var(--radius);
+  background: var(--panel-2);
+  font-size: var(--step--1);
+  color: var(--ink-dim);
+}
+
+.callout b {
+  color: var(--ink);
+}
+
+.callout-tip {
+  border-left-color: var(--signal);
+}
+
+.callout-warning {
+  border-left-color: var(--accent);
+}
+
+.callout-note {
+  border-left-color: var(--ink-faint);
+}
+
+.callout-key {
+  border-left-color: var(--ok);
+}
+
+.callout-key b,
+.callout-tip b,
+.callout-warning b,
+.callout-note b {
+  color: var(--ink);
+}
+
+/* last updated date */
+time[data-updated] {
+  display: block;
+  font-size: var(--step--2);
+  color: var(--ink-faint);
+  font-family: var(--ff-mono);
+  margin-top: 4px;
+}
+
+/* --------------------------------------------------------------- responsive */
+
+@media (max-width: 640px) {
+  .page-head-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  article#main-content.page-body.prose {
+    grid-template-columns: 1fr;
+    gap: 0;
+    /* At mobile widths the padding would push content past the viewport because
+       the single grid track spans the full border-box width. Drop horizontal
+       padding here so nothing overflows. */
+    padding-inline: 0;
+  }
+
+  nav.toc {
+    position: static;
+    width: auto;
+    grid-column: 1;
+    margin: 0 0 26px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    /* A grid item's min-width is auto by default, so it won't shrink below
+       its widest link. Let it collapse inside the narrow grid track on
+       phones instead of forcing the page wider than the viewport. */
+    min-width: 0;
+  }
+
+  article#main-content > *:not(nav.toc) {
+    grid-column: 1;
+    max-width: none;
+  }
+
+  .related-list {
+    grid-template-columns: 1fr;
+  }
+
+  .author-bio {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .author-avatar {
+    margin: 0 auto 10px;
+  }
+
+  .author-info h3,
+  .author-bio,
+  .author-link {
+    text-align: center;
+  }
+
+  .newsletter-form {
+    width: 100%;
+  }
+}

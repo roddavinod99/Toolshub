@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — CSV Validator
+   Devstackio Tools — CSV Validator
    Parses CSV text and reports structural problems: mismatched column counts,
    unbalanced quotes, invalid delimiters and empty rows. Everything runs in
    this tab. Nothing is uploaded.

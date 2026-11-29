@@ -4,7 +4,7 @@
   "mobile": {
    "url": "/tools/networking.html",
    "vw": 390,
-   "title": "Networking tools — Toolbench",
+   "title": "Networking tools — Devstackio Tools",
    "titleLen": 28,
    "desc": "Subnets, IP addresses, ports, DNS, WHOIS and signal tools.",
    "descLen": 58,
@@ -123,7 +123,7 @@
   "mobile": {
    "url": "/tools/palette-gen.html",
    "vw": 390,
-   "title": "Palette Generator — Toolbench",
+   "title": "Palette Generator — Devstackio Tools",
    "titleLen": 29,
    "desc": "Build a balanced palette from one seed colour, export as CSS.",
    "descLen": 61,
@@ -302,7 +302,7 @@
   "mobile": {
    "url": "/tools/palette.html",
    "vw": 390,
-   "title": "Palette Extractor — Toolbench",
+   "title": "Palette Extractor — Devstackio Tools",
    "titleLen": 29,
    "desc": "Pull a dominant palette from a photo and export it as CSS.",
    "descLen": 58,
@@ -429,7 +429,7 @@
   "mobile": {
    "url": "/tools/pct-change.html",
    "vw": 390,
-   "title": "Percentage Change — Toolbench",
+   "title": "Percentage Change — Devstackio Tools",
    "titleLen": 29,
    "desc": "Growth or drop between two values, in either direction.",
    "descLen": 55,
@@ -555,7 +555,7 @@
   "mobile": {
    "url": "/tools/percentage.html",
    "vw": 390,
-   "title": "Percentage Calculator — Toolbench",
+   "title": "Percentage Calculator — Devstackio Tools",
    "titleLen": 33,
    "desc": "What is 15% of a number, what percentage is A of B, and the rest.",
    "descLen": 65,
@@ -681,7 +681,7 @@
   "mobile": {
    "url": "/tools/picker.html",
    "vw": 390,
-   "title": "Colour Picker from Image — Toolbench",
+   "title": "Colour Picker from Image — Devstackio Tools",
    "titleLen": 36,
    "desc": "Click any pixel to read its exact hex, RGB and HSL value.",
    "descLen": 57,
@@ -802,7 +802,7 @@
   "mobile": {
    "url": "/tools/placeholder.html",
    "vw": 390,
-   "title": "Placeholder Image Generator — Toolbench",
+   "title": "Placeholder Image Generator — Devstackio Tools",
    "titleLen": 39,
    "desc": "Sized SVG or base64 placeholders with your own text and colour.",
    "descLen": 63,
@@ -935,7 +935,7 @@
   "mobile": {
    "url": "/tools/port-check.html",
    "vw": 390,
-   "title": "Port Checker — Toolbench",
+   "title": "Port Checker — Devstackio Tools",
    "titleLen": 24,
    "desc": "Test whether a TCP port on a host is reachable from your browser.",
    "descLen": 65,
@@ -1122,7 +1122,7 @@
   "mobile": {
    "url": "/tools/profit-margin.html",
    "vw": 390,
-   "title": "Profit Margin Calculator — Toolbench",
+   "title": "Profit Margin Calculator — Devstackio Tools",
    "titleLen": 36,
    "desc": "Margin, markup, profit and the price that hits a target margin.",
    "descLen": 63,
@@ -1248,7 +1248,7 @@
   "mobile": {
    "url": "/tools/pw-gen.html",
    "vw": 390,
-   "title": "Password Generator — Toolbench",
+   "title": "Password Generator — Devstackio Tools",
    "titleLen": 30,
    "desc": "Random passwords with rules you control and entropy shown per character.",
    "descLen": 72,
@@ -1408,7 +1408,7 @@
   "mobile": {
    "url": "/tools/pw-strength.html",
    "vw": 390,
-   "title": "Password Strength Tester — Toolbench",
+   "title": "Password Strength Tester — Devstackio Tools",
    "titleLen": 36,
    "desc": "Crack-time estimate from a real strength model, not a rule-of-thumb score.",
    "descLen": 74,
@@ -1591,7 +1591,7 @@
   "mobile": {
    "url": "/tools/qr.html",
    "vw": 390,
-   "title": "QR Code Generator & Reader — Toolbench",
+   "title": "QR Code Generator & Reader — Devstackio Tools",
    "titleLen": 38,
    "desc": "Build a QR from text or a URL, or decode one from an image.",
    "descLen": 59,
@@ -1722,7 +1722,7 @@
   "mobile": {
    "url": "/tools/regex.html",
    "vw": 390,
-   "title": "Regex Tester — Toolbench",
+   "title": "Regex Tester — Devstackio Tools",
    "titleLen": 24,
    "desc": "Test a pattern with capture groups and named groups explained.",
    "descLen": 62,
@@ -1877,7 +1877,7 @@
   "mobile": {
    "url": "/tools/resize.html",
    "vw": 390,
-   "title": "Resize & Crop — Toolbench",
+   "title": "Resize & Crop — Devstackio Tools",
    "titleLen": 25,
    "desc": "Set exact dimensions, lock the aspect ratio or crop to a shape.",
    "descLen": 63,

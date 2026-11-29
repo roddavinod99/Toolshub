@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — CSS Border Radius
+   Devstackio Tools — CSS Border Radius
    Set one radius, four corner radii, or the full elliptical form with the
    horizontal and vertical radii separated by a slash.
    ========================================================================== */

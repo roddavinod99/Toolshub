@@ -4,7 +4,7 @@
   "mobile": {
    "url": "/",
    "vw": 390,
-   "title": "Toolbench — free online calculators and utility tools",
+   "title": "Devstackio Tools — free online calculators and utility tools",
    "titleLen": 53,
    "desc": "A bench of free calculators, networking, security, text, character, image, developer and colour tools. Everything runs in your browser.",
    "descLen": 135,
@@ -102,7 +102,7 @@
   "mobile": {
    "url": "/tools/age.html",
    "vw": 390,
-   "title": "Age Calculator — Toolbench",
+   "title": "Age Calculator — Devstackio Tools",
    "titleLen": 26,
    "desc": "Exact age in years, months and days, plus the next birthday.",
    "descLen": 60,
@@ -228,7 +228,7 @@
   "mobile": {
    "url": "/tools/ascii.html",
    "vw": 390,
-   "title": "ASCII Table — Toolbench",
+   "title": "ASCII Table — Devstackio Tools",
    "titleLen": 23,
    "desc": "Printable and control characters, decimal, hex and octal.",
    "descLen": 57,
@@ -407,7 +407,7 @@
   "mobile": {
    "url": "/tools/auth-check.html",
    "vw": 390,
-   "title": "Password Policy Builder — Toolbench",
+   "title": "Password Policy Builder — Devstackio Tools",
    "titleLen": 35,
    "desc": "Turn a policy into something you can paste into your user-facing copy.",
    "descLen": 70,
@@ -567,7 +567,7 @@
   "mobile": {
    "url": "/tools/b64.html",
    "vw": 390,
-   "title": "Base64 Encode & Decode — Toolbench",
+   "title": "Base64 Encode & Decode — Devstackio Tools",
    "titleLen": 34,
    "desc": "Base64 and Base64URL in both directions, with URL-safe output.",
    "descLen": 62,
@@ -691,7 +691,7 @@
   "mobile": {
    "url": "/tools/bandwidth.html",
    "vw": 390,
-   "title": "Data Transfer Calculator — Toolbench",
+   "title": "Data Transfer Calculator — Devstackio Tools",
    "titleLen": 36,
    "desc": "Time to move a given volume at a given throughput.",
    "descLen": 50,
@@ -813,7 +813,7 @@
   "mobile": {
    "url": "/tools/bmi.html",
    "vw": 390,
-   "title": "BMI Calculator — Toolbench",
+   "title": "BMI Calculator — Devstackio Tools",
    "titleLen": 26,
    "desc": "Body mass index in metric or imperial, with the healthy range for your height.",
    "descLen": 78,
@@ -939,7 +939,7 @@
   "mobile": {
    "url": "/tools/bmr.html",
    "vw": 390,
-   "title": "BMR & Macro Calculator — Toolbench",
+   "title": "BMR & Macro Calculator — Devstackio Tools",
    "titleLen": 34,
    "desc": "Basal metabolic rate, activity multiplier and daily macro targets.",
    "descLen": 66,
@@ -1065,7 +1065,7 @@
   "mobile": {
    "url": "/tools/break-even.html",
    "vw": 390,
-   "title": "Break-Even Calculator — Toolbench",
+   "title": "Break-Even Calculator — Devstackio Tools",
    "titleLen": 33,
    "desc": "Units and revenue needed to cover fixed costs, with profit at any volume.",
    "descLen": 73,
@@ -1191,7 +1191,7 @@
   "mobile": {
    "url": "/tools/calculators.html",
    "vw": 390,
-   "title": "Calculators tools — Toolbench",
+   "title": "Calculators tools — Devstackio Tools",
    "titleLen": 29,
    "desc": "Percentage, finance, health, dates and unit calculators.",
    "descLen": 56,
@@ -1320,7 +1320,7 @@
   "mobile": {
    "url": "/tools/case.html",
    "vw": 390,
-   "title": "Case Converter — Toolbench",
+   "title": "Case Converter — Devstackio Tools",
    "titleLen": 26,
    "desc": "Upper, lower, title, camel, snake, kebab and sentence case.",
    "descLen": 59,
@@ -1444,7 +1444,7 @@
   "mobile": {
    "url": "/tools/cb-sim.html",
    "vw": 390,
-   "title": "Colour Blindness Simulator — Toolbench",
+   "title": "Colour Blindness Simulator — Devstackio Tools",
    "titleLen": 38,
    "desc": "Preview a design through protanopia, deuteranopia and tritanopia.",
    "descLen": 65,
@@ -1623,7 +1623,7 @@
   "mobile": {
    "url": "/tools/character.html",
    "vw": 390,
-   "title": "Character tools — Toolbench",
+   "title": "Character tools — Devstackio Tools",
    "titleLen": 27,
    "desc": "Unicode code points, ASCII, emoji and invisible marks.",
    "descLen": 54,
@@ -1740,7 +1740,7 @@
   "mobile": {
    "url": "/tools/color.html",
    "vw": 390,
-   "title": "Color tools — Toolbench",
+   "title": "Color tools — Devstackio Tools",
    "titleLen": 23,
    "desc": "Colour conversion, WCAG contrast, palettes and gradients.",
    "descLen": 57,

@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../assets/js/consent.js"></script>
 <script src="../assets/js/analytics.js"></script>
-<title>Calorie Calculator — Toolbench</title>
+<title>Calorie Calculator — devstackio tools</title>
 <meta name="description" content="Daily calorie needs from BMR and activity level, with targets for weight loss, maintenance and gain.">
 
 <meta name="color-scheme" content="dark light">
-<link rel="canonical" href="https://tools.devstackio.com/tools/calorie.html">
+<link rel="canonical" href="https://www.devstackio.com/tools/calorie.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Calorie Calculator — Toolbench">
+<meta property="og:title" content="Calorie Calculator — devstackio tools">
 <meta property="og:description" content="Daily calorie needs from BMR and activity level, with targets for weight loss, maintenance and gain.">
-<meta property="og:url" content="https://tools.devstackio.com/tools/calorie.html">
-<meta property="og:site_name" content="Toolbench">
+<meta property="og:url" content="https://www.devstackio.com/tools/calorie.html">
+<meta property="og:site_name" content="Devstackio Tools">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Calorie Calculator — Toolbench">
+<meta name="twitter:title" content="Calorie Calculator — devstackio tools">
 <meta name="twitter:description" content="Daily calorie needs from BMR and activity level, with targets for weight loss, maintenance and gain.">
 <link rel="preload" href="../assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/base.css">
@@ -35,8 +36,27 @@
       document.documentElement.setAttribute("data-contrast", c);
   } catch (e) {}
 </script>
+<script>
+  /* High contrast is a state, not a third theme. The two themes above keep their identity;
+     this re-points the tokens that carry contrast, so the state is
+     measurably stronger rather than merely brighter. The targets are AAA
+     (7:1) for text and 3:1 for the rules that draw a control's edge. The
+     dev-only pair checker, verify-pairs.js, measures every pair in here and
+     checks that the media-query copy below has not drifted from the
+     attribute copy.
+
+     The attribute is the reader's explicit choice. The media query is the
+     operating system's, for a reader who has not chosen. 'normal' is a real
+     value: a reader on a high-contrast OS who turns the state off keeps
+     their choice. */
+  try {
+    var c = localStorage.getItem("tb-contrast");
+    if (c === "high" || c === "normal")
+      document.documentElement.setAttribute("data-contrast", c);
+  } catch (e) {}
+</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'><rect width='22' height='22' rx='4' fill='%23111111'/><rect x='4' y='4' width='6' height='6' rx='1.5' fill='%23f77f00'/><rect x='12' y='4' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='4' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='12' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/></svg>">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://tools.devstackio.com/tools/calorie.html","name":"Calorie Calculator","description":"Daily calorie needs from BMR and activity level, with targets for weight loss, maintenance and gain.","url":"https://tools.devstackio.com/tools/calorie.html","inLanguage":"en-GB","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Toolbench","url":"https://tools.devstackio.com"},"mainEntity":{"@type":"SoftwareApplication","@id":"https://tools.devstackio.com/tools/calorie.html#app"},"breadcrumb":{"@type":"BreadcrumbList","@id":"https://tools.devstackio.com/tools/calorie.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Calculators","item":"https://tools.devstackio.com/tools/calculators.html"},{"@type":"ListItem","position":2,"name":"Calorie Calculator","item":"https://tools.devstackio.com/tools/calorie.html"}]}},{"@type":"SoftwareApplication","@id":"https://tools.devstackio.com/tools/calorie.html#app","name":"Calorie Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.devstackio.com/tools/calorie.html","name":"Calorie Calculator","description":"Daily calorie needs from BMR and activity level, with targets for weight loss, maintenance and gain.","url":"https://www.devstackio.com/tools/calorie.html","inLanguage":"en-GB","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"devstackio tools","url":"https://www.devstackio.com"},"mainEntity":{"@type":"SoftwareApplication","@id":"https://www.devstackio.com/tools/calorie.html#app"},"breadcrumb":{"@type":"BreadcrumbList","@id":"https://www.devstackio.com/tools/calorie.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Calculators","item":"https://www.devstackio.com/tools/calculators.html"},{"@type":"ListItem","position":2,"name":"Calorie Calculator","item":"https://www.devstackio.com/tools/calorie.html"}]}},{"@type":"SoftwareApplication","@id":"https://www.devstackio.com/tools/calorie.html#app","name":"Calorie Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}]}</script>
 </head>
 <body data-root="../" data-tool="calorie" data-cat="calculators">
 

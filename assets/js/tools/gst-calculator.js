@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — GST Calculator
+   Devstackio Tools — GST Calculator
    Works out Goods and Services Tax (GST) inclusive and exclusive prices,
    with presets for common GST rates. Everything runs in this tab. Nothing is
    uploaded.

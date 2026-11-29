@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Wheel of Names
+   Devstackio Tools — Wheel of Names
    Spin a wheel to pick a random name from a list. The winner is drawn with
    crypto.getRandomValues, then the wheel is rotated so that the winning
    slice really sits under the pointer. Ticks, a settling flapper and a

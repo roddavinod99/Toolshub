@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Sitemap Generator
+   Devstackio Tools — Sitemap Generator
    Builds an XML sitemap from a list of URLs, with change frequency and
    priority for each URL. Output is downloadable as sitemap.xml. Everything
    runs in this tab. Nothing is uploaded.

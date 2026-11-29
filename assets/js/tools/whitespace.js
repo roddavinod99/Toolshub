@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Whitespace Cleaner
+   Devstackio Tools — Whitespace Cleaner
    A visible, ordered clean-up: line endings, invisible marks, tabs, line
    trimming, runs of spaces and blank lines. Unicode spaces are handled with
    the same character classes the JavaScript engine uses for \s, but the

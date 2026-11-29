@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/js/consent.js"></script>
+<script src="assets/js/analytics.js"></script>
+<title>Search — devstackio tools</title>
+<meta name="description" content="Search all devstackio tools tools by name, description or keywords.">
+<meta name="color-scheme" content="dark light">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://www.devstackio.com/search.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Search — devstackio tools">
+<meta property="og:description" content="Search all devstackio tools tools by name, description or keywords.">
+<meta property="og:url" content="https://www.devstackio.com/search.html">
+<meta property="og:site_name" content="Devstackio Tools">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Search — devstackio tools">
+<meta name="twitter:description" content="Search all devstackio tools tools by name, description or keywords.">
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/page.css">
+<script>
+  /* Dark is the default on every device. The reader can choose light or
+     dark, and high contrast or normal. Only known values are applied, so a
+     stale or edited value cannot break the page. With no stored contrast
+     the stylesheet's prefers-contrast query decides. */
+  try {
+    var t = localStorage.getItem("tb-theme");
+    if (t === "light" || t === "dark")
+      document.documentElement.setAttribute("data-theme", t);
+    var c = localStorage.getItem("tb-contrast");
+    if (c === "high" || c === "normal")
+      document.documentElement.setAttribute("data-contrast", c);
+  } catch (e) {}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'><rect width='22' height='22' rx='4' fill='%23111111'/><rect x='4' y='4' width='6' height='6' rx='1.5' fill='%23f77f00'/><rect x='12' y='4' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='4' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='12' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/></svg>">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Search — devstackio tools",
+  "description": "Search all devstackio tools tools by name, description or keywords.",
+  "url": "https://www.devstackio.com/search.html",
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "publisher": { "@type": "Organization", "name": "devstackio tools", "url": "https://www.devstackio.com/", "email": "contact@devstackio.com" }
+}
+</script>
+</head>
+<body data-root="" data-search="hero">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main id="main" class="page">
+
+  <div class="wrap page-head">
+    <div class="page-head-row">
+      <div>
+        <a class="page-crumb" href="index.html">&larr; all tools</a>
+        <h1>Search tools</h1>
+        <p>Find a tool by name, description or keyword. Results are grouped by category.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap page-body" id="main-content">
+    <form class="search search--big" id="search" role="search">
+      <div class="search-field">
+        <svg viewBox="0 0 16 16" fill="none" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 14 14"/></svg>
+        <input id="q" type="search" autocomplete="off" spellcheck="false"
+               aria-label="Search tools" placeholder="Search all tools">
+        <kbd>/</kbd>
+        <button type="button" class="search-clear" aria-label="Clear search">esc</button>
+      </div>
+    </form>
+
+    <p class="sr-count" id="search-count" aria-live="polite"></p>
+    <div id="search-results"></div>
+  </div>
+
+</main>
+
+<footer class="footer" id="footer"></footer>
+
+<noscript>
+  <div class="wrap" style="padding-block:40px;color:var(--ink-dim)">
+    devstackio tools builds its tool index in the browser, so it needs JavaScript enabled.
+  </div>
+</noscript>
+
+<script src="assets/js/registry.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+  /* The search page shows the full result list. The index, the ranking, the
+     highlight and the status tag all come from TB_SEARCH in site.js, so the
+     masthead dropdown and this page can never disagree. */
+  (function () {
+    "use strict";
+
+    document.body.addEventListener("tb:ready", function () {
+      var S = window.TB_SEARCH;
+      var form = document.getElementById("search");
+      var input = document.getElementById("q");
+      var countEl = document.getElementById("search-count");
+      var resultsEl = document.getElementById("search-results");
+
+      function setOpen(state) {
+        form.setAttribute("data-open", state ? "true" : "false");
+      }
+
+      function render(q) {
+        var hits = S.find(q, 50);
+
+        if (!hits.length) {
+          countEl.innerHTML = "No tool matches <mark>" + S.esc(q) + "</mark>.";
+          resultsEl.innerHTML =
+            '<div class="callout"><b>Try a shorter word.</b> A category name works too: ' +
+            "security, color, image, converters, text.</div>";
+          return;
+        }
+
+        countEl.innerHTML =
+          hits.length + (hits.length === 1 ? " result" : " results") +
+          " for <mark>" + S.esc(q) + "</mark>";
+
+        var groups = {};
+        var order = [];
+        hits.forEach(function (r) {
+          var name = r.e.cat.name;
+          if (!groups[name]) {
+            groups[name] = [];
+            order.push(name);
+          }
+          groups[name].push(r);
+        });
+
+        resultsEl.innerHTML = order.map(function (name) {
+          return (
+            '<div class="sr-group"><h3>' + S.esc(name) + "</h3>" +
+            groups[name].map(function (r) {
+              var t = r.e.tool;
+              return (
+                '<div class="sr-item">' +
+                '<a class="sr-link" href="tools/' + t.id + '.html">' +
+                '<span class="sr-item-name">' + S.mark(t.name, q) + "</span>" +
+                '<span class="sr-item-desc">' + S.mark(t.desc, q) + "</span>" +
+                "</a>" + S.statusTag(t) + "</div>"
+              );
+            }).join("") +
+            "</div>"
+          );
+        }).join("");
+      }
+
+      function clear() {
+        input.value = "";
+        countEl.innerHTML = "";
+        resultsEl.innerHTML = "";
+        setOpen(false);
+        try { history.replaceState(null, "", location.pathname); } catch (e) {}
+      }
+
+      input.addEventListener("input", function () {
+        var q = input.value.trim().toLowerCase();
+        setOpen(!!q);
+        if (!q) {
+          countEl.innerHTML = "";
+          resultsEl.innerHTML = "";
+          try { history.replaceState(null, "", location.pathname); } catch (e) {}
+          return;
+        }
+        render(q);
+        try {
+          history.replaceState(null, "", "?q=" + encodeURIComponent(q));
+        } catch (e) {}
+      });
+
+      /* the field is its own form so Enter does not reload the page */
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+      });
+
+      form.querySelector(".search-clear").addEventListener("click", function () {
+        clear();
+        input.focus();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        var tag = (document.activeElement && document.activeElement.tagName) || "";
+        if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA" &&
+            !e.metaKey && !e.ctrlKey && !e.altKey) {
+          e.preventDefault();
+          input.focus();
+          input.select();
+        }
+      });
+
+      var qParam = "";
+      try {
+        var m = /[?&]q=([^&]*)/.exec(location.search);
+        if (m) qParam = decodeURIComponent(m[1]).replace(/\+/g, " ");
+      } catch (e) {}
+
+      if (qParam) {
+        input.value = qParam;
+        setOpen(true);
+        render(qParam.trim().toLowerCase());
+      }
+    });
+  })();
+</script>
+</body>
+</html>

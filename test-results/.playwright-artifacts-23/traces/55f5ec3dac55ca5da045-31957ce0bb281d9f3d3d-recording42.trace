@@ -1,0 +1,2 @@
+{"version":10,"type":"context-options","origin":"library","browserName":"chromium","playwrightVersion":"1.65.1","options":{"baseURL":"http://127.0.0.1:9876","viewport":{"width":1280,"height":900},"isMobile":false},"platform":"win32","wallTime":1795993167026,"monotonicTime":467471.727,"sdkLanguage":"javascript","testIdAttributeName":"data-testid","title":"seo\\metadata.test.js:50 › /tools/uuid.html has valid JSON-LD"}
+{"type":"before","callId":"qjrz@1920","startTime":467487.47,"class":"BrowserContext","method":"newPage","params":{}}

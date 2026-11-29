@@ -1,0 +1,885 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: pages\legal-pages.test.js >> legal page /terms.html loads with title
+- Location: tests\e2e\pages\legal-pages.test.js:21:3
+
+# Error details
+
+```
+Error: expect(locator).toHaveText(expected) failed
+
+Locator: locator('main, body')
+Expected pattern: /./
+Error: strict mode violation: locator('main, body') resolved to 2 elements:
+    1) <body data-root="">…</body> aka locator('body')
+    2) <main id="main" class="page">…</main> aka locator('#main')
+
+Call log:
+  - Expect "toHaveText" locator('main, body') with timeout 10000ms
+  - waiting for locator('main, body')
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - heading "All tools" [level=2] [ref=e4]
+      - button "Close tools list" [ref=e5] [cursor=pointer]: ×
+    - list [ref=e6]:
+      - listitem [ref=e7]:
+        - text: Calculators
+        - generic [ref=e8]: "30"
+      - listitem [ref=e9]:
+        - link "BMI Calculator" [ref=e10] [cursor=pointer]:
+          - /url: tools/bmi.html
+      - listitem [ref=e11]:
+        - link "Loan & EMI Calculator" [ref=e12] [cursor=pointer]:
+          - /url: tools/emi.html
+      - listitem [ref=e13]:
+        - link "Percentage Calculator" [ref=e14] [cursor=pointer]:
+          - /url: tools/percentage.html
+      - listitem [ref=e15]:
+        - link "Percentage Change" [ref=e16] [cursor=pointer]:
+          - /url: tools/pct-change.html
+      - listitem [ref=e17]:
+        - link "Age Calculator" [ref=e18] [cursor=pointer]:
+          - /url: tools/age.html
+      - listitem [ref=e19]:
+        - link "Date Difference" [ref=e20] [cursor=pointer]:
+          - /url: tools/date-diff.html
+      - listitem [ref=e21]:
+        - link "Compound Interest" [ref=e22] [cursor=pointer]:
+          - /url: tools/compound.html
+      - listitem [ref=e23]:
+        - link "Discount & Tax" [ref=e24] [cursor=pointer]:
+          - /url: tools/discount.html
+      - listitem [ref=e25]:
+        - link "Tip Calculator" [ref=e26] [cursor=pointer]:
+          - /url: tools/tip.html
+      - listitem [ref=e27]:
+        - link "Unit Converter" [ref=e28] [cursor=pointer]:
+          - /url: tools/units.html
+      - listitem [ref=e29]:
+        - link "BMR & Macro Calculator" [ref=e30] [cursor=pointer]:
+          - /url: tools/bmr.html
+      - listitem [ref=e31]:
+        - link "Fuel Cost Calculator" [ref=e32] [cursor=pointer]:
+          - /url: tools/fuel.html
+      - listitem [ref=e33]:
+        - link "Simple Interest Calculator" [ref=e34] [cursor=pointer]:
+          - /url: tools/simple-interest.html
+      - listitem [ref=e35]:
+        - link "Profit Margin Calculator" [ref=e36] [cursor=pointer]:
+          - /url: tools/profit-margin.html
+      - listitem [ref=e37]:
+        - link "Salary to Hourly Calculator" [ref=e38] [cursor=pointer]:
+          - /url: tools/salary.html
+      - listitem [ref=e39]:
+        - link "PayPal Fee Calculator" [ref=e40] [cursor=pointer]:
+          - /url: tools/fees.html
+      - listitem [ref=e41]:
+        - link "Break-Even Calculator" [ref=e42] [cursor=pointer]:
+          - /url: tools/break-even.html
+      - listitem [ref=e43]:
+        - link "Time Duration Calculator" [ref=e44] [cursor=pointer]:
+          - /url: tools/time-duration.html
+      - listitem [ref=e45]:
+        - link "Electricity Cost Calculator" [ref=e46] [cursor=pointer]:
+          - /url: tools/electricity.html
+      - listitem [ref=e47]:
+        - link "Calorie Calculator" [ref=e48] [cursor=pointer]:
+          - /url: tools/calorie.html
+      - listitem [ref=e49]:
+        - link "File Download Time" [ref=e50] [cursor=pointer]:
+          - /url: tools/file-download-time.html
+      - listitem [ref=e51]:
+        - link "GST Calculator" [ref=e52] [cursor=pointer]:
+          - /url: tools/gst-calculator.html
+      - listitem [ref=e53]:
+        - link "VAT Calculator" [ref=e54] [cursor=pointer]:
+          - /url: tools/vat-calculator.html
+      - listitem [ref=e55]:
+        - link "US Sales Tax Calculator" [ref=e56] [cursor=pointer]:
+          - /url: tools/sales-tax-calculator.html
+      - listitem [ref=e57]:
+        - link "Stripe Fee Calculator" [ref=e58] [cursor=pointer]:
+          - /url: tools/stripe-fee-calculator.html
+      - listitem [ref=e59]:
+        - link "Shopify Fee Calculator" [ref=e60] [cursor=pointer]:
+          - /url: tools/shopify-fee-calculator.html
+      - listitem [ref=e61]:
+        - link "Loan Calculator" [ref=e62] [cursor=pointer]:
+          - /url: tools/loan-calculator.html
+      - listitem [ref=e63]:
+        - link "Income Tax Calculator" [ref=e64] [cursor=pointer]:
+          - /url: tools/income-tax-calculator.html
+      - listitem [ref=e65]:
+        - link "Carbon Footprint Calculator" [ref=e66] [cursor=pointer]:
+          - /url: tools/carbon-footprint.html
+      - listitem [ref=e67]:
+        - link "Hourly to Annual Salary" [ref=e68] [cursor=pointer]:
+          - /url: tools/hourly-to-annual.html
+      - listitem [ref=e69]:
+        - text: Networking
+        - generic [ref=e70]: "13"
+      - listitem [ref=e71]:
+        - link "Subnet & CIDR Calculator" [ref=e72] [cursor=pointer]:
+          - /url: tools/subnet.html
+      - listitem [ref=e73]:
+        - link "IP Address Validator" [ref=e74] [cursor=pointer]:
+          - /url: tools/ip-check.html
+      - listitem [ref=e75]:
+        - link "Open Port Checker" [ref=e76] [cursor=pointer]:
+          - /url: tools/port-check.html
+      - listitem [ref=e77]:
+        - link "MAC Address Info" [ref=e78] [cursor=pointer]:
+          - /url: tools/mac.html
+      - listitem [ref=e79]:
+        - link "DNS Lookup" [ref=e80] [cursor=pointer]:
+          - /url: tools/dns.html
+      - listitem [ref=e81]:
+        - link "WHOIS Lookup" [ref=e82] [cursor=pointer]:
+          - /url: tools/whois.html
+      - listitem [ref=e83]:
+        - link "Data Transfer Time Calculator" [ref=e84] [cursor=pointer]:
+          - /url: tools/bandwidth.html
+      - listitem [ref=e85]:
+        - link "Visual Traceroute" [ref=e86] [cursor=pointer]:
+          - /url: tools/traceroute.html
+      - listitem [ref=e87]:
+        - link "Wi-Fi Signal Strength dBm" [ref=e88] [cursor=pointer]:
+          - /url: tools/rssi.html
+      - listitem [ref=e89]:
+        - link "IPv6 Calculator" [ref=e90] [cursor=pointer]:
+          - /url: tools/ipv6.html
+      - listitem [ref=e91]:
+        - link "IP Address Converter" [ref=e92] [cursor=pointer]:
+          - /url: tools/ip-convert.html
+      - listitem [ref=e93]:
+        - link "IP Lookup (Offline)" [ref=e94] [cursor=pointer]:
+          - /url: tools/ip-lookup-offline.html
+      - listitem [ref=e95]:
+        - link "Subnet Visualizer" [ref=e96] [cursor=pointer]:
+          - /url: tools/subnet-visualizer.html
+      - listitem [ref=e97]:
+        - text: Security
+        - generic [ref=e98]: "16"
+      - listitem [ref=e99]:
+        - link "EU VAT Number Validator" [ref=e100] [cursor=pointer]:
+          - /url: tools/vat-validator.html
+      - listitem [ref=e101]:
+        - link "IBAN Validator" [ref=e102] [cursor=pointer]:
+          - /url: tools/iban-validator.html
+      - listitem [ref=e103]:
+        - link "JWT Debugger" [ref=e104] [cursor=pointer]:
+          - /url: tools/jwt-debugger.html
+      - listitem [ref=e105]:
+        - link "SSL Certificate Viewer" [ref=e106] [cursor=pointer]:
+          - /url: tools/ssl-certificate-viewer.html
+      - listitem [ref=e107]:
+        - link "Password Generator" [ref=e108] [cursor=pointer]:
+          - /url: tools/pw-gen.html
+      - listitem [ref=e109]:
+        - link "Password Strength Tester" [ref=e110] [cursor=pointer]:
+          - /url: tools/pw-strength.html
+      - listitem [ref=e111]:
+        - link "MD5 Hash Generator" [ref=e112] [cursor=pointer]:
+          - /url: tools/md5.html
+      - listitem [ref=e113]:
+        - link "SHA-256 Hash Generator" [ref=e114] [cursor=pointer]:
+          - /url: tools/sha256.html
+      - listitem [ref=e115]:
+        - link "Base64 Encode & Decode" [ref=e116] [cursor=pointer]:
+          - /url: tools/b64.html
+      - listitem [ref=e117]:
+        - link "UUID & ULID Generator" [ref=e118] [cursor=pointer]:
+          - /url: tools/uuid.html
+      - listitem [ref=e119]:
+        - link "JWT Decoder" [ref=e120] [cursor=pointer]:
+          - /url: tools/jwt.html
+      - listitem [ref=e121]:
+        - link "Hash Identifier" [ref=e122] [cursor=pointer]:
+          - /url: tools/hash-id.html
+      - listitem [ref=e123]:
+        - link "Entropy & Randomness Meter" [ref=e124] [cursor=pointer]:
+          - /url: tools/entropy.html
+      - listitem [ref=e125]:
+        - link "TOTP Code Generator" [ref=e126] [cursor=pointer]:
+          - /url: tools/totp.html
+      - listitem [ref=e127]:
+        - link "Password Policy Builder" [ref=e128] [cursor=pointer]:
+          - /url: tools/auth-check.html
+      - listitem [ref=e129]:
+        - link "Argon2 & bcrypt Hash Generator" [ref=e130] [cursor=pointer]:
+          - /url: tools/argon2-generator.html
+      - listitem [ref=e131]:
+        - text: Text
+        - generic [ref=e132]: "20"
+      - listitem [ref=e133]:
+        - link "Word Counter" [ref=e134] [cursor=pointer]:
+          - /url: tools/word-count.html
+      - listitem [ref=e135]:
+        - link "Case Converter" [ref=e136] [cursor=pointer]:
+          - /url: tools/case.html
+      - listitem [ref=e137]:
+        - link "JSON Formatter" [ref=e138] [cursor=pointer]:
+          - /url: tools/json-fmt.html
+      - listitem [ref=e139]:
+        - link "JSON Tree Viewer" [ref=e140] [cursor=pointer]:
+          - /url: tools/json-formatter-enhanced.html
+      - listitem [ref=e141]:
+        - link "Text Diff" [ref=e142] [cursor=pointer]:
+          - /url: tools/diff.html
+      - listitem [ref=e143]:
+        - link "Sort and Remove Duplicate Lines" [ref=e144] [cursor=pointer]:
+          - /url: tools/sort-dedupe.html
+      - listitem [ref=e145]:
+        - link "CSV ↔ JSON" [ref=e146] [cursor=pointer]:
+          - /url: tools/csv-json.html
+      - listitem [ref=e147]:
+        - link "Lorem Ipsum Generator" [ref=e148] [cursor=pointer]:
+          - /url: tools/lorem.html
+      - listitem [ref=e149]:
+        - link "URL Encode & Decode" [ref=e150] [cursor=pointer]:
+          - /url: tools/url-encode.html
+      - listitem [ref=e151]:
+        - link "Reading Time Calculator" [ref=e152] [cursor=pointer]:
+          - /url: tools/text-stats.html
+      - listitem [ref=e153]:
+        - link "Find & Replace" [ref=e154] [cursor=pointer]:
+          - /url: tools/find-replace.html
+      - listitem [ref=e155]:
+        - link "Remove Whitespace Online" [ref=e156] [cursor=pointer]:
+          - /url: tools/whitespace.html
+      - listitem [ref=e157]:
+        - link "Reverse Text Generator" [ref=e158] [cursor=pointer]:
+          - /url: tools/text-reverse.html
+      - listitem [ref=e159]:
+        - link "CSV Viewer" [ref=e160] [cursor=pointer]:
+          - /url: tools/csv-viewer.html
+      - listitem [ref=e161]:
+        - link "Email Extractor from Text" [ref=e162] [cursor=pointer]:
+          - /url: tools/extract.html
+      - listitem [ref=e163]:
+        - link "Text & Binary" [ref=e164] [cursor=pointer]:
+          - /url: tools/text-binary.html
+      - listitem [ref=e165]:
+        - link "HTML Table Generator" [ref=e166] [cursor=pointer]:
+          - /url: tools/html-table-generator.html
+      - listitem [ref=e167]:
+        - link "Markdown Preview" [ref=e168] [cursor=pointer]:
+          - /url: tools/markdown-preview.html
+      - listitem [ref=e169]:
+        - link "HTML Preview" [ref=e170] [cursor=pointer]:
+          - /url: tools/html-preview.html
+      - listitem [ref=e171]:
+        - link "Multi-Format Structured Diff" [ref=e172] [cursor=pointer]:
+          - /url: tools/json-csv-yaml-diff.html
+      - listitem [ref=e173]:
+        - text: Character
+        - generic [ref=e174]: "8"
+      - listitem [ref=e175]:
+        - link "Unicode Character Inspector" [ref=e176] [cursor=pointer]:
+          - /url: tools/unicode.html
+      - listitem [ref=e177]:
+        - link "ASCII Table" [ref=e178] [cursor=pointer]:
+          - /url: tools/ascii.html
+      - listitem [ref=e179]:
+        - link "Emoji & Symbol Picker" [ref=e180] [cursor=pointer]:
+          - /url: tools/emoji.html
+      - listitem [ref=e181]:
+        - link "HTML Entity Encoder" [ref=e182] [cursor=pointer]:
+          - /url: tools/entities.html
+      - listitem [ref=e183]:
+        - link "Invisible Character Detector" [ref=e184] [cursor=pointer]:
+          - /url: tools/invisible.html
+      - listitem [ref=e185]:
+        - link "Morse Code Translator" [ref=e186] [cursor=pointer]:
+          - /url: tools/morse.html
+      - listitem [ref=e187]:
+        - link "Font & Glyph Tester" [ref=e188] [cursor=pointer]:
+          - /url: tools/fonts.html
+      - listitem [ref=e189]:
+        - link "ASCII Art Generator" [ref=e190] [cursor=pointer]:
+          - /url: tools/ascii-art-generator.html
+      - listitem [ref=e191]:
+        - text: Image
+        - generic [ref=e192]: "12"
+      - listitem [ref=e193]:
+        - link "Image Compressor" [ref=e194] [cursor=pointer]:
+          - /url: tools/compress.html
+      - listitem [ref=e195]:
+        - link "Image Resizer" [ref=e196] [cursor=pointer]:
+          - /url: tools/resize.html
+      - listitem [ref=e197]:
+        - link "Image Format Converter" [ref=e198] [cursor=pointer]:
+          - /url: tools/convert.html
+      - listitem [ref=e199]:
+        - link "EXIF Viewer & Stripper" [ref=e200] [cursor=pointer]:
+          - /url: tools/exif.html
+      - listitem [ref=e201]:
+        - link "Colour Picker from Image" [ref=e202] [cursor=pointer]:
+          - /url: tools/picker.html
+      - listitem [ref=e203]:
+        - link "Image Color Palette Extractor" [ref=e204] [cursor=pointer]:
+          - /url: tools/palette.html
+      - listitem [ref=e205]:
+        - link "Favicon Generator" [ref=e206] [cursor=pointer]:
+          - /url: tools/favicon.html
+      - listitem [ref=e207]:
+        - link "Placeholder Image Generator" [ref=e208] [cursor=pointer]:
+          - /url: tools/placeholder.html
+      - listitem [ref=e209]:
+        - link "SVG to PNG" [ref=e210] [cursor=pointer]:
+          - /url: tools/svg-png.html
+      - listitem [ref=e211]:
+        - link "PNG to ICO" [ref=e212] [cursor=pointer]:
+          - /url: tools/png-ico.html
+      - listitem [ref=e213]:
+        - link "Image to PDF" [ref=e214] [cursor=pointer]:
+          - /url: tools/image-pdf.html
+      - listitem [ref=e215]:
+        - link "PDF to Images" [ref=e216] [cursor=pointer]:
+          - /url: tools/pdf-images.html
+      - listitem [ref=e217]:
+        - text: Developer
+        - generic [ref=e218]: "16"
+      - listitem [ref=e219]:
+        - link "JSONPath Tester" [ref=e220] [cursor=pointer]:
+          - /url: tools/jsonpath-tester.html
+      - listitem [ref=e221]:
+        - link "Regex Debugger" [ref=e222] [cursor=pointer]:
+          - /url: tools/regex-debugger.html
+      - listitem [ref=e223]:
+        - link "Cron Schedule Reader" [ref=e224] [cursor=pointer]:
+          - /url: tools/cron-schedule-reader.html
+      - listitem [ref=e225]:
+        - link "QR Code Generator & Reader" [ref=e226] [cursor=pointer]:
+          - /url: tools/qr.html
+      - listitem [ref=e227]:
+        - link "Unix Timestamp Converter" [ref=e228] [cursor=pointer]:
+          - /url: tools/timestamp.html
+      - listitem [ref=e229]:
+        - link "Regex Tester" [ref=e230] [cursor=pointer]:
+          - /url: tools/regex.html
+      - listitem [ref=e231]:
+        - link "Code Formatter" [ref=e232] [cursor=pointer]:
+          - /url: tools/code-format.html
+      - listitem [ref=e233]:
+        - link "Cron Expression Parser" [ref=e234] [cursor=pointer]:
+          - /url: tools/cron.html
+      - listitem [ref=e235]:
+        - link "JSON ↔ XML & YAML" [ref=e236] [cursor=pointer]:
+          - /url: tools/json-xml.html
+      - listitem [ref=e237]:
+        - link "Slug & Title Generator" [ref=e238] [cursor=pointer]:
+          - /url: tools/slug.html
+      - listitem [ref=e239]:
+        - link "gitignore Generator" [ref=e240] [cursor=pointer]:
+          - /url: tools/gitignore.html
+      - listitem [ref=e241]:
+        - link "HTTP Status Codes" [ref=e242] [cursor=pointer]:
+          - /url: tools/http-status.html
+      - listitem [ref=e243]:
+        - link "Markdown Table Builder" [ref=e244] [cursor=pointer]:
+          - /url: tools/markdown-table.html
+      - listitem [ref=e245]:
+        - link "JSON to TypeScript" [ref=e246] [cursor=pointer]:
+          - /url: tools/json-ts.html
+      - listitem [ref=e247]:
+        - link "JSON to JSON Schema" [ref=e248] [cursor=pointer]:
+          - /url: tools/json-schema.html
+      - listitem [ref=e249]:
+        - link "MIME Type Lookup" [ref=e250] [cursor=pointer]:
+          - /url: tools/mime.html
+      - listitem [ref=e251]:
+        - text: Color
+        - generic [ref=e252]: "10"
+      - listitem [ref=e253]:
+        - link "HEX / RGB / HSL Converter" [ref=e254] [cursor=pointer]:
+          - /url: tools/hex-rgb.html
+      - listitem [ref=e255]:
+        - link "WCAG Contrast Checker" [ref=e256] [cursor=pointer]:
+          - /url: tools/contrast.html
+      - listitem [ref=e257]:
+        - link "Color Palette Generator" [ref=e258] [cursor=pointer]:
+          - /url: tools/palette-gen.html
+      - listitem [ref=e259]:
+        - link "CSS Gradient Generator" [ref=e260] [cursor=pointer]:
+          - /url: tools/gradient.html
+      - listitem [ref=e261]:
+        - link "Colour Blindness Simulator" [ref=e262] [cursor=pointer]:
+          - /url: tools/cb-sim.html
+      - listitem [ref=e263]:
+        - link "Tints & Shades" [ref=e264] [cursor=pointer]:
+          - /url: tools/tints.html
+      - listitem [ref=e265]:
+        - link "Colour Mixer" [ref=e266] [cursor=pointer]:
+          - /url: tools/mix.html
+      - listitem [ref=e267]:
+        - link "Color Contrast Audit" [ref=e268] [cursor=pointer]:
+          - /url: tools/color-contrast-audit.html
+      - listitem [ref=e269]:
+        - link "Design Token Exporter" [ref=e270] [cursor=pointer]:
+          - /url: tools/design-token-exporter.html
+      - listitem [ref=e271]:
+        - link "Accessible Palette Audit" [ref=e272] [cursor=pointer]:
+          - /url: tools/accessible-palette-audit.html
+      - listitem [ref=e273]:
+        - text: Converters
+        - generic [ref=e274]: "15"
+      - listitem [ref=e275]:
+        - link "Currency Converter" [ref=e276] [cursor=pointer]:
+          - /url: tools/currency-converter.html
+      - listitem [ref=e277]:
+        - link "CSV Validator" [ref=e278] [cursor=pointer]:
+          - /url: tools/csv-validator.html
+      - listitem [ref=e279]:
+        - link "Country Information" [ref=e280] [cursor=pointer]:
+          - /url: tools/country-info.html
+      - listitem [ref=e281]:
+        - link "Coordinate Converter" [ref=e282] [cursor=pointer]:
+          - /url: tools/coordinate-converter.html
+      - listitem [ref=e283]:
+        - link "Holiday Calendar" [ref=e284] [cursor=pointer]:
+          - /url: tools/holiday-calendar.html
+      - listitem [ref=e285]:
+        - link "Number Base Converter" [ref=e286] [cursor=pointer]:
+          - /url: tools/number-base.html
+      - listitem [ref=e287]:
+        - link "Roman Numeral Converter" [ref=e288] [cursor=pointer]:
+          - /url: tools/roman.html
+      - listitem [ref=e289]:
+        - link "Fraction and Decimal" [ref=e290] [cursor=pointer]:
+          - /url: tools/fraction.html
+      - listitem [ref=e291]:
+        - link "Scientific Notation" [ref=e292] [cursor=pointer]:
+          - /url: tools/scientific.html
+      - listitem [ref=e293]:
+        - link "Date Format Converter" [ref=e294] [cursor=pointer]:
+          - /url: tools/date-format.html
+      - listitem [ref=e295]:
+        - link "Time Zone Converter" [ref=e296] [cursor=pointer]:
+          - /url: tools/timezone.html
+      - listitem [ref=e297]:
+        - link "Image and Base64" [ref=e298] [cursor=pointer]:
+          - /url: tools/image-base64.html
+      - listitem [ref=e299]:
+        - link "Markdown and HTML" [ref=e300] [cursor=pointer]:
+          - /url: tools/markdown-html.html
+      - listitem [ref=e301]:
+        - link "PDF to Text" [ref=e302] [cursor=pointer]:
+          - /url: tools/pdf-text.html
+      - listitem [ref=e303]:
+        - link "CSV & Excel" [ref=e304] [cursor=pointer]:
+          - /url: tools/csv-excel.html
+      - listitem [ref=e305]:
+        - text: Generators
+        - generic [ref=e306]: "14"
+      - listitem [ref=e307]:
+        - link "Privacy Policy Generator" [ref=e308] [cursor=pointer]:
+          - /url: tools/privacy-policy-generator.html
+      - listitem [ref=e309]:
+        - link "Terms & Conditions Generator" [ref=e310] [cursor=pointer]:
+          - /url: tools/terms-conditions-generator.html
+      - listitem [ref=e311]:
+        - link "Heading Tag Generator" [ref=e312] [cursor=pointer]:
+          - /url: tools/heading-generator.html
+      - listitem [ref=e313]:
+        - link "SQL Seed Data Generator" [ref=e314] [cursor=pointer]:
+          - /url: tools/sql-seed-generator.html
+      - listitem [ref=e315]:
+        - link "CSV Sample Data Generator" [ref=e316] [cursor=pointer]:
+          - /url: tools/csv-sample-generator.html
+      - listitem [ref=e317]:
+        - link "CSV Report Generator" [ref=e318] [cursor=pointer]:
+          - /url: tools/csv-report-generator.html
+      - listitem [ref=e319]:
+        - link "Random Number Generator" [ref=e320] [cursor=pointer]:
+          - /url: tools/random.html
+      - listitem [ref=e321]:
+        - link "Dummy JSON Generator" [ref=e322] [cursor=pointer]:
+          - /url: tools/dummy-json.html
+      - listitem [ref=e323]:
+        - link "vCard Generator" [ref=e324] [cursor=pointer]:
+          - /url: tools/vcard.html
+      - listitem [ref=e325]:
+        - link "Wi-Fi QR Code" [ref=e326] [cursor=pointer]:
+          - /url: tools/wifi-qr.html
+      - listitem [ref=e327]:
+        - link "Barcode Generator" [ref=e328] [cursor=pointer]:
+          - /url: tools/barcode.html
+      - listitem [ref=e329]:
+        - link "CSS Box Shadow" [ref=e330] [cursor=pointer]:
+          - /url: tools/css-shadow.html
+      - listitem [ref=e331]:
+        - link "CSS Border Radius" [ref=e332] [cursor=pointer]:
+          - /url: tools/css-radius.html
+      - listitem [ref=e333]:
+        - link "HTML Boilerplate" [ref=e334] [cursor=pointer]:
+          - /url: tools/html-boilerplate.html
+      - listitem [ref=e335]:
+        - text: Web and SEO
+        - generic [ref=e336]: "12"
+      - listitem [ref=e337]:
+        - link "robots.txt Tester" [ref=e338] [cursor=pointer]:
+          - /url: tools/robots-txt-tester.html
+      - listitem [ref=e339]:
+        - link "SERP Snippet Preview" [ref=e340] [cursor=pointer]:
+          - /url: tools/serp-preview.html
+      - listitem [ref=e341]:
+        - link "Meta Tag Generator" [ref=e342] [cursor=pointer]:
+          - /url: tools/meta-tags.html
+      - listitem [ref=e343]:
+        - link "Open Graph Preview" [ref=e344] [cursor=pointer]:
+          - /url: tools/open-graph.html
+      - listitem [ref=e345]:
+        - link "robots.txt Generator" [ref=e346] [cursor=pointer]:
+          - /url: tools/robots-gen.html
+      - listitem [ref=e347]:
+        - link "Sitemap Generator" [ref=e348] [cursor=pointer]:
+          - /url: tools/sitemap-gen.html
+      - listitem [ref=e349]:
+        - link "Schema Markup Generator" [ref=e350] [cursor=pointer]:
+          - /url: tools/schema-markup.html
+      - listitem [ref=e351]:
+        - link "UTM Link Builder" [ref=e352] [cursor=pointer]:
+          - /url: tools/utm-builder.html
+      - listitem [ref=e353]:
+        - link "Content Security Policy Generator" [ref=e354] [cursor=pointer]:
+          - /url: tools/csp-gen.html
+      - listitem [ref=e355]:
+        - link "CSP Evaluator" [ref=e356] [cursor=pointer]:
+          - /url: tools/csp-evaluator.html
+      - listitem [ref=e357]:
+        - link "Sitemap Validator" [ref=e358] [cursor=pointer]:
+          - /url: tools/sitemap-validator.html
+      - listitem [ref=e359]:
+        - link "Schema.org Validator" [ref=e360] [cursor=pointer]:
+          - /url: tools/schema-validator.html
+      - listitem [ref=e361]:
+        - text: Productivity
+        - generic [ref=e362]: "8"
+      - listitem [ref=e363]:
+        - link "Pomodoro Timer" [ref=e364] [cursor=pointer]:
+          - /url: tools/pomodoro.html
+      - listitem [ref=e365]:
+        - link "Meeting Planner across Time Zones" [ref=e366] [cursor=pointer]:
+          - /url: tools/meeting-planner.html
+      - listitem [ref=e367]:
+        - link "Invoice Generator" [ref=e368] [cursor=pointer]:
+          - /url: tools/invoice.html
+      - listitem [ref=e369]:
+        - link "Timesheet Calculator" [ref=e370] [cursor=pointer]:
+          - /url: tools/timesheet.html
+      - listitem [ref=e371]:
+        - link "Checklist Generator" [ref=e372] [cursor=pointer]:
+          - /url: tools/checklist.html
+      - listitem [ref=e373]:
+        - link "Random Team Maker" [ref=e374] [cursor=pointer]:
+          - /url: tools/random-team.html
+      - listitem [ref=e375]:
+        - link "Typing Speed Test" [ref=e376] [cursor=pointer]:
+          - /url: tools/typing-speed.html
+      - listitem [ref=e377]:
+        - link "Wheel of Names" [ref=e378] [cursor=pointer]:
+          - /url: tools/wheel-of-names.html
+  - region "Analytics choices" [ref=e379]:
+    - generic [ref=e380]:
+      - heading "Analytics choices" [level=2] [ref=e381]
+      - paragraph [ref=e382]: With your permission, Google Analytics helps us understand which pages are used. The tools work without analytics. You can change your choice at any time.
+      - generic [ref=e383]:
+        - button "Reject analytics" [active] [ref=e384] [cursor=pointer]
+        - button "Accept analytics" [ref=e385] [cursor=pointer]
+      - paragraph [ref=e386]:
+        - link "Cookie Notice" [ref=e387] [cursor=pointer]:
+          - /url: cookies.html
+        - text: ·
+        - link "Privacy Policy" [ref=e388] [cursor=pointer]:
+          - /url: privacy.html
+  - link "Skip to content" [ref=e389] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e390]:
+    - generic [ref=e391]:
+      - button "Browse all tools" [ref=e392] [cursor=pointer]: ☰
+      - link [ref=e393] [cursor=pointer]:
+        - /url: index.html
+        - generic [ref=e399]:
+          - text: Devstackio Tools
+          - emphasis [ref=e400]: / 174
+      - navigation "Main navigation" [ref=e401]:
+        - list [ref=e402]:
+          - listitem [ref=e403]:
+            - link "Home" [ref=e404] [cursor=pointer]:
+              - /url: index.html
+          - listitem [ref=e405]:
+            - link "All tools" [ref=e406] [cursor=pointer]:
+              - /url: all-tools.html
+          - listitem [ref=e407]:
+            - link "About" [ref=e408] [cursor=pointer]:
+              - /url: about.html
+          - listitem [ref=e409]:
+            - link "Contact" [ref=e410] [cursor=pointer]:
+              - /url: contact.html
+          - listitem [ref=e411]:
+            - link "devstackio.com" [ref=e412] [cursor=pointer]:
+              - /url: https://www.devstackio.com
+      - search [ref=e414]:
+        - generic [ref=e415]:
+          - combobox "Search tools" [ref=e419]
+          - generic [ref=e420]: /
+      - generic [ref=e421]:
+        - button "Turn on high contrast" [ref=e422] [cursor=pointer]:
+          - generic [ref=e426]: contrast
+        - button "Switch to the light theme" [ref=e427] [cursor=pointer]:
+          - generic [ref=e430]: theme
+  - main [ref=e431]:
+    - generic [ref=e434]:
+      - link "← all tools" [ref=e435] [cursor=pointer]:
+        - /url: index.html
+      - heading "Terms of Use" [level=1] [ref=e436]
+      - paragraph [ref=e437]: The rules for using devstackio tools, kept short and readable.
+    - generic [ref=e438]:
+      - paragraph [ref=e439]: "Last updated: 30 November 2026. By using devstackio tools you agree to these terms. If you do not agree, please do not use the site."
+      - heading "1. Who we are and what this covers" [level=2] [ref=e440]
+      - paragraph [ref=e441]:
+        - text: devstackio tools is a free collection of browser-based tools, run by Vinod Kumar Rodda, India ("we", "us"). These terms are an agreement between you and us and cover the website at
+        - code [ref=e442]: https://www.devstackio.com/
+        - text: and all of its tools. They do not cover third-party websites we link to.
+      - heading "2. What devstackio tools is" [level=2] [ref=e443]
+      - paragraph [ref=e444]: The tools run in your browser. They are provided for general information and convenience, free of charge, with no account and no warranty. We may add, change or remove tools at any time, and we may suspend the site for maintenance.
+      - heading "3. Your licence to use the site" [level=2] [ref=e445]
+      - paragraph [ref=e446]: We grant you a personal, non-exclusive, non-transferable, revocable licence to use the site and its tools for your own lawful purposes. You keep all rights in anything you create with the tools (for example, an image you compress or a file you generate).
+      - heading "4. Acceptable use" [level=2] [ref=e447]
+      - paragraph [ref=e448]: "You agree not to:"
+      - list [ref=e449]:
+        - listitem [ref=e450]: use the site in a way that breaks any law, or infringes anyone's rights;
+        - listitem [ref=e451]: use the tools to process content you do not have the right to process;
+        - listitem [ref=e452]: use the network tools (DNS, WHOIS, port check) to attack, scan, overload or probe systems you do not own or have permission to test, or to hide your identity for a wrongful purpose;
+        - listitem [ref=e453]: attempt to disrupt, overload, reverse-engineer for a hostile purpose, or gain unauthorised access to the site or the services it uses;
+        - listitem [ref=e454]: scrape or resell the site, or present it as your own, without written permission.
+      - heading "5. Not professional advice" [level=2] [ref=e455]
+      - paragraph [ref=e456]: Several tools relate to money, health, tax, dates, security and networking. Their output is a calculation or an estimate, not financial, medical, legal, tax or professional advice. Do not rely on a tool's result for a decision that matters without checking it against a qualified professional or an authoritative source.
+      - heading "6. Accuracy and availability" [level=2] [ref=e457]
+      - paragraph [ref=e458]: We build the tools carefully and test them, but we do not promise that any result is correct, complete or fit for a particular purpose, or that the site will be available without interruption or free of errors. You are responsible for checking any result before you rely on it.
+      - paragraph [ref=e459]: Some data (for example time-zone rules, exchange rates or reference tables) comes from third parties and can change or contain errors. The network tools depend on public services and on your own network, and may return different results from another location.
+      - heading "7. Third-party services and links" [level=2] [ref=e460]
+      - paragraph [ref=e461]: The site links to third-party websites and, in three tools, contacts public lookup services. Those services have their own terms and privacy practices, which we do not control and are not responsible for.
+      - heading "8. Advertising" [level=2] [ref=e462]
+      - paragraph [ref=e463]:
+        - text: No ads are enabled yet. We intend to use display advertising after an ad provider has been approved and our notices and privacy controls have been updated. See our
+        - link "Disclosures" [ref=e464] [cursor=pointer]:
+          - /url: disclosures.html
+        - text: and
+        - link "Cookie Notice" [ref=e465] [cursor=pointer]:
+          - /url: cookies.html
+        - text: .
+      - heading "9. Intellectual property" [level=2] [ref=e466]
+      - paragraph [ref=e467]: The site design, text, code and branding are owned by us or used with permission, and are protected by copyright and other laws. Third-party libraries are used under their own licences. Nothing in these terms transfers any of those rights to you beyond the licence in section 3.
+      - heading "10. Disclaimer of warranties" [level=2] [ref=e468]
+      - paragraph [ref=e469]: To the fullest extent allowed by law, the site and its tools are provided "as is" and "as available", without warranties of any kind, whether express or implied, including implied warranties of merchantability, fitness for a particular purpose, accuracy and non-infringement. Some jurisdictions do not allow the exclusion of certain warranties, so parts of this section may not apply to you.
+      - heading "11. Limitation of liability" [level=2] [ref=e470]
+      - paragraph [ref=e471]: To the fullest extent allowed by law, we are not liable for any indirect, incidental, special, consequential or exemplary loss, or for any loss of data, profits, revenue or goodwill, arising from or connected with your use of, or inability to use, the site, even if we have been advised of the possibility. Nothing in these terms excludes liability that cannot lawfully be excluded, such as for death or personal injury caused by our negligence, or for fraud.
+      - heading "12. Indemnity" [level=2] [ref=e472]
+      - paragraph [ref=e473]: You agree to indemnify and hold us harmless from any claim, loss or expense arising from your misuse of the site or your breach of these terms.
+      - heading "13. Changes to these terms" [level=2] [ref=e474]
+      - paragraph [ref=e475]: We may update these terms. The date at the top will change, and material changes will be highlighted on this page. Continuing to use the site after a change means you accept the updated terms.
+      - heading "14. Governing law and jurisdiction" [level=2] [ref=e476]
+      - paragraph [ref=e477]: These terms are governed by the laws of India. The courts of India have exclusive jurisdiction over any dispute, without affecting any right you may have under the mandatory consumer law of your own country of residence.
+      - heading "15. Contact" [level=2] [ref=e478]
+      - paragraph [ref=e479]:
+        - text: "Questions about these terms:"
+        - link "contact@devstackio.com" [ref=e480] [cursor=pointer]:
+          - /url: mailto:contact@devstackio.com
+        - text: . See also our
+        - link "Privacy Policy" [ref=e481] [cursor=pointer]:
+          - /url: privacy.html
+        - text: ","
+        - link "Cookie Notice" [ref=e482] [cursor=pointer]:
+          - /url: cookies.html
+        - text: and
+        - link "Disclosures" [ref=e483] [cursor=pointer]:
+          - /url: disclosures.html
+        - text: .
+      - generic [ref=e484]:
+        - link "Privacy Policy" [ref=e485] [cursor=pointer]:
+          - /url: privacy.html
+        - link "Cookie Notice" [ref=e486] [cursor=pointer]:
+          - /url: cookies.html
+        - link "Disclosures" [ref=e487] [cursor=pointer]:
+          - /url: disclosures.html
+        - link "Contact" [ref=e488] [cursor=pointer]:
+          - /url: contact.html
+  - contentinfo [ref=e489]:
+    - generic [ref=e490]:
+      - generic [ref=e491]:
+        - heading "Devstackio Tools" [level=2] [ref=e492]
+        - paragraph [ref=e493]: Most tools process inputs in this browser tab. Network-enabled lookups are described in our Privacy Policy.
+      - navigation "Benches" [ref=e494]:
+        - heading "Benches" [level=2] [ref=e495]
+        - list [ref=e496]:
+          - listitem [ref=e497]:
+            - link "Calculators 30" [ref=e498] [cursor=pointer]:
+              - /url: tools/calculators.html
+          - listitem [ref=e499]:
+            - link "Networking 13" [ref=e500] [cursor=pointer]:
+              - /url: tools/networking.html
+          - listitem [ref=e501]:
+            - link "Security 16" [ref=e502] [cursor=pointer]:
+              - /url: tools/security.html
+          - listitem [ref=e503]:
+            - link "Text 20" [ref=e504] [cursor=pointer]:
+              - /url: tools/text.html
+          - listitem [ref=e505]:
+            - link "Character 8" [ref=e506] [cursor=pointer]:
+              - /url: tools/character.html
+          - listitem [ref=e507]:
+            - link "Image 12" [ref=e508] [cursor=pointer]:
+              - /url: tools/image.html
+          - listitem [ref=e509]:
+            - link "Developer 16" [ref=e510] [cursor=pointer]:
+              - /url: tools/developer.html
+          - listitem [ref=e511]:
+            - link "Color 10" [ref=e512] [cursor=pointer]:
+              - /url: tools/color.html
+          - listitem [ref=e513]:
+            - link "Converters 15" [ref=e514] [cursor=pointer]:
+              - /url: tools/converters.html
+          - listitem [ref=e515]:
+            - link "Generators 14" [ref=e516] [cursor=pointer]:
+              - /url: tools/generators.html
+          - listitem [ref=e517]:
+            - link "Web and SEO 12" [ref=e518] [cursor=pointer]:
+              - /url: tools/web.html
+          - listitem [ref=e519]:
+            - link "Productivity 8" [ref=e520] [cursor=pointer]:
+              - /url: tools/productivity.html
+      - generic [ref=e521]:
+        - heading "Keys" [level=2] [ref=e522]
+        - list [ref=e523]:
+          - listitem [ref=e524]:
+            - generic [ref=e525]: /
+            - generic [ref=e526]: jump to search
+          - listitem [ref=e527]:
+            - generic [ref=e528]: Ctrl
+            - generic [ref=e529]: K
+            - generic [ref=e530]: search anywhere
+          - listitem [ref=e531]:
+            - generic [ref=e532]: f
+            - generic [ref=e533]: filter a bench
+          - listitem [ref=e534]:
+            - generic [ref=e535]: esc
+            - generic [ref=e536]: close results
+      - navigation "Site" [ref=e537]:
+        - heading "Site" [level=2] [ref=e538]
+        - list [ref=e539]:
+          - listitem [ref=e540]:
+            - link "All tools" [ref=e541] [cursor=pointer]:
+              - /url: all-tools.html
+          - listitem [ref=e542]:
+            - link "Search" [ref=e543] [cursor=pointer]:
+              - /url: search.html
+          - listitem [ref=e544]:
+            - link "About" [ref=e545] [cursor=pointer]:
+              - /url: about.html
+          - listitem [ref=e546]:
+            - link "Contact" [ref=e547] [cursor=pointer]:
+              - /url: contact.html
+          - listitem [ref=e548]:
+            - link "devstackio.com" [ref=e549] [cursor=pointer]:
+              - /url: https://www.devstackio.com
+      - navigation "Legal" [ref=e550]:
+        - heading "Legal" [level=2] [ref=e551]
+        - list [ref=e552]:
+          - listitem [ref=e553]:
+            - link "Privacy Policy" [ref=e554] [cursor=pointer]:
+              - /url: privacy.html
+          - listitem [ref=e555]:
+            - link "Cookie Notice" [ref=e556] [cursor=pointer]:
+              - /url: cookies.html
+          - listitem [ref=e557]:
+            - link "Terms of Use" [ref=e558] [cursor=pointer]:
+              - /url: terms.html
+          - listitem [ref=e559]:
+            - link "Disclosures" [ref=e560] [cursor=pointer]:
+              - /url: disclosures.html
+          - listitem [ref=e561]:
+            - link "Accessibility" [ref=e562] [cursor=pointer]:
+              - /url: accessibility.html
+          - listitem [ref=e563]:
+            - link "Do Not Sell or Share My Personal Information" [ref=e564] [cursor=pointer]:
+              - /url: do-not-sell.html
+    - generic [ref=e565]:
+      - generic [ref=e566]: 174 tools · 12 categories · 174 live · 0 in build · 0 queued
+      - generic [ref=e567]: most tool inputs stay on your device
+      - generic [ref=e568]: network lookups may contact third parties when requested
+      - generic [ref=e569]: GA4 requires your analytics choice on the production host
+      - button "Change analytics choices" [ref=e571] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1  | /* ==========================================================================
+  2  |    Devstackio Tools — E2E tests: Legal pages
+  3  |    ========================================================================== */
+  4  | 
+  5  | const { test, expect } = require("@playwright/test");
+  6  | 
+  7  | const BASE_URL = process.env.TEST_BASE_URL || "http://127.0.0.1:9876";
+  8  | 
+  9  | const LEGAL_PAGES = [
+  10 |   { path: "/privacy.html", title: /privacy/i },
+  11 |   { path: "/terms.html", title: /terms/i },
+  12 |   { path: "/cookies.html", title: /cookie/i },
+  13 |   { path: "/about.html", title: /about/i },
+  14 |   { path: "/accessibility.html", title: /accessibility/i },
+  15 |   { path: "/contact.html", title: /contact/i },
+  16 |   { path: "/disclosures.html", title: /disclos/i },
+  17 |   { path: "/do-not-sell.html", title: /do not/i }
+  18 | ];
+  19 | 
+  20 | for (const pageDef of LEGAL_PAGES) {
+  21 |   test(`legal page ${pageDef.path} loads with title`, async ({ page }) => {
+  22 |     await page.goto(BASE_URL + pageDef.path);
+  23 |     await expect(page).toHaveTitle(pageDef.title);
+> 24 |     await expect(page.locator("main, body")).toHaveText(/./);
+     |                                              ^ Error: expect(locator).toHaveText(expected) failed
+  25 |     const canonical = page.locator('link[rel="canonical"]');
+  26 |     if ((await canonical.count()) > 0) {
+  27 |       await expect(canonical).toHaveAttribute(
+  28 |         "href",
+  29 |         `https://www.devstackio.com${pageDef.path}`
+  30 |       );
+  31 |     }
+  32 |   });
+  33 | 
+  34 |   test(`legal page ${pageDef.path} has no broken internal links`, async ({ page }) => {
+  35 |     await page.goto(BASE_URL + pageDef.path);
+  36 |     const links = page.locator("a[href]");
+  37 |     const count = await links.count();
+  38 |     const broken = [];
+  39 |     for (let i = 0; i < count; i++) {
+  40 |       const href = await links.nth(i).getAttribute("href");
+  41 |       if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("http")) {
+  42 |         continue;
+  43 |       }
+  44 |       const res = await page.request.get(new URL(href, page.url()).href);
+  45 |       if (res.status() !== 200) broken.push(`${href} (${res.status()})`);
+  46 |     }
+  47 |     if (broken.length > 0) {
+  48 |       throw new Error(`broken links on ${pageDef.path}: ${broken.join(", ")}`);
+  49 |     }
+  50 |   });
+  51 | }
+  52 | 
+```

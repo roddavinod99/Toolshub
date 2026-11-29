@@ -1,4 +1,4 @@
-# Toolbench Traffic Plan — tools.devstackio.com
+# Devstackio Tools Traffic Plan — tools.devstackio.com
 
 **Goal:** 1,000+ organic users per day (currently 5–10/day since June 2026)
 **Domain:** www.devstackio.com (main) + tools.devstackio.com (subdomain, this site)
@@ -22,22 +22,22 @@ Your `research/KEYWORD-RESEARCH.md` lists these title gaps (primary-query words 
 
 | Tool ID | Current title | New title |
 |---|---|---|
-| `salary` | Salary Converter — Toolbench | Salary to Hourly Calculator — Toolbench |
-| `fees` | Payment Fee Calculator — Toolbench | PayPal Fee Calculator — Toolbench |
-| `port-check` | Port Checker — Toolbench | Open Port Checker — Toolbench |
-| `bandwidth` | Data Transfer Calculator — Toolbench | Data Transfer Time Calculator — Toolbench |
-| `traceroute` | Traceroute Visualiser — Toolbench | Visual Traceroute — Toolbench |
-| `rssi` | Signal Strength Guide — Toolbench | Wi-Fi Signal Strength dBm — Toolbench |
-| `md5` | MD5 Hasher — Toolbench | MD5 Hash Generator — Toolbench |
-| `sha256` | SHA-256 Hasher — Toolbench | SHA-256 Hash Generator — Toolbench |
-| `json-formatter-enhanced` | JSON Formatter Pro — Toolbench | JSON Tree Viewer — Toolbench |
-| `timestamp` | Timestamp Converter — Toolbench | Unix Timestamp Converter — Toolbench |
-| `http-status` | HTTP Status Reference — Toolbench | HTTP Status Codes — Toolbench |
-| `palette-gen` | Palette Generator — Toolbench | Color Palette Generator — Toolbench |
-| `gradient` | Gradient Maker — Toolbench | CSS Gradient Generator — Toolbench |
-| `random` | Random Generator — Toolbench | Random Number Generator — Toolbench |
-| `csp-gen` | CSP Header Generator — Toolbench | Content Security Policy Generator — Toolbench |
-| `meeting-planner` | Meeting Time Planner — Toolbench | Meeting Planner across Time Zones — Toolbench |
+| `salary` | Salary Converter — Devstackio Tools | Salary to Hourly Calculator — Devstackio Tools |
+| `fees` | Payment Fee Calculator — Devstackio Tools | PayPal Fee Calculator — Devstackio Tools |
+| `port-check` | Port Checker — Devstackio Tools | Open Port Checker — Devstackio Tools |
+| `bandwidth` | Data Transfer Calculator — Devstackio Tools | Data Transfer Time Calculator — Devstackio Tools |
+| `traceroute` | Traceroute Visualiser — Devstackio Tools | Visual Traceroute — Devstackio Tools |
+| `rssi` | Signal Strength Guide — Devstackio Tools | Wi-Fi Signal Strength dBm — Devstackio Tools |
+| `md5` | MD5 Hasher — Devstackio Tools | MD5 Hash Generator — Devstackio Tools |
+| `sha256` | SHA-256 Hasher — Devstackio Tools | SHA-256 Hash Generator — Devstackio Tools |
+| `json-formatter-enhanced` | JSON Formatter Pro — Devstackio Tools | JSON Tree Viewer — Devstackio Tools |
+| `timestamp` | Timestamp Converter — Devstackio Tools | Unix Timestamp Converter — Devstackio Tools |
+| `http-status` | HTTP Status Reference — Devstackio Tools | HTTP Status Codes — Devstackio Tools |
+| `palette-gen` | Palette Generator — Devstackio Tools | Color Palette Generator — Devstackio Tools |
+| `gradient` | Gradient Maker — Devstackio Tools | CSS Gradient Generator — Devstackio Tools |
+| `random` | Random Generator — Devstackio Tools | Random Number Generator — Devstackio Tools |
+| `csp-gen` | CSP Header Generator — Devstackio Tools | Content Security Policy Generator — Devstackio Tools |
+| `meeting-planner` | Meeting Time Planner — Devstackio Tools | Meeting Planner across Time Zones — Devstackio Tools |
 
 ### Meta description fixes
 

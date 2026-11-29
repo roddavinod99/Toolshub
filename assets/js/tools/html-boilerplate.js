@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — HTML Boilerplate
+   Devstackio Tools — HTML Boilerplate
    Build a complete HTML5 document: charset, viewport, title, description,
    canonical, Open Graph, Twitter card, an inline SVG favicon, optional
    landmarks and a small starter stylesheet. The preview is the generated

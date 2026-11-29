@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — tip calculator
+   Devstackio Tools — tip calculator
    Bill, tip percentage, tax treatment and the split between people.
    ========================================================================== */
 

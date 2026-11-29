@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — HTTP Status Reference
+   Devstackio Tools — HTTP Status Reference
    Every status code there is, what it means, what to do about it and where
    it is written down.
    ========================================================================== */

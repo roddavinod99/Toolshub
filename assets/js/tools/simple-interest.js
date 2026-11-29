@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Simple Interest Calculator
+   Devstackio Tools — Simple Interest Calculator
    Interest on the original principal only, with the time in years, months
    or days and a year-by-year balance table.
    ========================================================================== */

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — base layer
+   Devstackio Tools — base layer
    Tokens, reset, typography, primitives, header, footer.
    Visual concept: instrument panel / machined spec plate.
    Hierarchy comes from rule weight + spacing. Two accents: the brand
@@ -1433,4 +1433,89 @@ html:not([data-theme="light"]) .icon-sun {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* --------------------------------------------------------- consent banner */
+
+.consent-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--panel);
+  border-top: 1px solid var(--rule);
+  padding: 16px;
+  z-index: 1000;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.consent-inner {
+  padding: 12px 16px;
+  max-width: 760px;
+  width: 100%;
+  color: var(--ink);
+  max-height: min(80vh, 480px);
+  overflow-y: auto;
+}
+
+.consent-inner h2 {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+}
+
+.consent-inner p {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-dim);
+}
+
+.consent-inner a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.consent-choices {
+  margin: 10px 0 16px;
+  display: grid;
+  gap: 8px;
+}
+
+.consent-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.consent-choice input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.consent-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.consent-actions .btn {
+  flex: 1 1 auto;
+  min-width: 90px;
+}
+
+.consent-note {
+  margin: 14px 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-dim);
+  text-align: center;
+}
+
+.consent-note a {
+  color: var(--ink);
+  text-decoration: underline;
 }

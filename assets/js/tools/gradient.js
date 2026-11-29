@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Gradient Maker
+   Devstackio Tools — Gradient Maker
    Linear, radial and conic gradients with real stop control: a list of
    colours with positions, the geometry, the CSS to copy, a fallback for
    browsers without conic-gradient, and the repeating form.

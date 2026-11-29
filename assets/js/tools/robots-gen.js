@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — robots.txt Generator
+   Devstackio Tools — robots.txt Generator
    Writes a robots.txt file: allow or disallow paths, set crawl delay, add
    sitemap links. Output is downloadable as robots.txt. Everything runs in
    this tab. Nothing is uploaded.

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Favicon Generator
+   Devstackio Tools — Favicon Generator
    Turn one square picture into every icon size a site needs, build the .ico
    container by hand, and hand over the HTML and the web manifest.
    ========================================================================== */

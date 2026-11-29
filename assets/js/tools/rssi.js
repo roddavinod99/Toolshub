@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Signal strength guide
+   Devstackio Tools — Signal strength guide
    dBm to a quality score, to bars, to RSSI for the old and the new radios,
    a throughput estimate from the link rate and the signal to noise ratio, and
    a free space path loss table for 2.4 GHz and 5 GHz.

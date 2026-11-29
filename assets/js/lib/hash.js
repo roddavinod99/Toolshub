@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — hash library  (global: THash)
+   Devstackio Tools — hash library  (global: THash)
    A thin, tested facade over the vendored digest implementations plus the
    checksum maths that lives in the toolkit. Everything runs in this tab;
    nothing is sent anywhere.

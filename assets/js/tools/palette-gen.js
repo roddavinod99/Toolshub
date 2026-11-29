@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Palette Generator
+   Devstackio Tools — Palette Generator
    One seed colour in, a usable palette out. Six classic harmony sets, and a
    tonal ramp that walks OKLCH lightness so every step is an even visual
    jump. Exports as CSS custom properties, JSON and a Tailwind config.

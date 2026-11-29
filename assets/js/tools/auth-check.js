@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — password policy builder
+   Devstackio Tools — password policy builder
    Turn a set of requirements into three things a team can actually use:
    copy for the sign-up screen, a structured policy object, and a regular
    expression that enforces the parts a regular expression can enforce.

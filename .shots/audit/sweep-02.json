@@ -4,7 +4,7 @@
   "desktop": {
    "url": "/tools/age.html",
    "vw": 1440,
-   "title": "Age Calculator — Toolbench",
+   "title": "Age Calculator — Devstackio Tools",
    "titleLen": 26,
    "desc": "Exact age in years, months and days, plus the next birthday.",
    "descLen": 60,
@@ -127,7 +127,7 @@
   "mobile": {
    "url": "/tools/age.html",
    "vw": 500,
-   "title": "Age Calculator — Toolbench",
+   "title": "Age Calculator — Devstackio Tools",
    "titleLen": 26,
    "desc": "Exact age in years, months and days, plus the next birthday.",
    "descLen": 60,
@@ -256,7 +256,7 @@
   "desktop": {
    "url": "/tools/ascii.html",
    "vw": 1440,
-   "title": "ASCII Table — Toolbench",
+   "title": "ASCII Table — Devstackio Tools",
    "titleLen": 23,
    "desc": "Printable and control characters, decimal, hex and octal.",
    "descLen": 57,
@@ -367,7 +367,7 @@
   "mobile": {
    "url": "/tools/ascii.html",
    "vw": 500,
-   "title": "ASCII Table — Toolbench",
+   "title": "ASCII Table — Devstackio Tools",
    "titleLen": 23,
    "desc": "Printable and control characters, decimal, hex and octal.",
    "descLen": 57,
@@ -549,7 +549,7 @@
   "desktop": {
    "url": "/tools/auth-check.html",
    "vw": 1440,
-   "title": "Password Policy Builder — Toolbench",
+   "title": "Password Policy Builder — Devstackio Tools",
    "titleLen": 35,
    "desc": "Turn a policy into something you can paste into your user-facing copy.",
    "descLen": 70,
@@ -706,7 +706,7 @@
   "mobile": {
    "url": "/tools/auth-check.html",
    "vw": 500,
-   "title": "Password Policy Builder — Toolbench",
+   "title": "Password Policy Builder — Devstackio Tools",
    "titleLen": 35,
    "desc": "Turn a policy into something you can paste into your user-facing copy.",
    "descLen": 70,
@@ -869,7 +869,7 @@
   "desktop": {
    "url": "/tools/b64.html",
    "vw": 1440,
-   "title": "Base64 Encode & Decode — Toolbench",
+   "title": "Base64 Encode & Decode — Devstackio Tools",
    "titleLen": 34,
    "desc": "Base64 and Base64URL in both directions, with URL-safe output.",
    "descLen": 62,
@@ -990,7 +990,7 @@
   "mobile": {
    "url": "/tools/b64.html",
    "vw": 500,
-   "title": "Base64 Encode & Decode — Toolbench",
+   "title": "Base64 Encode & Decode — Devstackio Tools",
    "titleLen": 34,
    "desc": "Base64 and Base64URL in both directions, with URL-safe output.",
    "descLen": 62,
@@ -1117,7 +1117,7 @@
   "desktop": {
    "url": "/tools/bandwidth.html",
    "vw": 1440,
-   "title": "Data Transfer Calculator — Toolbench",
+   "title": "Data Transfer Calculator — Devstackio Tools",
    "titleLen": 36,
    "desc": "Time to move a given volume at a given throughput.",
    "descLen": 50,
@@ -1236,7 +1236,7 @@
   "mobile": {
    "url": "/tools/bandwidth.html",
    "vw": 500,
-   "title": "Data Transfer Calculator — Toolbench",
+   "title": "Data Transfer Calculator — Devstackio Tools",
    "titleLen": 36,
    "desc": "Time to move a given volume at a given throughput.",
    "descLen": 50,
@@ -1361,7 +1361,7 @@
   "desktop": {
    "url": "/tools/bmi.html",
    "vw": 1440,
-   "title": "BMI Calculator — Toolbench",
+   "title": "BMI Calculator — Devstackio Tools",
    "titleLen": 26,
    "desc": "Body mass index in metric or imperial, with the healthy range for your height.",
    "descLen": 78,
@@ -1484,7 +1484,7 @@
   "mobile": {
    "url": "/tools/bmi.html",
    "vw": 500,
-   "title": "BMI Calculator — Toolbench",
+   "title": "BMI Calculator — Devstackio Tools",
    "titleLen": 26,
    "desc": "Body mass index in metric or imperial, with the healthy range for your height.",
    "descLen": 78,
@@ -1613,7 +1613,7 @@
   "desktop": {
    "url": "/tools/bmr.html",
    "vw": 1440,
-   "title": "BMR & Macro Calculator — Toolbench",
+   "title": "BMR & Macro Calculator — Devstackio Tools",
    "titleLen": 34,
    "desc": "Basal metabolic rate, activity multiplier and daily macro targets.",
    "descLen": 66,
@@ -1736,7 +1736,7 @@
   "mobile": {
    "url": "/tools/bmr.html",
    "vw": 500,
-   "title": "BMR & Macro Calculator — Toolbench",
+   "title": "BMR & Macro Calculator — Devstackio Tools",
    "titleLen": 34,
    "desc": "Basal metabolic rate, activity multiplier and daily macro targets.",
    "descLen": 66,
@@ -1865,7 +1865,7 @@
   "desktop": {
    "url": "/tools/break-even.html",
    "vw": 1440,
-   "title": "Break-Even Calculator — Toolbench",
+   "title": "Break-Even Calculator — Devstackio Tools",
    "titleLen": 33,
    "desc": "Units and revenue needed to cover fixed costs, with profit at any volume.",
    "descLen": 73,
@@ -1988,7 +1988,7 @@
   "mobile": {
    "url": "/tools/break-even.html",
    "vw": 500,
-   "title": "Break-Even Calculator — Toolbench",
+   "title": "Break-Even Calculator — Devstackio Tools",
    "titleLen": 33,
    "desc": "Units and revenue needed to cover fixed costs, with profit at any volume.",
    "descLen": 73,
@@ -2117,7 +2117,7 @@
   "desktop": {
    "url": "/tools/case.html",
    "vw": 1440,
-   "title": "Case Converter — Toolbench",
+   "title": "Case Converter — Devstackio Tools",
    "titleLen": 26,
    "desc": "Upper, lower, title, camel, snake, kebab and sentence case.",
    "descLen": 59,
@@ -2238,7 +2238,7 @@
   "mobile": {
    "url": "/tools/case.html",
    "vw": 500,
-   "title": "Case Converter — Toolbench",
+   "title": "Case Converter — Devstackio Tools",
    "titleLen": 26,
    "desc": "Upper, lower, title, camel, snake, kebab and sentence case.",
    "descLen": 59,
@@ -2365,7 +2365,7 @@
   "desktop": {
    "url": "/tools/cb-sim.html",
    "vw": 1440,
-   "title": "Colour Blindness Simulator — Toolbench",
+   "title": "Colour Blindness Simulator — Devstackio Tools",
    "titleLen": 38,
    "desc": "Preview a design through protanopia, deuteranopia and tritanopia.",
    "descLen": 65,
@@ -2476,7 +2476,7 @@
   "mobile": {
    "url": "/tools/cb-sim.html",
    "vw": 500,
-   "title": "Colour Blindness Simulator — Toolbench",
+   "title": "Colour Blindness Simulator — Devstackio Tools",
    "titleLen": 38,
    "desc": "Preview a design through protanopia, deuteranopia and tritanopia.",
    "descLen": 65,
@@ -2658,7 +2658,7 @@
   "desktop": {
    "url": "/tools/compound.html",
    "vw": 1440,
-   "title": "Compound Interest — Toolbench",
+   "title": "Compound Interest — Devstackio Tools",
    "titleLen": 29,
    "desc": "Projected balance with monthly or annual compounding.",
    "descLen": 53,
@@ -2781,7 +2781,7 @@
   "mobile": {
    "url": "/tools/compound.html",
    "vw": 500,
-   "title": "Compound Interest — Toolbench",
+   "title": "Compound Interest — Devstackio Tools",
    "titleLen": 29,
    "desc": "Projected balance with monthly or annual compounding.",
    "descLen": 53,
@@ -2910,7 +2910,7 @@
   "desktop": {
    "url": "/tools/compress.html",
    "vw": 1440,
-   "title": "Image Compressor — Toolbench",
+   "title": "Image Compressor — Devstackio Tools",
    "titleLen": 28,
    "desc": "Shrink a photo with a visible size and quality trade-off.",
    "descLen": 57,
@@ -3034,7 +3034,7 @@
   "mobile": {
    "url": "/tools/compress.html",
    "vw": 500,
-   "title": "Image Compressor — Toolbench",
+   "title": "Image Compressor — Devstackio Tools",
    "titleLen": 28,
    "desc": "Shrink a photo with a visible size and quality trade-off.",
    "descLen": 57,
@@ -3164,7 +3164,7 @@
   "desktop": {
    "url": "/tools/contrast.html",
    "vw": 1440,
-   "title": "WCAG Contrast Checker — Toolbench",
+   "title": "WCAG Contrast Checker — Devstackio Tools",
    "titleLen": 33,
    "desc": "Contrast ratio and AA/AAA pass marks for text on any background.",
    "descLen": 64,
@@ -3317,7 +3317,7 @@
   "mobile": {
    "url": "/tools/contrast.html",
    "vw": 500,
-   "title": "WCAG Contrast Checker — Toolbench",
+   "title": "WCAG Contrast Checker — Devstackio Tools",
    "titleLen": 33,
    "desc": "Contrast ratio and AA/AAA pass marks for text on any background.",
    "descLen": 64,
@@ -3476,7 +3476,7 @@
   "desktop": {
    "url": "/tools/convert.html",
    "vw": 1440,
-   "title": "Image Format Converter — Toolbench",
+   "title": "Image Format Converter — Devstackio Tools",
    "titleLen": 34,
    "desc": "Convert between PNG, JPEG, WebP, AVIF and GIF.",
    "descLen": 46,
@@ -3600,7 +3600,7 @@
   "mobile": {
    "url": "/tools/convert.html",
    "vw": 500,
-   "title": "Image Format Converter — Toolbench",
+   "title": "Image Format Converter — Devstackio Tools",
    "titleLen": 34,
    "desc": "Convert between PNG, JPEG, WebP, AVIF and GIF.",
    "descLen": 46,

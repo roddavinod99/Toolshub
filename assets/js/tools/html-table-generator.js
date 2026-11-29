@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — HTML Table Generator
+   Devstackio Tools — HTML Table Generator
    Converts tab-separated or delimited text into a formatted HTML table,
    with optional header row and styling. Everything runs in this tab.
    ========================================================================== */

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — date difference
+   Devstackio Tools — date difference
    Days, weeks, calendar months, working days, and every date in between.
    ========================================================================== */
 

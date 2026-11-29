@@ -4,7 +4,7 @@
   "mobile": {
    "url": "/tools/totp.html",
    "vw": 390,
-   "title": "TOTP Code Generator — Toolbench",
+   "title": "TOTP Code Generator — Devstackio Tools",
    "titleLen": 31,
    "desc": "Six-digit codes from your own secret. The secret never leaves this tab.",
    "descLen": 71,
@@ -122,7 +122,7 @@
   "mobile": {
    "url": "/tools/traceroute.html",
    "vw": 390,
-   "title": "Traceroute Visualiser — Toolbench",
+   "title": "Traceroute Visualiser — Devstackio Tools",
    "titleLen": 33,
    "desc": "Hop-by-hop path to a host, drawn as an ascending ladder of hops.",
    "descLen": 64,
@@ -238,7 +238,7 @@
   "mobile": {
    "url": "/tools/unicode.html",
    "vw": 390,
-   "title": "Unicode Inspector — Toolbench",
+   "title": "Unicode Inspector — Devstackio Tools",
    "titleLen": 29,
    "desc": "Code point, block, decimal and UTF-16 pair for any character.",
    "descLen": 61,
@@ -423,7 +423,7 @@
   "mobile": {
    "url": "/tools/units.html",
    "vw": 390,
-   "title": "Unit Converter — Toolbench",
+   "title": "Unit Converter — Devstackio Tools",
    "titleLen": 26,
    "desc": "Length, mass, temperature, area, volume, speed and data size.",
    "descLen": 61,
@@ -549,7 +549,7 @@
   "mobile": {
    "url": "/tools/url-encode.html",
    "vw": 390,
-   "title": "URL Encode & Decode — Toolbench",
+   "title": "URL Encode & Decode — Devstackio Tools",
    "titleLen": 31,
    "desc": "Percent-encoding plus query-string parsing into readable pairs.",
    "descLen": 63,
@@ -709,7 +709,7 @@
   "mobile": {
    "url": "/tools/uuid.html",
    "vw": 390,
-   "title": "UUID & ULID Generator — Toolbench",
+   "title": "UUID & ULID Generator — Devstackio Tools",
    "titleLen": 33,
    "desc": "Random UUIDs, ULIDs and nanoid-style identifiers in bulk.",
    "descLen": 57,
@@ -833,7 +833,7 @@
   "mobile": {
    "url": "/tools/whitespace.html",
    "vw": 390,
-   "title": "Whitespace Cleaner — Toolbench",
+   "title": "Whitespace Cleaner — Devstackio Tools",
    "titleLen": 30,
    "desc": "Trim lines, collapse spaces, remove blank lines and strip invisible whitespace.",
    "descLen": 79,
@@ -993,7 +993,7 @@
   "mobile": {
    "url": "/tools/whois.html",
    "vw": 390,
-   "title": "WHOIS Lookup — Toolbench",
+   "title": "WHOIS Lookup — Devstackio Tools",
    "titleLen": 24,
    "desc": "Registrar, creation date and contacts for any domain.",
    "descLen": 53,
@@ -1109,7 +1109,7 @@
   "mobile": {
    "url": "/tools/word-count.html",
    "vw": 390,
-   "title": "Word Counter — Toolbench",
+   "title": "Word Counter — Devstackio Tools",
    "titleLen": 24,
    "desc": "Words, characters, sentences, paragraphs and reading time.",
    "descLen": 58,

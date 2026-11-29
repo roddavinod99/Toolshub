@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Invisible character detector
+   Devstackio Tools — Invisible character detector
    Find the zero width, bidi and format characters that hide inside pasted
    text, show where they are, and strip them out.
    ========================================================================== */

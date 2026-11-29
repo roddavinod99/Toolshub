@@ -1,5 +1,6 @@
 # dependencies, installed with npm
 node_modules/
+dist/
 
 # the screenshot output of the dev scripts, generated on demand
 shots/

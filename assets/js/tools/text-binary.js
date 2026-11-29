@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Text and Binary
+   Devstackio Tools — Text and Binary
    Convert between text and binary encodings: hex, Base64, Base64URL and
    raw binary digits (bits). Everything runs in this tab. Nothing is uploaded.
    ========================================================================== */

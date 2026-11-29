@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — File Download Time Calculator
+   Devstackio Tools — File Download Time Calculator
    Works out how long a download takes at a given connection speed, with
    conversions between bits and bytes and common speed tiers. Everything runs
    in this tab. Nothing is uploaded.

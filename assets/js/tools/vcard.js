@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — vCard Generator
+   Devstackio Tools — vCard Generator
    Build a vCard 4.0 or 3.0 contact card. The output uses CRLF line endings,
    escapes the characters that vCard reserves, and folds long lines at 75
    octets without splitting a UTF-8 character.

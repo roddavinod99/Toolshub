@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — tool pages
+   Devstackio Tools — tool pages
    Shared chrome and form primitives for every working tool.
    Same vocabulary as the rest of the site: hairlines, mono data, one accent.
    ========================================================================== */
@@ -9,6 +9,7 @@
   max-width: var(--wrap);
   margin: 0 auto;
   padding: 22px var(--gutter) 72px;
+  overflow-x: hidden;
 }
 
 /* ------------------------------------------------------------------ head */
@@ -108,6 +109,8 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   margin-top: 22px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 @media (min-width: 900px) {
@@ -256,6 +259,8 @@
 .sel {
   display: block;
   width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   padding: 9px 11px;
   border: 1px solid var(--rule);
   border-radius: var(--radius);
@@ -1186,5 +1191,94 @@ a.chip:hover {
   #wc-stats {
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 1px;
+  }
+}
+
+/* Country Information tool */
+.country-card {
+  border: var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--panel-2);
+  box-shadow: var(--display-inset);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.country-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-bottom: var(--hairline);
+  background: var(--panel-3);
+}
+
+.country-name-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.country-name {
+  margin: 0;
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.country-code {
+  font-family: var(--ff-mono);
+  font-size: var(--step--2);
+  color: var(--ink-dim);
+  cursor: pointer;
+  user-select: none;
+}
+
+.country-code:hover {
+  color: var(--signal-text);
+}
+
+.country-grid {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 16px;
+  padding: 14px;
+  font-size: var(--step--1);
+}
+
+.country-grid dt {
+  font-family: var(--ff-mono);
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.country-grid dd {
+  margin: 0;
+  color: var(--ink-mid);
+  overflow-wrap: anywhere;
+}
+
+.flag {
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--rule);
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .country-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .country-grid {
+    grid-template-columns: 1fr;
+    gap: 4px 0;
+  }
+  .country-grid dt {
+    font-size: var(--step--2);
+  }
+  .flag {
+    width: 48px !important;
+    height: 36px !important;
   }
 }

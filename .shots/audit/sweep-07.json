@@ -4,7 +4,7 @@
   "desktop": {
    "url": "/tools/time-duration.html",
    "vw": 1440,
-   "title": "Time Duration Calculator — Toolbench",
+   "title": "Time Duration Calculator — Devstackio Tools",
    "titleLen": 36,
    "desc": "Hours and minutes between two times, across midnight, with a break deducted.",
    "descLen": 76,
@@ -133,7 +133,7 @@
   "mobile": {
    "url": "/tools/time-duration.html",
    "vw": 500,
-   "title": "Time Duration Calculator — Toolbench",
+   "title": "Time Duration Calculator — Devstackio Tools",
    "titleLen": 36,
    "desc": "Hours and minutes between two times, across midnight, with a break deducted.",
    "descLen": 76,
@@ -268,7 +268,7 @@
   "desktop": {
    "url": "/tools/timestamp.html",
    "vw": 1440,
-   "title": "Timestamp Converter — Toolbench",
+   "title": "Timestamp Converter — Devstackio Tools",
    "titleLen": 31,
    "desc": "Unix epoch, milliseconds and ISO 8601 in both directions.",
    "descLen": 57,
@@ -384,7 +384,7 @@
   "mobile": {
    "url": "/tools/timestamp.html",
    "vw": 500,
-   "title": "Timestamp Converter — Toolbench",
+   "title": "Timestamp Converter — Devstackio Tools",
    "titleLen": 31,
    "desc": "Unix epoch, milliseconds and ISO 8601 in both directions.",
    "descLen": 57,
@@ -506,7 +506,7 @@
   "desktop": {
    "url": "/tools/tints.html",
    "vw": 1440,
-   "title": "Tints & Shades — Toolbench",
+   "title": "Tints & Shades — Devstackio Tools",
    "titleLen": 26,
    "desc": "A ladder of lighter and darker steps from one colour.",
    "descLen": 53,
@@ -617,7 +617,7 @@
   "mobile": {
    "url": "/tools/tints.html",
    "vw": 500,
-   "title": "Tints & Shades — Toolbench",
+   "title": "Tints & Shades — Devstackio Tools",
    "titleLen": 26,
    "desc": "A ladder of lighter and darker steps from one colour.",
    "descLen": 53,
@@ -738,7 +738,7 @@
   "desktop": {
    "url": "/tools/tip.html",
    "vw": 1440,
-   "title": "Tip Calculator — Toolbench",
+   "title": "Tip Calculator — Devstackio Tools",
    "titleLen": 26,
    "desc": "Split a bill by head count with a tip percentage.",
    "descLen": 49,
@@ -861,7 +861,7 @@
   "mobile": {
    "url": "/tools/tip.html",
    "vw": 500,
-   "title": "Tip Calculator — Toolbench",
+   "title": "Tip Calculator — Devstackio Tools",
    "titleLen": 26,
    "desc": "Split a bill by head count with a tip percentage.",
    "descLen": 49,
@@ -990,7 +990,7 @@
   "desktop": {
    "url": "/tools/totp.html",
    "vw": 1440,
-   "title": "TOTP Code Generator — Toolbench",
+   "title": "TOTP Code Generator — Devstackio Tools",
    "titleLen": 31,
    "desc": "Six-digit codes from your own secret. The secret never leaves this tab.",
    "descLen": 71,
@@ -1105,7 +1105,7 @@
   "mobile": {
    "url": "/tools/totp.html",
    "vw": 500,
-   "title": "TOTP Code Generator — Toolbench",
+   "title": "TOTP Code Generator — Devstackio Tools",
    "titleLen": 31,
    "desc": "Six-digit codes from your own secret. The secret never leaves this tab.",
    "descLen": 71,
@@ -1226,7 +1226,7 @@
   "desktop": {
    "url": "/tools/traceroute.html",
    "vw": 1440,
-   "title": "Traceroute Visualiser — Toolbench",
+   "title": "Traceroute Visualiser — Devstackio Tools",
    "titleLen": 33,
    "desc": "Hop-by-hop path to a host, drawn as an ascending ladder of hops.",
    "descLen": 64,
@@ -1339,7 +1339,7 @@
   "mobile": {
    "url": "/tools/traceroute.html",
    "vw": 500,
-   "title": "Traceroute Visualiser — Toolbench",
+   "title": "Traceroute Visualiser — Devstackio Tools",
    "titleLen": 33,
    "desc": "Hop-by-hop path to a host, drawn as an ascending ladder of hops.",
    "descLen": 64,
@@ -1458,7 +1458,7 @@
   "desktop": {
    "url": "/tools/unicode.html",
    "vw": 1440,
-   "title": "Unicode Inspector — Toolbench",
+   "title": "Unicode Inspector — Devstackio Tools",
    "titleLen": 29,
    "desc": "Code point, block, decimal and UTF-16 pair for any character.",
    "descLen": 61,
@@ -1575,7 +1575,7 @@
   "mobile": {
    "url": "/tools/unicode.html",
    "vw": 500,
-   "title": "Unicode Inspector — Toolbench",
+   "title": "Unicode Inspector — Devstackio Tools",
    "titleLen": 29,
    "desc": "Code point, block, decimal and UTF-16 pair for any character.",
    "descLen": 61,
@@ -1755,7 +1755,7 @@
   "desktop": {
    "url": "/tools/units.html",
    "vw": 1440,
-   "title": "Unit Converter — Toolbench",
+   "title": "Unit Converter — Devstackio Tools",
    "titleLen": 26,
    "desc": "Length, mass, temperature, area, volume, speed and data size.",
    "descLen": 61,
@@ -1878,7 +1878,7 @@
   "mobile": {
    "url": "/tools/units.html",
    "vw": 500,
-   "title": "Unit Converter — Toolbench",
+   "title": "Unit Converter — Devstackio Tools",
    "titleLen": 26,
    "desc": "Length, mass, temperature, area, volume, speed and data size.",
    "descLen": 61,
@@ -2007,7 +2007,7 @@
   "desktop": {
    "url": "/tools/url-encode.html",
    "vw": 1440,
-   "title": "URL Encode & Decode — Toolbench",
+   "title": "URL Encode & Decode — Devstackio Tools",
    "titleLen": 31,
    "desc": "Percent-encoding plus query-string parsing into readable pairs.",
    "descLen": 63,
@@ -2164,7 +2164,7 @@
   "mobile": {
    "url": "/tools/url-encode.html",
    "vw": 500,
-   "title": "URL Encode & Decode — Toolbench",
+   "title": "URL Encode & Decode — Devstackio Tools",
    "titleLen": 31,
    "desc": "Percent-encoding plus query-string parsing into readable pairs.",
    "descLen": 63,
@@ -2327,7 +2327,7 @@
   "desktop": {
    "url": "/tools/uuid.html",
    "vw": 1440,
-   "title": "UUID & ULID Generator — Toolbench",
+   "title": "UUID & ULID Generator — Devstackio Tools",
    "titleLen": 33,
    "desc": "Random UUIDs, ULIDs and nanoid-style identifiers in bulk.",
    "descLen": 57,
@@ -2448,7 +2448,7 @@
   "mobile": {
    "url": "/tools/uuid.html",
    "vw": 500,
-   "title": "UUID & ULID Generator — Toolbench",
+   "title": "UUID & ULID Generator — Devstackio Tools",
    "titleLen": 33,
    "desc": "Random UUIDs, ULIDs and nanoid-style identifiers in bulk.",
    "descLen": 57,
@@ -2575,7 +2575,7 @@
   "desktop": {
    "url": "/tools/whitespace.html",
    "vw": 1440,
-   "title": "Whitespace Cleaner — Toolbench",
+   "title": "Whitespace Cleaner — Devstackio Tools",
    "titleLen": 30,
    "desc": "Trim lines, collapse spaces, remove blank lines and strip invisible whitespace.",
    "descLen": 79,
@@ -2732,7 +2732,7 @@
   "mobile": {
    "url": "/tools/whitespace.html",
    "vw": 500,
-   "title": "Whitespace Cleaner — Toolbench",
+   "title": "Whitespace Cleaner — Devstackio Tools",
    "titleLen": 30,
    "desc": "Trim lines, collapse spaces, remove blank lines and strip invisible whitespace.",
    "descLen": 79,
@@ -2895,7 +2895,7 @@
   "desktop": {
    "url": "/tools/whois.html",
    "vw": 1440,
-   "title": "WHOIS Lookup — Toolbench",
+   "title": "WHOIS Lookup — Devstackio Tools",
    "titleLen": 24,
    "desc": "Registrar, creation date and contacts for any domain.",
    "descLen": 53,
@@ -3008,7 +3008,7 @@
   "mobile": {
    "url": "/tools/whois.html",
    "vw": 500,
-   "title": "WHOIS Lookup — Toolbench",
+   "title": "WHOIS Lookup — Devstackio Tools",
    "titleLen": 24,
    "desc": "Registrar, creation date and contacts for any domain.",
    "descLen": 53,
@@ -3127,7 +3127,7 @@
   "desktop": {
    "url": "/tools/word-count.html",
    "vw": 1440,
-   "title": "Word Counter — Toolbench",
+   "title": "Word Counter — Devstackio Tools",
    "titleLen": 24,
    "desc": "Words, characters, sentences, paragraphs and reading time.",
    "descLen": 58,
@@ -3248,7 +3248,7 @@
   "mobile": {
    "url": "/tools/word-count.html",
    "vw": 500,
-   "title": "Word Counter — Toolbench",
+   "title": "Word Counter — Devstackio Tools",
    "titleLen": 24,
    "desc": "Words, characters, sentences, paragraphs and reading time.",
    "descLen": 58,

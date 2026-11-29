@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — shared category icon set
+   Devstackio Tools — shared category icon set
    One map, used by both the homepage (home.js) and the category page
    (tools.js) so the icons cannot drift apart.
    ========================================================================== */

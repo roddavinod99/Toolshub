@@ -1,4 +1,4 @@
-# Toolbench — build brief for tool scripts
+# Devstackio Tools — build brief for tool scripts
 
 Read this fully before writing anything. It is the contract every tool follows.
 
@@ -271,7 +271,7 @@ A tool is not done when it renders. It is done when:
 
 ## Debugging a failing tool
 
-Use bait debugging (see `AGENTS.md`, "Bait debugging"). Do not patch the spec to
+Use bait debugging. Do not patch the spec to
 match the output and do not "fix" a value you have not seen. Plant a probe at the
 boundary: print the input the handler received, the value the formatter returned,
 the computed style on the overflowing element. Run it with

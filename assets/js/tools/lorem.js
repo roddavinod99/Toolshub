@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Lorem Ipsum Generator
+   Devstackio Tools — Lorem Ipsum Generator
    Placeholder copy from the classic Cicero derived passage, plus a wider
    Latin and English vocabulary when you want less obvious filler.
    ========================================================================== */

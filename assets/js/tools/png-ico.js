@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — PNG to ICO
+   Devstackio Tools — PNG to ICO
    Convert a PNG image into a multi-resolution Windows icon (.ico) containing
    16, 32, 48, 64, 128 and 256 pixel frames. Encodes the ICO container
    directly in this tab. Nothing is uploaded.

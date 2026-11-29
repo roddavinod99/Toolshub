@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — DNS lookup
+   Devstackio Tools — DNS lookup
    An opt-in query to the Google DNS over HTTPS JSON endpoint, plus a local
    zone file builder that needs no network at all.
    ========================================================================== */

@@ -4,7 +4,7 @@
   "mobile": {
    "url": "/tools/invisible.html",
    "vw": 390,
-   "title": "Invisible Character Detector — Toolbench",
+   "title": "Invisible Character Detector — Devstackio Tools",
    "titleLen": 40,
    "desc": "Find zero-width and direction marks hiding in pasted text.",
    "descLen": 58,
@@ -175,7 +175,7 @@
   "mobile": {
    "url": "/tools/ip-check.html",
    "vw": 390,
-   "title": "IP Address Validator — Toolbench",
+   "title": "IP Address Validator — Devstackio Tools",
    "titleLen": 32,
    "desc": "IPv4 and IPv6 syntax check, class, scope and reserved range.",
    "descLen": 60,
@@ -291,7 +291,7 @@
   "mobile": {
    "url": "/tools/json-fmt.html",
    "vw": 390,
-   "title": "JSON Formatter — Toolbench",
+   "title": "JSON Formatter — Devstackio Tools",
    "titleLen": 26,
    "desc": "Pretty-print, minify and validate JSON with the error line number.",
    "descLen": 66,
@@ -451,7 +451,7 @@
   "mobile": {
    "url": "/tools/json-schema.html",
    "vw": 390,
-   "title": "JSON to JSON Schema — Toolbench",
+   "title": "JSON to JSON Schema — Devstackio Tools",
    "titleLen": 31,
    "desc": "Generate a draft 2020-12 schema from a JSON sample.",
    "descLen": 51,
@@ -588,7 +588,7 @@
   "mobile": {
    "url": "/tools/json-ts.html",
    "vw": 390,
-   "title": "JSON to TypeScript — Toolbench",
+   "title": "JSON to TypeScript — Devstackio Tools",
    "titleLen": 30,
    "desc": "Turn a JSON sample into TypeScript interfaces, with optional and readonly fields.",
    "descLen": 81,
@@ -725,7 +725,7 @@
   "mobile": {
    "url": "/tools/json-xml.html",
    "vw": 390,
-   "title": "JSON ↔ XML & YAML — Toolbench",
+   "title": "JSON ↔ XML & YAML — Devstackio Tools",
    "titleLen": 29,
    "desc": "Convert between structured formats without losing the key order.",
    "descLen": 64,
@@ -856,7 +856,7 @@
   "mobile": {
    "url": "/tools/jwt.html",
    "vw": 390,
-   "title": "JWT Decoder — Toolbench",
+   "title": "JWT Decoder — Devstackio Tools",
    "titleLen": 23,
    "desc": "Read header and payload of a token, check expiry, and spot alg:none.",
    "descLen": 68,
@@ -1039,7 +1039,7 @@
   "mobile": {
    "url": "/tools/lorem.html",
    "vw": 390,
-   "title": "Lorem Ipsum Generator — Toolbench",
+   "title": "Lorem Ipsum Generator — Devstackio Tools",
    "titleLen": 33,
    "desc": "Placeholder paragraphs by sentence, word or paragraph count.",
    "descLen": 60,
@@ -1169,7 +1169,7 @@
   "mobile": {
    "url": "/tools/mac.html",
    "vw": 390,
-   "title": "MAC Address Info — Toolbench",
+   "title": "MAC Address Info — Devstackio Tools",
    "titleLen": 28,
    "desc": "Vendor lookup, OUI split and oui.link for any hardware address.",
    "descLen": 63,
@@ -1285,7 +1285,7 @@
   "mobile": {
    "url": "/tools/markdown-table.html",
    "vw": 390,
-   "title": "Markdown Table Builder — Toolbench",
+   "title": "Markdown Table Builder — Devstackio Tools",
    "titleLen": 34,
    "desc": "Turn tab-separated data into a formatted Markdown table.",
    "descLen": 56,
@@ -1434,7 +1434,7 @@
   "mobile": {
    "url": "/tools/md5.html",
    "vw": 390,
-   "title": "MD5 Hasher — Toolbench",
+   "title": "MD5 Hasher — Devstackio Tools",
    "titleLen": 22,
    "desc": "MD5 digest of text or a file. Unsuitable for new systems.",
    "descLen": 57,
@@ -1552,7 +1552,7 @@
   "mobile": {
    "url": "/tools/mime.html",
    "vw": 390,
-   "title": "MIME Type Lookup — Toolbench",
+   "title": "MIME Type Lookup — Devstackio Tools",
    "titleLen": 28,
    "desc": "Find the MIME type for an extension, or the extensions for a MIME type.",
    "descLen": 71,
@@ -1736,7 +1736,7 @@
   "mobile": {
    "url": "/tools/mix.html",
    "vw": 390,
-   "title": "Colour Mixer — Toolbench",
+   "title": "Colour Mixer — Devstackio Tools",
    "titleLen": 24,
    "desc": "Blend two colours and read the result in every notation.",
    "descLen": 56,
@@ -1856,7 +1856,7 @@
   "mobile": {
    "url": "/tools/morse.html",
    "vw": 390,
-   "title": "Morse Code Translator — Toolbench",
+   "title": "Morse Code Translator — Devstackio Tools",
    "titleLen": 33,
    "desc": "Encode and decode Morse, with sound playback on each symbol.",
    "descLen": 60,

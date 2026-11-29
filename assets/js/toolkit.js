@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — toolkit
+   Devstackio Tools — toolkit
    Shared helpers for every tool page: encoding, hashing, clipboard, storage,
    the page chrome, and a tiny UI vocabulary. Plain globals, no modules,
    so tool pages work from the file system too.
@@ -680,13 +680,15 @@
 
     page.insertBefore(head, root);
 
-    if (typeof TB_TOOLS[tool.id].about === "string" && TB_TOOLS[tool.id].about) {
-      var about = document.createElement("section");
-      about.className = "tool-about";
-      about.innerHTML =
-        "<h2>About this tool</h2><div>" + TB_TOOLS[tool.id].about + "</div>";
-      page.appendChild(about);
-    }
+    var about = document.createElement("section");
+    about.className = "tool-about";
+    about.innerHTML =
+      "<h2>About this tool</h2><div>" +
+      (typeof TB_TOOLS[tool.id].about === "string" && TB_TOOLS[tool.id].about
+        ? TB_TOOLS[tool.id].about
+        : "<p>" + TK.esc(tool.desc) + "</p>") +
+      "</div>";
+    page.appendChild(about);
 
     var siblings = TB.byCat[tool.cat].filter(function (t) {
       return t.id !== tool.id;
@@ -731,7 +733,7 @@
     var root = document.getElementById("tool-root");
     if (!tool || !root) return;
 
-    document.title = tool.name + " — Toolbench";
+    document.title = tool.name + " — Devstackio Tools";
     buildChrome(tool, root);
 
     var fn = TB_TOOLS[id];

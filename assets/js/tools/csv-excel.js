@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — CSV and Excel
+   Devstackio Tools — CSV and Excel
    Convert CSV text to an Excel (.xlsx) file. Builds a minimal XLSX container
    (ZIP of XML) directly in this tab. Nothing is uploaded.
    ========================================================================== */

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — MAC address info
+   Devstackio Tools — MAC address info
    Parse a hardware address in colon, hyphen, plain or Cisco dotted form,
    split the OUI from the NIC part, read the I/G and U/L bits, and name the
    vendor when the prefix is in the small table bundled here.

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Case Converter
+   Devstackio Tools — Case Converter
    Twelve case modes over a whole block of text, with a rule for acronyms
    and for hyphenated words in title case.
    ========================================================================== */

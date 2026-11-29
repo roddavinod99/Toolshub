@@ -1,0 +1,19 @@
+www.devstackio.com {
+	root * /srv/devstackio/current
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options DENY
+		Strict-Transport-Security "max-age=31536000"
+	}
+	file_server
+}
+
+# Enable the apex redirect only after confirming devstackio.com is available
+# for this site and its DNS points at this VM:
+# devstackio.com {
+#     redir https://www.devstackio.com{uri} permanent
+# }
+
+# Likewise, migrate tools.devstackio.com only after confirming its current use.

@@ -1,4 +1,4 @@
-# Toolbench keyword research
+# Devstackio Tools keyword research
 
 Generated 2026-10-26 from live Google results in `research/raw/` and `research/autocomplete/`.
 
@@ -42,34 +42,34 @@ These pairs share a head term. Keep one primary query per page and link across r
 
 ## Title gaps
 
-The current title is `Tool name — Toolbench`. These tools have a distinctive primary-query word that is missing from the title. The suggested title puts the query first and stays within 65 characters.
+The current title is `Tool name — Devstackio Tools`. These tools have a distinctive primary-query word that is missing from the title. The suggested title puts the query first and stays within 65 characters.
 
 | Tool | Primary query | Current title | Suggested title | Missing words |
 |---|---|---|---|---|
-| `salary` | salary to hourly calculator | Salary Converter — Toolbench | Salary to Hourly Calculator | Toolbench | hourly |
-| `fees` | paypal fee calculator | Payment Fee Calculator — Toolbench | PayPal Fee Calculator | Toolbench | paypal |
-| `port-check` | open port checker | Port Checker — Toolbench | Open Port Checker | Toolbench | open |
-| `bandwidth` | data transfer time calculator | Data Transfer Calculator — Toolbench | Data Transfer Time Calculator | Toolbench | time |
-| `traceroute` | visual traceroute | Traceroute Visualiser — Toolbench | Visual Traceroute | Toolbench | visual |
-| `rssi` | wifi signal strength dbm | Signal Strength Guide — Toolbench | Wi-Fi Signal Strength dBm | Toolbench | wifi, dbm |
-| `md5` | md5 hash generator | MD5 Hasher — Toolbench | MD5 Hash Generator | Toolbench | hash |
-| `sha256` | sha256 hash generator | SHA-256 Hasher — Toolbench | SHA-256 Hash Generator | Toolbench | sha256, hash |
-| `json-formatter-enhanced` | json tree viewer | JSON Formatter Pro — Toolbench | JSON Tree Viewer | Toolbench | tree |
-| `sort-dedupe` | sort and remove duplicate lines | Sort & Deduplicate Lines — Toolbench | Sort and Remove Duplicate Lines | Toolbench | remove, duplicate |
-| `text-stats` | reading time calculator | Reading & Write Stats — Toolbench | Reading Time Calculator | Toolbench | time |
-| `whitespace` | remove whitespace online | Whitespace Cleaner — Toolbench | Remove Whitespace Online | Toolbench | remove |
-| `text-reverse` | reverse text generator | Text Reverser — Toolbench | Reverse Text Generator | Toolbench | reverse |
-| `extract` | extract emails from text | Email & URL Extractor — Toolbench | Email Extractor from Text | Toolbench | extract, text |
-| `unicode` | unicode character inspector | Unicode Inspector — Toolbench | Unicode Character Inspector | Toolbench | character |
-| `resize` | image resizer | Resize & Crop — Toolbench | Image Resizer | Toolbench | image, resizer |
-| `palette` | color palette extractor from image | Palette Extractor — Toolbench | Image Color Palette Extractor | Toolbench | color, image |
-| `timestamp` | unix timestamp converter | Timestamp Converter — Toolbench | Unix Timestamp Converter | Toolbench | unix |
-| `http-status` | http status codes | HTTP Status Reference — Toolbench | HTTP Status Codes | Toolbench | code |
-| `palette-gen` | color palette generator | Palette Generator — Toolbench | Color Palette Generator | Toolbench | color |
-| `gradient` | css gradient generator | Gradient Maker — Toolbench | CSS Gradient Generator | Toolbench | css |
-| `random` | random number generator | Random Generator — Toolbench | Random Number Generator | Toolbench | number |
-| `csp-gen` | content security policy generator | CSP Header Generator — Toolbench | Content Security Policy Generator | Toolbench | content, security, policy |
-| `meeting-planner` | meeting planner across time zones | Meeting Time Planner — Toolbench | Meeting Planner across Time Zones | Toolbench | across, zone |
+| `salary` | salary to hourly calculator | Salary Converter — Devstackio Tools | Salary to Hourly Calculator | Devstackio Tools | hourly |
+| `fees` | paypal fee calculator | Payment Fee Calculator — Devstackio Tools | PayPal Fee Calculator | Devstackio Tools | paypal |
+| `port-check` | open port checker | Port Checker — Devstackio Tools | Open Port Checker | Devstackio Tools | open |
+| `bandwidth` | data transfer time calculator | Data Transfer Calculator — Devstackio Tools | Data Transfer Time Calculator | Devstackio Tools | time |
+| `traceroute` | visual traceroute | Traceroute Visualiser — Devstackio Tools | Visual Traceroute | Devstackio Tools | visual |
+| `rssi` | wifi signal strength dbm | Signal Strength Guide — Devstackio Tools | Wi-Fi Signal Strength dBm | Devstackio Tools | wifi, dbm |
+| `md5` | md5 hash generator | MD5 Hasher — Devstackio Tools | MD5 Hash Generator | Devstackio Tools | hash |
+| `sha256` | sha256 hash generator | SHA-256 Hasher — Devstackio Tools | SHA-256 Hash Generator | Devstackio Tools | sha256, hash |
+| `json-formatter-enhanced` | json tree viewer | JSON Formatter Pro — Devstackio Tools | JSON Tree Viewer | Devstackio Tools | tree |
+| `sort-dedupe` | sort and remove duplicate lines | Sort & Deduplicate Lines — Devstackio Tools | Sort and Remove Duplicate Lines | Devstackio Tools | remove, duplicate |
+| `text-stats` | reading time calculator | Reading & Write Stats — Devstackio Tools | Reading Time Calculator | Devstackio Tools | time |
+| `whitespace` | remove whitespace online | Whitespace Cleaner — Devstackio Tools | Remove Whitespace Online | Devstackio Tools | remove |
+| `text-reverse` | reverse text generator | Text Reverser — Devstackio Tools | Reverse Text Generator | Devstackio Tools | reverse |
+| `extract` | extract emails from text | Email & URL Extractor — Devstackio Tools | Email Extractor from Text | Devstackio Tools | extract, text |
+| `unicode` | unicode character inspector | Unicode Inspector — Devstackio Tools | Unicode Character Inspector | Devstackio Tools | character |
+| `resize` | image resizer | Resize & Crop — Devstackio Tools | Image Resizer | Devstackio Tools | image, resizer |
+| `palette` | color palette extractor from image | Palette Extractor — Devstackio Tools | Image Color Palette Extractor | Devstackio Tools | color, image |
+| `timestamp` | unix timestamp converter | Timestamp Converter — Devstackio Tools | Unix Timestamp Converter | Devstackio Tools | unix |
+| `http-status` | http status codes | HTTP Status Reference — Devstackio Tools | HTTP Status Codes | Devstackio Tools | code |
+| `palette-gen` | color palette generator | Palette Generator — Devstackio Tools | Color Palette Generator | Devstackio Tools | color |
+| `gradient` | css gradient generator | Gradient Maker — Devstackio Tools | CSS Gradient Generator | Devstackio Tools | css |
+| `random` | random number generator | Random Generator — Devstackio Tools | Random Number Generator | Devstackio Tools | number |
+| `csp-gen` | content security policy generator | CSP Header Generator — Devstackio Tools | Content Security Policy Generator | Devstackio Tools | content, security, policy |
+| `meeting-planner` | meeting planner across time zones | Meeting Time Planner — Devstackio Tools | Meeting Planner across Time Zones | Devstackio Tools | across, zone |
 
 ## Meta descriptions to extend
 

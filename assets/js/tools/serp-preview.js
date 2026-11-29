@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — SERP Snippet Preview
+   Devstackio Tools — SERP Snippet Preview
    Shows how a page title, URL and description will appear in search results.
    Character counts and pixel-width warnings follow Google's typical limits:
    about 600px for the title and about 920px for the description on desktop.

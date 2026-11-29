@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — time zone converter
+   Devstackio Tools — time zone converter
    One wall-clock moment in a source zone, shown in eight target zones with
    the offset, abbreviation and calendar-day change. Uses the browser's own
    Intl time zone database, including daylight saving rules.

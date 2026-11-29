@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Timesheet Calculator
+   Devstackio Tools — Timesheet Calculator
    Track hours worked across days and projects. Calculates daily totals,
    weekly totals, regular hours, overtime and break deductions.
    Everything runs in this tab. Nothing is uploaded.

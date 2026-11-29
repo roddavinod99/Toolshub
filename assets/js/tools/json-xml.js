@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — JSON to XML and YAML
+   Devstackio Tools — JSON to XML and YAML
    Convert between JSON, XML and YAML without losing the order of the keys.
    The XML side is a real serialiser and a real parser, written here.
    ========================================================================== */

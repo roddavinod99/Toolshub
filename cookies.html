@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/js/consent.js"></script>
 <script src="assets/js/analytics.js"></script>
-<title>Cookie Notice — Toolbench</title>
-<meta name="description" content="The cookies and local storage Toolbench uses, what each one does, how long it lasts, and how to control or delete them in your browser.">
+<title>Cookie Notice — devstackio tools</title>
+<meta name="description" content="The cookies and local storage devstackio tools uses, what each one does, how long it lasts, and how to control or delete them in your browser.">
 <meta name="color-scheme" content="dark light">
-<link rel="canonical" href="https://tools.devstackio.com/cookies.html">
+<link rel="canonical" href="https://www.devstackio.com/cookies.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Cookie Notice — Toolbench">
-<meta property="og:description" content="The cookies and local storage Toolbench uses, what each one does, how long it lasts, and how to control or delete them in your browser.">
-<meta property="og:url" content="https://tools.devstackio.com/cookies.html">
-<meta property="og:site_name" content="Toolbench">
+<meta property="og:title" content="Cookie Notice — devstackio tools">
+<meta property="og:description" content="The cookies and local storage devstackio tools uses, what each one does, how long it lasts, and how to control or delete them in your browser.">
+<meta property="og:url" content="https://www.devstackio.com/cookies.html">
+<meta property="og:site_name" content="Devstackio Tools">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Cookie Notice — Toolbench">
-<meta name="twitter:description" content="The cookies and local storage Toolbench uses, what each one does, how long it lasts, and how to control or delete them in your browser.">
+<meta name="twitter:title" content="Cookie Notice — devstackio tools">
+<meta name="twitter:description" content="The cookies and local storage devstackio tools uses, what each one does, how long it lasts, and how to control or delete them in your browser.">
 <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/page.css">
@@ -39,16 +40,16 @@
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "Cookie Notice — Toolbench",
-  "description": "The cookies and local storage Toolbench uses, what each one does, how long it lasts, and how to control or delete them in your browser.",
-  "url": "https://tools.devstackio.com/cookies.html",
+  "name": "Cookie Notice — devstackio tools",
+  "description": "The cookies and local storage devstackio tools uses, what each one does, how long it lasts, and how to control or delete them in your browser.",
+  "url": "https://www.devstackio.com/cookies.html",
   "inLanguage": "en-GB",
   "isAccessibleForFree": true,
-  "publisher": { "@type": "Organization", "name": "Toolbench", "url": "https://tools.devstackio.com/", "email": "contact@devstackio.com" },
+  "publisher": { "@type": "Organization", "name": "devstackio tools", "url": "https://www.devstackio.com/", "email": "contact@devstackio.com" },
   "breadcrumbs": {
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "All tools", "item": "https://tools.devstackio.com/" },
+      { "@type": "ListItem", "position": 1, "name": "All tools", "item": "https://www.devstackio.com/" },
       { "@type": "ListItem", "position": 2, "name": "Cookie Notice" }
     ]
   }
@@ -67,21 +68,20 @@
       <div>
         <a class="page-crumb" href="index.html">&larr; all tools</a>
         <h1>Cookie Notice</h1>
-        <p>What is stored on your device when you use Toolbench, and how to control it.</p>
+        <p>What is stored on your device when you use devstackio tools, and how to control it.</p>
       </div>
     </div>
   </div>
 
   <div class="wrap page-body prose" id="main-content">
-    <p class="hint">Last updated: 26 October 2026. Read this with the
+    <p class="hint">Last updated: 30 November 2026. Read this with the
     <a href="privacy.html">Privacy Policy</a>.</p>
 
     <div class="callout">
-      <b>The short version.</b> Toolbench uses no advertising or tracking cookies of its own. It
-      keeps two values in your browser to remember your theme and contrast choices, and Google
-      Analytics sets its own
-      cookies on the production site. If we display ads, the ad vendor may set further cookies, and
-      in the EU, UK and Switzerland those are used only after you consent.
+      <b>The short version.</b> This pre-launch site has no advertising SDK.
+      It stores display preferences and an analytics choice locally. On the planned production
+      host, Google Analytics can set cookies only after you accept analytics. You can
+      reject or withdraw using the footer's analytics choices button.
     </div>
 
     <h2>1. What cookies are</h2>
@@ -93,7 +93,7 @@
     else, including analytics and advertising, is optional and, where the law requires it, is used
     only with your consent.</p>
 
-    <h2>2. What Toolbench stores</h2>
+    <h2>2. What devstackio tools stores</h2>
 
     <h3>2.1 Strictly necessary (no consent needed)</h3>
     <ul>
@@ -110,38 +110,31 @@
 
     <h3>2.2 Analytics (optional)</h3>
     <p>On the production site only, Google Analytics 4 helps us see which pages are used. Google
-    sets cookies such as <code>_ga</code> and <code>_ga_&lt;container&gt;</code>, which typically
-    last up to about two years, and may use similar identifiers. We have disabled Google Signals
-    and advertising personalisation, and the loader does not run on <code>localhost</code> or
-    <code>file://</code>.</p>
+    can set cookies such as <code>_ga</code> and <code>_ga_&lt;container&gt;</code>, which can
+    last up to two years depending on Google settings and browser limits. It loads only after
+    you opt in, never on development hosts or <code>file://</code>. Withdrawing stops
+    future site analytics and removes first-party GA cookies where the browser permits.</p>
 
-    <h3>2.3 Advertising (optional, only with consent where required)</h3>
-    <p>If Toolbench displays advertising, for example through Google AdSense, the ad vendor and its
-    partners may set cookies in order to serve and measure ads. These can include cookies such as
-    Google's <code>__gads</code>, <code>__gpi</code> and <code>_gac_*</code>, and cookies from
-    other third-party vendors. They may be used to show ads based on your prior visits to this and
-    other websites. In the EEA, the UK and Switzerland, these cookies are used only after you give
-    consent, and we use a consent tool that passes your choice on to Google and its partners.</p>
+    <h3>2.3 Analytics choice</h3>
+    <p><code>tb-consent</code> is localStorage, not a cookie. It stores whether you accepted
+    analytics and the time of your choice for up to 180 days, until you clear site
+    data, or until you change your choice.
+    It is not sent to an ad network. There are no advertising cookies on this site now;
+    this notice and the controls must be reviewed before enabling ads.</p>
 
     <h2>3. How to control cookies</h2>
     <ul>
       <li><b>Your browser.</b> Every major browser lets you view, block and delete cookies in its
-      settings. Blocking all cookies may break some sites, but Toolbench's tools keep working
+      settings. Blocking all cookies may break some sites, but devstackio tools's tools keep working
       without any cookies.</li>
       <li><b>Clear the theme.</b> Removing the <code>tb-theme</code> item in your browser's site
       data for this site resets the theme to the default.</li>
-      <li><b>Personalised ads.</b> Opt out of personalised advertising at
-      <a href="https://adssettings.google.com/" rel="noopener" target="_blank">Google Ads Settings</a>.
-      You can also opt out of many third-party vendors' cookies at
-      <a href="https://www.aboutads.info/choices/" rel="noopener" target="_blank">aboutads.info</a>,
-      or, in the EU and UK,
-      <a href="https://www.youronlinechoices.eu/" rel="noopener" target="_blank">youronlinechoices.eu</a>.</li>
-      <li><b>Global Privacy Control.</b> If your browser or extension sends a Global Privacy Control
-      (GPC) signal, we treat it as a request to opt out of the sale or sharing of personal
-      information for advertising.</li>
-      <li><b>Withdraw consent.</b> Where a consent banner is shown, you can reopen it and change
-      your choices at any time; withdrawing consent does not affect the lawfulness of anything done
-      before.</li>
+      <li><b>Analytics.</b> Use “Change analytics choices” in the footer to grant or
+      withdraw permission. You can also clear this site's browser data.</li>
+      <li><b>Global Privacy Control.</b> If the browser exposes a GPC signal to
+      JavaScript, the site's GA4 loader defaults to off. There is no ad sharing now.</li>
+      <li><b>Withdraw consent.</b> Reopen analytics choices from the footer; withdrawing
+      does not undo data Google already received.</li>
     </ul>
 
     <h2>4. Third-party policies</h2>
@@ -175,7 +168,7 @@
 
 <noscript>
   <div class="wrap" style="padding-block:40px;color:var(--ink-dim)">
-    Toolbench builds its tool index in the browser, so it needs JavaScript enabled.
+    devstackio tools builds its tool index in the browser, so it needs JavaScript enabled.
   </div>
 </noscript>
 

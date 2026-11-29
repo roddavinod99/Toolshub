@@ -4,7 +4,7 @@
   "desktop": {
    "url": "/tools/cron.html",
    "vw": 1440,
-   "title": "Cron Expression Parser — Toolbench",
+   "title": "Cron Expression Parser — Devstackio Tools",
    "titleLen": 34,
    "desc": "Plain-English reading of a cron string plus the next five run times.",
    "descLen": 68,
@@ -185,7 +185,7 @@
   "mobile": {
    "url": "/tools/cron.html",
    "vw": 500,
-   "title": "Cron Expression Parser — Toolbench",
+   "title": "Cron Expression Parser — Devstackio Tools",
    "titleLen": 34,
    "desc": "Plain-English reading of a cron string plus the next five run times.",
    "descLen": 68,
@@ -372,7 +372,7 @@
   "desktop": {
    "url": "/tools/csv-json.html",
    "vw": 1440,
-   "title": "CSV ↔ JSON — Toolbench",
+   "title": "CSV ↔ JSON — Devstackio Tools",
    "titleLen": 22,
    "desc": "Convert both ways with delimiter and quoting controls.",
    "descLen": 54,
@@ -499,7 +499,7 @@
   "mobile": {
    "url": "/tools/csv-json.html",
    "vw": 500,
-   "title": "CSV ↔ JSON — Toolbench",
+   "title": "CSV ↔ JSON — Devstackio Tools",
    "titleLen": 22,
    "desc": "Convert both ways with delimiter and quoting controls.",
    "descLen": 54,
@@ -632,7 +632,7 @@
   "desktop": {
    "url": "/tools/date-diff.html",
    "vw": 1440,
-   "title": "Date Difference — Toolbench",
+   "title": "Date Difference — Devstackio Tools",
    "titleLen": 27,
    "desc": "Days, weeks and working days between any two dates.",
    "descLen": 51,
@@ -755,7 +755,7 @@
   "mobile": {
    "url": "/tools/date-diff.html",
    "vw": 500,
-   "title": "Date Difference — Toolbench",
+   "title": "Date Difference — Devstackio Tools",
    "titleLen": 27,
    "desc": "Days, weeks and working days between any two dates.",
    "descLen": 51,
@@ -884,7 +884,7 @@
   "desktop": {
    "url": "/tools/diff.html",
    "vw": 1440,
-   "title": "Text Diff — Toolbench",
+   "title": "Text Diff — Devstackio Tools",
    "titleLen": 21,
    "desc": "Line-by-line difference between two blocks of text.",
    "descLen": 51,
@@ -1005,7 +1005,7 @@
   "mobile": {
    "url": "/tools/diff.html",
    "vw": 500,
-   "title": "Text Diff — Toolbench",
+   "title": "Text Diff — Devstackio Tools",
    "titleLen": 21,
    "desc": "Line-by-line difference between two blocks of text.",
    "descLen": 51,
@@ -1132,7 +1132,7 @@
   "desktop": {
    "url": "/tools/discount.html",
    "vw": 1440,
-   "title": "Discount & Tax — Toolbench",
+   "title": "Discount & Tax — Devstackio Tools",
    "titleLen": 26,
    "desc": "Stacked discounts and sales tax on a price.",
    "descLen": 43,
@@ -1255,7 +1255,7 @@
   "mobile": {
    "url": "/tools/discount.html",
    "vw": 500,
-   "title": "Discount & Tax — Toolbench",
+   "title": "Discount & Tax — Devstackio Tools",
    "titleLen": 26,
    "desc": "Stacked discounts and sales tax on a price.",
    "descLen": 43,
@@ -1384,7 +1384,7 @@
   "desktop": {
    "url": "/tools/dns.html",
    "vw": 1440,
-   "title": "DNS Lookup — Toolbench",
+   "title": "DNS Lookup — Devstackio Tools",
    "titleLen": 22,
    "desc": "A, AAAA, MX, TXT and NS records for any hostname.",
    "descLen": 49,
@@ -1497,7 +1497,7 @@
   "mobile": {
    "url": "/tools/dns.html",
    "vw": 500,
-   "title": "DNS Lookup — Toolbench",
+   "title": "DNS Lookup — Devstackio Tools",
    "titleLen": 22,
    "desc": "A, AAAA, MX, TXT and NS records for any hostname.",
    "descLen": 49,
@@ -1616,7 +1616,7 @@
   "desktop": {
    "url": "/tools/electricity.html",
    "vw": 1440,
-   "title": "Electricity Cost Calculator — Toolbench",
+   "title": "Electricity Cost Calculator — Devstackio Tools",
    "titleLen": 39,
    "desc": "Daily, monthly and yearly kWh and cost for any appliance.",
    "descLen": 57,
@@ -1739,7 +1739,7 @@
   "mobile": {
    "url": "/tools/electricity.html",
    "vw": 500,
-   "title": "Electricity Cost Calculator — Toolbench",
+   "title": "Electricity Cost Calculator — Devstackio Tools",
    "titleLen": 39,
    "desc": "Daily, monthly and yearly kWh and cost for any appliance.",
    "descLen": 57,
@@ -1868,7 +1868,7 @@
   "desktop": {
    "url": "/tools/emi.html",
    "vw": 1440,
-   "title": "Loan & EMI Calculator — Toolbench",
+   "title": "Loan & EMI Calculator — Devstackio Tools",
    "titleLen": 33,
    "desc": "Monthly payment, total interest and full amortisation schedule.",
    "descLen": 63,
@@ -1991,7 +1991,7 @@
   "mobile": {
    "url": "/tools/emi.html",
    "vw": 500,
-   "title": "Loan & EMI Calculator — Toolbench",
+   "title": "Loan & EMI Calculator — Devstackio Tools",
    "titleLen": 33,
    "desc": "Monthly payment, total interest and full amortisation schedule.",
    "descLen": 63,
@@ -2120,7 +2120,7 @@
   "desktop": {
    "url": "/tools/emoji.html",
    "vw": 1440,
-   "title": "Emoji & Symbol Picker — Toolbench",
+   "title": "Emoji & Symbol Picker — Devstackio Tools",
    "titleLen": 33,
    "desc": "Search by name across emoji, punctuation, arrows and symbols.",
    "descLen": 61,
@@ -2231,7 +2231,7 @@
   "mobile": {
    "url": "/tools/emoji.html",
    "vw": 500,
-   "title": "Emoji & Symbol Picker — Toolbench",
+   "title": "Emoji & Symbol Picker — Devstackio Tools",
    "titleLen": 33,
    "desc": "Search by name across emoji, punctuation, arrows and symbols.",
    "descLen": 61,
@@ -2348,7 +2348,7 @@
   "desktop": {
    "url": "/tools/entities.html",
    "vw": 1440,
-   "title": "HTML Entity Encoder — Toolbench",
+   "title": "HTML Entity Encoder — Devstackio Tools",
    "titleLen": 31,
    "desc": "Escape text for HTML, XML, JS or a URL and back again.",
    "descLen": 54,
@@ -2459,7 +2459,7 @@
   "mobile": {
    "url": "/tools/entities.html",
    "vw": 500,
-   "title": "HTML Entity Encoder — Toolbench",
+   "title": "HTML Entity Encoder — Devstackio Tools",
    "titleLen": 31,
    "desc": "Escape text for HTML, XML, JS or a URL and back again.",
    "descLen": 54,
@@ -2641,7 +2641,7 @@
   "desktop": {
    "url": "/tools/entropy.html",
    "vw": 1440,
-   "title": "Entropy & Randomness Meter — Toolbench",
+   "title": "Entropy & Randomness Meter — Devstackio Tools",
    "titleLen": 38,
    "desc": "Shannon entropy and charset analysis of any string.",
    "descLen": 51,
@@ -2756,7 +2756,7 @@
   "mobile": {
    "url": "/tools/entropy.html",
    "vw": 500,
-   "title": "Entropy & Randomness Meter — Toolbench",
+   "title": "Entropy & Randomness Meter — Devstackio Tools",
    "titleLen": 38,
    "desc": "Shannon entropy and charset analysis of any string.",
    "descLen": 51,
@@ -2877,7 +2877,7 @@
   "desktop": {
    "url": "/tools/exif.html",
    "vw": 1440,
-   "title": "EXIF Viewer & Stripper — Toolbench",
+   "title": "EXIF Viewer & Stripper — Devstackio Tools",
    "titleLen": 34,
    "desc": "Read camera, GPS and timestamp data, then remove it from a file.",
    "descLen": 64,
@@ -2995,7 +2995,7 @@
   "mobile": {
    "url": "/tools/exif.html",
    "vw": 500,
-   "title": "EXIF Viewer & Stripper — Toolbench",
+   "title": "EXIF Viewer & Stripper — Devstackio Tools",
    "titleLen": 34,
    "desc": "Read camera, GPS and timestamp data, then remove it from a file.",
    "descLen": 64,
@@ -3119,7 +3119,7 @@
   "desktop": {
    "url": "/tools/favicon.html",
    "vw": 1440,
-   "title": "Favicon Generator — Toolbench",
+   "title": "Favicon Generator — Devstackio Tools",
    "titleLen": 29,
    "desc": "Every icon size plus the manifest snippet to paste in.",
    "descLen": 54,
@@ -3237,7 +3237,7 @@
   "mobile": {
    "url": "/tools/favicon.html",
    "vw": 500,
-   "title": "Favicon Generator — Toolbench",
+   "title": "Favicon Generator — Devstackio Tools",
    "titleLen": 29,
    "desc": "Every icon size plus the manifest snippet to paste in.",
    "descLen": 54,
@@ -3361,7 +3361,7 @@
   "desktop": {
    "url": "/tools/fees.html",
    "vw": 1440,
-   "title": "Payment Fee Calculator — Toolbench",
+   "title": "Payment Fee Calculator — Devstackio Tools",
    "titleLen": 34,
    "desc": "Work out the fee on a payment, the net amount, or the gross needed to net a target.",
    "descLen": 83,
@@ -3484,7 +3484,7 @@
   "mobile": {
    "url": "/tools/fees.html",
    "vw": 500,
-   "title": "Payment Fee Calculator — Toolbench",
+   "title": "Payment Fee Calculator — Devstackio Tools",
    "titleLen": 34,
    "desc": "Work out the fee on a payment, the net amount, or the gross needed to net a target.",
    "descLen": 83,

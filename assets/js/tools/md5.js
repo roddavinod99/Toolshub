@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — MD5 Hasher
+   Devstackio Tools — MD5 Hasher
    MD5 digest of text or a file. The algorithm is real; the warning is real
    too. MD5 is broken for anything that has to resist an adversary.
    ========================================================================== */

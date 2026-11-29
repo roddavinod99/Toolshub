@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — CSS Box Shadow
+   Devstackio Tools — CSS Box Shadow
    Stack several box-shadow layers, tune each one, and copy the CSS. The
    preview uses the same value that is written to the output.
    ========================================================================== */

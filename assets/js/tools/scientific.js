@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — scientific notation
+   Devstackio Tools — scientific notation
    One number read as normalized scientific notation, engineering notation,
    E notation, plain decimal and an SI-prefixed value, with a chosen number
    of significant figures.

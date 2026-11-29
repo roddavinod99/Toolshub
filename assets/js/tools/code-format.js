@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Code Formatter
+   Devstackio Tools — Code Formatter
    Format JavaScript, CSS and HTML with consistent indentation and brace
    placement. Everything runs in this tab. Nothing is uploaded.
    ========================================================================== */

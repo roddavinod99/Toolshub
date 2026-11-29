@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Find & Replace
+   Devstackio Tools — Find & Replace
    Literal or regular-expression search with the replacement semantics from
    JavaScript's String.prototype.replace. The MDN reference is the source for
    $&, $1, $<name>, $`, $' and $$ in regex mode.

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — HTML Preview
+   Devstackio Tools — HTML Preview
    Render HTML inside a sandboxed iframe so you can see how markup and inline
    styles look without risking the host page. Everything runs in this tab.
    Nothing is uploaded.

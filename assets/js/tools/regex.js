@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Regex Tester
+   Devstackio Tools — Regex Tester
    Run a pattern against a subject, list every match with its groups, break
    the pattern down part by part and apply a replacement template.
    ========================================================================== */

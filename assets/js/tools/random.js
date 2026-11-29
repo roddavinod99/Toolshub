@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Random Generator
+   Devstackio Tools — Random Generator
    Cryptographically random numbers, strings and bytes. The numbers use
    rejection sampling so every value in the range has the same chance, and
    the strings draw from an explicit character set.

@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/js/consent.js"></script>
 <script src="assets/js/analytics.js"></script>
-<title>About — Toolbench</title>
-<meta name="description" content="What Toolbench is, how tools are built and tested, who runs it, and why nothing you type ever leaves this tab.">
+<title>About — devstackio tools</title>
+<meta name="description" content="What devstackio tools is, how its browser-based tools are built, and when optional lookup features contact third parties.">
 <meta name="color-scheme" content="dark light">
-<link rel="canonical" href="https://tools.devstackio.com/about.html">
+<link rel="canonical" href="https://www.devstackio.com/about.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="About — Toolbench">
-<meta property="og:description" content="What Toolbench is, how tools are built and tested, who runs it, and why nothing you type ever leaves this tab.">
-<meta property="og:url" content="https://tools.devstackio.com/about.html">
-<meta property="og:site_name" content="Toolbench">
+<meta property="og:title" content="About — devstackio tools">
+<meta property="og:description" content="What devstackio tools is, how its browser-based tools are built, and when optional lookup features contact third parties.">
+<meta property="og:url" content="https://www.devstackio.com/about.html">
+<meta property="og:site_name" content="Devstackio Tools">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="About — Toolbench">
-<meta name="twitter:description" content="What Toolbench is, how tools are built and tested, who runs it, and why nothing you type ever leaves this tab.">
+<meta name="twitter:title" content="About — devstackio tools">
+<meta name="twitter:description" content="What devstackio tools is, how its browser-based tools are built, and when optional lookup features contact third parties.">
 <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/page.css">
@@ -39,21 +40,21 @@
 {
   "@context": "https://schema.org",
   "@type": ["WebPage", "Organization"],
-  "name": "About — Toolbench",
-  "description": "What Toolbench is, how tools are built and tested, who runs it, and why nothing you type ever leaves this tab.",
-  "url": "https://tools.devstackio.com/about.html",
+  "name": "About — devstackio tools",
+  "description": "What devstackio tools is, how its browser-based tools are built, and when optional lookup features contact third parties.",
+  "url": "https://www.devstackio.com/about.html",
   "inLanguage": "en-GB",
   "isAccessibleForFree": true,
   "publisher": {
     "@type": "Organization",
-    "name": "Toolbench",
-    "url": "https://tools.devstackio.com/",
+    "name": "devstackio tools",
+    "url": "https://www.devstackio.com/",
     "email": "contact@devstackio.com"
   },
   "breadcrumbs": {
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "All tools", "item": "https://tools.devstackio.com/" },
+      { "@type": "ListItem", "position": 1, "name": "All tools", "item": "https://www.devstackio.com/" },
       { "@type": "ListItem", "position": 2, "name": "About" }
     ]
   }
@@ -71,7 +72,7 @@
     <div class="page-head-row">
       <div>
         <a class="page-crumb" href="index.html">&larr; all tools</a>
-        <h1>About Toolbench</h1>
+        <h1>About devstackio tools</h1>
         <p>A bench of free calculators and utility tools that run entirely in your browser.</p>
       </div>
     </div>
@@ -79,14 +80,14 @@
 
   <div class="wrap page-body prose" id="main-content">
     <h2>What this is</h2>
-    <p>Toolbench is a collection of small, single-purpose tools: calculators, converters,
-    networking lookups, security helpers, text cleaners and image utilities. Every one runs
-    in this browser tab, on your device. There is no backend, no upload step, and nothing you
-    paste, drop or type is logged or stored on a server.</p>
+    <p>devstackio tools is a pre-launch collection of browser-based calculators,
+    converters and utilities. Most tool processing runs locally. Some lookup and
+    URL-testing features contact third-party services when you choose to use them;
+    see our <a href="privacy.html">Privacy Policy</a>.</p>
 
-    <p>The only network exceptions are the three tools whose whole job is a network lookup
-    (DNS, WHOIS and port check), which say so in the interface and in their about text, and
-    the production-only GA4 pageview analytics. No tool input ever leaves your tab.</p>
+    <p>Network-capable tools include DNS, WHOIS/RDAP, port checks, live currency rates,
+    and optional URL fetching in some web tools. GA4 loads only on the planned production
+    host after you accept analytics. No advertising is enabled.</p>
 
     <h2>How tools are built</h2>
     <p>Each tool is a plain ES5-style JavaScript file in <code>assets/js/tools/</code>. It
@@ -108,16 +109,15 @@
     font check, analytics check and the all-pages probe at 1440px and 390px.</p>
 
     <h2>Privacy stance</h2>
-    <p>Everything you paste, drop or type stays in this tab. Fonts are self-hosted — there are
-    no Google Fonts requests, no remote stylesheets and no AdSense tag. GA4 analytics loads
-    only on the production host (<code>tools.devstackio.com</code>), records a standard
-    page view, has Google signals and ad personalisation switched off, and is disabled on
-    localhost and <code>file://</code>.</p>
+    <p>Most tool inputs stay in this tab; network-enabled features are described in our
+    Privacy Policy. Fonts are self-hosted and no ad tag is loaded. The GA4 tag
+    is limited to the planned production host (<code>www.devstackio.com</code>)
+    and requires your analytics choice.</p>
 
     <h2>Who runs it</h2>
-    <p>Toolbench is run by Vinod Kumar Rodda, India, who owns <code>www.devstackio.com</code>.
-    Hosting is on Oracle OCI with nginx; access logs are retained about two weeks. The public
-    contact email is <a href="mailto:contact@devstackio.com">contact@devstackio.com</a>.</p>
+    <p>devstackio tools is run by Vinod Kumar Rodda, India, who owns <code>www.devstackio.com</code>.
+    Hosting and log retention will be confirmed before launch. The contact
+    address is <a href="mailto:contact@devstackio.com">contact@devstackio.com</a>.</p>
 
     <div class="callout">
       <b>No account, no install, no tracking of what you type.</b> If a tool needs the network,
@@ -136,7 +136,7 @@
 
 <noscript>
   <div class="wrap" style="padding-block:40px;color:var(--ink-dim)">
-    Toolbench builds its tool index in the browser, so it needs JavaScript enabled.
+    devstackio tools builds its tool index in the browser, so it needs JavaScript enabled.
   </div>
 </noscript>
 

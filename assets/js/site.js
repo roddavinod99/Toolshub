@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — shared site behaviour
+   Devstackio Tools — shared site behaviour
    Masthead, footer, theme, and the global search index.
    Loaded on every page after registry.js. Plain script, no modules, so the
    site also works from the file system with no server.
@@ -87,7 +87,7 @@
     host.innerHTML =
       '<div class="wrap masthead-in">' +
       '<a class="brand" href="' + href("index.html") + '">' + MARK +
-      '<span>Toolbench <em>/ ' + TB.totals.tools + "</em></span></a>" +
+      '<span>Devstackio Tools <em>/ ' + TB.totals.tools + "</em></span></a>" +
       '<nav class="masthead-nav" aria-label="Main navigation">' +
       '<ul class="masthead-nav-list">' +
       '<li><a href="' + href("index.html") + '">Home</a></li>' +
@@ -123,9 +123,9 @@
 
     var html =
       '<div class="wrap footer-in">' +
-      '<div class="footer-brand"><h2>Toolbench</h2>' +
-      "<p>Every tool runs in this browser tab. Nothing you paste, drop or type " +
-      "is uploaded, logged or stored on a server.</p></div>" +
+      '<div class="footer-brand"><h2>Devstackio Tools</h2>' +
+      "<p>Most tools process inputs in this browser tab. Network-enabled " +
+      "lookups are described in our Privacy Policy.</p></div>" +
       '<nav aria-labelledby="footer-benches"><h2 id="footer-benches">Benches</h2><ul class="footer-cols">';
 
     TB.categories.forEach(function (c) {
@@ -164,9 +164,10 @@
       "<span>" + TB.totals.tools + " tools &middot; " + TB.totals.categories +
       " categories &middot; " + TB.totals.live + " live &middot; " +
       TB.totals.wip + " in build &middot; " + TB.totals.planned + " queued</span>" +
-      '<span>nothing you paste is uploaded</span>' +
-      '<span>dns, whois and port-check lookups call public services when you run them</span>' +
-      '<span>GA4 pageviews are logged on tools.devstackio.com</span>' +
+      '<span>most tool inputs stay on your device</span>' +
+      '<span>network lookups may contact third parties when requested</span>' +
+      '<span>GA4 requires your analytics choice on the production host</span>' +
+      '<span><button class="btn btn--quiet" id="tb-consent-control" type="button" aria-label="Change analytics choices">Change analytics choices</button></span>' +
       "</div>";
 
     host.innerHTML = html;
@@ -794,8 +795,19 @@
     buildFooter();
     wireShare();
     wireProgress();
+    wireConsentControl();
     document.documentElement.setAttribute("data-tb-ready", "true");
     document.body.dispatchEvent(new CustomEvent("tb:ready"));
+  }
+
+  function wireConsentControl() {
+    var btn = document.getElementById("tb-consent-control");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      if (window.TB_PRIVACY && typeof window.TB_PRIVACY.showChoices === "function") {
+        window.TB_PRIVACY.showChoices();
+      }
+    });
   }
 
   if (document.readyState === "loading") {

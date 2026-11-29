@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — Advanced Calorie Calculator
+   Devstackio Tools — Advanced Calorie Calculator
    Estimates daily calorie needs using Mifflin-St Jeor, Harris-Benedict and
    Katch-McArdle BMR formulas, activity multipliers, goal-based targets,
    macro distributions, ideal weight, and water intake. Everything runs in

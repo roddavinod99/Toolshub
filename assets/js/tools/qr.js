@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — QR Code Generator & Reader (rebuild)
+   Devstackio Tools — QR Code Generator & Reader (rebuild)
    Generate QR codes from text, URLs, contacts, Wi-Fi, email, SMS, phone,
    location, events, social profiles and crypto addresses. Read QR codes from
    uploaded images. Bulk generation, eye shapes, frames, templates and EPS

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Toolbench — JSON to TypeScript
+   Devstackio Tools — JSON to TypeScript
    Infers interfaces from a JSON sample. The shape is based on json2ts (MIT),
    with the missing pieces added: merged array-item shapes, optional fields,
    nested arrays, unions, quoted property names, readonly fields and a
