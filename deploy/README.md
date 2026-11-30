@@ -41,6 +41,47 @@ if they do.
   `/etc/caddy` or TLS private keys. The Caddy service needs read access to the
   published release. Use a dedicated operator account with SSH keys.
 
+## Cloudflare security (domain edge)
+
+Before pointing DNS at the Oracle VM, configure Cloudflare as the edge proxy:
+
+1. **Add domain to Cloudflare**: Add `www.devstackio.com` (and optionally
+   `devstackio.com` and `tools.devstackio.com`) to Cloudflare as a managed
+   domain. Update the domain registrar's nameservers to point to Cloudflare.
+2. **DNS records**: Create an `A` record for `www.devstackio.com` pointing to
+   the Oracle VM public IP. Enable the **orange-cloud (proxied)** proxy status
+   so traffic flows through Cloudflare's edge. Do the same for `devstackio.com`
+   if you plan to redirect it.
+3. **SSL/TLS encryption mode**: Set to **Full (strict)** — this encrypts traffic
+   from Cloudflare to the origin VM and validates the origin certificate.
+4. **Always Use HTTPS**: Enable so all HTTP requests are redirected to HTTPS.
+5. **Minimum TLS version**: Set to TLS 1.2 or 1.3 to reject legacy protocols.
+6. **Web Application Firewall (WAF)**: Enable the managed WAF rule set to block
+   common web attacks (SQL injection, XSS, path traversal, etc.). Fine-tune
+   sensitivity if false positives occur.
+7. **DDoS protection**: Ensure network-layer DDoS protection is active (enabled
+   by default on Cloudflare). Configure rate limiting rules for sensitive
+   endpoints if needed.
+8. **Bot management**: Enable bot management or bot fight mode to block
+   malicious automated traffic.
+9. **Disable direct origin access**: In OCI, restrict inbound TCP 80/443 to
+   Cloudflare IP ranges only (obtain from
+   https://www.cloudflare.com/ips/). This ensures all traffic passes through
+   Cloudflare and bypassing the proxy is not possible.
+
+## Oracle VM hardening
+
+- **Guest firewall**: In addition to OCI NSG/security lists, configure the VM's
+  host firewall (e.g., `ufw` or `firewalld`) to allow only TCP 80/443 inbound
+  and restrict SSH (TCP 22) to the operator's source IP.
+- **SSH hardening**: Use key-based authentication only, disable password
+  authentication, disable root login, and change the default SSH port if
+  desired.
+- **Automatic security updates**: Enable unattended security updates for the OS
+  and installed packages.
+- **Fail2ban**: Optionally install Fail2ban to block repeated SSH login
+  failures.
+
 ## Release and rollback
 
 For each approved release, copy the contents of `dist/` to a **new** directory

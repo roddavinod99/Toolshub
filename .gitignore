@@ -21,6 +21,15 @@ desktop.ini
 .shots/audit/*.gz
 .shots/audit/lighthouse/
 
+# local environment files (may contain secrets)
+.env
+.env.local
+.env.*.local
+
+# coverage output (future-proof if coverage tooling is added)
+coverage/
+.nyc_output/
+
 # local agent config: project MCP servers with API keys. Never commit.
 opencode.jsonc
 

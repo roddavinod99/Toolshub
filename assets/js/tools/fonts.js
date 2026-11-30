@@ -40,7 +40,7 @@
     "Courier New", "Courier", "Consolas", "Menlo", "Monaco", "Lucida Console",
     "Lucida Sans Typewriter", "Cascadia Mono", "Cascadia Code",
     "DejaVu Sans Mono", "Noto Sans Mono", "Source Code Pro", "Fira Code",
-    "IBM Plex Mono", "JetBrains Mono", "Liberation Mono", "Nimbus Mono PS",
+    "IBM Plex Mono", "Geist Mono", "Liberation Mono", "Nimbus Mono PS",
     "Terminal", "Fixedsys",
     "Segoe UI Emoji", "Segoe UI Symbol", "Symbol", "Wingdings", "Webdings",
     "Apple Color Emoji", "Noto Color Emoji", "Noto Sans Symbols"

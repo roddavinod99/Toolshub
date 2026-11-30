@@ -162,8 +162,7 @@
     html +=
       '<div class="wrap footer-base">' +
       "<span>" + TB.totals.tools + " tools &middot; " + TB.totals.categories +
-      " categories &middot; " + TB.totals.live + " live &middot; " +
-      TB.totals.wip + " in build &middot; " + TB.totals.planned + " queued</span>" +
+      " categories &middot; " + TB.totals.live + " live</span>" +
       '<span>most tool inputs stay on your device</span>' +
       '<span>network lookups may contact third parties when requested</span>' +
       '<span>GA4 requires your analytics choice on the production host</span>' +

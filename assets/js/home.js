@@ -16,28 +16,17 @@
 
   function renderStat() {
     var t = TB.totals;
-    document.getElementById("hero-stat").innerHTML =
-      t.tools + " tools <i></i> " + t.categories + " categories <i></i> " +
-      t.live + " live <i></i> " + t.wip + " in build <i></i> " +
-      t.planned + " queued";
+    var parts = [
+      t.tools + " tools",
+      t.categories + " categories",
+      t.live + " live"
+    ];
+    if (t.wip) parts.push(t.wip + " in build");
+    if (t.planned) parts.push(t.planned + " queued");
+    document.getElementById("hero-stat").innerHTML = parts.join(" <i></i> ");
 
     document.getElementById("cats-note").textContent =
       t.tools + " tools total";
-
-    /* When the bench is full the drawer section becomes a full index rather
-       than an empty queue, so say something true either way. */
-    var pending = t.wip + t.planned;
-    document.getElementById("queue-note").textContent = pending
-      ? TB.queue.length + " to go"
-      : t.live + " of " + t.tools + " live";
-
-    var title = document.getElementById("queue-title");
-    var sub = document.getElementById("queue-sub");
-    if (!pending) {
-      title.textContent = "Everything out of the drawer";
-      sub.textContent =
-        "Every tool on the bench is built, tested and working. Pick a category above.";
-    }
 
     /* the bench-wide progress bar */
     var bar = document.getElementById("hero-progress");
@@ -49,9 +38,14 @@
       bar.innerHTML = segs;
       bar.setAttribute(
         "aria-label",
-        t.live + " tools live, " + t.wip + " in build, " + t.planned + " queued"
+        t.live + " tools live" + (t.wip ? ", " + t.wip + " in build" : "") +
+        (t.planned ? ", " + t.planned + " queued" : "")
       );
     }
+
+    /* Browse-all button reflects live count */
+    var browse = document.getElementById("browse-all");
+    if (browse) browse.textContent = "Browse all " + TB.totals.live + " live tools";
   }
 
   /* ----------------------------------------------------------- live bench */
@@ -204,66 +198,12 @@
     }
   }
 
-  /* ------------------------------------------------------------ build queue */
-
-  function renderQueue() {
-    var host = document.getElementById("queue-list");
-    var live = TB.tools.filter(function (t) {
-      return t.status === "live";
-    });
-
-    var pending = TB.totals.wip + TB.totals.planned;
-
-    /* While anything is outstanding the section is the work list: every tool
-       still being built or still queued, in build order. Only when the bench
-       is full does it become the full index of live tools. */
-    var rows = pending
-      ? TB.queue
-      : live.slice().sort(function (a, b) {
-          return a.cat === b.cat
-            ? a.name.localeCompare(b.name)
-            : a.cat.localeCompare(b.cat);
-        });
-
-    host.innerHTML = rows.map(function (t, i) {
-      var c = TB.catMap[t.cat];
-      var tag =
-        t.status === "live"
-          ? '<span class="tag tag--live">live</span>'
-          : t.status === "wip"
-          ? '<span class="tag tag--wip">in build</span>'
-          : '<span class="tag">queued</span>';
-
-      return (
-        '<div class="queue-row" data-status="' + t.status + '">' +
-        '<span class="queue-pos">' + TB_pad(i + 1) + "</span>" +
-        '<span class="queue-name">' + esc(t.name) +
-        "<span>" + esc(c.code) + " " + esc(c.name) + "</span></span>" +
-        tag +
-        "</div>"
-      );
-    }).join("");
-
-    /* staggered entrance */
-    if (!reduce) {
-      var rows = Array.prototype.slice.call(host.querySelectorAll(".queue-row"));
-      rows.forEach(function (row, i) {
-        row.style.opacity = "0";
-        row.style.transition = "opacity var(--t-mid) var(--ease)";
-        setTimeout(function () {
-          row.style.opacity = "1";
-        }, 60 + i * 25);
-      });
-    }
-  }
-
   /* ----------------------------------------------------------------- boot */
 
   document.body.addEventListener("tb:ready", function () {
     renderStat();
     renderBench();
     renderCats();
-    renderQueue();
     TB_mountSearch(document.getElementById("hero-search"), true);
     var browse = document.getElementById("browse-all");
     if (browse) browse.textContent = "Browse all " + TB.totals.live + " live tools";
