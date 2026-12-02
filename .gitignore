@@ -2,24 +2,18 @@
 node_modules/
 dist/
 
-# the screenshot output of the dev scripts, generated on demand
-shots/
-
 # logs and scratch
 *.log
 npm-debug.log*
 serve.out
 serve.err
 .playwright-mcp/
-.shots/_*
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# audit evidence that is large and regenerated on demand: performance traces
-# and the full Lighthouse reports. The small JSON sweeps stay tracked.
-.shots/audit/*.gz
-.shots/audit/lighthouse/
+# manual QA screenshots written to the repo root
+.shots-*.png
 
 # local environment files (may contain secrets)
 .env

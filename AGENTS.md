@@ -1,10 +1,12 @@
 # Devstackio Tools — agent notes
 
-Static, client-only site of free browser tools (calculators, converters, networking, security, text, image, developer, color, generators). Nothing is uploaded; no backend. Tool HTML lives at the repo root (marketing/legal pages) and `tools/<id>.html`; shared JS/CSS live in `assets/js` and `assets/css`.
+Hybrid static + API server of free browser tools (calculators, converters, networking, security, text, image, developer, color, generators). Static HTML/CSS/JS is served by `server.js`, which also proxies public API calls through `/api/*`. Tool HTML lives at the repo root (marketing/legal pages) and `tools/<id>.html`; shared JS/CSS live in `assets/js` and `assets/css`; API routes live in `server.js`.
 
 ## NON-NEGOTIABLE ENGINEERING PRINCIPLE
 
 Use internet to get resources, examples and official documentation to implement a correct, secure and maintainable solution.
+
+Use 'webfetch' to access the offical documentation and resources. Do not use Subagents to access the internet, as they are not reliable and may not provide accurate information.
 
 Stop using Subagents, the AI API limit is only 40 reqeusts per minute, and Subagents will exceed this limit. Use the installed skills instead of Subagents.
 
@@ -36,13 +38,22 @@ Apply the referenced requirements throughout implementation and final validation
 
 ## Commands
 
-- `npm run dev` — dev server on `http://127.0.0.1:9876` (override `TB_PORT`)
+- `npm run dev` — hybrid static + API server on `http://127.0.0.1:9876` (override `PORT`). Serves static files and proxies public API calls through `/api/*`.
 - `npm test` — unit tests (`node:test` on `tests/unit/`) then Playwright E2E (Chromium/Firefox/WebKit); starts the dev server itself if port 9876 isn't serving
 - `npm run test:unit` — unit tests only
 - `npm run test:e2e` — Playwright against `tests/e2e/playwright.config.js` (`TEST_BASE_URL` defaults to `http://127.0.0.1:9876`)
 - `npm run qa` — `test:unit && test:e2e`
 
-**Gotcha:** `npm run build`, `categories`, `sitemap`, `package`, `package:check`, `domain:check` all reference `tests/build/*.js`, but `tests/build/` does not exist — those scripts fail. Do not use them.
+**API proxy endpoints** (in `server.js`): `/api/health`, `/api/currencies`, `/api/convert`, `/api/latest-rates`, `/api/weather`, `/api/countries`, `/api/holidays`, `/api/pokemon/:name`. Frontend tool code calls these instead of third-party APIs directly (avoids CORS, no keys exposed).
+
+Proxy rules the browser depends on:
+
+- Validate the query before the upstream call and answer a bad request with `400` and a named error (`invalid_currency_code`, `invalid_year`, `coordinates_out_of_range`, …). The tool script turns each named error into a sentence a reader can act on.
+- An upstream that answers "I have no data for this" is **not** a service failure. Nager.Date answers `400` for a year it does not hold and `404` for a country it does not know; both are mapped to `404 no_holidays_found`. Only an unreachable or broken upstream is `502`. Getting this wrong shows the reader "the service did not answer" instead of "no holidays for that year".
+- `NAGER_API` overrides the Nager.Date base URL so the proxy can be tested against a local stub without the network.
+- Asset URLs are not fingerprinted, so `.js`, `.css` and `.woff2` are served with `Cache-Control: public, max-age=0, must-revalidate`, never `immutable`. A one-year immutable cache on an unhashed path keeps serving the previous release's script after a deploy, and a page and its script then disagree.
+
+**Packaging:** the release scripts (`build`, `categories`, `sitemap`, `package`, `package:check`, `domain:check`) were removed from `package.json` — `tests/build/` never existed in git history, so every one of them failed with `MODULE_NOT_FOUND`. The packaging pipeline must be rebuilt before any deploy; there is no deployable artifact yet.
 
 ## Tests
 
@@ -55,15 +66,36 @@ Apply the referenced requirements throughout implementation and final validation
 1. Add one entry to `assets/js/registry.js` (id kebab-case, `cat`, `name`, `desc`, `status`, `keys[]`) — this is the single source of truth for the homepage grid, category pages, and search index.
 2. Create `assets/js/tools/<id>.js` (required when `status: "live"`).
 3. Create `tools/<id>.html` following the existing `tools/*.html` pattern (canonical `https://www.devstackio.com/tools/<id>.html`, asset paths `../assets/...`).
+4. For API-backed tools, add a proxy route in `server.js` under `/api/*` and call it from the tool JS (not the third-party API directly).
+
+### The toolkit contract
+
+Every tool page is a shell; the shared runtime in `assets/js/toolkit.js` owns the chrome.
+
+- The page loads `assets/js/toolkit.js` **before** its own script, and the tool script calls `TK.mount("<id>", render)`.
+- The toolkit owns the breadcrumb, the category header, the "About this tool" section and the sibling chips. The tool fills `#tool-root` itself.
+- `#tool-root` ships **empty** in the HTML. Markup inside it is overwritten, and the page then carries two copies of the tool.
+- The render function may carry an `about` property; the toolkit renders it under the tool. Put the explanation of what the numbers mean, what is not included and where the request goes in that text.
+- Use the shared vocabulary from `assets/css/tool.css` — `.wb`, `.pane`, `.pane-h`, `.pane-b`, `.field`, `.lbl`, `.inp`, `.sel`, `.out`, `.statgrid`, `.stat`, `.callout`, `.tbl`, `.tbl-wrap`, `.chips`, `.chip`, `.out-line`, `.copy`. Do not add a tool-specific CSS block; a bespoke class set is how the four API tools stopped matching the site.
+- Every state needs a state: loading, empty, populated and failure. A failure is a `.callout[data-tone="bad"]` with a sentence that says what to do; an empty answer is a plain row, not an error.
+
+### Traps
+
+- `site.js` dispatches `tb:ready` on `document.body`. A listener on `document` only sees it because the event **bubbles**. `new CustomEvent("tb:ready")` without `{ bubbles: true }` never reaches a document listener, so the tool never mounts and the page silently does nothing.
+- The server answers a missing asset with `404`. Only an extensionless request that accepts HTML falls back to `index.html`. A missing font answered with the home page arrives as `text/html` and the browser reports an OTS decode error instead of a plain 404.
+- `@font-face` sources in `assets/css/base.css` must point at files that exist under `assets/fonts/`; the OFL licences for the shipped fonts live in `assets/fonts/licenses/`. The fonts are Inter Tight and JetBrains Mono — the Geist files were never added to the repository.
+- A CSS rule that a media query is meant to override has to come **after** the media query, or the cascade gives the wide-screen rule to every width. The closing note on the home page was a four-column grid at 320px because its base rule sat below the rule that collapses it.
 
 ## Never commit
 
 - `opencode.jsonc` — contains API keys (context7, Google/Pagespeed). Gitignored; never add it.
-- Also gitignored: `node_modules/`, `dist/`, `shots/`, `.shots/`, `*.log`, `serve.out`, `serve.err`, `.playwright-mcp/`, `test-results/`, `playwright-report/`, `.vscode/`, `.idea/`.
+- Also gitignored: `node_modules/`, `dist/`, `.shots-*.png`, `*.log`, `serve.out`, `serve.err`, `.playwright-mcp/`, `test-results/`, `playwright-report/`, `.vscode/`, `.idea/`.
 
 ## Deploy
 
-See `deploy/README.md`: Oracle VM + Caddy, serve **only** the output of `npm run package` from `/srv/devstackio/current` — never the source checkout or `.shots/serve.js`. Release flow: `npm ci`, `npm audit --omit=dev --audit-level=high`, `npm run domain:check`, `npm test`, `npm run package:check`, `npm run package`, then atomic symlink swap `releases/<id> -> current`. Verify `/.shots/serve.js` and `/package-lock.json` return 404 on the published release.
+See `deploy/README.md`: Oracle VM + Caddy. The release pipeline is **not built** — `npm run package` no longer exists, so there is no deployable artifact yet; do not publish until packaging is rebuilt and the Node server (`server.js`) is running behind Caddy for `/api/*`. When the pipeline exists: `npm ci`, `npm audit --omit=dev --audit-level=high`, `npm test`, package, then atomic symlink swap `releases/<id> -> current`. Verify `/package-lock.json` returns 404 on the published release.
+
+**Open gap:** the API-backed tools need `server.js` running behind Caddy — a static package cannot serve `/api/*`, so the four API tools answer nothing in production until the release runs the Node server and proxies `/api/*` to it. The packaging scripts were removed because they pointed at a `tests/build/` directory that never existed, so the release pipeline has to be rebuilt before the API tools can ship. Do not assume a static release makes the API tools work.
 
 ## NON-NEGOTIABLE: House M.D. bait-driven root cause debugging
 

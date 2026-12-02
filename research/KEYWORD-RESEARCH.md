@@ -73,7 +73,7 @@ The current title is `Tool name — Devstackio Tools`. These tools have a distin
 
 ## Meta descriptions to extend
 
-These are the ten descriptions under the 50-character floor used by `seo-check.js`. The replacements keep the existing claim and add the missing detail.
+These are the ten descriptions under the 50-character floor used by this keyword audit. The replacements keep the existing claim and add the missing detail.
 
 | Tool | Current | Suggested | Length |
 |---|---|---|---:|
