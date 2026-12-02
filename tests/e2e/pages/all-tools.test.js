@@ -7,7 +7,7 @@ const { test, expect } = require("@playwright/test");
 const BASE_URL = process.env.TEST_BASE_URL || "http://127.0.0.1:9876";
 
 test("all-tools page lists every live tool", async ({ page }) => {
-  await page.goto(BASE_URL + "/tools/all-tools.html");
+  await page.goto(BASE_URL + "/all-tools.html");
   await expect(page).toHaveTitle(/all tools/i);
   const toolLinks = page.locator(".tool, [data-tool], .result");
   const count = await toolLinks.count();
@@ -20,7 +20,7 @@ test("all-tools page lists every live tool", async ({ page }) => {
 });
 
 test("all-tools page links resolve to existing tool pages", async ({ page }) => {
-  await page.goto(BASE_URL + "/tools/all-tools.html");
+  await page.goto(BASE_URL + "/all-tools.html");
   const links = page.locator("a[href^='tools/']");
   const count = await links.count();
   const broken = [];

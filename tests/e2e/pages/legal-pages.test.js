@@ -21,7 +21,7 @@ for (const pageDef of LEGAL_PAGES) {
   test(`legal page ${pageDef.path} loads with title`, async ({ page }) => {
     await page.goto(BASE_URL + pageDef.path);
     await expect(page).toHaveTitle(pageDef.title);
-    await expect(page.locator("main, body")).toHaveText(/./);
+    await expect(page.locator("main")).toHaveText(/./);
     const canonical = page.locator('link[rel="canonical"]');
     if ((await canonical.count()) > 0) {
       await expect(canonical).toHaveAttribute(

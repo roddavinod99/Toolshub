@@ -17,6 +17,8 @@ test("homepage loads with correct title and masthead", async ({ page }) => {
 
 test("homepage renders all category cards", async ({ page }) => {
   await page.goto(BASE_URL + "/");
+  /* category cards are populated by JS via the tb:ready event; wait for them */
+  await page.waitForSelector(".cat-row", { state: "attached", timeout: 10000 });
   const categoryCards = page.locator(".cat-row");
   const count = await categoryCards.count();
   if (count === 0) {
@@ -32,8 +34,9 @@ test("homepage renders all category cards", async ({ page }) => {
     throw new Error("homepage should render at least one category card");
   }
   const firstCard = categoryCards.first();
-  await expect(firstCard.locator("a")).toHaveAttribute(
-    /href.*tools\/.*\.html/
+  await expect(firstCard).toHaveAttribute(
+    "href",
+    /tools\/.*\.html/
   );
 });
 
