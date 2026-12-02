@@ -53,7 +53,7 @@ Proxy rules the browser depends on:
 - `NAGER_API` overrides the Nager.Date base URL so the proxy can be tested against a local stub without the network.
 - Asset URLs are not fingerprinted, so `.js`, `.css` and `.woff2` are served with `Cache-Control: public, max-age=0, must-revalidate`, never `immutable`. A one-year immutable cache on an unhashed path keeps serving the previous release's script after a deploy, and a page and its script then disagree.
 
-**Packaging:** the release scripts (`build`, `categories`, `sitemap`, `package`, `package:check`, `domain:check`) were removed from `package.json` — `tests/build/` never existed in git history, so every one of them failed with `MODULE_NOT_FOUND`. The packaging pipeline must be rebuilt before any deploy; there is no deployable artifact yet.
+**Packaging:** the release scripts (`build`, `categories`, `sitemap`, `package`, `package:check`, `domain:check`) are backed by `tests/build/*.js` and exist in `package.json`. `npm run package` builds `dist/` from the repo root; `npm run package:check` verifies all tool pages and scripts are packaged and that `opencode.jsonc`/`package-lock.json` are excluded.
 
 ## Tests
 
@@ -93,9 +93,9 @@ Every tool page is a shell; the shared runtime in `assets/js/toolkit.js` owns th
 
 ## Deploy
 
-See `deploy/README.md`: Oracle VM + Caddy. The release pipeline is **not built** — `npm run package` no longer exists, so there is no deployable artifact yet; do not publish until packaging is rebuilt and the Node server (`server.js`) is running behind Caddy for `/api/*`. When the pipeline exists: `npm ci`, `npm audit --omit=dev --audit-level=high`, `npm test`, package, then atomic symlink swap `releases/<id> -> current`. Verify `/package-lock.json` returns 404 on the published release.
+See `deploy/README.md`: Oracle VM + Caddy. The release pipeline is built — `npm run package` produces `dist/` from the repo root; `npm run package:check` verifies completeness. Release flow: `npm ci`, `npm audit --omit=dev --audit-level=high`, `npm test`, `npm run package:check`, `npm run package`, then atomic symlink swap `releases/<id> -> current`. Verify `/package-lock.json` returns 404 on the published release.
 
-**Open gap:** the API-backed tools need `server.js` running behind Caddy — a static package cannot serve `/api/*`, so the four API tools answer nothing in production until the release runs the Node server and proxies `/api/*` to it. The packaging scripts were removed because they pointed at a `tests/build/` directory that never existed, so the release pipeline has to be rebuilt before the API tools can ship. Do not assume a static release makes the API tools work.
+**Open gap:** the API-backed tools need `server.js` running behind Caddy for `/api/*` — a static package cannot serve `/api/*`, so the four API tools answer nothing in production until the release runs the Node server and proxies `/api/*` to it. Do not assume a static release makes the API tools work.
 
 ## NON-NEGOTIABLE: House M.D. bait-driven root cause debugging
 
