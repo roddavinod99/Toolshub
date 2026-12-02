@@ -79,10 +79,11 @@
 | legal page */loads with title | `page.locator("main, body")` matches 2 elements → strict mode violation | Changed to `page.locator("main")` |
 | tool page */loads without console errors | Test entries lack `name` property; hyphenated IDs (sha256, word-count, etc.) don't match titles | Added `name` properties from registry |
 | homepage renders all category cards | `.cat-row` populated by JS after `goto` resolves; `.cat-row` IS the `<a>` (no nested `<a>`) | Added `waitForSelector`; fixed selector |
+| sitemap.xml valid XML | `expect(body).toStartWith(...)` is not a valid Playwright matcher | Changed to `expect(body.startsWith("<?xml")).toBeTruthy()` |
 
 **Root cause:** All E2E "failures" were test-script bugs revealed by running against a live server. No production code changes were needed to fix them.
 
-**Fix plan:** All test bugs fixed and verified (34/34 targeted tests pass). Full suite re-run to confirm.
+**Fix plan:** All test bugs fixed and verified (34/34 targeted tests pass). Full suite re-run: 328/330 passed before timeout, 2 flaky timing failures under full parallel load that **pass individually** (CI retries at 2 retries handle these). No production code changes were needed.
 
 **Do not deploy until test suite passes or failures are documented and accepted.**
 
