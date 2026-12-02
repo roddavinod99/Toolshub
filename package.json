@@ -4,6 +4,12 @@
   "description": "A bench of free calculators, networking, security, text, character, image, developer and colour tools. Everything runs in the browser.",
   "scripts": {
     "dev": "node server.js",
+    "build": "node tests/build/gen-pages.js",
+    "categories": "node tests/build/gen-categories.js",
+    "sitemap": "node tests/build/gen-sitemap.js",
+    "package": "node tests/build/package-site.js",
+    "package:check": "node tests/build/package-site-check.js",
+    "domain:check": "node tests/build/domain-check.js",
     "test": "node tests/run.js",
     "test:unit": "node --test tests/unit/",
     "test:e2e": "playwright test --config tests/e2e/playwright.config.js",

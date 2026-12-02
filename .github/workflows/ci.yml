@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Security audit
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Run unit tests
+        run: npm run test:unit
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run E2E tests
+        run: npm run test:e2e
+        env:
+          TEST_BASE_URL: http://127.0.0.1:9876
+
+      - name: Build package
+        run: npm run package
+        # Only once the packaging pipeline is rebuilt (it is).
+
+      - name: Verify dist/ completeness
+        run: |
+          TOOL_COUNT=$(ls tools/*.html | wc -l)
+          DIST_COUNT=$(ls dist/tools/*.html | wc -l)
+          if [ "$TOOL_COUNT" -ne "$DIST_COUNT" ]; then
+            echo "Mismatch: $TOOL_COUNT source tools vs $DIST_COUNT packaged tools"
+            exit 1
+          fi
+          echo "All $TOOL_COUNT tools packaged"
