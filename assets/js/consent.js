@@ -1,4 +1,8 @@
-/* Analytics choice only. Advertising has not been enabled or selected. */
+/* Analytics choice only. Advertising has not been enabled or selected.
+
+   Consent model: on the production host, analytics runs by default because
+   using the site agrees to the Terms. The reader can turn it off at any
+   time, and a Global Privacy Control signal keeps it off. */
 (function () {
   "use strict";
   var KEY = "tb-consent";
@@ -10,8 +14,11 @@
     try {
       var stored = JSON.parse(raw || "null");
       if (stored && typeof stored.analytics === "boolean" && typeof stored.updated === "string") {
+        /* A refusal is kept until the reader changes it. Letting it expire
+           would quietly turn analytics back on without anyone asking. */
+        if (stored.analytics === false) return false;
         var age = Date.now() - Date.parse(stored.updated);
-        if (age >= 0 && age < 180 * 24 * 60 * 60 * 1000) return stored.analytics;
+        if (age >= 0 && age < 180 * 24 * 60 * 60 * 1000) return true;
       }
     } catch (e) {}
     return null;
@@ -38,6 +45,10 @@
     });
   }
 
+  /* Analytics is on unless the reader refused it or the browser sends
+     Global Privacy Control. */
+  function allowed() { return !gpc && choice !== false; }
+
   function update(value) {
     if (gpc && value) return;
     choice = value;
@@ -52,7 +63,7 @@
       var settings = document.getElementById("tb-consent-control");
       if (returnFocus && settings) settings.focus();
     }
-    listeners.forEach(function (listener) { listener(value); });
+    listeners.forEach(function (listener) { listener(allowed()); });
   }
 
   function showChoices() {
@@ -65,12 +76,11 @@
     var base = document.body.getAttribute("data-root") || "";
     banner.innerHTML =
       '<div class="consent-inner wrap"><h2>Analytics choices</h2>' +
-      '<p>With your permission, Google Analytics helps us understand which pages are used. ' +
-      'The tools work without analytics. You can change your choice at any time.</p>' +
-      (gpc ? '<p>Your browser has Global Privacy Control enabled, so analytics cannot be accepted here.</p>' : '') +
+      '<p>Google Analytics 4 runs on this site by default. You can turn it off at any time.</p>' +
+      (gpc ? '<p>Your browser has Global Privacy Control enabled, so analytics stays off.</p>' : '') +
       '<div class="consent-actions">' +
-      '<button class="btn btn--primary" type="button" id="cb-reject">Reject analytics</button>' +
-      '<button class="btn btn--primary" type="button" id="cb-accept"' + (gpc ? ' disabled' : '') + '>Accept analytics</button>' +
+      '<button class="btn btn--primary" type="button" id="cb-reject">Turn off analytics</button>' +
+      '<button class="btn btn--primary" type="button" id="cb-accept"' + (gpc ? ' disabled' : '') + '>Keep analytics on</button>' +
       '</div><p class="consent-note"><a href="' + base + 'cookies.html">Cookie Notice</a> · ' +
       '<a href="' + base + 'privacy.html">Privacy Policy</a></p></div>';
     document.body.insertBefore(banner, document.body.firstChild);
@@ -80,9 +90,10 @@
   }
 
   window.TB_PRIVACY = {
-    analyticsAllowed: function () { return !gpc && choice === true; },
+    analyticsAllowed: function () { return allowed(); },
     showChoices: showChoices,
     withdrawAnalytics: function () { update(false); },
+    setAnalytics: function (value) { update(value); },
     subscribe: function (listener) { listeners.push(listener); },
     gpc: gpc
   };

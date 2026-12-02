@@ -163,10 +163,10 @@
       '<div class="wrap footer-base">' +
       "<span>" + TB.totals.tools + " tools &middot; " + TB.totals.categories +
       " categories &middot; " + TB.totals.live + " live</span>" +
-      '<span>most tool inputs stay on your device</span>' +
       '<span>network lookups may contact third parties when requested</span>' +
-      '<span>GA4 requires your analytics choice on the production host</span>' +
-      '<span><button class="btn btn--quiet" id="tb-consent-control" type="button" aria-label="Change analytics choices">Change analytics choices</button></span>' +
+      '<span>GA4 runs on the production host</span>' +
+      '<span>By using the tools on this website, you agree to our <a href="terms.html">Terms and Conditions</a>.</span>' +
+      '<span><button class="btn btn--quiet" id="tb-consent-control" type="button" aria-label="Change cookie choices">Change cookie choices</button></span>' +
       "</div>";
 
     host.innerHTML = html;
@@ -796,7 +796,11 @@
     wireProgress();
     wireConsentControl();
     document.documentElement.setAttribute("data-tb-ready", "true");
-    document.body.dispatchEvent(new CustomEvent("tb:ready"));
+    /* bubbles: true so a listener on document sees it too. The event is
+       dispatched on document.body, and a CustomEvent does not bubble unless
+       it is asked to — a listener on document would otherwise never run,
+       with no error to show for it. */
+    document.body.dispatchEvent(new CustomEvent("tb:ready", { bubbles: true }));
   }
 
   function wireConsentControl() {

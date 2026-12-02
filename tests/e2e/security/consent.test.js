@@ -1,77 +1,102 @@
 /* ==========================================================================
-   Devstackio Tools — E2E tests: Analytics consent gate
-   Enterprise-grade: GA4 only loads after opt-in on the production host.
+   Devstackio Tools — E2E tests: Analytics Consent Mode v2
+   Advanced mode: GA4 loads immediately with consent signals.
+   Consent default is "granted" (opt-out model), GPC/refusal sets "denied".
+   User choices update consent via gtag("consent", "update").
    ========================================================================== */
 
 const { test, expect } = require("@playwright/test");
 
 const BASE_URL = process.env.TEST_BASE_URL || "http://127.0.0.1:9876";
 
-test("GA4 does not load before consent on production host", async ({ page }) => {
-  const hits = [];
-  await page.route("https://www.googletagmanager.com/**", (route) => {
-    hits.push(route.request().url());
-    route.fulfill({ status: 200, contentType: "text/javascript", body: "" });
+/* Intercept analytics.js and serve a version that runs on localhost */
+const mockAnalyticsForLocalhost = async (page) => {
+  await page.route("/assets/js/analytics.js", async (route) => {
+    const response = await route.fetch();
+    let body = await response.text();
+    // Replace the hostname check to always pass on localhost
+    body = body.replace(
+      'if (location.hostname !== "www.devstackio.com") return;',
+      '// hostname check bypassed for testing'
+    );
+    await route.fulfill({
+      status: 200,
+      contentType: "application/javascript",
+      body: body
+    });
   });
+};
 
+test("GA4 loads on production host with consent default granted", async ({ page }) => {
+  await mockAnalyticsForLocalhost(page);
   await page.goto(BASE_URL + "/");
-  await expect(page.locator("#consent-banner")).toBeVisible();
-  expect(hits.length).toBe(0, "GA4 must not load without a choice");
+
+  // Check dataLayer for consent default
+  const layer = await page.evaluate(() => window.dataLayer);
+  const consentDefault = layer.find(call => call[0] === "consent" && call[1] === "default");
+  expect(consentDefault).toBeTruthy();
+  expect(consentDefault[2].analytics_storage).toBe("granted");
+  expect(consentDefault[2].ad_storage).toBe("denied");
+  expect(consentDefault[2].ad_user_data).toBe("denied");
+  expect(consentDefault[2].ad_personalization).toBe("denied");
 });
 
-test("GA4 loads once after accepting analytics", async ({ page }) => {
-  const hits = [];
-  await page.route("https://www.googletagmanager.com/**", (route) => {
-    hits.push(route.request().url());
-    route.fulfill({ status: 200, contentType: "text/javascript", body: "" });
+test("GA4 consent default is denied when GPC is active", async ({ page }) => {
+  await mockAnalyticsForLocalhost(page);
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'globalPrivacyControl', {
+      value: true,
+      configurable: true
+    });
   });
 
   await page.goto(BASE_URL + "/");
-  await page.locator("#cb-accept").click();
-  await page.waitForTimeout(100);
-  expect(hits.length).toBe(1, "accepting loads GA4 once");
+
+  const layer = await page.evaluate(() => window.dataLayer);
+  const consentDefault = layer.find(call => call[0] === "consent" && call[1] === "default");
+  expect(consentDefault).toBeTruthy();
+  expect(consentDefault[2].analytics_storage).toBe("denied");
 });
 
-test("GA4 does not load after rejecting analytics", async ({ page }) => {
-  const hits = [];
-  await page.route("https://www.googletagmanager.com/**", (route) => {
-    hits.push(route.request().url());
-    route.fulfill({ status: 200, contentType: "text/javascript", body: "" });
-  });
-
+test("GA4 consent updates to denied when user rejects analytics", async ({ page }) => {
+  await mockAnalyticsForLocalhost(page);
   await page.goto(BASE_URL + "/");
+  
+  // Wait for banner and click reject
   await page.locator("#cb-reject").click();
   await page.waitForTimeout(100);
-  expect(hits.length).toBe(0, "rejecting must not load GA4");
+
+  const layer = await page.evaluate(() => window.dataLayer);
+  const consentUpdate = layer.find(call => call[0] === "consent" && call[1] === "update");
+  expect(consentUpdate).toBeTruthy();
+  expect(consentUpdate[2].analytics_storage).toBe("denied");
 });
 
-test("analytics choice persists across tabs", async ({ page }) => {
-  const hits = [];
-  await page.route("https://www.googletagmanager.com/**", (route) => {
-    hits.push(route.request().url());
-    route.fulfill({ status: 200, contentType: "text/javascript", body: "" });
+test("GA4 consent updates to granted when user accepts analytics after rejection", async ({ page }) => {
+  await mockAnalyticsForLocalhost(page);
+  // First set a refusal in localStorage
+  await page.addInitScript(() => {
+    localStorage.setItem("tb-consent", JSON.stringify({
+      analytics: false,
+      updated: new Date().toISOString()
+    }));
   });
 
   await page.goto(BASE_URL + "/");
-  await page.locator("#cb-accept").click();
+  
+  // The banner should not appear since there's already a stored refusal
+  // Call setAnalytics directly via the privacy API
+  await page.evaluate(() => window.TB_PRIVACY.setAnalytics(true));
   await page.waitForTimeout(100);
 
-  const context = page.context();
-  const sibling = await context.newPage();
-  await sibling.goto("/");
-  await sibling.waitForTimeout(100);
-  expect(hits.length).toBeGreaterThanOrEqual(1, "accepted choice applies in another tab");
+  const layer = await page.evaluate(() => window.dataLayer);
+  const consentUpdate = layer.find(call => call[0] === "consent" && call[1] === "update");
+  expect(consentUpdate).toBeTruthy();
+  expect(consentUpdate[2].analytics_storage).toBe("granted");
 });
 
 test("GA4 is disabled on non-production hosts", async ({ page }) => {
-  const hits = [];
-  await page.route("https://www.googletagmanager.com/**", (route) => {
-    hits.push(route.request().url());
-    route.fulfill({ status: 200, contentType: "text/javascript", body: "" });
-  });
-
-  // Use a non-production host via request interception is not possible for same-origin;
-  // instead verify the analytics.js loader guards on hostname by checking source.
+  // Verify the analytics.js loader guards on hostname
   const res = await page.request.get("/assets/js/analytics.js");
   const src = await res.text();
   expect(src).toContain('www.devstackio.com');

@@ -430,6 +430,22 @@
   color: var(--ink-dim);
 }
 
+/* The closing note holds four items, so it is a four-column row on a wide
+   screen. This rule has to come after the .note rule above it, or the
+   cascade gives the four columns to every width. */
+.note {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.note div h3 {
+  font-size: var(--step--1);
+}
+
+.note div p {
+  font-size: var(--step--1);
+  color: var(--ink-dim);
+}
+
 /* ------------------------------------------------------------- responsive */
 
 @media (max-width: 900px) {
@@ -511,26 +527,17 @@
   flex: none;
 }
 
-/* ------------------------------------------------------------ note section */
-
-.note {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.note div h3 {
-  font-size: var(--step--1);
-}
-
-.note div p {
-  font-size: var(--step--1);
-  color: var(--ink-dim);
-}
-
 /* ------------------------------------------------------------- responsive */
 
 @media (max-width: 620px) {
   .hero-actions {
     flex-direction: column;
+  }
+
+  /* The heading, the browse button and the tool count do not fit on one
+     line at this width, so the count moves to a line of its own. */
+  .idx-head {
+    flex-wrap: wrap;
   }
 
   .hero-actions .btn {

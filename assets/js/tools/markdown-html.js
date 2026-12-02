@@ -230,12 +230,12 @@
     root.innerHTML =
       "<style>" +
       ".mdh-preview{border:1px solid var(--rule);border-radius:var(--radius);" +
-      "background:var(--panel);padding:14px 16px;font-family:'Geist',system-ui,sans-serif;" +
+      "background:var(--panel);padding:14px 16px;font-family:'Inter Tight',system-ui,sans-serif;" +
       "font-size:var(--step--1);line-height:1.65;color:var(--ink-mid);overflow-wrap:anywhere}" +
       ".mdh-preview>:first-child{margin-top:0}" +
       ".mdh-preview>:last-child{margin-bottom:0}" +
       ".mdh-preview h1,.mdh-preview h2,.mdh-preview h3,.mdh-preview h4,.mdh-preview h5,.mdh-preview h6" +
-      "{font-family:'Geist',system-ui,sans-serif;color:var(--ink);line-height:1.25;" +
+      "{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);line-height:1.25;" +
       "margin:18px 0 8px;font-weight:600}" +
       ".mdh-preview h1{font-size:1.5em}.mdh-preview h2{font-size:1.28em}.mdh-preview h3{font-size:1.12em}" +
       ".mdh-preview p,.mdh-preview ul,.mdh-preview ol,.mdh-preview blockquote,.mdh-preview pre," +

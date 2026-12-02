@@ -80,8 +80,9 @@
     <div class="callout">
       <b>The short version.</b> This pre-launch site has no advertising SDK.
       It stores display preferences and an analytics choice locally. On the planned production
-      host, Google Analytics can set cookies only after you accept analytics. You can
-      reject or withdraw using the footer's analytics choices button.
+      host, Google Analytics runs by default (opt-out model) because using the site indicates
+      agreement to the Terms. You can turn it off at any time using the footer's analytics
+      choices button. The site uses Google Consent Mode v2 to signal your preference to Google.
     </div>
 
     <h2>1. What cookies are</h2>
@@ -110,10 +111,12 @@
 
     <h3>2.2 Analytics (optional)</h3>
     <p>On the production site only, Google Analytics 4 helps us see which pages are used. Google
-    can set cookies such as <code>_ga</code> and <code>_ga_&lt;container&gt;</code>, which can
-    last up to two years depending on Google settings and browser limits. It loads only after
-    you opt in, never on development hosts or <code>file://</code>. Withdrawing stops
-    future site analytics and removes first-party GA cookies where the browser permits.</p>
+    can set cookies such as <code>_ga</code> and <code>_ga_<container></code>, which can
+    last up to two years depending on Google settings and browser limits. Analytics runs by
+    default (opt-out model) because using the site indicates agreement to the Terms; you can
+    turn it off at any time. It is inactive on development hosts and <code>file://</code>.
+    The site uses Google Consent Mode v2 to signal your preference to Google. Withdrawing
+    stops future site analytics and removes first-party GA cookies where the browser permits.</p>
 
     <h3>2.3 Analytics choice</h3>
     <p><code>tb-consent</code> is localStorage, not a cookie. It stores whether you accepted
@@ -129,7 +132,7 @@
       without any cookies.</li>
       <li><b>Clear the theme.</b> Removing the <code>tb-theme</code> item in your browser's site
       data for this site resets the theme to the default.</li>
-      <li><b>Analytics.</b> Use “Change analytics choices” in the footer to grant or
+      <li><b>Analytics.</b> Use "Change analytics choices" in the footer to grant or
       withdraw permission. You can also clear this site's browser data.</li>
       <li><b>Global Privacy Control.</b> If the browser exposes a GPC signal to
       JavaScript, the site's GA4 loader defaults to off. There is no ad sharing now.</li>
