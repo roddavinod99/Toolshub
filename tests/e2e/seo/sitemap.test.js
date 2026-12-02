@@ -10,7 +10,7 @@ test("sitemap.xml is valid XML with absolute https URLs", async ({ page }) => {
   const res = await page.request.get(BASE_URL + "/sitemap.xml");
   expect(res.status()).toBe(200);
   const body = await res.text();
-  expect(body).toStartWith("<?xml");
+  expect(body.startsWith("<?xml")).toBeTruthy();
   expect(body).toContain("<urlset");
   expect(body).toContain("www.devstackio.com");
   expect(body).not.toContain("tools.devstackio.com");
