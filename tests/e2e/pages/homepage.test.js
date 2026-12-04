@@ -5,6 +5,7 @@
    ========================================================================== */
 
 const { test, expect } = require("@playwright/test");
+const { collectHrefs, findBrokenLinks } = require("../support/links");
 
 const BASE_URL = process.env.TEST_BASE_URL || "http://127.0.0.1:9876";
 
@@ -49,23 +50,15 @@ test("homepage has a working search input", async ({ page }) => {
 });
 
 test("homepage internal links resolve without 404", async ({ page }) => {
+  test.setTimeout(60_000);
   await page.goto(BASE_URL + "/");
-  const links = page.locator("a[href]");
-  const count = await links.count();
-  if (count === 0) return;
-
-  const broken = [];
-  for (let i = 0; i < count; i++) {
-    const href = await links.nth(i).getAttribute("href");
-    if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("http")) {
-      continue;
-    }
-    const res = await page.request.get(new URL(href, page.url()).href);
-    if (res.status() !== 200) broken.push(`${href} (${res.status()})`);
-  }
-  if (broken.length > 0) {
-    throw new Error(`broken links on homepage: ${broken.join(", ")}`);
-  }
+  const hrefs = (
+    await collectHrefs(page, "a[href]")
+  ).filter(
+    (href) => !href.startsWith("#") && !href.startsWith("mailto:") && !href.startsWith("http")
+  );
+  expect(hrefs.length, "homepage should link somewhere").toBeGreaterThan(0);
+  expect(await findBrokenLinks(page, hrefs), "broken links on homepage").toEqual([]);
 });
 
 test("homepage has exactly one h1", async ({ page }) => {

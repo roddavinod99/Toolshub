@@ -31,12 +31,12 @@ const PAGES = [
   "/tools/color.html",
   "/tools/converters.html",
   "/tools/generators.html",
-  "/tools/age.html",
-  "/tools/bmi.html",
-  "/tools/contrast.html",
-  "/tools/regex.html",
-  "/tools/md5.html",
-  "/tools/uuid.html"
+  "/tools/calculators/age.html",
+  "/tools/calculators/bmi.html",
+  "/tools/color/contrast.html",
+  "/tools/developer/regex.html",
+  "/tools/security/md5.html",
+  "/tools/security/uuid.html"
 ];
 
 for (const p of PAGES) {

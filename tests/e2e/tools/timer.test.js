@@ -10,7 +10,7 @@ const BASE_URL = process.env.TEST_BASE_URL || "http://127.0.0.1:9876";
 
 test.describe("timer", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto(BASE_URL + "/tools/timer.html");
+    await page.goto(BASE_URL + "/tools/productivity/timer.html");
     await page.evaluate(() => localStorage.removeItem("tb.timer.state"));
     await page.reload();
   });
@@ -91,7 +91,7 @@ test.describe("timer", () => {
       if (msg.type() === "error") errors.push(msg.text());
     });
 
-    await page.goto(BASE_URL + "/tools/timer.html");
+    await page.goto(BASE_URL + "/tools/productivity/timer.html");
     await expect(page.locator("#timer-clock")).toHaveText("00:00:00");
     expect(errors).toEqual([]);
   });

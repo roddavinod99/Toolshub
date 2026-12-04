@@ -102,11 +102,11 @@
 
       if (t.status === "live") {
         return (
-          '<a class="tool" href="' + t.id + '.html" id="' + t.id + '" ' +
+          '<a class="tool" href="' + t.cat + "/" + t.id + '.html" ' +
           'data-status="live">' + inner + "</a>"
         );
       }
-      return '<div class="tool" id="' + t.id + '" data-status="' + t.status + '">' + inner + "</div>";
+      return '<div class="tool" data-status="' + t.status + '">' + inner + "</div>";
     }
 
     var groups = [

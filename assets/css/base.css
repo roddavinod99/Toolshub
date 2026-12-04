@@ -546,6 +546,11 @@ code {
   border: var(--hairline);
   border-radius: var(--radius);
   padding: 0.1em 0.36em;
+  /* The footer prints a copyable <a> snippet, and that single unbreakable
+     token set a min-content width wider than a 320px phone, which pushed the
+     whole document sideways. Breaking inside the token also affects its
+     intrinsic size, so the grid track can shrink. */
+  overflow-wrap: anywhere;
 }
 
 /* ------------------------------------------------------------ primitives */
@@ -918,7 +923,6 @@ code {
   min-width: 0;
   background: none;
   border: 0;
-  outline: none;
   font-size: var(--step--1);
 }
 
@@ -1291,11 +1295,18 @@ html:not([data-theme="light"]) .icon-sun {
   z-index: 60;
   transition: transform var(--t-mid) var(--ease);
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding-bottom: 90px;
 }
 
 .tb-sidebar.is-open {
   transform: translateX(0);
+}
+
+/* The drawer owns the scroll while it is open; the page behind it must not
+   move. site.js adds this class only while the drawer is open. */
+html.tb-no-scroll {
+  overflow: hidden;
 }
 
 .tb-sidebar-overlay {
@@ -1359,7 +1370,13 @@ html:not([data-theme="light"]) .icon-sun {
   cursor: pointer;
   font-size: var(--step-1);
   line-height: 1;
-  padding: 6px;
+  padding: 8px;
+  /* WCAG 2.2 2.5.8: touch target at least 24×24 CSS pixels. */
+  min-width: 24px;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .tb-sidebar-close:hover {

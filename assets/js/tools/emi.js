@@ -369,6 +369,7 @@
       }
 
       last = { P: P, rate: rate, years: years, base: base, withExtra: withExtra, sym: sym, months: months };
+      TK.announce("Monthly payment " + money(base.emi, sym) + ", total " + money(base.totalPaid, sym) + ".");
     }
 
     function scheduleText() {

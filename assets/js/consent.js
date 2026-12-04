@@ -83,10 +83,13 @@
       '<button class="btn btn--primary" type="button" id="cb-accept"' + (gpc ? ' disabled' : '') + '>Keep analytics on</button>' +
       '</div><p class="consent-note"><a href="' + base + 'cookies.html">Cookie Notice</a> · ' +
       '<a href="' + base + 'privacy.html">Privacy Policy</a></p></div>';
-    document.body.insertBefore(banner, document.body.firstChild);
+    var skip = document.querySelector(".skip-link");
+    if (skip && skip.parentElement) skip.parentElement.insertBefore(banner, skip.nextSibling);
+    else document.body.insertBefore(banner, document.body.firstChild);
     banner.querySelector("#cb-reject").addEventListener("click", function () { update(false); });
     banner.querySelector("#cb-accept").addEventListener("click", function () { update(true); });
-    banner.querySelector("#cb-reject").focus();
+    /* Deliberately no auto-focus: the skip link must be the first tab stop
+       on a first visit, so the banner does not steal focus. */
   }
 
   window.TB_PRIVACY = {

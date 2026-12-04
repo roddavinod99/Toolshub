@@ -507,13 +507,19 @@
       form.setAttribute("data-open", state ? "true" : "false");
       out.setAttribute("data-open", state ? "true" : "false");
       input.setAttribute("aria-expanded", state ? "true" : "false");
+      if (!state) {
+        input.removeAttribute("aria-activedescendant");
+        active = -1;
+      }
     }
 
     function setActive(i) {
       rows.forEach(function (r, idx) {
         r.setAttribute("data-active", idx === i ? "true" : "false");
+        r.setAttribute("aria-selected", idx === i ? "true" : "false");
       });
       active = i;
+      input.setAttribute("aria-activedescendant", i >= 0 && rows[i] ? rows[i].id : "");
       if (rows[i]) rows[i].scrollIntoView({ block: "nearest" });
     }
 
@@ -541,14 +547,16 @@
 
       var lastCat = null;
       var html = "";
-      hits.forEach(function (r) {
+      hits.forEach(function (r, idx) {
         if (r.e.catName !== lastCat) {
-          html += '<div class="results-group">' + esc(r.e.cat.code) +
-            " " + esc(r.e.cat.name) + "</div>";
+          html += '<div class="results-group" role="group" aria-label="' +
+            esc(r.e.cat.name) + ' tools">' +
+            esc(r.e.cat.code) + " " + esc(r.e.cat.name) + "</div>";
           lastCat = r.e.catName;
         }
         html +=
-          '<div class="result" role="option" aria-selected="false" data-cat="' +
+          '<div id="result-' + idx + '" class="result" role="option" ' +
+          'aria-selected="false" data-cat="' +
           r.e.tool.cat + '" data-id="' + r.e.tool.id + '">' +
           '<span class="result-main">' +
           '<span class="result-name">' + mark(r.e.tool.name, q) + "</span>" +
@@ -646,11 +654,15 @@
   }
 
   function buildSidebar() {
+    /* The drawer is off-canvas when closed, so it must also be inert: a
+       transform keeps it hidden from sight but not from the tab order, and
+       its close button plus 184 links would sit in front of the skip link. */
     var html =
-      '<div class="tb-sidebar" id="tb-sidebar">' +
+      '<div class="tb-sidebar" id="tb-sidebar" role="dialog" aria-modal="true" ' +
+      'aria-labelledby="tb-sidebar-title" aria-hidden="true" inert>' +
       '<div class="tb-sidebar-head">' +
-      '<h2>All tools</h2>' +
-      '<button class="tb-sidebar-close" id="tb-sidebar-close" aria-label="Close tools list">&times;</button>' +
+      '<h2 id="tb-sidebar-title">All tools</h2>' +
+      '<button class="tb-sidebar-close" id="tb-sidebar-close" type="button" aria-label="Close tools list">&times;</button>' +
       '</div>' +
       '<ul class="tb-sidebar-list" id="tb-sidebar-list">';
 
@@ -699,25 +711,96 @@
     var toggle = document.getElementById("tb-sidebar-toggle");
     var closeBtn = document.getElementById("tb-sidebar-close");
 
+    var lastFocused = null;
+
+    function lockScroll() {
+      /* Hiding the page scrollbar would shift a centred layout sideways, so
+         the reclaimed width is paid back as body padding. */
+      var gap = window.innerWidth - document.documentElement.clientWidth;
+      if (gap > 0) document.body.style.paddingRight = gap + "px";
+      document.documentElement.classList.add("tb-no-scroll");
+    }
+
+    function unlockScroll() {
+      document.documentElement.classList.remove("tb-no-scroll");
+      document.body.style.paddingRight = "";
+    }
+
     function openSidebar() {
+      lastFocused = document.activeElement;
+      sidebar.removeAttribute("inert");
+      sidebar.removeAttribute("aria-hidden");
       sidebar.classList.add("is-open");
       overlay.classList.add("is-open");
       if (toggle) toggle.setAttribute("aria-expanded", "true");
+      lockScroll();
+      if (closeBtn) closeBtn.focus();
     }
 
-    function closeSidebar() {
+    function closeSidebar(restoreFocus) {
       sidebar.classList.remove("is-open");
       overlay.classList.remove("is-open");
       if (toggle) toggle.setAttribute("aria-expanded", "false");
+      unlockScroll();
+      /* Inert while hidden: the drawer is still in the DOM and animating. */
+      sidebar.setAttribute("inert", "");
+      sidebar.setAttribute("aria-hidden", "true");
+      if (restoreFocus) {
+        var target = lastFocused && document.body.contains(lastFocused) ? lastFocused : toggle;
+        if (target) target.focus();
+      }
     }
 
-    if (toggle) toggle.addEventListener("click", openSidebar);
-    if (closeBtn) closeBtn.addEventListener("click", closeSidebar);
-    if (overlay) overlay.addEventListener("click", closeSidebar);
+    function isOpen() {
+      return sidebar.classList.contains("is-open");
+    }
+
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        if (isOpen()) closeSidebar(true);
+        else openSidebar();
+      });
+    }
+    if (closeBtn) closeBtn.addEventListener("click", function () { closeSidebar(true); });
+    if (overlay) {
+      overlay.setAttribute("aria-hidden", "true");
+      overlay.addEventListener("click", function () { closeSidebar(true); });
+    }
+
+    /* Escape closes the drawer, and Tab cycles inside it: the overlay blocks
+       the pointer, so focus must not wander into the page behind it. */
+    function sidebarKeys(e) {
+      if (!isOpen()) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeSidebar(true);
+        return;
+      }
+      if (e.key !== "Tab") return;
+      var items = sidebar.querySelectorAll("a[href], button:not([disabled])");
+      if (!items.length) return;
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+
+    sidebar.addEventListener("keydown", sidebarKeys);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isOpen()) {
+        e.preventDefault();
+        closeSidebar(true);
+      }
+    });
 
     var links = sidebar.querySelectorAll(".tb-sidebar-tool a");
     for (var i = 0; i < links.length; i++) {
-      links[i].addEventListener("click", closeSidebar);
+      links[i].addEventListener("click", function () { closeSidebar(false); });
     }
   }
 

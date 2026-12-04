@@ -11,7 +11,7 @@ test("JWT debugger renders untrusted payload as text, not markup", async ({ page
   const errors = [];
   page.on("pageerror", (err) => errors.push(err.message));
 
-  await page.goto(BASE_URL + "/tools/jwt-debugger.html");
+  await page.goto(BASE_URL + "/tools/security/jwt-debugger.html");
 
   // Hostile payload that would execute if reflected as HTML
   const hostile = '<img src=x onerror=window.__jwtXss=1>';
@@ -33,7 +33,7 @@ test("JSON formatter renders untrusted data as text, not markup", async ({ page 
   const errors = [];
   page.on("pageerror", (err) => errors.push(err.message));
 
-  await page.goto(BASE_URL + "/tools/json-formatter-enhanced.html");
+  await page.goto(BASE_URL + "/tools/text/json-formatter-enhanced.html");
 
   const hostile = '<img src=x onerror=window.__jsonXss=1>';
   await page.fill('textarea[id="jfa-in-a"]', `{"name":"${hostile}"}`);
@@ -68,7 +68,7 @@ test("no javascript: URLs in links", async ({ page }) => {
 });
 
 test("no eval or innerHTML with user-controlled data in tool scripts", async ({ page }) => {
-  await page.goto("/tools/jwt-debugger.html");
+  await page.goto("/tools/security/jwt-debugger.html");
   const scripts = await page.evaluate(() => {
     const srcs = Array.from(document.querySelectorAll("script[src]"))
       .map((s) => s.getAttribute("src"));

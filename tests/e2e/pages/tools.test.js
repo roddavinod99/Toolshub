@@ -6,52 +6,72 @@
    ========================================================================== */
 
 const { test, expect } = require("@playwright/test");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
 
 const BASE_URL = process.env.TEST_BASE_URL || "http://127.0.0.1:9876";
 
+/* The category comes from the registry, never from a second copy of the
+   mapping: a stale `cat` here sent every tool URL to the old flat path. */
+function loadRegistry() {
+  const src = fs.readFileSync(
+    path.resolve(__dirname, "..", "..", "..", "assets", "js", "registry.js"),
+    "utf8"
+  );
+  const window = {};
+  vm.runInContext(src, vm.createContext({ window }));
+  return window.TB;
+}
+
+const TB = loadRegistry();
+
 const REPRESENTATIVE_TOOLS = [
-  { id: "age", cat: "calculators" },
-  { id: "bmi", cat: "calculators" },
-  { id: "emi", cat: "calculators" },
-  { id: "md5", cat: "security" },
-  { id: "sha256", name: "SHA-256 Hash Generator", cat: "security" },
-  { id: "jwt", cat: "security" },
-  { id: "word-count", name: "Word Counter", cat: "text" },
-  { id: "case", cat: "text" },
-  { id: "ascii", cat: "character" },
-  { id: "unicode", cat: "character" },
-  { id: "image-base64", name: "Image and Base64", cat: "image" },
-  { id: "contrast", cat: "color" },
-  { id: "hex-rgb", name: "HEX / RGB / HSL Converter", cat: "color" },
-  { id: "regex", cat: "developer" },
-  { id: "timestamp", cat: "developer" },
-  { id: "url-encode", name: "URL Encode & Decode", cat: "developer" },
-  { id: "ip-check", name: "IP Address Validator", cat: "networking" },
-  { id: "subnet", cat: "networking" },
-  { id: "currency-converter", name: "Currency Converter", cat: "converters" },
-  { id: "units", name: "Unit Converter", cat: "calculators" },
-  { id: "pw-gen", name: "Password Generator", cat: "generators" },
-  { id: "uuid", cat: "generators" },
-  { id: "barcode", cat: "generators" },
-  { id: "qr", cat: "generators" }
+  { id: "age" },
+  { id: "bmi" },
+  { id: "emi" },
+  { id: "md5" },
+  { id: "sha256", name: "SHA-256 Hash Generator" },
+  { id: "jwt" },
+  { id: "word-count", name: "Word Counter" },
+  { id: "case" },
+  { id: "ascii" },
+  { id: "unicode" },
+  { id: "image-base64", name: "Image and Base64" },
+  { id: "contrast" },
+  { id: "hex-rgb", name: "HEX / RGB / HSL Converter" },
+  { id: "regex" },
+  { id: "timestamp" },
+  { id: "url-encode", name: "URL Encode & Decode" },
+  { id: "ip-check", name: "IP Address Validator" },
+  { id: "subnet" },
+  { id: "currency-converter", name: "Currency Converter" },
+  { id: "units", name: "Unit Converter" },
+  { id: "pw-gen", name: "Password Generator" },
+  { id: "uuid" },
+  { id: "barcode" },
+  { id: "qr" }
 ];
 
 for (const tool of REPRESENTATIVE_TOOLS) {
+  const entry = TB.byId[tool.id];
+  const cat = entry && entry.cat;
   test(`tool page ${tool.id} loads without console errors`, async ({ page }) => {
+    expect(cat, `${tool.id} is not in the registry`).toBeTruthy();
     const errors = [];
     page.on("console", (msg) => {
       if (msg.type() === "error") errors.push(msg.text());
     });
     page.on("pageerror", (err) => errors.push(err.message));
 
-    await page.goto(BASE_URL + `/tools/${tool.id}.html`);
+    await page.goto(BASE_URL + `/tools/${cat}/${tool.id}.html`);
     await expect(page).toHaveTitle(new RegExp(tool.name || tool.id, "i"));
 
     const canonical = page.locator('link[rel="canonical"]');
     if ((await canonical.count()) > 0) {
       await expect(canonical).toHaveAttribute(
         "href",
-        `https://www.devstackio.com/tools/${tool.id}.html`
+        `https://www.devstackio.com/tools/${cat}/${tool.id}.html`
       );
     }
 
@@ -66,7 +86,7 @@ for (const tool of REPRESENTATIVE_TOOLS) {
   });
 
   test(`tool page ${tool.id} has working interactive controls`, async ({ page }) => {
-    await page.goto(BASE_URL + `/tools/${tool.id}.html`);
+    await page.goto(BASE_URL + `/tools/${cat}/${tool.id}.html`);
 
     const buttons = page.locator("button");
     const inputs = page.locator("input, select, textarea");

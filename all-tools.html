@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="assets/js/consent.js"></script>
-<script src="assets/js/analytics.js"></script>
+<script src="assets/js/consent.js" defer></script>
+<script src="assets/js/analytics.js" defer></script>
 <title>All tools — devstackio tools</title>
 <meta name="description" content="Every tool on the devstackio tools, grouped by category, with its build status. Filter by name, description or keyword.">
 <meta name="color-scheme" content="dark light">
@@ -139,11 +139,11 @@
           tag(t);
         if (t.status === "live") {
           return (
-            '<a class="tool" href="tools/' + t.id + '.html" id="' + t.id + '" ' +
+            '<a class="tool" href="tools/' + t.cat + "/" + t.id + '.html" ' +
             'data-status="live">' + inner + "</a>"
           );
         }
-        return '<div class="tool" id="' + t.id + '" data-status="' + t.status + '">' + inner + "</div>";
+        return '<div class="tool" data-status="' + t.status + '">' + inner + "</div>";
       }
 
       function render(q, catId) {

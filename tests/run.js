@@ -83,11 +83,13 @@ async function startServer() {
   /* 2. E2E tests */
   log("\n=== e2e tests ===");
   try {
-    const out = execFileSync("npm", [
-      "exec",
-      "playwright",
+    /* Run the Playwright CLI through Node. `npm` is npm.cmd on Windows, and
+       execFileSync cannot spawn a .cmd without a shell (ENOENT), which made
+       this step report a failure while running nothing at all. */
+    const playwrightCli = require.resolve("@playwright/test/cli");
+    const out = execFileSync(process.execPath, [
+      playwrightCli,
       "test",
-      "--",
       "--config",
       path.join(root, "tests/e2e/playwright.config.js")
     ], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
@@ -96,7 +98,7 @@ async function startServer() {
     failures++;
     log((e.stdout || "").trim());
     log((e.stderr || "").trim());
-    log("!! e2e tests FAILED");
+    log("!! e2e tests FAILED: " + (e.message || "").split("\n")[0]);
   }
 
   if (server) server.kill();

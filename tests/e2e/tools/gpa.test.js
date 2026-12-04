@@ -20,7 +20,7 @@ const addCourse = async (page, name, grade, credits) => {
 
 test.describe("gpa", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto(BASE_URL + "/tools/gpa.html");
+    await page.goto(BASE_URL + "/tools/calculators/gpa.html");
     await page.evaluate(() => localStorage.removeItem("tb.gpa.courses"));
     await page.reload();
   });
@@ -92,7 +92,7 @@ test.describe("gpa", () => {
       if (msg.type() === "error") errors.push(msg.text());
     });
 
-    await page.goto(BASE_URL + "/tools/gpa.html");
+    await page.goto(BASE_URL + "/tools/calculators/gpa.html");
     await expect(page.locator("#gpa-out")).toHaveText("—");
     expect(errors).toEqual([]);
   });

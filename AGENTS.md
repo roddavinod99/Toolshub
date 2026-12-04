@@ -1,6 +1,6 @@
 # Devstackio Tools — agent notes
 
-Hybrid static + API server of free browser tools (calculators, converters, networking, security, text, image, developer, color, generators). Static HTML/CSS/JS is served by `server.js`, which also proxies public API calls through `/api/*`. Tool HTML lives at the repo root (marketing/legal pages) and `tools/<id>.html`; shared JS/CSS live in `assets/js` and `assets/css`; API routes live in `server.js`.
+Hybrid static + API server of free browser tools (calculators, converters, networking, security, text, image, developer, color, generators). Static HTML/CSS/JS is served by `server.js`, which also proxies public API calls through `/api/*`. Marketing/legal pages live at the repo root; each tool page lives at `tools/<category>/<id>.html` (the category page itself, which lists the tools, is `tools/<category>.html`); shared JS/CSS live in `assets/js` and `assets/css`; API routes live in `server.js`.
 
 ## NON-NEGOTIABLE ENGINEERING PRINCIPLE
 
@@ -65,7 +65,7 @@ Proxy rules the browser depends on:
 
 1. Add one entry to `assets/js/registry.js` (id kebab-case, `cat`, `name`, `desc`, `status`, `keys[]`) — this is the single source of truth for the homepage grid, category pages, and search index.
 2. Create `assets/js/tools/<id>.js` (required when `status: "live"`).
-3. Create `tools/<id>.html` following the existing `tools/*.html` pattern (canonical `https://www.devstackio.com/tools/<id>.html`, asset paths `../assets/...`).
+3. Create `tools/<cat>/<id>.html` following the existing `tools/<cat>/*.html` pattern (canonical `https://www.devstackio.com/tools/<cat>/<id>.html`, asset paths `../../assets/...`). Every link to a tool must carry the category folder: `tools/<cat>/<id>.html` from the repo root, `<cat>/<id>.html` from `/tools/`, and `../<cat>.html` back to the category page from inside a tool page.
 4. For API-backed tools, add a proxy route in `server.js` under `/api/*` and call it from the tool JS (not the third-party API directly).
 
 ### The toolkit contract

@@ -513,6 +513,7 @@
       }
 
       state.cached = { bmi: bmi, band: band, span: span, waist: waist, prime: prime, pi: pi, age: age, sex: state.sex, ethnicity: state.ethnicity };
+      TK.announce("Body mass index " + TK.fmt(bmi, 1) + ", " + band.name + ".");
     }
 
     function resetForm() {

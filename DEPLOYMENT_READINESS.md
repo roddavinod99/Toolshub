@@ -357,7 +357,7 @@ sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
 
 # 4. Verify
 curl -sf https://www.devstackio.com/api/health
-curl -sf https://www.devstackio.com/tools/bmi.html | grep -q "BMI Calculator"
+curl -sf https://www.devstackio.com/tools/calculators/bmi.html | grep -q "BMI Calculator"
 ```
 
 ---

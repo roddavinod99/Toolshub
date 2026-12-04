@@ -3,6 +3,7 @@
    ========================================================================== */
 
 const { test, expect } = require("@playwright/test");
+const { collectHrefs, findBrokenLinks } = require("../support/links");
 
 const BASE_URL = process.env.TEST_BASE_URL || "http://127.0.0.1:9876";
 
@@ -33,19 +34,11 @@ for (const pageDef of LEGAL_PAGES) {
 
   test(`legal page ${pageDef.path} has no broken internal links`, async ({ page }) => {
     await page.goto(BASE_URL + pageDef.path);
-    const links = page.locator("a[href]");
-    const count = await links.count();
-    const broken = [];
-    for (let i = 0; i < count; i++) {
-      const href = await links.nth(i).getAttribute("href");
-      if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("http")) {
-        continue;
-      }
-      const res = await page.request.get(new URL(href, page.url()).href);
-      if (res.status() !== 200) broken.push(`${href} (${res.status()})`);
-    }
-    if (broken.length > 0) {
-      throw new Error(`broken links on ${pageDef.path}: ${broken.join(", ")}`);
-    }
+    const hrefs = (
+      await collectHrefs(page, "a[href]")
+    ).filter(
+      (href) => !href.startsWith("#") && !href.startsWith("mailto:") && !href.startsWith("http")
+    );
+    expect(await findBrokenLinks(page, hrefs), `broken links on ${pageDef.path}`).toEqual([]);
   });
 }

@@ -10,12 +10,12 @@ const BASE_URL = process.env.TEST_BASE_URL || "http://127.0.0.1:9876";
 const PAGES = [
   "/",
   "/about.html",
-  "/tools/age.html",
-  "/tools/contrast.html",
-  "/tools/md5.html",
-  "/tools/word-count.html",
-  "/tools/regex.html",
-  "/tools/timestamp.html"
+  "/tools/calculators/age.html",
+  "/tools/color/contrast.html",
+  "/tools/security/md5.html",
+  "/tools/text/word-count.html",
+  "/tools/developer/regex.html",
+  "/tools/developer/timestamp.html"
 ];
 
 for (const p of PAGES) {

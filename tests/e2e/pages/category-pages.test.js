@@ -3,21 +3,25 @@
    ========================================================================== */
 
 const { test, expect } = require("@playwright/test");
+const { collectHrefs, findBrokenLinks } = require("../support/links");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
 
 const BASE_URL = process.env.TEST_BASE_URL || "http://127.0.0.1:9876";
 
-const CATEGORIES = [
-  "calculators",
-  "networking",
-  "security",
-  "text",
-  "character",
-  "image",
-  "developer",
-  "color",
-  "converters",
-  "generators"
-];
+function loadRegistry() {
+  const src = fs.readFileSync(
+    path.resolve(__dirname, "..", "..", "..", "assets", "js", "registry.js"),
+    "utf8"
+  );
+  const window = {};
+  vm.runInContext(src, vm.createContext({ window }));
+  return window.TB;
+}
+
+const TB = loadRegistry();
+const CATEGORIES = TB.categories.map((c) => c.id);
 
 for (const cat of CATEGORIES) {
   test(`category page ${cat} loads with correct title`, async ({ page }) => {
@@ -26,19 +30,24 @@ for (const cat of CATEGORIES) {
     await expect(page.locator("h1")).toBeVisible();
   });
 
+  /* Every card is a link the visitor will click, so every card is checked.
+     The previous selector only matched hrefs containing "tools/", which
+     skipped the broken ones that pointed at "<id>.html". */
   test(`category page ${cat} has no broken tool links`, async ({ page }) => {
     await page.goto(BASE_URL + `/tools/${cat}.html`);
-    const links = page.locator("a[href*='tools/']");
-    const count = await links.count();
-    const broken = [];
-    for (let i = 0; i < count; i++) {
-      const href = await links.nth(i).getAttribute("href");
-      if (!href) continue;
-      const res = await page.request.get(new URL(href, page.url()).href);
-      if (res.status() !== 200) broken.push(`${href} (${res.status()})`);
-    }
-    if (broken.length > 0) {
-      throw new Error(`broken links on category ${cat}: ${broken.join(", ")}`);
-    }
+
+    const cards = page.locator("#tool-list a.tool");
+    const count = await cards.count();
+    const expected = Array.from(TB.byCat[cat] || []).filter((t) => t.status === "live").length;
+    expect(count, `tool cards rendered on ${cat}`).toBe(expected);
+    expect(count).toBeGreaterThan(0);
+
+    /* The href must name the category folder as well as resolving. A bare
+       "<id>.html" resolves to tools/<id>.html, which is a 404 after the move. */
+    const hrefs = await collectHrefs(page, "#tool-list a.tool");
+    const wrong = hrefs.filter((href) => !href.startsWith(cat + "/"));
+    expect(wrong, `cards on ${cat} that skip the category folder`).toEqual([]);
+
+    expect(await findBrokenLinks(page, hrefs), `broken tool links on category ${cat}`).toEqual([]);
   });
 }

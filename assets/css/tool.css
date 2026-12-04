@@ -294,7 +294,6 @@
 .inp:focus,
 .tinp:focus,
 .sel:focus {
-  outline: none;
   border-color: var(--signal-line);
   box-shadow: 0 0 0 3px var(--signal-soft);
 }
@@ -576,6 +575,16 @@
 
 /* ----------------------------------------------------------------- output */
 
+/* Monospace output (JSON, ASCII art, diffs, certificates) is wider than the
+   pane by nature. Without this it is clipped by `main.tool-page
+   { overflow-x: hidden }` and there is no way to reach the rest of the
+   line, because `pre` does not scroll on its own. */
+.tool-page pre {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
 .out {
   position: relative;
   border: 1px solid var(--rule);
@@ -799,6 +808,11 @@ html[data-theme="light"] .out--well {
 
 .tbl {
   width: 100%;
+  /* Size the table to its content so .tbl-wrap has something to scroll. The
+     old `max-width: 0` on the cells squeezed every column to an equal share
+     and clipped the text, while the wrapper never overflowed and so never
+     offered a scrollbar. */
+  min-width: max-content;
   border-collapse: collapse;
   font-size: var(--step--1);
 }
@@ -809,9 +823,6 @@ html[data-theme="light"] .out--well {
   text-align: left;
   border-bottom: var(--hairline);
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 0;
 }
 
 .tbl th {
@@ -1353,7 +1364,6 @@ a.chip:hover {
 
 .calc-btn:active { transform: translateY(1px) scale(0.97); }
 .calc-btn:focus-visible {
-  outline: none;
   border-color: var(--signal-line);
   box-shadow: 0 0 0 3px var(--signal-soft);
 }
@@ -1576,7 +1586,6 @@ a.chip:hover {
 
 /* --- Focus visible (accessibility) ------------------------------------------*/
 .calc-btn:focus-visible {
-  outline: none;
   border-color: var(--signal-line);
   box-shadow: 0 0 0 3px var(--signal-soft);
 }

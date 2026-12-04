@@ -10,7 +10,7 @@ const BASE_URL = process.env.TEST_BASE_URL || "http://127.0.0.1:9876";
 
 test.describe("stopwatch", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto(BASE_URL + "/tools/stopwatch.html");
+    await page.goto(BASE_URL + "/tools/productivity/stopwatch.html");
     await page.evaluate(() => localStorage.removeItem("tb.stopwatch.state"));
     await page.reload();
   });
@@ -107,7 +107,7 @@ test.describe("stopwatch", () => {
       if (msg.type() === "error") errors.push(msg.text());
     });
 
-    await page.goto(BASE_URL + "/tools/stopwatch.html");
+    await page.goto(BASE_URL + "/tools/productivity/stopwatch.html");
     await expect(page.locator("#sw-clock")).toHaveText("00:00.000");
     expect(errors).toEqual([]);
   });

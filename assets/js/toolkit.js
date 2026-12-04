@@ -670,7 +670,7 @@
       '<div class="tp-id"><b>' + TK.esc(cat.name.toLowerCase()) + "</b><span>·</span>" +
       "<span>" + TK.esc(tool.id) + "</span>" + tagFor(tool) + "</div>" +
       "</div>" +
-      '<div><a class="btn btn--quiet btn--sm" href="' + cat.id + '.html">' +
+      '<div><a class="btn btn--quiet btn--sm" href="../' + cat.id + '.html">' +
       "All " + TK.esc(cat.name.toLowerCase()) + " tools</a></div>" +
       "</div>";
 
@@ -749,7 +749,36 @@
       if (window.console) console.error(err);
     }
 
+    watchScrollable(root);
+
     document.body.dispatchEvent(new CustomEvent("tb:tool", { detail: { id: id } }));
+  }
+
+  /* A <pre> that scrolls sideways is only reachable with a keyboard if it is
+     focusable. Chrome makes scroll containers focusable by itself; Firefox
+     and WebKit do not, so mark the ones that actually overflow (and keep
+     marking them as the output changes). */
+  function markScrollable(scope) {
+    var pres = scope.querySelectorAll("pre");
+    for (var i = 0; i < pres.length; i++) {
+      var pre = pres[i];
+      if (pre.scrollWidth > pre.clientWidth + 1) {
+        if (!pre.hasAttribute("tabindex")) pre.setAttribute("tabindex", "0");
+      } else if (pre.getAttribute("tabindex") === "0") {
+        pre.removeAttribute("tabindex");
+      }
+    }
+  }
+
+  function watchScrollable(root) {
+    markScrollable(root);
+    if (!window.MutationObserver) return;
+    var timer = null;
+    var mo = new MutationObserver(function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () { markScrollable(root); }, 120);
+    });
+    mo.observe(root, { childList: true, subtree: true, characterData: true });
   }
 
   if (document.documentElement.getAttribute("data-tb-ready") === "true") {

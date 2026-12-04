@@ -33,8 +33,8 @@ function loadRegistry() {
 const TB = loadRegistry();
 const liveTools = TB.tools.filter((tool) => tool.status === "live");
 
-function pagePath(id) {
-  return path.join(ROOT, "tools", id + ".html");
+function pagePath(tool) {
+  return path.join(ROOT, "tools", tool.cat, tool.id + ".html");
 }
 
 function scriptPath(id) {
@@ -44,7 +44,7 @@ function scriptPath(id) {
 /* ------------------------------------------------------------------ pages */
 
 test("every live tool has a page on disk", () => {
-  const missing = liveTools.filter((tool) => !fs.existsSync(pagePath(tool.id)));
+  const missing = liveTools.filter((tool) => !fs.existsSync(pagePath(tool)));
   assert.strictEqual(
     missing.length,
     0,
@@ -55,8 +55,8 @@ test("every live tool has a page on disk", () => {
 test("every live tool page loads the shared toolkit", () => {
   const missing = [];
   for (const tool of liveTools) {
-    if (!fs.existsSync(pagePath(tool.id))) continue;
-    const html = fs.readFileSync(pagePath(tool.id), "utf8");
+    if (!fs.existsSync(pagePath(tool))) continue;
+    const html = fs.readFileSync(pagePath(tool), "utf8");
     if (!html.includes("assets/js/toolkit.js")) missing.push(tool.id);
   }
   assert.strictEqual(
@@ -69,8 +69,8 @@ test("every live tool page loads the shared toolkit", () => {
 test("every live tool page leaves tool-root empty for the toolkit to fill", () => {
   const offenders = [];
   for (const tool of liveTools) {
-    if (!fs.existsSync(pagePath(tool.id))) continue;
-    const html = fs.readFileSync(pagePath(tool.id), "utf8");
+    if (!fs.existsSync(pagePath(tool))) continue;
+    const html = fs.readFileSync(pagePath(tool), "utf8");
     const match = /<div id="tool-root"[^>]*>([\s\S]*?)<\/div>/.exec(html);
     if (!match) {
       offenders.push(`${tool.id} (no #tool-root)`);
@@ -88,8 +88,8 @@ test("every live tool page leaves tool-root empty for the toolkit to fill", () =
 test("every live tool page declares its tool id on the body", () => {
   const offenders = [];
   for (const tool of liveTools) {
-    if (!fs.existsSync(pagePath(tool.id))) continue;
-    const html = fs.readFileSync(pagePath(tool.id), "utf8");
+    if (!fs.existsSync(pagePath(tool))) continue;
+    const html = fs.readFileSync(pagePath(tool), "utf8");
     if (!html.includes(`data-tool="${tool.id}"`)) offenders.push(tool.id);
   }
   assert.strictEqual(

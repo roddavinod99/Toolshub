@@ -1,14 +1,16 @@
 /* ==========================================================================
    Devstackio Tools — package-site-check.js
-   Verifies the packaged dist/ artifact is complete: every source tool page
-   must have a matching copy in dist/tools/, and every live tool script must
-   be present. Exits non-zero on any mismatch so CI fails fast.
+   Verifies the packaged dist/ artifact is complete: every category page must
+   exist in dist/tools/, every live tool page in dist/tools/<category>/, and
+   every live tool script in dist/assets/js/tools/. Exits non-zero on any
+   mismatch so CI fails fast.
    ========================================================================== */
 
 "use strict";
 
 const fs = require("fs");
 const path = require("path");
+const vm = require("vm");
 
 const ROOT = path.resolve(__dirname, "..", "..");
 const DIST = path.join(ROOT, "dist");
@@ -26,31 +28,47 @@ if (!fs.existsSync(DIST)) {
   process.exit(1);
 }
 
-/* 1. Every source tool page must exist in dist/tools/. */
-const sourceTools = fs
-  .readdirSync(path.join(ROOT, "tools"))
-  .filter((f) => f.endsWith(".html"));
-let missingPages = 0;
-for (const file of sourceTools) {
-  if (!fs.existsSync(path.join(DIST, "tools", file))) {
-    missingPages++;
-    fail("missing tool page in dist/: " + file);
-  }
-}
-if (missingPages === 0) {
-  console.log("OK: all " + sourceTools.length + " source tool pages packaged.");
-}
-
-/* 2. Every live tool script must exist in dist/assets/js/tools/. */
+/* The registry is the source of truth for which tool pages must ship. */
 const registrySrc = fs.readFileSync(
   path.join(ROOT, "assets", "js", "registry.js"),
   "utf8"
 );
 const window = {};
-const context = require("node:vm").createContext({ window });
-require("node:vm").runInContext(registrySrc, context);
+vm.runInContext(registrySrc, vm.createContext({ window }));
 const { tools } = window.TB;
 
+/* 1. Every category page must exist in dist/tools/. */
+const sourceCategories = fs
+  .readdirSync(path.join(ROOT, "tools"))
+  .filter((f) => f.endsWith(".html"));
+let missingCategories = 0;
+for (const file of sourceCategories) {
+  if (!fs.existsSync(path.join(DIST, "tools", file))) {
+    missingCategories++;
+    fail("missing category page in dist/: " + file);
+  }
+}
+if (missingCategories === 0) {
+  console.log("OK: all " + sourceCategories.length + " category pages packaged.");
+}
+
+/* 2. Every live tool page must exist at dist/tools/<category>/<id>.html.
+   A flat dist/tools/<id>.html is not enough: the site links the nested path. */
+let missingPages = 0;
+for (const tool of tools) {
+  if (tool.status !== "live") continue;
+  const rel = path.join("tools", tool.cat, tool.id + ".html");
+  if (!fs.existsSync(path.join(DIST, rel))) {
+    missingPages++;
+    fail("missing tool page in dist/: " + rel);
+  }
+}
+if (missingPages === 0) {
+  const livePages = tools.filter((t) => t.status === "live").length;
+  console.log("OK: all " + livePages + " live tool pages packaged under tools/<category>/.");
+}
+
+/* 3. Every live tool script must exist in dist/assets/js/tools/. */
 let missingScripts = 0;
 for (const tool of tools) {
   if (tool.status !== "live") continue;
@@ -64,7 +82,7 @@ if (missingScripts === 0) {
   console.log("OK: all live tool scripts packaged.");
 }
 
-/* 3. Sensitive files must not ship. */
+/* 4. Sensitive files must not ship. */
 const forbidden = [".git", "opencode.jsonc", "package-lock.json"];
 for (const name of forbidden) {
   if (fs.existsSync(path.join(DIST, name))) {

@@ -3,6 +3,7 @@
    ========================================================================== */
 
 const { test, expect } = require("@playwright/test");
+const { collectHrefs, findBrokenLinks } = require("../support/links");
 
 const BASE_URL = process.env.TEST_BASE_URL || "http://127.0.0.1:9876";
 
@@ -20,17 +21,9 @@ test("all-tools page lists every live tool", async ({ page }) => {
 });
 
 test("all-tools page links resolve to existing tool pages", async ({ page }) => {
+  test.setTimeout(60_000);
   await page.goto(BASE_URL + "/all-tools.html");
-  const links = page.locator("a[href^='tools/']");
-  const count = await links.count();
-  const broken = [];
-  for (let i = 0; i < count; i++) {
-    const href = await links.nth(i).getAttribute("href");
-    if (!href) continue;
-    const res = await page.request.get(new URL(href, page.url()).href);
-    if (res.status() !== 200) broken.push(`${href} (${res.status()})`);
-  }
-  if (broken.length > 0) {
-    throw new Error(`broken links on all-tools: ${broken.join(", ")}`);
-  }
+  const hrefs = await collectHrefs(page, "a[href^='tools/']");
+  expect(hrefs.length, "all-tools should link every tool").toBeGreaterThan(0);
+  expect(await findBrokenLinks(page, hrefs), "broken links on all-tools").toEqual([]);
 });

@@ -10,7 +10,7 @@ const BASE_URL = process.env.TEST_BASE_URL || "http://127.0.0.1:9876";
 
 test.describe("simple-calc", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto(BASE_URL + "/tools/simple-calc.html");
+    await page.goto(BASE_URL + "/tools/calculators/simple-calc.html");
     await page.evaluate(() => {
       localStorage.removeItem("simple-calc.memory");
       localStorage.removeItem("simple-calc.history");
@@ -125,7 +125,7 @@ test.describe("simple-calc", () => {
       if (msg.type() === "error") errors.push(msg.text());
     });
 
-    await page.goto(BASE_URL + "/tools/simple-calc.html");
+    await page.goto(BASE_URL + "/tools/calculators/simple-calc.html");
     await expect(page.locator("#sc-display")).toHaveText("0");
     expect(errors).toEqual([]);
   });

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="assets/js/consent.js"></script>
-<script src="assets/js/analytics.js"></script>
+<script src="assets/js/consent.js" defer></script>
+<script src="assets/js/analytics.js" defer></script>
 <title>Search — devstackio tools</title>
 <meta name="description" content="Search all devstackio tools tools by name, description or keywords.">
 <meta name="color-scheme" content="dark light">
@@ -145,7 +145,7 @@
               var t = r.e.tool;
               return (
                 '<div class="sr-item">' +
-                '<a class="sr-link" href="tools/' + t.id + '.html">' +
+                '<a class="sr-link" href="tools/' + t.cat + "/" + t.id + '.html">' +
                 '<span class="sr-item-name">' + S.mark(t.name, q) + "</span>" +
                 '<span class="sr-item-desc">' + S.mark(t.desc, q) + "</span>" +
                 "</a>" + S.statusTag(t) + "</div>"
