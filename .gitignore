@@ -1,6 +1,7 @@
 # dependencies, installed with npm
 node_modules/
 dist/
+package-lock.json
 
 # logs and scratch
 *.log

@@ -149,6 +149,11 @@
       '<li><a href="' + href("contact.html") + '">Contact</a></li>' +
       '<li><a href="https://www.devstackio.com" target="_blank" rel="noopener">devstackio.com</a></li>' +
       "</ul></nav>" +
+      '<nav aria-labelledby="footer-link-us"><h2 id="footer-link-us">Link to Us</h2><ul>' +
+      "<li>Help others find Devstackio Tools. Link to us:</li>" +
+      '<li><code>&lt;a href="https://www.devstackio.com/"&gt;Devstackio Tools&lt;/a&gt;</code></li>' +
+      '<li><a href="mailto:?subject=Recommend+Devstackio+Tools&amp;body=Check+out+https%3A%2F%2Fwww.devstackio.com%2F+for+free+online+calculators+and+tools.">Recommend Site</a></li>' +
+      "</ul></nav>" +
       '<nav aria-labelledby="footer-legal"><h2 id="footer-legal">Legal</h2><ul>' +
       '<li><a href="' + href("privacy.html") + '">Privacy Policy</a></li>' +
       '<li><a href="' + href("cookies.html") + '">Cookie Notice</a></li>' +
@@ -515,7 +520,7 @@
     function go(cat, id) {
       var t = id ? TB.byId[id] : null;
       if (t && t.status === "live") {
-        location.href = href("tools/" + id + ".html");
+        location.href = href("tools/" + cat + "/" + id + ".html");
         return;
       }
       location.href = href("tools/" + cat + ".html") + (id ? "#" + id : "");
@@ -665,7 +670,7 @@
       catTools.forEach(function (t) {
         html +=
           '<li class="tb-sidebar-tool"><a href="' +
-          href("tools/" + t.id + ".html") +
+          href("tools/" + t.cat + "/" + t.id + ".html") +
           '">' +
           esc(t.name) +
           "</a></li>";

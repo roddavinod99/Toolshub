@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../../assets/js/consent.js"></script>
+<script src="../../assets/js/analytics.js"></script>
+<title>Compound Interest Formula — How Compound Interest Works — devstackio tools</title>
+<meta name="description" content="Compound interest formula explained: A = P(1 + r/n)^(nt). With worked example, comparison to simple interest, and link to the compound interest calculator.">
+
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://www.devstackio.com/tools/calculators/compound-interest-formula.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Compound Interest Formula — devstackio tools">
+<meta property="og:description" content="Compound interest formula explained: A = P(1 + r/n)^(nt). With worked example, comparison to simple interest, and link to the compound interest calculator.">
+<meta property="og:url" content="https://www.devstackio.com/tools/calculators/compound-interest-formula.html">
+<meta property="og:site_name" content="Devstackio Tools">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Compound Interest Formula — devstackio tools">
+<meta name="twitter:description" content="Compound interest formula explained: A = P(1 + r/n)^(nt). With worked example, comparison to simple interest, and link to the compound interest calculator.">
+<link rel="preload" href="../../assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/tool.css">
+<script>
+  try {
+    var t = localStorage.getItem("tb-theme");
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    var c = localStorage.getItem("tb-contrast");
+    if (c === "high" || c === "normal") document.documentElement.setAttribute("data-contrast", c);
+  } catch (e) {}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'><rect width='22' height='22' rx='4' fill='%23111111'/><rect x='4' y='4' width='6' height='6' rx='1.5' fill='%23f77f00'/><rect x='12' y='4' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='4' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='12' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.devstackio.com/tools/calculators/compound-interest-formula.html","name":"Compound Interest Formula — devstackio tools","description":"Compound interest formula explained: A = P(1 + r/n)^(nt). With worked example, comparison to simple interest, and link to the compound interest calculator.","url":"https://www.devstackio.com/tools/calculators/compound-interest-formula.html","inLanguage":"en-GB","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Devstackio Tools","url":"https://www.devstackio.com"},"breadcrumb":{"@type":"BreadcrumbList","@id":"https://www.devstackio.com/tools/calculators/compound-interest-formula.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.devstackio.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://www.devstackio.com/tools/calculators.html"},{"@type":"ListItem","position":3,"name":"Compound Interest Formula","item":"https://www.devstackio.com/tools/calculators/compound-interest-formula.html"}]}}</script>
+</head>
+<body data-root="../../" data-cat="calculators">
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="masthead" id="masthead"></header>
+
+<main class="tool-page" id="main-content">
+  <header class="tool-static" id="tool-static">
+    <h1 class="tool-static-title">Compound Interest Formula</h1>
+    <p class="tool-static-lede">How compound interest works: the formula A = P(1 + r/n)^(nt), with a worked example and the difference from simple interest.</p>
+  </header>
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol class="breadcrumb-list">
+      <li class="breadcrumb-item"><a href="../../index.html">Home</a></li>
+      <li class="breadcrumb-item"><a href="../calculators.html">Calculators</a></li>
+      <li class="breadcrumb-item" aria-current="page">Compound Interest Formula</li>
+    </ol>
+  </nav>
+
+  <div class="wb">
+    <div class="pane">
+      <div class="pane-h"><b>The formula</b></div>
+      <div class="pane-b">
+        <p>Compound interest calculates interest on both the principal and the accumulated interest from previous periods:</p>
+        <p class="out-line"><span>Compound interest</span><b>A = P × (1 + r / n)^(n × t)</b></p>
+        <p class="out-line"><span>Simple interest</span><b>A = P × (1 + r × t)</b></p>
+        <p>Where:</p>
+        <ul style="margin-top:8px;line-height:1.6">
+          <li><b>A</b> = final amount (principal + interest)</li>
+          <li><b>P</b> = principal (starting balance)</li>
+          <li><b>r</b> = annual interest rate (as a decimal, e.g. 0.05 for 5%)</li>
+          <li><b>n</b> = compounding periods per year (12 for monthly, 4 for quarterly, 1 for annually)</li>
+          <li><b>t</b> = time in years</li>
+        </ul>
+
+        <div class="field" style="margin-top:14px">
+          <div class="lbl"><span>Worked example</span></div>
+          <div class="out">£1,000 at 5% annual rate, compounded monthly, over 10 years:<br>
+          A = 1000 × (1 + 0.05/12)^(12 × 10) = 1000 × (1.00417)^120 ≈ £1,647</div>
+        </div>
+
+        <div class="callout" data-tone="ok" style="margin-top:14px">
+          <p><b>Key insight.</b> With compound interest, you earn interest on your interest. The more frequently interest compounds (monthly vs annually), the faster the balance grows. Over long periods, this compounding effect becomes substantial.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pane">
+      <div class="pane-h"><b>Use the calculator</b></div>
+      <div class="pane-b">
+        <p>Calculate compound interest with the <a href="compound.html">Compound Interest Calculator</a> — projected balance with monthly or annual compounding.</p>
+        <p>Everything runs in your browser. Nothing you enter is uploaded or sent to a server.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer" id="footer"></footer>
+
+<noscript>
+  <div class="wrap" style="padding-block:40px;color:var(--ink-dim)">
+    This page works without JavaScript, but the site header and footer need it.
+  </div>
+</noscript>
+
+<script src="../../assets/js/registry.js"></script>
+<script src="../../assets/js/site.js"></script>
+<script src="../../assets/js/lib/icons.js"></script>
+</body>
+</html>

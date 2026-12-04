@@ -665,10 +665,6 @@
 
     var head = document.createElement("div");
     head.innerHTML =
-      '<div class="tp-crumb">' +
-      '<a href="../index.html">All tools</a><i>/</i>' +
-      '<a href="' + cat.id + '.html">' + TK.esc(cat.name) + "</a><i>/</i>" +
-      "<span>" + TK.esc(tool.id) + "</span></div>" +
       '<div class="tp-head">' +
       "<div>" +
       '<div class="tp-id"><b>' + TK.esc(cat.name.toLowerCase()) + "</b><span>·</span>" +
