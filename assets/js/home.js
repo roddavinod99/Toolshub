@@ -28,6 +28,12 @@
     document.getElementById("cats-note").textContent =
       t.tools + " tools total";
 
+    /* the same sentence the static page carries as its no-JS fallback, so
+       the two can only ever differ until the registry loads */
+    document.getElementById("cats-lede").textContent =
+      t.categories + " workbenches, " + t.tools +
+      " tools. Each one opens in this tab and runs locally.";
+
     /* the bench-wide progress bar */
     var bar = document.getElementById("hero-progress");
     if (bar) {
