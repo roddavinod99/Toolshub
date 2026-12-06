@@ -1,9 +1,32 @@
-node_modules
-dist
-.git
-.shots
-deploy
-*.log
-.vscode
-.idea
-opencode.jsonc
+# .dockerignore — allow-list for the Docker build context.
+#
+# The pattern is "exclude everything, then re-include what the Dockerfile
+# copies". Docker applies the last matching line, so the ! lines below win
+# for the paths they name. Anything not named here — the agent ledgers
+# (.superpowers/), the CodeGraph index (.codegraph/), the Playwright
+# artefacts, the internal notes (docs/, research/, AGENTS.md, upgrade.md),
+# the local MCP config with API keys (opencode.jsonc), node_modules and
+# every .log file — never enters the build context, so it cannot be copied
+# into an image layer by mistake.
+#
+# Keep this list in step with the COPY lines in the Dockerfile.
+
+*
+
+# Dependencies are installed inside the image from the lockfile.
+!package.json
+!package-lock.json
+
+# The site: what tests/build/package-site.js reads to build dist/.
+!assets
+!tools
+!*.html
+!robots.txt
+!sitemap.xml
+!llms.txt
+!ads.txt
+!server.js
+!LICENSE
+
+# The packaging script, and only that script from tests/.
+!tests/build/package-site.js
