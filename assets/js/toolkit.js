@@ -740,14 +740,18 @@
       return;
     }
 
+    var mounted = false;
     try {
       fn(root, tool);
+      mounted = true;
     } catch (err) {
       root.innerHTML =
         '<div class="callout" data-tone="bad"><b>This tool threw an error.</b><br>' +
         TK.esc(err && err.message ? err.message : String(err)) + "</div>";
       if (window.console) console.error(err);
     }
+
+    if (mounted) markLiveResult(root);
 
     watchScrollable(root);
 
@@ -768,6 +772,71 @@
         pre.removeAttribute("tabindex");
       }
     }
+  }
+
+  /* A tool that computes something has to say the result out. The toolkit
+     marks the tool's own output block as a polite live region once the tool
+     has mounted, so every tool announces its result without every tool
+     having to remember to.
+
+     A tool that manages its own region keeps it: simple-calc and
+     wheel-of-names speak for themselves, and json-fmt points at the node
+     the reader picked. A region that holds a form control is left alone
+     too — a live region around an input would read the reader's own
+     typing back at them. */
+  function markLiveResult(root) {
+    if (root.querySelector("[aria-live]")) return;
+    var region = root.querySelector(".out") || root.querySelector(".statgrid");
+    if (!region) return;
+    if (region.querySelector("input, textarea, select")) return;
+    region.setAttribute("aria-live", "polite");
+    region.setAttribute("aria-atomic", "false");
+    keepLiveQuiet(root, region);
+  }
+
+  /* A live region that updates by itself — a clock, a running timer —
+     reads itself out over and over, and the Understanding document for
+     SC 4.1.3 warns that live regions must not make a screen reader
+     "chatty". WAI-ARIA 1.2 gives the way out: aria-live="off" means
+     updates are not presented unless the reader is in the region.
+
+     So the region is live while the reader is driving the tool and goes
+     quiet when the tool starts talking to itself:
+
+     - an action inside the tool (typing, a click, a change) turns the
+       region back on before the tool answers, so the answer is read out;
+     - the first update after that action is the answer, whether it lands
+       straight away or after a debounce or a request;
+     - an update with no action behind it is the tool updating itself.
+       One such update may still be read out, but a second in a row means
+       the block is running, and the region goes quiet. */
+  function keepLiveQuiet(root, region) {
+    var unanswered = false; /* an action is still waiting for its answer */
+    var selfChanges = 0;
+
+    function readerActed() {
+      unanswered = true;
+      selfChanges = 0;
+      if (region.getAttribute("aria-live") !== "polite") {
+        region.setAttribute("aria-live", "polite");
+      }
+    }
+
+    ["input", "change", "click", "keydown"].forEach(function (type) {
+      root.addEventListener(type, readerActed, true);
+    });
+
+    if (!window.MutationObserver) return;
+    var mo = new MutationObserver(function () {
+      if (unanswered) {
+        unanswered = false;
+        selfChanges = 0;
+        return;
+      }
+      selfChanges++;
+      if (selfChanges >= 2) region.setAttribute("aria-live", "off");
+    });
+    mo.observe(region, { childList: true, subtree: true, characterData: true });
   }
 
   function watchScrollable(root) {
