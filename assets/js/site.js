@@ -878,84 +878,12 @@
     }
   }
 
-  /* --------------------------------------------------------------- blog enhancements */
-
-  /* share toggle — show/hide the social share list */
-  function wireShare() {
-    var toggle = document.querySelector(".share-toggle");
-    var list = document.getElementById("share-list");
-    if (!toggle || !list) return;
-    function closeShare() {
-      toggle.setAttribute("aria-expanded", "false");
-      list.hidden = true;
-      toggle.focus();
-    }
-    toggle.addEventListener("click", function () {
-      var expanded = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", !expanded);
-      list.hidden = expanded;
-    });
-    toggle.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeShare();
-    });
-    document.addEventListener("click", function (e) {
-      if (!toggle.contains(e.target) && !list.contains(e.target)) {
-        closeShare();
-      }
-    });
-  }
-
-  /* copy link to clipboard */
-  window.copyLink = function (btn, e) {
-    if (e && e.preventDefault) e.preventDefault();
-    var url = location.href;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(function () {
-        var old = btn.textContent;
-        btn.textContent = "Copied!";
-        setTimeout(function () { btn.textContent = old; }, 2000);
-      });
-    } else {
-      /* fallback for older browsers */
-      var ta = document.createElement("textarea");
-      ta.value = url;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); } catch (e) {}
-      document.body.removeChild(ta);
-      var old = btn.textContent;
-      btn.textContent = "Copied!";
-      setTimeout(function () { btn.textContent = old; }, 2000);
-    }
-  };
-
-  /* reading progress bar — fill based on scroll position */
-  function wireProgress() {
-    var bar = document.querySelector(".reading-progress-bar");
-    if (!bar) return;
-    var article = document.getElementById("main-content");
-    if (!article) return;
-    function update() {
-      var rect = article.getBoundingClientRect();
-      var viewportH = window.innerHeight;
-      var articleH = rect.height;
-      var scrolled = rect.top <= 0 ? Math.min(1, -rect.top / (articleH - viewportH)) : 0;
-      bar.style.width = (scrolled * 100) + "%";
-    }
-    window.addEventListener("scroll", update, { passive: true });
-    update();
-  }
-
   /* ----------------------------------------------------------------- boot */
 
   function boot() {
     buildMasthead();
     buildSidebar();
     buildFooter();
-    wireShare();
-    wireProgress();
     wireConsentControl();
     wireKeys();
     document.documentElement.setAttribute("data-tb-ready", "true");
