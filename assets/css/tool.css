@@ -14,30 +14,6 @@
 
 /* ------------------------------------------------------------------ head */
 
-.tp-crumb {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--ff-mono);
-  font-size: var(--step--2);
-  color: var(--ink-faint);
-}
-
-.tp-crumb a {
-  color: var(--ink-dim);
-  text-decoration: none;
-}
-
-.tp-crumb a:hover {
-  color: var(--signal-text);
-}
-
-.tp-crumb i {
-  font-style: normal;
-  opacity: 0.5;
-}
-
 .tp-head {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
