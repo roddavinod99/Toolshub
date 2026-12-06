@@ -280,18 +280,70 @@ test("brand: JSON-LD name values are capitalised, with or without a page prefix 
   assert.ok(tight.includes('"name":"Devstackio Tools"'));
 });
 
-test("brand: prose, descriptions and the already-correct site name are not touched", () => {
+test("brand: meta, og/twitter and JSON-LD descriptions are capitalised too", () => {
   const out = brand(BRAND_PAGE);
-  assert.ok(out.includes("<h1>About devstackio tools</h1>"), "body prose is out of the codemod's scope");
   assert.ok(
-    out.includes('content="The page you requested is not on the devstackio tools bench."'),
-    "meta description untouched"
+    out.includes('content="The page you requested is not on the Devstackio Tools bench."'),
+    "meta description still lowercase"
   );
   assert.ok(
-    out.includes('"description": "The page you requested is not on the devstackio tools bench."'),
-    "JSON-LD description untouched"
+    out.includes('"description": "The page you requested is not on the Devstackio Tools bench."'),
+    "JSON-LD description still lowercase"
   );
+  assert.ok(!/devstackio tools/.test(out.split("<body>")[0]), "a lowercase brand survives in the head");
+});
+
+test("brand: visible body prose is capitalised — one brand everywhere", () => {
+  const out = brand(BRAND_PAGE);
+  assert.ok(out.includes("<h1>About Devstackio Tools</h1>"), "body prose still lowercase");
+  assert.ok(!out.includes("devstackio tools"), "a lowercase brand survives somewhere on the page");
+});
+
+test("brand: the already-correct site name is not touched", () => {
+  const out = brand(BRAND_PAGE);
   assert.ok(out.includes('<meta property="og:site_name" content="Devstackio Tools">'));
+  assert.strictEqual(count(out, 'og:site_name'), 1);
+});
+
+test("brand: prose in every element, and human-readable attributes, are capitalised", () => {
+  const html = [
+    "<body>",
+    '  <p>What devstackio tools does with data.</p>',
+    '  <li>By using devstackio tools you agree.</li>',
+    '  <h2>How devstackio tools is funded</h2>',
+    '  <img alt="devstackio tools logo" src="/logo.svg">',
+    '  <button aria-label="About devstackio tools" title="devstackio tools">x</button>',
+    '  <a href="/about.html" title="About devstackio tools">About</a>',
+    "</body>",
+  ].join("\n");
+  const out = brand(html);
+  assert.ok(!out.includes("devstackio tools"), "a lowercase brand survives");
+  assert.strictEqual(count(out, "Devstackio Tools"), 7, "seven capitalised: p, li, h2, alt, aria-label, title×2");
+  assert.ok(out.includes('src="/logo.svg"'), "src untouched");
+  assert.ok(out.includes('href="/about.html"'), "href untouched");
+});
+
+test("brand: URLs, e-mail addresses, paths and code are never touched", () => {
+  const html = [
+    "<body>",
+    '  <a href="https://www.devstackio.com/devstackio-tools">x</a>',
+    '  <a href="mailto:contact@devstackio.com">contact@devstackio.com</a>',
+    '  <code>https://github.com/devstackio/tools</code>',
+    '  <pre>git clone https://github.com/devstackio/tools.git</pre>',
+    '  <p>See /tools/devstackio-tools/index.html</p>',
+    "</body>",
+  ].join("\n");
+  assert.strictEqual(brand(html), html);
+});
+
+test("brand: script bodies other than JSON-LD are left alone", () => {
+  const html = '<script>var brand = "devstackio tools";</script>';
+  assert.strictEqual(brand(html), html);
+});
+
+test("brand: a word that merely contains the brand is not split", () => {
+  const html = "<p>mydevstackio toolsmith and devstackio toolset</p>";
+  assert.strictEqual(brand(html), html);
 });
 
 test("brand: URLs and e-mail addresses are untouched", () => {

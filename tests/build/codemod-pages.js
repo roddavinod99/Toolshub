@@ -13,7 +13,9 @@
      dedupe-inline-scripts    one inline theme script per page
      remove-block breadcrumb  drop the static <nav class="breadcrumb">
      remove-block see-also    drop the static <section class="see-also">
-     brand                    "Devstackio Tools" in title/og/twitter/JSON-LD name; lang="en-GB"
+     brand                    "Devstackio Tools" everywhere a page says it: title, share
+                              titles, descriptions, JSON-LD name/description, prose and
+                              human-readable attributes; lang="en-GB"
      theme-color              <meta name="theme-color"> after the color-scheme meta
    ========================================================================== */
 
@@ -176,23 +178,101 @@ function removeBlock(html, kind) {
 
 const BRAND_LOWER = "devstackio tools";
 const BRAND = "Devstackio Tools";
-const capitalise = (s) => s.split(BRAND_LOWER).join(BRAND);
+/* Whole words only: "devstackio toolsmith" and "mydevstackio tools" are not
+   the brand, and neither is the path /devstackio/tools. */
+const BRAND_RE = /(?<![\w-])devstackio tools(?![\w-])/g;
+const capitalise = (s) => s.replace(BRAND_RE, BRAND);
 
-/* The brand is capitalised wherever a page names itself: the title, the two
-   share titles and the JSON-LD name. Descriptions and body prose are left
-   alone on purpose (plan D6); og:site_name is already correct. */
+/* Elements whose text is never prose: code, preformatted text, styles and
+   scripts. JSON-LD is handled separately, by key. */
+const OPAQUE = new Set(["script", "style", "pre", "code", "textarea", "kbd", "samp", "var"]);
+
+/* Attributes that carry a URL, a path or a machine value. Everything else
+   that holds text (alt, title, aria-label, content, placeholder, …) is prose
+   to a reader or a screen reader and is capitalised. */
+const URL_ATTRS = new Set([
+  "href", "src", "srcset", "action", "formaction", "poster", "data", "cite",
+  "background", "longdesc", "usemap", "manifest", "ping", "icon", "srcdoc",
+  "itemid", "itemtype", "xmlns", "profile", "archive", "codebase", "classid",
+]);
+
+function isUrlAttr(name) {
+  return URL_ATTRS.has(name) || name.startsWith("data-") || name.startsWith("on");
+}
+
+/* Capitalise the brand in a tag's human-readable attributes. */
+function capitaliseAttrs(tag) {
+  return tag.replace(
+    /(\s)([a-zA-Z-]+)(\s*=\s*)("([^"]*)"|'([^']*)')/g,
+    (m, sp, name, eq, quoted, dq, sq) => {
+      if (isUrlAttr(name.toLowerCase())) return m;
+      const q = quoted[0];
+      const value = dq !== undefined ? dq : sq;
+      return sp + name + eq + q + capitalise(value) + q;
+    }
+  );
+}
+
+/* Capitalise the brand in text nodes and attributes of a body fragment,
+   skipping opaque elements and their content. */
+function capitaliseMarkup(html) {
+  let out = "";
+  let i = 0;
+  const lower = html.toLowerCase();
+  while (i < html.length) {
+    const lt = html.indexOf("<", i);
+    if (lt === -1) {
+      out += capitalise(html.slice(i));
+      break;
+    }
+    out += capitalise(html.slice(i, lt));
+    if (html.startsWith("<!--", lt)) {
+      const end = html.indexOf("-->", lt + 4);
+      const stop = end === -1 ? html.length : end + 3;
+      out += html.slice(lt, stop);
+      i = stop;
+      continue;
+    }
+    const gt = html.indexOf(">", lt + 1);
+    if (gt === -1) {
+      out += html.slice(lt);
+      break;
+    }
+    const tag = html.slice(lt, gt + 1);
+    const name = /^<\/?\s*([a-zA-Z][a-zA-Z0-9-]*)/.exec(tag);
+    const tagName = name ? name[1].toLowerCase() : "";
+    const closing = tag[1] === "/";
+    out += closing || tag.endsWith("/>") || !OPAQUE.has(tagName) ? capitaliseAttrs(tag) : tag;
+    i = gt + 1;
+    if (!closing && OPAQUE.has(tagName) && !tag.endsWith("/>")) {
+      const closeRe = new RegExp(`</${tagName}\\s*>`, "i");
+      const m = closeRe.exec(lower.slice(i));
+      const stop = m ? i + m.index + m[0].length : html.length;
+      out += html.slice(i, stop);
+      i = stop;
+    }
+  }
+  return out;
+}
+
+/* One brand everywhere (owner ruling, Task 4): the title, the share titles,
+   every description, the JSON-LD name and description, and every visible
+   sentence or human-readable attribute. URLs, e-mail addresses, paths, code
+   and script bodies are never touched; og:site_name is already correct. */
 function brand(html) {
   let out = html;
   out = out.replace(/(<title\b[^>]*>)([^<]*)(<\/title>)/gi, (m, open, text, close) => open + capitalise(text) + close);
-  out = out.replace(/<meta\b[^>]*>/gi, (tag) => {
-    if (!/\b(?:property|name)=(["'])(?:og:title|twitter:title)\1/.test(tag)) return tag;
-    return tag.replace(/\bcontent=(["'])(.*?)\1/, (m, q, value) => `content=${q}${capitalise(value)}${q}`);
-  });
   out = out.replace(
     /(<script\b[^>]*type=(["'])application\/ld\+json\2[^>]*>)([\s\S]*?)(<\/script>)/gi,
     (m, open, q, body, close) =>
-      open + body.replace(/("name"\s*:\s*")((?:[^"\\]|\\.)*)(")/g, (mm, a, value, b) => a + capitalise(value) + b) + close
+      open +
+      body.replace(/("(?:name|description)"\s*:\s*")((?:[^"\\]|\\.)*)(")/g, (mm, a, value, b) => a + capitalise(value) + b) +
+      close
   );
+  /* The head and body are walked as markup: meta descriptions and alt text
+     are attributes, prose is text nodes. The ld+json blocks above are already
+     capitalised by key, and the walker leaves every script body alone. */
+  out = capitaliseMarkup(out);
   out = out.replace(/(<html\b[^>]*?\s)lang="en"(?=[\s/>])/, '$1lang="en-GB"');
   return out;
 }
