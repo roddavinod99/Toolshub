@@ -277,6 +277,12 @@ app.use((req, res) => {
   res.status(404).type("text/plain").send("Not found");
 });
 
-app.listen(PORT, "127.0.0.1", () => {
-  console.log(`Devstackio hybrid server listening on http://127.0.0.1:${PORT}`);
+/* HOST defaults to the loopback interface: the dev server and the systemd
+   deployment sit behind Caddy on the same host, and nothing else should be
+   able to reach the proxy. A container has to listen on all interfaces for
+   a published port to reach it, so the Dockerfile sets HOST=0.0.0.0. */
+const HOST = process.env.HOST || "127.0.0.1";
+
+app.listen(PORT, HOST, () => {
+  console.log(`Devstackio hybrid server listening on http://${HOST}:${PORT}`);
 });
