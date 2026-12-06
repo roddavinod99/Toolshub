@@ -213,6 +213,23 @@
     return THEMES.indexOf(t) > -1 ? t : "dark";
   }
 
+  /* the browser chrome's colour: the tab strip on a desktop, the
+     address bar on a phone. The meta is in the markup for the dark
+     theme, and this keeps it in step with the theme in force, so a
+     reader on the light theme gets a pale bar above a pale page. The
+     value is read from the canvas token rather than written out here,
+     so the palette stays the one place that decides. */
+  function paintThemeColor(theme) {
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) return;
+    var canvas = "";
+    try {
+      canvas = getComputedStyle(document.documentElement).getPropertyValue("--panel").trim();
+    } catch (err) {}
+    if (!canvas) canvas = theme === "light" ? "#f1faee" : "#111111";
+    meta.setAttribute("content", canvas);
+  }
+
   /* put a theme on the page, and say what the button will do next */
   function applyTheme(theme, remember) {
     if (THEMES.indexOf(theme) < 0) theme = "dark";
@@ -223,6 +240,7 @@
       } catch (err) {}
     }
     labelTheme(theme);
+    paintThemeColor(theme);
   }
 
   /* the button has to say what it does, not just what it is */
@@ -238,6 +256,7 @@
     var btn = document.getElementById("theme");
     if (!btn) return;
     labelTheme(currentTheme());
+    paintThemeColor(currentTheme());
     btn.addEventListener("click", function () {
       applyTheme(currentTheme() === "light" ? "dark" : "light", true);
     });
