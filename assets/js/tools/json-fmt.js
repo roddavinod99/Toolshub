@@ -382,8 +382,11 @@
       '<div class="pane-h"><b>Tree</b>' +
       '<span class="faint">click a node for its JSON Pointer</span></div>' +
       '<div class="pane-b">' +
+      /* The pointer line is the result of picking a node, so it is read out
+         when it changes: Chromium does not expose aria-current on a button,
+         and the reader still has to hear which node they are holding. */
       '<div class="out-line"><span>pointer</span>' +
-      '<b class="mono" id="jf-pointer">—</b>' +
+      '<b class="mono" id="jf-pointer" aria-live="polite" aria-atomic="true">—</b>' +
       '<button class="copy" type="button" id="jf-pointer-copy">copy</button></div>' +
       '<div class="out" id="jf-pointer-value" style="margin-top:8px">—</div>' +
       '<div id="jf-tree" style="margin-top:12px"></div>' +
@@ -427,6 +430,8 @@
     var lastGood = null;
     var nodeIndex = 0;
     var pointerValues = {};
+    /* the node the reader picked; null until they pick one */
+    var selectedPointer = null;
 
     function indentValue() {
       var v = el.indent.value;
@@ -493,6 +498,21 @@
       return html;
     }
 
+    /* Mark the node the reader picked. The tree does not collapse anything,
+       so there is no expanded state to report; aria-current says which node
+       is the one in hand. */
+    function markCurrent() {
+      var buttons = el.tree.querySelectorAll(".jf-key");
+      for (var i = 0; i < buttons.length; i++) {
+        var b = buttons[i];
+        if (selectedPointer !== null && b.getAttribute("data-pointer") === selectedPointer) {
+          b.setAttribute("aria-current", "true");
+        } else {
+          b.removeAttribute("aria-current");
+        }
+      }
+    }
+
     function nodeHtml(value, tokens, label, isRoot) {
       var pointer = pointerOf(tokens);
       pointerValues[pointer] = value;
@@ -529,13 +549,30 @@
           : type === "null"
           ? "jf-type-null"
           : "jf-type-bool";
+      var nodeLabel = isRoot ? "root" : label;
+      /* The key on its own says nothing to a screen reader, so the button
+         carries the whole node: its key, its type and, for a branch, how
+         many children it holds. */
+      var countText = "";
+      var ariaLabel = nodeLabel + ", " + type;
+      if (isBranch) {
+        var count = type === "array" ? value.length : Object.keys(value).length;
+        countText =
+          count +
+          " " +
+          (type === "array" ? "item" : "key") +
+          (count === 1 ? "" : "s");
+        ariaLabel += ", " + countText;
+      }
       var head =
         '<button class="jf-key" type="button" id="' +
         id +
         '" data-pointer="' +
         TK.esc(pointer) +
+        '" aria-label="' +
+        TK.esc(ariaLabel) +
         '">' +
-        TK.esc(isRoot ? "root" : label) +
+        TK.esc(nodeLabel) +
         "</button>" +
         '<span class="' +
         kindClass +
@@ -548,13 +585,7 @@
           TK.esc(preview(value)) +
           "</span>";
       } else {
-        head +=
-          '<span class="jf-leaf mono faint">' +
-          (type === "array"
-            ? value.length + " item" + (value.length === 1 ? "" : "s")
-            : Object.keys(value).length + " key" +
-              (Object.keys(value).length === 1 ? "" : "s")) +
-          "</span>";
+        head += '<span class="jf-leaf mono faint">' + countText + "</span>";
       }
       return "<li>" + head + kids + "</li>";
     }
@@ -616,6 +647,9 @@
       } else {
         el.tree.innerHTML = '<ul class="jf-ul jf-root">' + buildTree(value) + "</ul>";
       }
+      /* the tree has just been drawn again, so the node in hand has to be
+         marked again — the pointer panel still shows it. */
+      markCurrent();
     }
 
     el.input.addEventListener("input", TK.debounce(paint, 140));
@@ -656,6 +690,8 @@
       var btn = e.target.closest("[data-pointer]");
       if (!btn) return;
       var pointer = btn.getAttribute("data-pointer");
+      selectedPointer = pointer;
+      markCurrent();
       el.pointer.textContent = pointer === "" ? "(root)" : pointer;
       var v = pointerValues[pointer];
       el.pointerValue.textContent =
