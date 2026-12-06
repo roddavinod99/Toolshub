@@ -1137,6 +1137,22 @@ html:not([data-theme="light"]) .icon-sun {
   margin-top: 7px;
 }
 
+/* A footer link is 16 px of text on its own, which is a poor touch target
+   on a phone. WCAG 2.2 SC 2.5.8 asks for 24 px, and 4 px of padding above
+   and below gives each link that, with the lists keeping the pitch they
+   had. The link inside the sentence on the footer base line is left
+   alone: its size belongs to the line it sits in. */
+.footer-cols a,
+.footer nav a {
+  display: inline-block;
+  padding-block: 4px;
+}
+
+.footer-cols li + li,
+.footer nav li + li {
+  margin-top: 0;
+}
+
 .footer a {
   font-size: var(--step--1);
   color: var(--ink-dim);

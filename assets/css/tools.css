@@ -124,6 +124,9 @@
 .tool-filter input {
   flex: 1;
   min-width: 0;
+  /* 24 px is the minimum target size under WCAG 2.2 SC 2.5.8; the field
+     itself is the target, so it has to be the tall one. */
+  min-height: 32px;
   background: none;
   border: 0;
   font-size: var(--step--1);
