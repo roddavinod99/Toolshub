@@ -82,41 +82,38 @@ if (missingScripts === 0) {
   console.log("OK: all live tool scripts packaged.");
 }
 
-/* 4. Sensitive files must not ship. */
-const forbidden = [
-  ".git",
-  "opencode.jsonc",
-  "package-lock.json",
-  /* The working tree's local artefacts and internal notes. Caddy serves
-     the release directory as the site root, so anything in here is
-     public. */
-  ".superpowers",
-  ".agents",
-  ".github",
-  ".codegraph",
-  ".playwright-mcp",
-  ".shots-review",
-  "test-results",
-  "playwright-report",
-  "docs",
-  "research",
-  "AGENTS.md",
-  "upgrade.md",
-  "foragent.md",
-  "AUDIT-RESULTS.md",
-  "DEPLOYMENT_READINESS.md",
-  "skills-lock.json"
+/* 4. The release holds the site and nothing else. Caddy serves the
+   release directory as the site root, so anything in here is public:
+   the agent ledgers, the CodeGraph index, the Playwright artefacts and
+   the internal notes must all stay out. */
+const expectedRoot = [
+  ".dockerignore",
+  "Dockerfile",
+  "LICENSE",
+  "ads.txt",
+  "assets",
+  "llms.txt",
+  "package.json",
+  "robots.txt",
+  "server.js",
+  "sitemap.xml",
+  "tools"
 ];
-for (const name of forbidden) {
-  if (fs.existsSync(path.join(DIST, name))) {
-    fail("forbidden file shipped in dist/: " + name);
-  }
+const shippedRoot = fs.readdirSync(DIST, { withFileTypes: true })
+  .map((e) => e.name)
+  .filter((name) => !/\.html$/.test(name))
+  .sort();
+const expected = expectedRoot.slice().sort();
+if (JSON.stringify(shippedRoot) !== JSON.stringify(expected)) {
+  fail(
+    "dist/ root holds " + JSON.stringify(shippedRoot) + " — expected " + JSON.stringify(expected)
+  );
 }
 if (!failures) {
-  console.log("OK: no forbidden files shipped.");
+  console.log("OK: dist/ holds the site and nothing else.");
 }
 
-/* 5. No log file anywhere in the release, and no Playwright artefacts. */
+/* 5. No log file anywhere in the release, and no local artefact. */
 function walk(dir) {
   const out = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
