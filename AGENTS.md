@@ -39,9 +39,9 @@ Apply the referenced requirements throughout implementation and final validation
 ## Commands
 
 - `npm run dev` — hybrid static + API server on `http://127.0.0.1:9876` (override `PORT`). Serves static files and proxies public API calls through `/api/*`.
-- `npm test` — unit tests (`node:test` on `tests/unit/`) then Playwright E2E (Chromium/Firefox/WebKit); starts the dev server itself if port 9876 isn't serving
+- `npm test` — unit tests (`node:test` on `tests/unit/`) then Playwright E2E (Chromium only); starts the dev server itself if port 9876 isn't serving
 - `npm run test:unit` — unit tests only
-- `npm run test:e2e` — Playwright against `tests/e2e/playwright.config.js` (`TEST_BASE_URL` defaults to `http://127.0.0.1:9876`)
+- `npm run test:e2e` — Playwright against `tests/e2e/playwright.config.js` (`TEST_BASE_URL` defaults to `http://127.0.0.1:9876`). The config's `webServer` block starts `tests/utils/server.js` on that port when nothing is serving there and reuses a server that already is.
 - `npm run qa` — `test:unit && test:e2e`
 
 **API proxy endpoints** (in `server.js`): `/api/health`, `/api/currencies`, `/api/convert`, `/api/latest-rates`, `/api/weather`, `/api/countries`, `/api/holidays`, `/api/pokemon/:name`. Frontend tool code calls these instead of third-party APIs directly (avoids CORS, no keys exposed).
@@ -57,9 +57,9 @@ Proxy rules the browser depends on:
 
 ## Tests
 
-- E2E runs 3 browsers; CI goes headless with `--no-sandbox`, 2 retries, 3 workers. Pages load over HTTP via the dev server — never `file://`.
+- E2E runs Chromium only (owner decision 2026-12-06). `npm run test:e2e` starts its own test server through the config's `webServer` block; `npm test` starts one first and the config reuses it. CI goes headless with `--no-sandbox`, 2 retries, 3 workers. Pages load over HTTP via the dev server — never `file://`.
 - `tests/unit/registry.test.js` enforces: tool ids kebab-case, status `live`/`wip`/`planned`, category exists, every `live` tool has `assets/js/tools/<id>.js` on disk.
-- The working tree has **known pre-existing test failures** — `npm test` is not green yet. Do not claim it is without running it.
+- `npm test` was green on 2026-12-06 (97 unit, 306 E2E on Chromium) after the Task 0 fixes recorded in `docs/superpowers/plans/2026-12-06-baseline.md`. Do not claim it is green without running it; a failure that is not in that baseline is new.
 
 ## Adding a tool
 

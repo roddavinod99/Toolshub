@@ -97,8 +97,13 @@ for (const tool of REPRESENTATIVE_TOOLS) {
       return;
     }
 
-    // Clicking any primary button must not throw an unhandled error
-    const primary = page.locator("button.btn--primary, button[type=button]").first();
+    // Clicking any primary button must not throw an unhandled error.
+    // Scoped to #tool-root: the shared chrome's first type=button is the
+    // sidebar's close control, which is inert while the sidebar is collapsed,
+    // so an unscoped locator waited on it until the test timed out.
+    const primary = page
+      .locator("#tool-root button.btn--primary:visible, #tool-root button[type=button]:visible")
+      .first();
     if ((await primary.count()) > 0) {
       const errors = [];
       page.on("pageerror", (err) => errors.push(err.message));
