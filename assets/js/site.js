@@ -58,6 +58,12 @@
     '<circle cx="8" cy="8" r="5.4"/>' +
     '<path d="M8 2.6v10.8a5.4 5.4 0 0 0 0-10.8Z" fill="currentColor" stroke="none"/></svg>';
 
+  /* a keyboard: the single-key shortcut toggle */
+  var ICON_KEYS =
+    '<svg class="icon-keys" viewBox="0 0 16 16" aria-hidden="true">' +
+    '<rect x="1.3" y="3.8" width="13.4" height="8.4" rx="1.6"/>' +
+    '<path d="M4 6.4h.01M6.6 6.4h.01M9.2 6.4h.01M11.8 6.4h.01M4.2 9.6h7.6"/></svg>';
+
   function searchMarkup(big) {
     var placeholder = "Search " + TB.totals.tools + " tools";
     return (
@@ -104,6 +110,10 @@
       ICON_CONTRAST + "<span>contrast</span></button>" +
       '<button class="theme-btn" id="theme" type="button" aria-label="Switch colour theme">' +
       ICON_SUN + ICON_MOON + "<span>theme</span></button>" +
+      '<button class="theme-btn" id="keys" type="button" aria-pressed="' +
+      (keysEnabled() ? "true" : "false") + '" aria-label="' +
+      keysLabel(keysEnabled()) + '">' +
+      ICON_KEYS + "<span>keys</span></button>" +
       "</div>" +
       "</div>";
 
@@ -141,6 +151,7 @@
       "<li><kbd>Ctrl</kbd><kbd>K</kbd><span>search anywhere</span></li>" +
       "<li><kbd>f</kbd><span>filter a bench</span></li>" +
       "<li><kbd>esc</kbd><span>close results</span></li>" +
+      "<li><span>turn the single-key shortcuts off with the keys button</span></li>" +
       "</ul></div>" +
       '<nav aria-labelledby="footer-site"><h2 id="footer-site">Site</h2><ul>' +
       '<li><a href="' + href("all-tools.html") + '">All tools</a></li>' +
@@ -305,6 +316,69 @@
     window.addEventListener("storage", function (e) {
       if (e.key !== CONTRAST_KEY) return;
       applyContrast(e.newValue, false);
+    });
+  }
+
+  /* ------------------------------------------------- keyboard shortcuts */
+
+  var KEYS_KEY = "tb-keys";
+
+  /* WCAG 2.1 SC 2.1.4: a single-character shortcut has to be turn-off-able.
+     The reader's choice is what counts, so only an explicit "off" turns the
+     shortcuts off; any other stored value (including a corrupt one) leaves
+     them on, and a browser that blocks storage must not break the page. */
+  function keysEnabled() {
+    try {
+      return localStorage.getItem(KEYS_KEY) !== "off";
+    } catch (err) {
+      return true;
+    }
+  }
+
+  /* the button has to say what it does next, not just what it is */
+  function keysLabel(on) {
+    return on ? "Turn off keyboard shortcuts" : "Turn on keyboard shortcuts";
+  }
+
+  function setKeys(on) {
+    try {
+      if (on) localStorage.removeItem(KEYS_KEY);
+      else localStorage.setItem(KEYS_KEY, "off");
+    } catch (err) {}
+    if (document.body) {
+      document.body.dispatchEvent(
+        new CustomEvent("tb:keys", { bubbles: true, detail: { on: !!on } })
+      );
+    }
+  }
+
+  function labelKeys(on) {
+    var btn = document.getElementById("keys");
+    if (!btn) return;
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.setAttribute("aria-label", keysLabel(on));
+    btn.setAttribute("title", keysLabel(on));
+  }
+
+  function wireKeys() {
+    var btn = document.getElementById("keys");
+    if (!btn) return;
+    labelKeys(keysEnabled());
+    btn.addEventListener("click", function () {
+      setKeys(!keysEnabled());
+    });
+
+    /* the event is the one place the state changes, so the button follows
+       it whether the reader pressed the button or a script called the
+       helper. */
+    document.body.addEventListener("tb:keys", function (e) {
+      labelKeys(!!(e.detail && e.detail.on));
+    });
+
+    /* follow a choice made in another tab, like the theme does */
+    window.addEventListener("storage", function (e) {
+      if (e.key !== KEYS_KEY) return;
+      labelKeys(e.newValue !== "off");
     });
   }
 
@@ -630,7 +704,7 @@
     document.addEventListener("keydown", function (e) {
       var tag = (document.activeElement && document.activeElement.tagName) || "";
       var typing = tag === "INPUT" || tag === "TEXTAREA";
-      if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey && keysEnabled()) {
         e.preventDefault();
         input.focus();
         input.select();
@@ -883,6 +957,7 @@
     wireShare();
     wireProgress();
     wireConsentControl();
+    wireKeys();
     document.documentElement.setAttribute("data-tb-ready", "true");
     /* bubbles: true so a listener on document sees it too. The event is
        dispatched on document.body, and a CustomEvent does not bubble unless
@@ -909,4 +984,6 @@
 
   window.TB_pad = pad;
   window.TB_mountSearch = mountSearch;
+  window.TB_keysEnabled = keysEnabled;
+  window.TB_setKeys = setKeys;
 })();

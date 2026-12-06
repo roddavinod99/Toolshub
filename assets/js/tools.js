@@ -169,7 +169,8 @@
       render(input.value);
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "f" && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) {
+      if (e.key === "f" && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) &&
+          window.TB_keysEnabled && window.TB_keysEnabled()) {
         e.preventDefault();
         input.focus();
       }

@@ -597,6 +597,7 @@
 
     document.addEventListener("keydown", function (e) {
       if (e.key !== "r" || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (window.TB_keysEnabled && !window.TB_keysEnabled()) return;
       var tag = (e.target.tagName || "").toLowerCase();
       if (tag === "input" || tag === "textarea" || tag === "select") return;
       generate();

@@ -398,11 +398,13 @@
     /* "/" is the site-wide search shortcut, bound on document by site.js.
        A calculator page is the one place where the key means division, so
        this capture listener takes it before site.js sees it. Ctrl K still
-       opens search, and the hint under the keypad says so. */
+       opens search, and the hint under the keypad says so. The reader's
+       keys toggle turns it off like any other single-key shortcut. */
     document.addEventListener(
       "keydown",
       function (e) {
         if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+        if (window.TB_keysEnabled && !window.TB_keysEnabled()) return;
         var el = document.activeElement;
         var tag = el ? el.tagName : "";
         if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
