@@ -13,35 +13,75 @@ if they do.
    ports 80/443. Confirm DNS ownership and whether `devstackio.com` and
    `tools.devstackio.com` already host other content.
 2. Obtain an approved commit/snapshot. On that exact snapshot run `npm ci`,
-   `npm audit --omit=dev --audit-level=high` and `npm test`. Stop if any check
-   fails. The current working tree has known pre-existing test failures; this
-   step is **not** green yet. The packaging step (`npm run package`) does not
-   exist — the release pipeline has to be rebuilt before anything can be
-   published.
-3. Verify the packaged release contains only intended public files. Record a
-   release ID and checksum of the packaged artifact. Do not put credentials or
-   a Git checkout under the public document root.
+   `npm audit --omit=dev --audit-level=high`, `npm test` and
+   `npm run package:check`. Stop if any check fails. All four are green on
+   `main` as of 2026-12-07 (196 unit, 351 Chromium E2E, 0 audit findings);
+   a failure on a later snapshot is new.
+3. Verify the packaged release contains only intended public files:
+   `npm run package` builds `dist/` from an allow-list and
+   `npm run package:check` asserts the result. Record a release ID and
+   checksum of the packaged artifact. Do not put credentials or a Git
+   checkout under the public document root.
 4. Ask the owner to approve the exact release, DNS/firewall changes, and
    rollback target. Do not run the remaining steps on a production VM without
    this approval.
+
+## How the pieces fit
+
+Caddy is the only process reachable from the internet. It terminates TLS,
+serves the static release from `/srv/devstackio/current` and forwards every
+`/api/*` request to the Node server on `127.0.0.1:9876`. The Node server
+(`server.js`, shipped inside the release) binds the loopback interface only,
+so the proxy port is never exposed. The API-backed tools — currency,
+weather, holidays, Pokémon, country info — answer nothing without it.
+
+```
+internet ──443──▶ Caddy ──┬── static files ──▶ /srv/devstackio/current
+                          └── /api/* ──▶ 127.0.0.1:9876 (server.js)
+```
 
 ## Prepare the VM
 
 - In OCI, allow TCP 80/443 from the internet on the instance NSG or subnet
   security list and allow the same ports in the guest firewall. Restrict SSH
   (TCP 22) to the operator's source IP. Confirm public subnet routing through
-  an Internet Gateway. Do not expose any development/test port.
+  an Internet Gateway. Do not expose any development/test port — including
+  9876.
 - Point `www.devstackio.com` A record to the stable public IP. Add AAAA only
   if IPv6 routing is configured and tested. Do not repoint existing apex or
   `tools` records until their intended behavior is confirmed.
+- Install Node.js 24 or 26 (the Active LTS lines; Node 20 reached end of
+  life in April 2026) from NodeSource or the distro package. `package.json`
+  declares `"engines": { "node": ">=24" }`.
 - Install Caddy from its [official package repository](https://caddyserver.com/docs/install)
   and configure it as a managed service. Copy `deploy/Caddyfile` into the
   service's configured Caddyfile location. Validate with
   `sudo caddy validate --config /etc/caddy/Caddyfile` before reloading with
-  `sudo systemctl reload caddy`. Let Caddy manage TLS certificates.
+  `sudo systemctl reload caddy`. Let Caddy manage TLS certificates. The
+  Caddyfile proxies `/api/*` to `127.0.0.1:9876` and lists the Google
+  Analytics origins in its CSP; without those the browser blocks the
+  analytics tag in production.
+- Install the API service: create its user, copy the unit, enable it.
+
+  ```sh
+  sudo useradd --system --home /srv/devstackio --shell /usr/sbin/nologin devstackio
+  sudo cp deploy/devstackio-api.service /etc/systemd/system/
+  sudo systemctl daemon-reload
+  sudo systemctl enable --now devstackio-api
+  ```
+
+  The unit runs `server.js` from `/srv/devstackio/current` as the
+  unprivileged `devstackio` user with `PORT=9876`, restarts on failure and
+  is sandboxed (`ProtectSystem=strict`, `PrivateTmp`, no capabilities,
+  `AF_INET`/`AF_INET6` only). It deliberately does **not** set
+  `MemoryDenyWriteExecute`: V8's JIT needs writable-then-executable pages
+  and Node 24+ dies at startup with that directive. Check it with
+  `systemctl status devstackio-api` and `journalctl -u devstackio-api`.
 - Give the deploy account write access to `/srv/devstackio/releases` but not
   `/etc/caddy` or TLS private keys. The Caddy service needs read access to the
-  published release. Use a dedicated operator account with SSH keys.
+  published release; the `devstackio` user needs read access to the
+  release it runs from (`chown -R root:devstackio`, `chmod -R g+rX`). Use a
+  dedicated operator account with SSH keys.
 
 ## Cloudflare security (domain edge)
 
@@ -88,21 +128,32 @@ Before pointing DNS at the Oracle VM, configure Cloudflare as the edge proxy:
 
 For each approved release, copy the contents of `dist/` to a **new** directory
 `/srv/devstackio/releases/<release-id>/`; do not overwrite the active release.
-Verify permissions and the artifact checksum, then atomically switch the link:
+Make it readable by the service user, verify the artifact checksum, restart
+the API service (it reads `server.js` from `current` at start, so a new
+release is not live until it restarts), then atomically switch the link:
 
 ```sh
+sudo chown -R root:devstackio /srv/devstackio/releases/<release-id>
+sudo chmod -R g+rX /srv/devstackio/releases/<release-id>
 cd /srv/devstackio
 ln -s releases/<release-id> current.next
 mv -Tf current.next current
+sudo systemctl restart devstackio-api
 ```
 
 Record the previous `current` target before switching. To roll back, repeat
-the two commands with that previous release ID. If the Caddyfile changed,
-restore the previous validated config and reload Caddy as well. If DNS was
-changed, determine whether it also needs to be reverted.
+the two link commands with that previous release ID and restart the API
+service again. If the Caddyfile changed, restore the previous validated
+config and reload Caddy as well. If DNS was changed, determine whether it
+also needs to be reverted.
 
 After switching, verify HTTPS and certificate, homepage, representative tool
 and legal pages, `robots.txt`, `sitemap.xml`, missing-path 404, redirects, and
-the response to `/package-lock.json` (must be 404).
-Check Caddy logs with `journalctl -u caddy`. Keep at least one verified prior
-release until the new one has survived the monitoring window.
+the response to `/package-lock.json` (must be 404). Then verify the API
+through Caddy: `/api/health` must answer `200` with JSON, and one
+representative proxied tool (for example `/api/countries`) must answer `200`.
+A `502` from `/api/*` means Caddy cannot reach `127.0.0.1:9876` — check
+`systemctl status devstackio-api` first.
+Check Caddy logs with `journalctl -u caddy` and the API logs with
+`journalctl -u devstackio-api`. Keep at least one verified prior release
+until the new one has survived the monitoring window.

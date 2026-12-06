@@ -91,12 +91,19 @@ Every tool page is a shell; the shared runtime in `assets/js/toolkit.js` owns th
 
 - `opencode.jsonc` — contains API keys (context7, Google/Pagespeed). Gitignored; never add it.
 - Also gitignored: `node_modules/`, `dist/`, `.shots-*.png`, `*.log`, `serve.out`, `serve.err`, `.playwright-mcp/`, `test-results/`, `playwright-report/`, `.vscode/`, `.idea/`.
+- `package-lock.json` **is** tracked (since 2026-12-07). `npm ci` refuses to run without it and `npm audit` checks against it. It does not ship: the packaging allow-list excludes it, and `/package-lock.json` must return 404 on the published release.
 
 ## Deploy
 
-See `deploy/README.md`: Oracle VM + Caddy. The release pipeline is built — `npm run package` produces `dist/` from the repo root; `npm run package:check` verifies completeness. Release flow: `npm ci`, `npm audit --omit=dev --audit-level=high`, `npm test`, `npm run package:check`, `npm run package`, then atomic symlink swap `releases/<id> -> current`. Verify `/package-lock.json` returns 404 on the published release.
+See `deploy/README.md`: Oracle VM + Caddy. The release pipeline is built — `npm run package` produces `dist/` from the repo root; `npm run package:check` verifies completeness. Release flow: `npm ci`, `npm audit --omit=dev --audit-level=high`, `npm test`, `npm run package:check`, `npm run package`, then atomic symlink swap `releases/<id> -> current` and `systemctl restart devstackio-api`. Verify `/package-lock.json` returns 404 and `/api/health` returns 200 on the published release.
 
-**Open gap:** the API-backed tools need `server.js` running behind Caddy for `/api/*` — a static package cannot serve `/api/*`, so the four API tools answer nothing in production until the release runs the Node server and proxies `/api/*` to it. Do not assume a static release makes the API tools work.
+**Runtime.** Node 24 or 26 (`"engines": { "node": ">=24" }` in `package.json`; Node 20 reached end of life in April 2026). `playwright` is a dev dependency — a production install (`npm ci --omit=dev`) does not pull it or its browser download.
+
+**Two processes, one public port.** Caddy terminates TLS, serves the static release from `/srv/devstackio/current` and forwards `/api/*` to `server.js` on `127.0.0.1:9876` (`deploy/Caddyfile`). `server.js` ships inside the release and runs under `deploy/devstackio-api.service` as the unprivileged `devstackio` user. It binds the loopback interface by default; the `HOST` env overrides that, and the Dockerfile sets `HOST=0.0.0.0` because a published container port cannot reach a loopback-bound listener. A new release is not live until the API service restarts — `server.js` is read at start.
+
+**CSP and analytics.** The Caddyfile's CSP lists exactly the origins Google documents for "Google Analytics without any Ads features" (`googletagmanager.com` for the script, `*.google-analytics.com` and `*.google.com` for beacons). The tag loads only after the reader opts in (`assets/js/analytics.js`). The E2E test server sends no CSP header, so this interaction is exercised only in production — check the browser console on the live site after the first deploy.
+
+**Docker.** The `Dockerfile` is multi-stage on `node:26-alpine`: the builder runs `npm run package`, the runner copies `dist/` plus production `node_modules` and nothing else, and runs as the base image's `node` user. `.dockerignore` is an allow-list, so the build context never holds the ledgers, the CodeGraph index or the internal notes. Docker is not installed on the development machine, so the image has not been built locally; the packaged `dist/` it copies is the same artifact the release serves, and that has been served and probed on port 9877.
 
 ## NON-NEGOTIABLE: House M.D. bait-driven root cause debugging
 
