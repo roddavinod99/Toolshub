@@ -80,8 +80,8 @@
     <div class="callout">
       <b>The short version.</b> This pre-launch site has no advertising SDK.
       It stores display preferences and an analytics choice locally. On the planned production
-      host, Google Analytics runs by default (opt-out model) because using the site indicates
-      agreement to the Terms. You can turn it off at any time using the footer's analytics
+      host, Google Analytics 4 runs only if you allow it from the Analytics choices banner.
+      You can change that choice at any time using the footer's analytics
       choices button. The site uses Google Consent Mode v2 to signal your preference to Google.
     </div>
 
@@ -112,9 +112,9 @@
     <h3>2.2 Analytics (optional)</h3>
     <p>On the production site only, Google Analytics 4 helps us see which pages are used. Google
     can set cookies such as <code>_ga</code> and <code>_ga_<container></code>, which can
-    last up to two years depending on Google settings and browser limits. Analytics runs by
-    default (opt-out model) because using the site indicates agreement to the Terms; you can
-    turn it off at any time. It is inactive on development hosts and <code>file://</code>.
+    last up to two years depending on Google settings and browser limits. Those cookies are set
+    only after you allow analytics, and Analytics runs only if you allow it from the Analytics
+    choices banner. It is inactive on development hosts and <code>file://</code>.
     The site uses Google Consent Mode v2 to signal your preference to Google. Withdrawing
     stops future site analytics and removes first-party GA cookies where the browser permits.</p>
 
@@ -135,7 +135,7 @@
       <li><b>Analytics.</b> Use "Change analytics choices" in the footer to grant or
       withdraw permission. You can also clear this site's browser data.</li>
       <li><b>Global Privacy Control.</b> If the browser exposes a GPC signal to
-      JavaScript, the site's GA4 loader defaults to off. There is no ad sharing now.</li>
+      JavaScript, the site's GA4 loader does not run. There is no ad sharing now.</li>
       <li><b>Withdraw consent.</b> Reopen analytics choices from the footer; withdrawing
       does not undo data Google already received.</li>
     </ul>

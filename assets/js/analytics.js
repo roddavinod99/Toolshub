@@ -1,7 +1,10 @@
-/* Production-only GA4 with Google Consent Mode v2.
-   Consent model: on the production host, analytics runs by default because
-   using the site agrees to the Terms. The reader can turn it off at any
-   time, and a Global Privacy Control signal keeps it off. No ad network is loaded. */
+/* Production-only GA4 with Google Consent Mode v2 (basic mode).
+   Consent model: analytics is opt-in. Nothing is sent to Google until the
+   reader explicitly allows analytics in the banner, and the Google tag is not
+   loaded before that happens, so no data — not even the consent status —
+   reaches Google ahead of the choice. The reader can change their mind at
+   any time, and a Global Privacy Control signal keeps analytics off.
+   No ad network is loaded. */
 (function () {
   "use strict";
   if (location.hostname !== "www.devstackio.com") return;
@@ -13,25 +16,12 @@
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
 
-  /* Consent Mode v2: set default state BEFORE loading gtag.js.
-     Advanced mode: tags fire but respect consent signals.
-     Analytics is on by default (opt-out model), but respects stored refusal and GPC. */
-  var privacy = window.TB_PRIVACY;
-  var analyticsDefault = "granted"; // default: opt-out model = analytics on
-
-  if (privacy) {
-    /* Respect stored refusal and GPC when setting default consent.
-       analyticsAllowed() returns false if user refused or GPC is active. */
-    if (!privacy.analyticsAllowed()) {
-      analyticsDefault = "denied";
-    }
-  } else if (navigator.globalPrivacyControl === true) {
-    /* Fallback: consent script missing but GPC is active */
-    analyticsDefault = "denied";
-  }
-
+  /* Consent Mode v2, basic mode: the default is denied and the tag itself
+     is withheld until the reader allows analytics. wait_for_update lets an
+     async consent update land before the tag fires. The default must come
+     before any command that sends measurement data, so it comes first. */
   gtag("consent", "default", {
-    analytics_storage: analyticsDefault,
+    analytics_storage: "denied",
     ad_storage: "denied",
     ad_user_data: "denied",
     ad_personalization: "denied",
@@ -62,18 +52,25 @@
     });
   }
 
-  /* Load gtag.js immediately; consent default is already set above. */
-  loadGtag();
+  var privacy = window.TB_PRIVACY;
+  if (!privacy) return; /* fail closed if the consent script is missing */
 
-  if (!privacy) return; /* fail closed if consent script is missing */
-
-  /* When the reader changes their choice (or GPC is detected), update consent. */
-  privacy.subscribe(function (allowed) {
+  /* Report the choice and, when it is a grant, let the Google tag in. */
+  function apply(allowed) {
     updateConsent(allowed);
-  });
-
-  /* Also handle GPC changes if the consent script notifies us. */
-  if (privacy.gpc) {
-    updateConsent(false);
+    if (allowed) loadGtag();
   }
+
+  /* A choice made on an earlier page is applied here too: Google asks for
+     the update command on subsequent pages, not only on the page where the
+     reader clicks. */
+  if (privacy.analyticsAllowed()) apply(true);
+
+  /* When the reader changes their choice, report it and load or keep the tag
+     out accordingly. */
+  privacy.subscribe(apply);
+
+  /* A Global Privacy Control signal keeps the loader off; the default above
+     is already denied, so this only states it explicitly. */
+  if (privacy.gpc) updateConsent(false);
 })();

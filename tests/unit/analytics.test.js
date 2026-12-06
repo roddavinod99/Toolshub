@@ -1,15 +1,15 @@
 /* ==========================================================================
    Devstackio Tools — unit tests: analytics choice and loader
 
-   The production host runs GA4 by default (using the site agrees to the
-   Terms). The reader can turn analytics off, and a Global Privacy Control
-   signal keeps it off. These tests pin that boundary:
+   Google Analytics 4 is opt-in. Nothing is sent to Google until the reader
+   explicitly allows analytics in the banner, and the Google tag is not even
+   loaded before that happens (Google's basic consent mode). These tests pin
+   that boundary:
 
-   - the consent module reports the effective state (default on, refusal off,
-     GPC off, a refusal that does not quietly expire);
-   - the loader starts once, stays off when the reader refuses, stops when
-     the reader refuses after it started, and never runs off the production
-     host;
+   - the consent module reports the effective state (no choice off, acceptance
+     on, refusal off, GPC off, a refusal that does not quietly expire);
+   - the loader stays unloaded until a grant, loads exactly once, reports the
+     change when the reader withdraws, and never runs off the production host;
    - the public notices describe the loader that actually ships.
    ========================================================================== */
 
@@ -43,8 +43,14 @@ function makeBrowser(options) {
   const storage = new Map();
   if (settings.stored !== null) storage.set("tb-consent", settings.stored);
 
+  /* A cookie jar: enough of the document.cookie contract to see a _ga
+     cookie appear and disappear. */
+  const jar = new Map();
+
+  /* Timers the test can fire by hand, so the cookie sweep is deterministic. */
+  const timers = [];
+
   const scripts = [];
-  const subscribers = [];
   const windowListeners = {};
   const banner = { mounted: false, removed: false, html: "", buttons: {} };
 
@@ -85,7 +91,6 @@ function makeBrowser(options) {
 
   const document = {
     readyState: "complete",
-    cookie: "",
     body: body,
     head: {
       appendChild: function (el) { scripts.push(el.src); }
@@ -100,6 +105,20 @@ function makeBrowser(options) {
     addEventListener: function () {},
     querySelector: function () { return null; }
   };
+  Object.defineProperty(document, "cookie", {
+    get: function () {
+      return Array.from(jar, function (entry) { return entry[0] + "=" + entry[1]; }).join("; ");
+    },
+    set: function (value) {
+      const parts = String(value).split(";");
+      const first = parts[0].split("=");
+      const name = first[0].trim();
+      const val = first.slice(1).join("=");
+      const expired = /max-age\s*=\s*0/i.test(value);
+      if (expired) jar.delete(name);
+      else jar.set(name, val);
+    }
+  });
 
   const sandbox = {
     console: console,
@@ -110,7 +129,9 @@ function makeBrowser(options) {
       getItem: function (key) { return storage.has(key) ? storage.get(key) : null; },
       setItem: function (key, value) { storage.set(key, String(value)); },
       removeItem: function (key) { storage.delete(key); }
-    }
+    },
+    setTimeout: function (fn, ms) { timers.push({ fn: fn, ms: ms, cancelled: false }); return timers.length; },
+    clearTimeout: function (id) { const t = timers[id - 1]; if (t) t.cancelled = true; }
   };
   sandbox.window = sandbox;
   sandbox.window.addEventListener = function (type, fn) {
@@ -125,7 +146,19 @@ function makeBrowser(options) {
     storage: storage,
     scripts: scripts,
     banner: banner,
-    subscribers: subscribers,
+    jar: jar,
+    /* Fire the pending timers, as if the delay had passed. */
+    runTimers: function () {
+      const pending = timers.filter(function (t) { return !t.cancelled; });
+      timers.length = 0;
+      pending.forEach(function (t) { t.fn(); });
+    },
+    setCookie: function (name, value) { document.cookie = name + "=" + value + "; path=/"; },
+    getCookie: function (name) {
+      const found = Array.from(jar, function (entry) { return entry[0] + "=" + entry[1]; })
+        .find(function (c) { return c.split("=")[0] === name; });
+      return found === undefined ? null : found.split("=").slice(1).join("=");
+    },
     run: function (file) { vm.runInContext(read(file), context, { filename: file }); },
     loadAll: function () {
       this.run("assets/js/consent.js");
@@ -136,16 +169,21 @@ function makeBrowser(options) {
       const button = banner.buttons[id];
       if (!button) throw new Error("banner button not found: " + id);
       button.click();
+    },
+    consentCalls: function (kind) {
+      return (sandbox.dataLayer || []).filter(function (call) {
+        return call[0] === "consent" && call[1] === kind;
+      });
     }
   };
 }
 
 /* ------------------------------------------------------------ consent state */
 
-test("analytics runs by default when the reader has made no choice", () => {
+test("analytics is off until the reader accepts", () => {
   const browser = makeBrowser();
   const privacy = browser.loadAll();
-  assert.equal(privacy.analyticsAllowed(), true);
+  assert.equal(privacy.analyticsAllowed(), false);
   assert.equal(privacy.gpc, false);
 });
 
@@ -157,7 +195,7 @@ test("a stored refusal keeps analytics off", () => {
   assert.equal(privacy.analyticsAllowed(), false);
 });
 
-test("a stored acceptance keeps analytics on", () => {
+test("a stored acceptance turns analytics on", () => {
   const browser = makeBrowser({
     stored: JSON.stringify({ analytics: true, updated: new Date().toISOString() })
   });
@@ -175,18 +213,36 @@ test("Global Privacy Control overrides a stored acceptance", () => {
   assert.equal(privacy.gpc, true);
 });
 
-test("a malformed choice falls back to the default", () => {
-  const browser = makeBrowser({ stored: "{not json" });
-  const privacy = browser.loadAll();
-  assert.equal(privacy.analyticsAllowed(), true);
+test("a Global Privacy Control signal is not stored as a refusal", () => {
+  const browser = makeBrowser({ gpc: true });
+  browser.loadAll();
+  assert.equal(
+    browser.storage.get("tb-consent"),
+    undefined,
+    "the signal can be switched off later; a stored refusal would outlive it"
+  );
 });
 
-test("an expired acceptance falls back to the default", () => {
+test("the banner is shown under Global Privacy Control, with the allow button disabled", () => {
+  const browser = makeBrowser({ gpc: true });
+  browser.loadAll();
+  assert.ok(browser.banner.mounted, "the banner should still explain the signal");
+  assert.match(browser.banner.html, /Global Privacy Control/i);
+  assert.match(browser.banner.html, /id="cb-accept"[^>]*disabled/);
+});
+
+test("a malformed choice falls back to off", () => {
+  const browser = makeBrowser({ stored: "{not json" });
+  const privacy = browser.loadAll();
+  assert.equal(privacy.analyticsAllowed(), false);
+});
+
+test("an expired acceptance falls back to off", () => {
   const browser = makeBrowser({
     stored: JSON.stringify({ analytics: true, updated: daysAgo(200) })
   });
   const privacy = browser.loadAll();
-  assert.equal(privacy.analyticsAllowed(), true);
+  assert.equal(privacy.analyticsAllowed(), false);
 });
 
 test("a refusal is remembered even when the record is old", () => {
@@ -213,63 +269,91 @@ test("turning analytics off is reported to subscribers and stored", () => {
   assert.equal(stored.analytics, false);
 });
 
-test("keeping analytics on is reported to subscribers", () => {
-  const browser = makeBrowser();
-  const privacy = browser.loadAll();
-  const seen = [];
-  privacy.subscribe(function (allowed) { seen.push(allowed); });
-  browser.click("cb-accept");
-  assert.deepEqual(seen, [true]);
-  assert.equal(privacy.analyticsAllowed(), true);
-});
-
-test("the banner says analytics runs by default instead of asking for permission", () => {
+test("the banner asks for permission", () => {
   const browser = makeBrowser();
   browser.loadAll();
   const html = browser.banner.html;
-  assert.match(html, /runs on this site by default/i);
-  assert.doesNotMatch(html, /with your permission/i);
+  assert.match(html, /only if you allow it/i);
+  assert.doesNotMatch(html, /runs on this site by default/i);
+  assert.doesNotMatch(html, /turn it off at any time/i);
   assert.match(html, /cookies\.html/);
   assert.match(html, /privacy\.html/);
 });
 
+test("the banner's accept button is the primary action and reject is quiet", () => {
+  const browser = makeBrowser();
+  browser.loadAll();
+  const html = browser.banner.html;
+  const accept = /<button[^>]*id="cb-accept"[^>]*>[^<]*<\/button>/.exec(html);
+  const reject = /<button[^>]*id="cb-reject"[^>]*>[^<]*<\/button>/.exec(html);
+  assert.ok(accept, "no accept button");
+  assert.ok(reject, "no reject button");
+  assert.match(accept[0], /btn--primary/, "the accept button is not primary");
+  assert.match(reject[0], /btn--quiet/, "the reject button is not quiet");
+  assert.match(accept[0], /Allow analytics/i);
+  assert.match(reject[0], /No thanks/i);
+});
+
 /* ------------------------------------------------------------- ga4 loader */
 
-test("GA4 loads gtag.js on the production host", () => {
+test("GA4 does not request gtag.js before consent", () => {
   const browser = makeBrowser();
+  browser.loadAll();
+  assert.equal(browser.scripts.length, 0);
+});
+
+test("GA4 requests gtag.js once after acceptance", () => {
+  const browser = makeBrowser();
+  browser.loadAll();
+  browser.click("cb-accept");
+  assert.equal(browser.scripts.length, 1);
+  assert.match(browser.scripts[0], /googletagmanager\.com\/gtag\/js/);
+  assert.match(browser.scripts[0], new RegExp(GA_ID));
+});
+
+test("GA4 requests gtag.js once for a returning reader who already accepted", () => {
+  const browser = makeBrowser({
+    stored: JSON.stringify({ analytics: true, updated: new Date().toISOString() })
+  });
   browser.loadAll();
   assert.equal(browser.scripts.length, 1);
   assert.match(browser.scripts[0], /googletagmanager\.com\/gtag\/js/);
 });
 
-test("GA4 sets consent default to granted when no refusal and no GPC", () => {
+test("GA4 does not request gtag.js for a stored refusal", () => {
+  const browser = makeBrowser({
+    stored: JSON.stringify({ analytics: false, updated: new Date().toISOString() })
+  });
+  browser.loadAll();
+  assert.equal(browser.scripts.length, 0);
+});
+
+test("GA4 does not request gtag.js when Global Privacy Control is active", () => {
+  const browser = makeBrowser({ gpc: true });
+  browser.loadAll();
+  assert.equal(browser.scripts.length, 0);
+});
+
+test("consent default is denied", () => {
   const browser = makeBrowser();
   browser.loadAll();
   const dataLayer = browser.sandbox.dataLayer;
   const consentDefault = dataLayer.find(call => call[0] === "consent" && call[1] === "default");
   assert.ok(consentDefault, "consent default command should be in dataLayer");
-  assert.equal(consentDefault[2].analytics_storage, "granted");
+  assert.equal(consentDefault[2].analytics_storage, "denied");
   assert.equal(consentDefault[2].ad_storage, "denied");
   assert.equal(consentDefault[2].ad_user_data, "denied");
   assert.equal(consentDefault[2].ad_personalization, "denied");
 });
 
-test("GA4 sets consent default to denied when GPC is active", () => {
-  const browser = makeBrowser({ gpc: true });
-  browser.loadAll();
-  const dataLayer = browser.sandbox.dataLayer;
-  const consentDefault = dataLayer.find(call => call[0] === "consent" && call[1] === "default");
-  assert.ok(consentDefault, "consent default command should be in dataLayer");
-  assert.equal(consentDefault[2].analytics_storage, "denied");
-});
-
-test("GA4 sets consent default to denied when user has refused", () => {
+test("consent default is denied even for a reader who already accepted", () => {
   const browser = makeBrowser({
-    stored: JSON.stringify({ analytics: false, updated: new Date().toISOString() })
+    stored: JSON.stringify({ analytics: true, updated: new Date().toISOString() })
   });
   browser.loadAll();
-  const dataLayer = browser.sandbox.dataLayer;
-  const consentDefault = dataLayer.find(call => call[0] === "consent" && call[1] === "default");
+  const consentDefault = browser.sandbox.dataLayer.find(
+    call => call[0] === "consent" && call[1] === "default"
+  );
   assert.ok(consentDefault, "consent default command should be in dataLayer");
   assert.equal(consentDefault[2].analytics_storage, "denied");
 });
@@ -283,10 +367,9 @@ test("GA4 does not load off the production host", () => {
 test("turning analytics off after load updates consent to denied", () => {
   const browser = makeBrowser();
   browser.loadAll();
-  const dataLayerBefore = browser.sandbox.dataLayer.length;
+  browser.click("cb-accept");
   browser.click("cb-reject");
-  const dataLayer = browser.sandbox.dataLayer;
-  const consentUpdate = dataLayer.find(call => call[0] === "consent" && call[1] === "update");
+  const consentUpdate = browser.consentCalls("update").pop();
   assert.ok(consentUpdate, "consent update command should be in dataLayer after rejection");
   assert.equal(consentUpdate[2].analytics_storage, "denied");
 });
@@ -296,13 +379,63 @@ test("keeping analytics on after refusal updates consent to granted", () => {
     stored: JSON.stringify({ analytics: false, updated: new Date().toISOString() })
   });
   const privacy = browser.loadAll();
-  /* Simulate the user clicking "Keep analytics on" - call setAnalytics directly since
-     the banner isn't shown when there's already a stored refusal */
+  /* The banner is not shown when there is already a stored refusal, so the
+     choice is made through the public API the footer's control uses. */
   privacy.setAnalytics(true);
-  const dataLayer = browser.sandbox.dataLayer;
-  const consentUpdate = dataLayer.find(call => call[0] === "consent" && call[1] === "update");
+  const consentUpdate = browser.consentCalls("update").pop();
   assert.ok(consentUpdate, "consent update command should be in dataLayer after acceptance");
   assert.equal(consentUpdate[2].analytics_storage, "granted");
+  assert.equal(browser.scripts.length, 1, "the Google tag loads on a grant");
+});
+
+test("the Google tag is loaded at most once", () => {
+  const browser = makeBrowser();
+  browser.loadAll();
+  browser.click("cb-accept");
+  browser.click("cb-reject");
+  browser.click("cb-accept");
+  assert.equal(browser.scripts.length, 1);
+});
+
+/* ------------------------------------------------------------- cookie jar */
+
+test("withdrawing analytics removes the GA cookies", () => {
+  const browser = makeBrowser();
+  browser.loadAll();
+  browser.setCookie("_ga", "GA1.1.1");
+  browser.setCookie("_ga_TLJG5X1F8F", "GS2.1.1");
+  browser.setCookie("theme", "dark");
+  browser.click("cb-accept");
+  browser.click("cb-reject");
+  assert.equal(browser.getCookie("_ga"), null);
+  assert.equal(browser.getCookie("_ga_TLJG5X1F8F"), null);
+  assert.equal(browser.getCookie("theme"), "dark", "other cookies are left alone");
+});
+
+test("a cookie set while the Google tag is still loading is swept away", () => {
+  const browser = makeBrowser();
+  browser.loadAll();
+  browser.click("cb-accept");
+  browser.click("cb-reject");
+
+  /* The tag finishes loading after the withdrawal and sets its cookie. */
+  browser.setCookie("_ga", "GA1.1.late");
+  assert.ok(browser.getCookie("_ga"), "the late cookie is set before the sweep runs");
+
+  browser.runTimers();
+  assert.equal(browser.getCookie("_ga"), null, "the sweep removes the late cookie");
+});
+
+test("the sweep stops once analytics is allowed again", () => {
+  const browser = makeBrowser();
+  browser.loadAll();
+  browser.click("cb-accept");
+  browser.click("cb-reject");
+  browser.click("cb-accept");
+
+  browser.setCookie("_ga", "GA1.1.kept");
+  browser.runTimers();
+  assert.ok(browser.getCookie("_ga"), "the cookie survives once analytics is allowed");
 });
 
 /* ------------------------------------------------------- public notices */
@@ -316,21 +449,35 @@ const NOTICES = [
   "disclosures.html"
 ];
 
-test("the public notices do not claim analytics is opt-in", () => {
+/* The notices are read as a browser renders them: the source wraps sentences
+   across lines, and a phrase can straddle a line break. */
+function noticeText(file) {
+  return read(file).replace(/\s+/g, " ");
+}
+
+test("the public notices do not claim analytics runs by default", () => {
   const offenders = [];
   NOTICES.forEach(function (file) {
-    const text = read(file);
-    if (/only after you\s+accept/i.test(text)) offenders.push(file + ": only after you accept");
-    if (/opt-in\s+GA4/i.test(text)) offenders.push(file + ": opt-in GA4");
-    if (/uses opt-in google analytics/i.test(text)) offenders.push(file + ": uses opt-in Google Analytics");
-    if (/requires your analytics choice/i.test(text)) offenders.push(file + ": requires your analytics choice");
+    const text = noticeText(file);
+    /* "opt-out" on its own is legitimate here: the US state sale and sharing
+       rights are a different thing from the analytics model. */
+    if (/runs by default|default to off|stays off|default and can be turned off|opt-out model/i.test(text)) {
+      offenders.push(file);
+    }
   });
-  assert.deepEqual(offenders, [], "the notices must match the loader that ships");
+  assert.deepEqual(offenders, [], "every notice must describe the opt-in model");
 });
 
-test("the public notices say analytics runs by default on the production host", () => {
+test("every public notice says analytics runs only if the reader allows it", () => {
   const offenders = NOTICES.filter(function (file) {
-    return !/runs by default|default to off|stays off|default and can be turned off|opt-out model/i.test(read(file));
+    return !/only if you allow/i.test(noticeText(file));
   });
-  assert.deepEqual(offenders, [], "every notice must describe the default-on model");
+  assert.deepEqual(offenders, [], "every notice must say analytics is opt-in");
+});
+
+test("the cookie notice lists the GA cookies as set only after consent", () => {
+  const text = noticeText("cookies.html");
+  assert.match(text, /_ga/);
+  assert.match(text, /_ga_<container>/);
+  assert.match(text, /only after you allow analytics/i);
 });
