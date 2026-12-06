@@ -1425,7 +1425,7 @@ a.chip:hover {
   border-color: var(--accent-line);
 }
 .calc-btn--trig:hover { background: var(--accent-soft-strong); border-color: var(--accent); color: var(--accent); }
-.calc-btn--trig:active { background: var(--accent); color: var(--accent-ink); }
+.calc-btn--trig:active { background: var(--accent); color: var(--accent-contrast); }
 
 /* --- Logarithmic: blue-ish --------------------------------------------------*/
 .calc-btn--log {
@@ -1481,7 +1481,7 @@ a.chip:hover {
   border-color: var(--accent-line);
 }
 .calc-btn--fact:hover { background: var(--accent-soft-strong); border-color: var(--accent); color: var(--accent); }
-.calc-btn--fact:active { background: var(--accent); color: var(--accent-ink); }
+.calc-btn--fact:active { background: var(--accent); color: var(--accent-contrast); }
 
 /* --- Functions (abs, nrt, etc.): accent -------------------------------------*/
 .calc-btn--func {
@@ -1490,7 +1490,7 @@ a.chip:hover {
   border-color: var(--accent-line);
 }
 .calc-btn--func:hover { background: var(--accent-soft-strong); border-color: var(--accent); color: var(--accent); }
-.calc-btn--func:active { background: var(--accent); color: var(--accent-ink); }
+.calc-btn--func:active { background: var(--accent); color: var(--accent-contrast); }
 
 /* --- Memory: green (state-changing) -----------------------------------------*/
 .calc-btn--mem {
@@ -1523,7 +1523,7 @@ a.chip:hover {
   border-color: var(--accent-line);
 }
 .calc-btn--format:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
-.calc-btn--format:active { background: var(--accent); color: var(--accent-ink); }
+.calc-btn--format:active { background: var(--accent); color: var(--accent-contrast); }
 
 /* --- Misc (history, copy, fullscreen) ---------------------------------------*/
 .calc-btn--misc {
