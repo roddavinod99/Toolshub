@@ -1,0 +1,81 @@
+# systemd unit for the Devstackio Tools API proxy (server.js).
+#
+# server.js serves the packaged release and answers /api/*; Caddy sits in
+# front of it, terminates TLS, serves the static files itself and forwards
+# /api/* here. The server binds the loopback interface only, so port 9876
+# is never reachable from the internet.
+#
+# Install:
+#   sudo useradd --system --home /srv/devstackio --shell /usr/sbin/nologin devstackio
+#   sudo cp deploy/devstackio-api.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now devstackio-api
+#
+# The release directory must be readable by the devstackio user:
+#   sudo chown -R root:devstackio /srv/devstackio/releases/<release-id>
+#   sudo chmod -R g+rX /srv/devstackio/releases/<release-id>
+#
+# Logs:    journalctl -u devstackio-api
+# Restart: sudo systemctl restart devstackio-api
+
+[Unit]
+Description=Devstackio Tools API proxy (server.js)
+Documentation=file:///srv/devstackio/current/deploy/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# exec: systemd reports the start as failed if the binary or the user is
+# missing, instead of reporting success after fork() the way simple does.
+Type=exec
+User=devstackio
+Group=devstackio
+WorkingDirectory=/srv/devstackio/current
+Environment=NODE_ENV=production
+Environment=PORT=9876
+# NAGER_API is left at the server's default (https://date.nager.at/api/v4).
+# Set it here only to point the holidays tool at a different upstream.
+ExecStart=/usr/bin/node server.js
+
+# Restart on a crash, not on a clean stop. Rate-limited by systemd's
+# defaults (5 starts per 10 s), so a crash loop stops instead of spinning.
+Restart=on-failure
+RestartSec=2s
+
+# Graceful shutdown: Node handles SIGTERM; give it time to finish in-flight
+# proxy requests before systemd escalates to SIGKILL.
+KillSignal=SIGTERM
+TimeoutStopSec=10s
+
+# --- Hardening (systemd.exec(5)) -------------------------------------------
+# The server needs to read its own directory and make outbound HTTPS calls
+# to the public APIs it proxies. It needs nothing else.
+#
+# MemoryDenyWriteExecute is deliberately NOT set: V8's JIT needs pages that
+# are writable and then executable, and with that directive Node 24+ dies
+# with SIGTRAP at isolate initialisation, before it binds the port.
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
