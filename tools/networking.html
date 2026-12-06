@@ -33,57 +33,6 @@
     if (c === "high" || c === "normal") document.documentElement.setAttribute("data-contrast", c);
   } catch (e) {}
 </script>
-<script>
-  /* High contrast is a state, not a third theme. The two themes above keep their identity;
-     this re-points the tokens that carry contrast, so the state is
-     measurably stronger rather than merely brighter. The targets are AAA
-     (7:1) for text and 3:1 for the rules that draw a control's edge. The
-     dev-only pair checker, verify-pairs.js, measures every pair in here and
-     checks that the media-query copy below has not drifted from the
-     attribute copy.
-
-     The attribute is the reader's explicit choice. The media query is the
-     operating system's, for a reader who has not chosen. 'normal' is a real
-     value: a reader on a high-contrast OS who turns the state off keeps
-     their choice. */
-  try {
-    var c = localStorage.getItem("tb-contrast");
-    if (c === "high" || c === "normal") document.documentElement.setAttribute("data-contrast", c);
-  } catch (e) {}
-</script>
-<script>
-  /* Dark is the default on every device. The reader can choose light or
-     dark, and high contrast or normal. Only known values are applied, so a
-     stale or edited value cannot break the page. With no stored contrast
-     the stylesheet's prefers-contrast query decides. */
-  try {
-    var t = localStorage.getItem("tb-theme");
-    if (t === "light" || t === "dark")
-      document.documentElement.setAttribute("data-theme", t);
-    var c = localStorage.getItem("tb-contrast");
-    if (c === "high" || c === "normal")
-      document.documentElement.setAttribute("data-contrast", c);
-  } catch (e) {}
-</script>
-<script>
-  /* High contrast is a state, not a third theme. The two themes above keep their identity;
-     this re-points the tokens that carry contrast, so the state is
-     measurably stronger rather than merely brighter. The targets are AAA
-     (7:1) for text and 3:1 for the rules that draw a control's edge. The
-     dev-only pair checker, verify-pairs.js, measures every pair in here and
-     checks that the media-query copy below has not drifted from the
-     attribute copy.
-
-     The attribute is the reader's explicit choice. The media query is the
-     operating system's, for a reader who has not chosen. 'normal' is a real
-     value: a reader on a high-contrast OS who turns the state off keeps
-     their choice. */
-  try {
-    var c = localStorage.getItem("tb-contrast");
-    if (c === "high" || c === "normal")
-      document.documentElement.setAttribute("data-contrast", c);
-  } catch (e) {}
-</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'><rect width='22' height='22' rx='4' fill='%23111111'/><rect x='4' y='4' width='6' height='6' rx='1.5' fill='%23f77f00'/><rect x='12' y='4' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='4' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='12' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/></svg>">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Networking tools — Devstackio Tools","description":"Addressing, subnets, ports and packet-level lookups.","url":"https://www.devstackio.com/tools/networking.html","inLanguage":"en-GB","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Devstackio Tools","url":"https://www.devstackio.com","email":"contact@devstackio.com"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","url":"https://www.devstackio.com/"},{"@type":"ListItem","position":2,"name":"Networking"}]},"mainEntity":{"@type":"ItemList","numberOfItems":14,"itemListElement":[{"@type":"ListItem","position":1,"name":"Subnet & CIDR Calculator","url":"https://www.devstackio.com/tools/networking/subnet.html"},{"@type":"ListItem","position":2,"name":"IP Address Validator","url":"https://www.devstackio.com/tools/networking/ip-check.html"},{"@type":"ListItem","position":3,"name":"Open Port Checker","url":"https://www.devstackio.com/tools/networking/port-check.html"},{"@type":"ListItem","position":4,"name":"MAC Address Info","url":"https://www.devstackio.com/tools/networking/mac.html"},{"@type":"ListItem","position":5,"name":"DNS Lookup","url":"https://www.devstackio.com/tools/networking/dns.html"},{"@type":"ListItem","position":6,"name":"WHOIS Lookup","url":"https://www.devstackio.com/tools/networking/whois.html"},{"@type":"ListItem","position":7,"name":"Data Transfer Time Calculator","url":"https://www.devstackio.com/tools/networking/bandwidth.html"},{"@type":"ListItem","position":8,"name":"Visual Traceroute","url":"https://www.devstackio.com/tools/networking/traceroute.html"},{"@type":"ListItem","position":9,"name":"Wi-Fi Signal Strength dBm","url":"https://www.devstackio.com/tools/networking/rssi.html"},{"@type":"ListItem","position":10,"name":"IPv6 Calculator","url":"https://www.devstackio.com/tools/networking/ipv6.html"},{"@type":"ListItem","position":11,"name":"IP Address Converter","url":"https://www.devstackio.com/tools/networking/ip-convert.html"},{"@type":"ListItem","position":12,"name":"IP Lookup (Offline)","url":"https://www.devstackio.com/tools/networking/ip-lookup-offline.html"},{"@type":"ListItem","position":13,"name":"IP Lookup (Offline)","url":"https://www.devstackio.com/tools/networking/ip-lookup-offline.html"},{"@type":"ListItem","position":14,"name":"Subnet Visualizer","url":"https://www.devstackio.com/tools/networking/subnet-visualizer.html"}]}}</script>
 </head>

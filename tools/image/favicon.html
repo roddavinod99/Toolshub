@@ -36,25 +36,6 @@
       document.documentElement.setAttribute("data-contrast", c);
   } catch (e) {}
 </script>
-<script>
-  /* High contrast is a state, not a third theme. The two themes above keep their identity;
-     this re-points the tokens that carry contrast, so the state is
-     measurably stronger rather than merely brighter. The targets are AAA
-     (7:1) for text and 3:1 for the rules that draw a control's edge. The
-     dev-only pair checker, verify-pairs.js, measures every pair in here and
-     checks that the media-query copy below has not drifted from the
-     attribute copy.
-
-     The attribute is the reader's explicit choice. The media query is the
-     operating system's, for a reader who has not chosen. 'normal' is a real
-     value: a reader on a high-contrast OS who turns the state off keeps
-     their choice. */
-  try {
-    var c = localStorage.getItem("tb-contrast");
-    if (c === "high" || c === "normal")
-      document.documentElement.setAttribute("data-contrast", c);
-  } catch (e) {}
-</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'><rect width='22' height='22' rx='4' fill='%23111111'/><rect x='4' y='4' width='6' height='6' rx='1.5' fill='%23f77f00'/><rect x='12' y='4' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='4' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='12' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/></svg>">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.devstackio.com/tools/image/favicon.html","name":"Favicon Generator","description":"Every icon size plus the manifest snippet to paste in. Generate favicon.ico, PNG sizes, Apple touch icons, and web app manifest for PWA.","url":"https://www.devstackio.com/tools/image/favicon.html","inLanguage":"en-GB","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Devstackio Tools","url":"https://www.devstackio.com"},"mainEntity":{"@type":"SoftwareApplication","@id":"https://www.devstackio.com/tools/image/favicon.html#app"},"breadcrumb":{"@type":"BreadcrumbList","@id":"https://www.devstackio.com/tools/image/favicon.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.devstackio.com/"},{"@type":"ListItem","position":2,"name":"Image","item":"https://www.devstackio.com/tools/image.html"},{"@type":"ListItem","position":3,"name":"Favicon Generator","item":"https://www.devstackio.com/tools/image/favicon.html"}]}},{"@type":"SoftwareApplication","@id":"https://www.devstackio.com/tools/image/favicon.html#app","name":"Favicon Generator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}]}</script>
 </head>

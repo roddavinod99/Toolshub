@@ -33,57 +33,6 @@
     if (c === "high" || c === "normal") document.documentElement.setAttribute("data-contrast", c);
   } catch (e) {}
 </script>
-<script>
-  /* High contrast is a state, not a third theme. The two themes above keep their identity;
-     this re-points the tokens that carry contrast, so the state is
-     measurably stronger rather than merely brighter. The targets are AAA
-     (7:1) for text and 3:1 for the rules that draw a control's edge. The
-     dev-only pair checker, verify-pairs.js, measures every pair in here and
-     checks that the media-query copy below has not drifted from the
-     attribute copy.
-
-     The attribute is the reader's explicit choice. The media query is the
-     operating system's, for a reader who has not chosen. 'normal' is a real
-     value: a reader on a high-contrast OS who turns the state off keeps
-     their choice. */
-  try {
-    var c = localStorage.getItem("tb-contrast");
-    if (c === "high" || c === "normal") document.documentElement.setAttribute("data-contrast", c);
-  } catch (e) {}
-</script>
-<script>
-  /* Dark is the default on every device. The reader can choose light or
-     dark, and high contrast or normal. Only known values are applied, so a
-     stale or edited value cannot break the page. With no stored contrast
-     the stylesheet's prefers-contrast query decides. */
-  try {
-    var t = localStorage.getItem("tb-theme");
-    if (t === "light" || t === "dark")
-      document.documentElement.setAttribute("data-theme", t);
-    var c = localStorage.getItem("tb-contrast");
-    if (c === "high" || c === "normal")
-      document.documentElement.setAttribute("data-contrast", c);
-  } catch (e) {}
-</script>
-<script>
-  /* High contrast is a state, not a third theme. The two themes above keep their identity;
-     this re-points the tokens that carry contrast, so the state is
-     measurably stronger rather than merely brighter. The targets are AAA
-     (7:1) for text and 3:1 for the rules that draw a control's edge. The
-     dev-only pair checker, verify-pairs.js, measures every pair in here and
-     checks that the media-query copy below has not drifted from the
-     attribute copy.
-
-     The attribute is the reader's explicit choice. The media query is the
-     operating system's, for a reader who has not chosen. 'normal' is a real
-     value: a reader on a high-contrast OS who turns the state off keeps
-     their choice. */
-  try {
-    var c = localStorage.getItem("tb-contrast");
-    if (c === "high" || c === "normal")
-      document.documentElement.setAttribute("data-contrast", c);
-  } catch (e) {}
-</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'><rect width='22' height='22' rx='4' fill='%23111111'/><rect x='4' y='4' width='6' height='6' rx='1.5' fill='%23f77f00'/><rect x='12' y='4' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='4' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='12' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/></svg>">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Security tools — Devstackio Tools","description":"Hashes, secrets and credential hygiene, entirely on-device.","url":"https://www.devstackio.com/tools/security.html","inLanguage":"en-GB","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Devstackio Tools","url":"https://www.devstackio.com","email":"contact@devstackio.com"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","url":"https://www.devstackio.com/"},{"@type":"ListItem","position":2,"name":"Security"}]},"mainEntity":{"@type":"ItemList","numberOfItems":16,"itemListElement":[{"@type":"ListItem","position":1,"name":"EU VAT Number Validator","url":"https://www.devstackio.com/tools/security/vat-validator.html"},{"@type":"ListItem","position":2,"name":"IBAN Validator","url":"https://www.devstackio.com/tools/security/iban-validator.html"},{"@type":"ListItem","position":3,"name":"JWT Debugger","url":"https://www.devstackio.com/tools/security/jwt-debugger.html"},{"@type":"ListItem","position":4,"name":"SSL Certificate Viewer","url":"https://www.devstackio.com/tools/security/ssl-certificate-viewer.html"},{"@type":"ListItem","position":5,"name":"Password Generator","url":"https://www.devstackio.com/tools/security/pw-gen.html"},{"@type":"ListItem","position":6,"name":"Password Strength Tester","url":"https://www.devstackio.com/tools/security/pw-strength.html"},{"@type":"ListItem","position":7,"name":"MD5 Hash Generator","url":"https://www.devstackio.com/tools/security/md5.html"},{"@type":"ListItem","position":8,"name":"SHA-256 Hash Generator","url":"https://www.devstackio.com/tools/security/sha256.html"},{"@type":"ListItem","position":9,"name":"Base64 Encode & Decode","url":"https://www.devstackio.com/tools/security/b64.html"},{"@type":"ListItem","position":10,"name":"UUID & ULID Generator","url":"https://www.devstackio.com/tools/security/uuid.html"},{"@type":"ListItem","position":11,"name":"JWT Decoder","url":"https://www.devstackio.com/tools/security/jwt.html"},{"@type":"ListItem","position":12,"name":"Hash Identifier","url":"https://www.devstackio.com/tools/security/hash-id.html"},{"@type":"ListItem","position":13,"name":"Entropy & Randomness Meter","url":"https://www.devstackio.com/tools/security/entropy.html"},{"@type":"ListItem","position":14,"name":"TOTP Code Generator","url":"https://www.devstackio.com/tools/security/totp.html"},{"@type":"ListItem","position":15,"name":"Password Policy Builder","url":"https://www.devstackio.com/tools/security/auth-check.html"},{"@type":"ListItem","position":16,"name":"Argon2 & bcrypt Hash Generator","url":"https://www.devstackio.com/tools/security/argon2-generator.html"}]}}</script>
 </head>

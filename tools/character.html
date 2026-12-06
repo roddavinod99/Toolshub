@@ -33,57 +33,6 @@
     if (c === "high" || c === "normal") document.documentElement.setAttribute("data-contrast", c);
   } catch (e) {}
 </script>
-<script>
-  /* High contrast is a state, not a third theme. The two themes above keep their identity;
-     this re-points the tokens that carry contrast, so the state is
-     measurably stronger rather than merely brighter. The targets are AAA
-     (7:1) for text and 3:1 for the rules that draw a control's edge. The
-     dev-only pair checker, verify-pairs.js, measures every pair in here and
-     checks that the media-query copy below has not drifted from the
-     attribute copy.
-
-     The attribute is the reader's explicit choice. The media query is the
-     operating system's, for a reader who has not chosen. 'normal' is a real
-     value: a reader on a high-contrast OS who turns the state off keeps
-     their choice. */
-  try {
-    var c = localStorage.getItem("tb-contrast");
-    if (c === "high" || c === "normal") document.documentElement.setAttribute("data-contrast", c);
-  } catch (e) {}
-</script>
-<script>
-  /* Dark is the default on every device. The reader can choose light or
-     dark, and high contrast or normal. Only known values are applied, so a
-     stale or edited value cannot break the page. With no stored contrast
-     the stylesheet's prefers-contrast query decides. */
-  try {
-    var t = localStorage.getItem("tb-theme");
-    if (t === "light" || t === "dark")
-      document.documentElement.setAttribute("data-theme", t);
-    var c = localStorage.getItem("tb-contrast");
-    if (c === "high" || c === "normal")
-      document.documentElement.setAttribute("data-contrast", c);
-  } catch (e) {}
-</script>
-<script>
-  /* High contrast is a state, not a third theme. The two themes above keep their identity;
-     this re-points the tokens that carry contrast, so the state is
-     measurably stronger rather than merely brighter. The targets are AAA
-     (7:1) for text and 3:1 for the rules that draw a control's edge. The
-     dev-only pair checker, verify-pairs.js, measures every pair in here and
-     checks that the media-query copy below has not drifted from the
-     attribute copy.
-
-     The attribute is the reader's explicit choice. The media query is the
-     operating system's, for a reader who has not chosen. 'normal' is a real
-     value: a reader on a high-contrast OS who turns the state off keeps
-     their choice. */
-  try {
-    var c = localStorage.getItem("tb-contrast");
-    if (c === "high" || c === "normal")
-      document.documentElement.setAttribute("data-contrast", c);
-  } catch (e) {}
-</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'><rect width='22' height='22' rx='4' fill='%23111111'/><rect x='4' y='4' width='6' height='6' rx='1.5' fill='%23f77f00'/><rect x='12' y='4' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='4' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='12' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/></svg>">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Character tools — Devstackio Tools","description":"Unicode, code points, glyphs, blocks and invisible marks.","url":"https://www.devstackio.com/tools/character.html","inLanguage":"en-GB","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Devstackio Tools","url":"https://www.devstackio.com","email":"contact@devstackio.com"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","url":"https://www.devstackio.com/"},{"@type":"ListItem","position":2,"name":"Character"}]},"mainEntity":{"@type":"ItemList","numberOfItems":8,"itemListElement":[{"@type":"ListItem","position":1,"name":"Unicode Character Inspector","url":"https://www.devstackio.com/tools/character/unicode.html"},{"@type":"ListItem","position":2,"name":"ASCII Table","url":"https://www.devstackio.com/tools/character/ascii.html"},{"@type":"ListItem","position":3,"name":"Emoji & Symbol Picker","url":"https://www.devstackio.com/tools/character/emoji.html"},{"@type":"ListItem","position":4,"name":"HTML Entity Encoder","url":"https://www.devstackio.com/tools/character/entities.html"},{"@type":"ListItem","position":5,"name":"Invisible Character Detector","url":"https://www.devstackio.com/tools/character/invisible.html"},{"@type":"ListItem","position":6,"name":"Morse Code Translator","url":"https://www.devstackio.com/tools/character/morse.html"},{"@type":"ListItem","position":7,"name":"Font & Glyph Tester","url":"https://www.devstackio.com/tools/character/fonts.html"},{"@type":"ListItem","position":8,"name":"ASCII Art Generator","url":"https://www.devstackio.com/tools/character/ascii-art-generator.html"}]}}</script>
 </head>
