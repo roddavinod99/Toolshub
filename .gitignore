@@ -15,11 +15,12 @@ desktop.ini
 
 # manual QA screenshots written to the repo root
 .shots-*.png
+.shots-review/
 
 # local environment files (may contain secrets)
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 
 # coverage output (future-proof if coverage tooling is added)
 coverage/
@@ -27,6 +28,19 @@ coverage/
 
 # local agent config: project MCP servers with API keys. Never commit.
 opencode.jsonc
+
+# agent working directories: plan ledgers, task briefs and test logs.
+# Nothing here belongs in the repository — and the package step must not
+# ship them either.
+.superpowers/
+
+# per-machine editor/agent settings. The rest of .claude/ is tracked
+# project content.
+.claude/settings.local.json
+
+# CodeGraph local index (per-machine knowledge graph, ~15 MB). Rebuilt with
+# `codegraph init`; never commit it.
+.codegraph/
 
 # editors
 .vscode/

@@ -83,7 +83,30 @@ if (missingScripts === 0) {
 }
 
 /* 4. Sensitive files must not ship. */
-const forbidden = [".git", "opencode.jsonc", "package-lock.json"];
+const forbidden = [
+  ".git",
+  "opencode.jsonc",
+  "package-lock.json",
+  /* The working tree's local artefacts and internal notes. Caddy serves
+     the release directory as the site root, so anything in here is
+     public. */
+  ".superpowers",
+  ".agents",
+  ".github",
+  ".codegraph",
+  ".playwright-mcp",
+  ".shots-review",
+  "test-results",
+  "playwright-report",
+  "docs",
+  "research",
+  "AGENTS.md",
+  "upgrade.md",
+  "foragent.md",
+  "AUDIT-RESULTS.md",
+  "DEPLOYMENT_READINESS.md",
+  "skills-lock.json"
+];
 for (const name of forbidden) {
   if (fs.existsSync(path.join(DIST, name))) {
     fail("forbidden file shipped in dist/: " + name);
@@ -91,6 +114,28 @@ for (const name of forbidden) {
 }
 if (!failures) {
   console.log("OK: no forbidden files shipped.");
+}
+
+/* 5. No log file anywhere in the release, and no Playwright artefacts. */
+function walk(dir) {
+  const out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...walk(full));
+    else out.push(full);
+  }
+  return out;
+}
+
+const shipped = walk(DIST);
+const strayLogs = shipped.filter((f) => f.endsWith(".log"));
+if (strayLogs.length > 0) {
+  fail(strayLogs.length + " log file(s) shipped in dist/, e.g. " + strayLogs[0]);
+}
+if (!failures) {
+  console.log(
+    "OK: " + shipped.length + " files shipped, none of them a log."
+  );
 }
 
 if (failures > 0) {

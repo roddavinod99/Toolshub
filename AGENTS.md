@@ -53,7 +53,7 @@ Proxy rules the browser depends on:
 - `NAGER_API` overrides the Nager.Date base URL so the proxy can be tested against a local stub without the network.
 - Asset URLs are not fingerprinted, so `.js`, `.css` and `.woff2` are served with `Cache-Control: public, max-age=0, must-revalidate`, never `immutable`. A one-year immutable cache on an unhashed path keeps serving the previous release's script after a deploy, and a page and its script then disagree.
 
-**Packaging:** the release scripts (`build`, `categories`, `sitemap`, `package`, `package:check`, `domain:check`) are backed by `tests/build/*.js` and exist in `package.json`. `npm run package` builds `dist/` from the repo root; `npm run package:check` verifies all tool pages and scripts are packaged and that `opencode.jsonc`/`package-lock.json` are excluded.
+**Packaging:** the release scripts (`build`, `categories`, `sitemap`, `package`, `package:check`, `domain:check`) are backed by `tests/build/*.js` and exist in `package.json`. `npm run package` builds `dist/` from the repo root; `npm run package:check` verifies all tool pages and scripts are packaged and that `opencode.jsonc`/`package-lock.json` are excluded. A release is the site, not the working tree: the agent ledgers (`.superpowers/`), the CodeGraph index (`.codegraph/`), the Playwright artefacts (`test-results/`, `playwright-report/`, `.playwright-mcp/`), the agent skills (`.agents/`), the internal notes (`docs/`, `research/`, `AGENTS.md`, `upgrade.md`, `foragent.md`) and every `.log` file are excluded from `dist/` — Caddy serves the release directory as the site root, so anything shipped in it is public.
 
 ## Tests
 
