@@ -157,10 +157,13 @@
 
     document.getElementById("tool-bar").innerHTML =
       '<div class="tool-filter">' + ICON_SEARCH +
-      '<input id="filter" type="text" autocomplete="off" spellcheck="false" ' +
+      '<input id="filter" type="search" autocomplete="off" spellcheck="false" ' +
       'placeholder="Filter these ' + tools.length + ' tools" aria-label="Filter tools in this category">' +
       "</div>" +
-      '<span class="dat" id="tool-count"></span>';
+      /* The count changes with every keystroke, so it is read out as it
+         changes: a number that only moves on screen is not an
+         announcement. */
+      '<span class="dat" id="tool-count" aria-live="polite" aria-atomic="true"></span>';
 
     count = document.getElementById("tool-count");
 

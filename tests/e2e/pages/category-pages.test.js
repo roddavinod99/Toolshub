@@ -51,3 +51,25 @@ for (const cat of CATEGORIES) {
     expect(await findBrokenLinks(page, hrefs), `broken tool links on category ${cat}`).toEqual([]);
   });
 }
+
+test("the category filter says how many tools match", async ({ page }) => {
+  await page.goto(BASE_URL + "/tools/text.html");
+
+  const count = page.locator("#tool-count");
+  /* The count changes as the reader types, so it has to be read out; a
+     number that only moves on screen is not an announcement. */
+  await expect(count).toHaveAttribute("aria-live", "polite");
+  await expect(count).toHaveAttribute("aria-atomic", "true");
+
+  await page.fill("#filter", "json");
+  await expect(count).toHaveText("4 of 20 match");
+});
+
+test("the category filter is a search field", async ({ page }) => {
+  await page.goto(BASE_URL + "/tools/text.html");
+
+  const filter = page.locator("#filter");
+  await expect(filter).toHaveAttribute("type", "search");
+  /* the label it had before must survive the type change */
+  await expect(filter).toHaveAttribute("aria-label", /filter tools in this category/i);
+});
