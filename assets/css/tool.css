@@ -78,6 +78,17 @@
   font-family: var(--ff-mono);
 }
 
+/* On a phone the tool itself has to be on the screen when the page
+   opens, and the "how it works" line — which explains what the numbers
+   mean to a reader who already knows the tool — is what pushes the
+   first field below the fold. This rule has to come after the base
+   rule above it, or the cascade would give the line back. */
+@media (max-width: 640px) {
+  .tool-static-how {
+    display: none;
+  }
+}
+
 /* -------------------------------------------------------------- workbench */
 
 .wb {

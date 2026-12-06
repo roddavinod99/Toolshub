@@ -115,3 +115,41 @@ for (const tool of REPRESENTATIVE_TOOLS) {
     }
   });
 }
+
+/* The fold on a phone: the tool itself comes first, the sibling nav
+   sits right under it, and the "how it works" line — which explains
+   what the numbers mean to a reader who already knows the tool — is
+   not what pushes the input field below the fold.
+
+   The sibling nav and the "about" section are both appended by the
+   toolkit, so their order in the DOM is the toolkit's decision: the
+   nav belongs next to the tool, not below a paragraph of prose. */
+test("a tool page folds tight on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(BASE_URL + "/tools/text/json-fmt.html");
+  await page.locator(".tool-more").waitFor();
+
+  const order = await page.evaluate(() => {
+    const more = document.querySelector(".tool-more");
+    const about = document.querySelector(".tool-about");
+    if (!more || !about) return "missing";
+    return more.compareDocumentPosition(about) & Node.DOCUMENT_POSITION_FOLLOWING
+      ? "siblings-first"
+      : "about-first";
+  });
+  expect(order, "the sibling nav should come before the about section").toBe("siblings-first");
+
+  /* The how-to line is hidden on a phone. */
+  await expect(page.locator(".tool-static-how")).toBeHidden();
+
+  /* And the first field of the tool is on the screen, not below it. */
+  const top = await page
+    .locator("#tool-root textarea, #tool-root input, #tool-root select")
+    .first()
+    .evaluate((el) => el.getBoundingClientRect().top);
+  expect(top, "the first field should be near the top of a phone screen").toBeLessThan(480);
+
+  /* On a wide screen the line comes back. */
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect(page.locator(".tool-static-how")).toBeVisible();
+});

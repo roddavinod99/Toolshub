@@ -676,16 +676,6 @@
 
     page.insertBefore(head, root);
 
-    var about = document.createElement("section");
-    about.className = "tool-about";
-    about.innerHTML =
-      "<h2>About this tool</h2><div>" +
-      (typeof TB_TOOLS[tool.id].about === "string" && TB_TOOLS[tool.id].about
-        ? TB_TOOLS[tool.id].about
-        : "<p>" + TK.esc(tool.desc) + "</p>") +
-      "</div>";
-    page.appendChild(about);
-
     var siblings = TB.byCat[tool.cat].filter(function (t) {
       return t.id !== tool.id;
     });
@@ -694,6 +684,9 @@
       return rank[a.status] - rank[b.status] || a.name.localeCompare(b.name);
     });
 
+    /* The sibling nav comes before the about section: it is the way on
+       to the next tool, so it belongs next to the tool itself, not
+       below a paragraph of prose. */
     var more = document.createElement("section");
     more.className = "tool-more";
     more.innerHTML =
@@ -709,6 +702,16 @@
         .join("") +
       "</div>";
     page.appendChild(more);
+
+    var about = document.createElement("section");
+    about.className = "tool-about";
+    about.innerHTML =
+      "<h2>About this tool</h2><div>" +
+      (typeof TB_TOOLS[tool.id].about === "string" && TB_TOOLS[tool.id].about
+        ? TB_TOOLS[tool.id].about
+        : "<p>" + TK.esc(tool.desc) + "</p>") +
+      "</div>";
+    page.appendChild(about);
   }
 
   /* ------------------------------------------------------------------ boot */
