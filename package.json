@@ -10,6 +10,7 @@
     "package": "node tests/build/package-site.js",
     "package:check": "node tests/build/package-site-check.js",
     "domain:check": "node tests/build/domain-check.js",
+    "codemod": "node tests/build/codemod-pages.js",
     "test": "node tests/run.js",
     "test:unit": "node --test tests/unit/",
     "test:e2e": "playwright test --config tests/e2e/playwright.config.js",
