@@ -99,3 +99,32 @@ test("every live tool has a script file on disk", (t) => {
   }
   assert.strictEqual(missing.length, 0, `live tools missing scripts: ${missing.join(", ")}`);
 });
+
+/* The code is the workbench's label on the home page ("CAL-01 Calculators").
+   It is PREFIX-NN: three uppercase letters and the category's 1-based position
+   in the display order, so two workbenches can never share a label and the
+   labels read in order down the page. */
+const CODE_RE = /^[A-Z]{3}-\d{2}$/;
+
+test("category code prefix is three uppercase letters and a two-digit ordinal", (t) => {
+  for (const cat of categories) {
+    assert.match(cat.code, CODE_RE, `category ${cat.id} has malformed code: ${cat.code}`);
+  }
+});
+
+test("category codes are unique", (t) => {
+  const codes = categories.map((c) => c.code);
+  const dupes = codes.filter((code, i) => codes.indexOf(code) !== i);
+  assert.strictEqual(new Set(codes).size, codes.length, `duplicate category codes: ${[...new Set(dupes)].join(", ")}`);
+});
+
+test("category codes are numbered in display order", (t) => {
+  categories.forEach((cat, i) => {
+    const expected = String(i + 1).padStart(2, "0");
+    assert.strictEqual(
+      cat.code.slice(-2),
+      expected,
+      `category ${cat.id} is #${i + 1} in display order but carries ${cat.code}`
+    );
+  });
+});

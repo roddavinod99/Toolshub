@@ -29,70 +29,70 @@
     },
     {
       id: "security",
-      code: "SEC-01",
+      code: "SEC-03",
       name: "Security",
       blurb: "Hashes, secrets and credential hygiene, entirely on-device.",
       icon: "shield"
     },
     {
       id: "text",
-      code: "TXT-02",
+      code: "TXT-04",
       name: "Text",
       blurb: "Count, clean, convert and reshape blocks of text and data.",
       icon: "text"
     },
     {
       id: "character",
-      code: "CHR-03",
+      code: "CHR-05",
       name: "Character",
       blurb: "Unicode, code points, glyphs, blocks and invisible marks.",
       icon: "char"
     },
     {
       id: "image",
-      code: "IMG-04",
+      code: "IMG-06",
       name: "Image",
       blurb: "Resize, compress, strip and convert without uploading.",
       icon: "image"
     },
     {
       id: "developer",
-      code: "DEV-05",
+      code: "DEV-07",
       name: "Developer",
       blurb: "Regex, timestamps, tokens, queries and reference tables.",
       icon: "code"
     },
     {
       id: "color",
-      code: "CLR-06",
+      code: "CLR-08",
       name: "Color",
       blurb: "Conversions, WCAG contrast checks and palette work.",
       icon: "palette"
     },
     {
       id: "converters",
-      code: "CNV-07",
+      code: "CNV-09",
       name: "Converters",
       blurb: "Numbers, dates, units and formats, converted both ways.",
       icon: "convert"
     },
     {
       id: "generators",
-      code: "GEN-08",
+      code: "GEN-10",
       name: "Generators",
       blurb: "Data, codes, cards, CSS and page skeletons, built on demand.",
       icon: "generate"
     },
     {
       id: "web",
-      code: "WEB-09",
+      code: "WEB-11",
       name: "Web and SEO",
       blurb: "Search snippets, meta tags, robots, sitemaps, schema and UTM links.",
       icon: "web"
     },
     {
       id: "productivity",
-      code: "PRO-10",
+      code: "PRO-12",
       name: "Productivity",
       blurb: "Timers, planners, invoices and focus tools for getting work done.",
       icon: "clock"
