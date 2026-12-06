@@ -554,4 +554,80 @@ Expected: a non-empty failure list (AGENTS.md says the suite is not green). If t
 
 ## Outcome
 
-_Filled in by Task 17: commits, test results before/after, root causes found, remaining known failures, rollback command._
+**Branch:** `review/frontend-fixes` — 19 commits, `38cf40d..24e98d3`, based on the tag `pre-review-fixes` (`07cbe7b`). `main` was never touched. **Rollback:** `git switch main` (the branch is self-contained); the branch itself can be dropped with `git branch -D review/frontend-fixes`.
+
+**Diff:** 255 files changed, 5,495 insertions, 8,311 deletions — 213 hand-authored pages plus 12 shared-chrome files, 8 tool scripts and the test suite.
+
+### What shipped
+
+| Task | Commit | What changed |
+| --- | --- | --- |
+| 0 | `38cf40d`, `50b1fed` | The 24 baseline E2E failures fixed (a global button selector resolved to an inert shared-chrome button), the test server wired into the Playwright config, and the baseline recorded |
+| 1 | `bcd8d66` | A tested, dry-run-by-default page codemod — the one place a page-wide HTML change is made |
+| 2 | `c90e866` | The home page's tool count and workbench numbers read from the registry; the typo fixed |
+| 3 | `15e76dc` | The twelve category codes renumbered to their position (CAL-01 … PRO-12) |
+| 4 | `4029878` | ONE brand casing and `lang="en-GB"` on all 213 pages |
+| 5 | `35fd875` | Analytics is opt-in: `gtag.js` is injected only after an explicit grant; Google Consent Mode v2 basic; GPC honoured but not stored; a withdrawal sweeps the cookie jar |
+| 6 | `5788ff3` | A persisted keyboard-shortcut toggle with `aria-pressed` (WCAG 2.1.4); exactly the four handlers named in the plan are gated; Ctrl+K is exempt |
+| 7 | `3acb718`, `ea4ce6b` | The json-fmt tree buttons name the node and its type, the node in hand is marked, and the pointer line is a polite live region |
+| 8 | `449e669` | 24 px minimum target size for the footer's links and the category filter (SC 2.5.8) |
+| 9 | `1240475` | The category filter announces how many tools matched; the field is `type="search"` |
+| 10 | `7adf193` | Tool result containers are polite live regions, with a guard that quiets a region that updates without a reader action behind it |
+| 11 | `01ea79a` | The duplicated inline theme scripts removed from 191 pages — 4,013 lines of duplicated code gone, one script per page |
+| 12 | `d651c60` | The unstyled static breadcrumb and see-also blocks removed; the toolkit's sibling nav is the only one |
+| 13 | `181b3bd` | 379 lines of dead CSS (the blog styles, the TOC rules, the duplicated `.callout`) and 72 lines of dead JS (`wireShare`, `wireProgress`, `window.copyLink`) removed |
+| 14 | `85ffe1d` | The 17 tokens the calculator block referenced but never defined — plus an 18th, `--accent-contrast` — now declared in every theme |
+| 15 | `bb921af` | Every page carries a `theme-color` meta, and `site.js` keeps it in step with the theme |
+| 16 | `24e98d3` | The sibling nav sits next to the tool instead of below the prose, and the "how it works" line is hidden at 640 px — the fold moved up 72 px |
+| 17 | this commit | The final QA, the docs and the cleanup |
+
+### Test results, before and after
+
+| Suite | Baseline (2026-12-06, `pre-review-fixes`) | Final |
+| --- | --- | --- |
+| Unit (`npm run test:unit`) | 97 pass, 0 fail | **196 pass, 0 fail** |
+| E2E (Chromium) | 306 pass, 0 fail | **351 pass, 0 fail** (8.9 min) |
+| `npm run package:check` | — | exit 0 |
+| `npm run package` | — | exit 0; `dist/tools/` holds the same 201 HTML files as the source (189 tool pages, 12 category pages) |
+
+The runs are in `docs/superpowers/plans/2026-12-06-final-unit.txt` and `docs/superpowers/plans/2026-12-06-final-e2e.txt`; the baseline is in `2026-12-06-baseline-unit.txt` and `2026-12-06-baseline-e2e.txt`.
+
+The final E2E run was made with `--workers=2` (see root cause 12 below): `npm run test:e2e -- --workers=2`. The suite itself is unchanged — only the number of concurrent browsers.
+
+### The final baits
+
+| Bait | Result |
+| --- | --- |
+| B3 — viewport sweep at 320 / 390 / 768 / 1280 / 1920 on `/`, `/tools/text.html`, `/tools/text/json-fmt.html` and `/tools/calculators/sci-calc.html` | 0 px horizontal overflow at every width, 0 console errors. The masthead is 108 px tall up to 768 px and 61 px from 1280 px; the JSON formatter's first field is 443 px from the top on a phone |
+| B7 — no request to `googletagmanager.com` before `#cb-accept` is clicked | 0 requests before the click; exactly 1 after it (`gtag/js?id=G-TLJG5X1F8F`); the data layer receives `consent update` with `analytics_storage: granted` and the ad signals denied; the banner is removed. `analytics.js` is production-only, so the bait bypasses the hostname guard exactly as `tests/e2e/security/consent.test.js` does — without that bypass the tag is never requested on localhost, which is why the first run of the bait showed zero requests on both sides of the click |
+| The instrumentation check | `git grep` for the bait marker returns only this plan's own description of the protocol: no instrumentation was left in the tree |
+
+### Root causes found while baiting
+
+1. **The 24 baseline failures were one selector.** `tools.test.js` asked for `button.btn--primary, button[type=button]` and took the first match — which was the shared chrome's `#tb-sidebar-close`, inert while the sidebar is collapsed. Every click waited until the timeout. Scoping the selector to a visible control inside `#tool-root` fixed all 24.
+2. **`npm run test:e2e` had no server.** The Playwright config had no `webServer` block, so the browser tests loaded nothing. The config now starts the same server `tests/run.js` uses.
+3. **The plan's category-code defect was the wrong one.** The codes were unique already; the defect was their order — the tail ran one behind its position.
+4. **Withdrawing consent left cookies behind.** `_ga` and `_ga_TLJG5X1F8F` survived a withdrawal, because the Google tag sets them a moment after it is requested. `consent.js` now sweeps the jar at 0, 1, 3 and 5 seconds, and stops as soon as analytics is allowed again.
+5. **GPC was stored as a refusal.** The old code wrote a permanent refusal to `localStorage` under Global Privacy Control, which hid the banner and outlived the signal — a reader who turned GPC off stayed locked out. GPC is now a standing opt-out that is not stored.
+6. **`aria-expanded` on the json-fmt tree would have been a lie.** Nothing in that tree collapses; the attribute is for elements that toggle the visibility of other content. Chromium does not expose `aria-current` in its accessibility tree at all (measured with `Accessibility.getFullAXTree`), so the result of a pick — the pointer line — became a polite live region instead.
+7. **The plan's SC 2.5.8 test was stricter than the criterion.** The footer's links are 16 px tall with a 23 px pitch, so they pass through the spacing exception; the test asserts the criterion *and* the size, and the size was fixed as well.
+8. **The plan's live-region contract made three clocks read themselves out once a second.** A tool that updates with no reader action behind it is talking to itself, so the region is turned quiet after the second such update and turned live again when the reader acts inside the tool.
+9. **The plan's dedupe rule contradicted itself.** It asked for two inline scripts on a category page and, in the next line, for `tb-contrast` to appear at most once per page — and the codemod's own committed test already held the pages to one script. Every page ends with one script.
+10. **The plan's literal CSS deletion would have changed the rendering.** "Delete lines 420-431" would have dropped the note's mono heading, its weight and its colour, because the surviving later rule carries only the font size. The two rules were folded into one instead, and a before/after measurement at 390 and 1280 shows no computed style and no height changed.
+11. **The pressed calculator buttons were unreadable.** An accent-filled button painted its label in the accent colour — 1.00:1 in all four theme and contrast combinations. An 18th token, `--accent-contrast`, was added and the four `:active` rules now read 12.19:1 (dark) and 9.67:1 (light).
+12. **Seven E2E failures in the first final run were the machine, not the code.** Every one was `Tearing down "context" exceeded the test timeout` — the assertions had passed. Four concurrent Chromium workers on a machine with ~2 GB free starve the teardown; the same files pass in 1.1 minutes alone, and the final run was made with two workers.
+13. **Three earlier failures were stale processes, not the change.** A Playwright `test-server` left behind by an interrupted run and eight orphaned `npx` wrappers were holding the machine down. The server itself was checked separately: 100 parallel requests answered 200 with identical byte counts every time.
+
+### Known remainder (deliberate, not defects)
+
+- The letter shortcuts inside `sci-calc` and the digit/operator keypad inside `simple-calc` are still live. Gating them means editing tool code, which `upgrade.md` §11 forbids outside a from-scratch plan — they are named in the Deferred list above for the next tool plan.
+- 18 live tools have no live region: their results sit in a table or in bare result rows, not in a `.out` or a `.statgrid`. The per-tool `TK.announce()` that would cover them is deferred to the same plan.
+- The five static formula pages lost their unstyled breadcrumb with the other 189 pages. They keep the masthead, the footer's category list, their own "Use the calculator" link and their JSON-LD `BreadcrumbList`.
+- The calculator CSS still lives inside `assets/css/tool.css`; extracting it is deferred (performance, ~494 lines off every tool page).
+- The masthead is still 108 px tall at ≤ 480 px; the redesign is deferred.
+
+### Cleanup
+
+- `.shots-review/` did not exist at Task 17 — nothing to remove.
+- No instrumentation marker is left anywhere in the tree.
+- `opencode.jsonc`, `node_modules/`, `dist/` and the Playwright artefacts stay out of the repository; `npm run package:check` asserts it.

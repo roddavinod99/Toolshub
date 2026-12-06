@@ -59,7 +59,8 @@ Proxy rules the browser depends on:
 
 - E2E runs Chromium only (owner decision 2026-12-06). `npm run test:e2e` starts its own test server through the config's `webServer` block; `npm test` starts one first and the config reuses it. CI goes headless with `--no-sandbox`, 2 retries, 3 workers. Pages load over HTTP via the dev server — never `file://`.
 - `tests/unit/registry.test.js` enforces: tool ids kebab-case, status `live`/`wip`/`planned`, category exists, every `live` tool has `assets/js/tools/<id>.js` on disk.
-- `npm test` was green on 2026-12-06 (97 unit, 306 E2E on Chromium) after the Task 0 fixes recorded in `docs/superpowers/plans/2026-12-06-baseline.md`. Do not claim it is green without running it; a failure that is not in that baseline is new.
+- `npm test` was green on 2026-12-06 (196 unit, 351 E2E on Chromium) after the frontend-review fixes recorded in `docs/superpowers/plans/2026-12-06-frontend-review-fixes.md`; the Task 0 baseline is in `2026-12-06-baseline.md`. Do not claim it is green without running it; a failure that is not in that baseline is new.
+- The E2E budget (`timeout: 60_000` in `tests/e2e/playwright.config.js`) has to cover the browser-context teardown, not only the assertions. With less than about 3 GB free, four Chromium workers starve the teardown and tests are reported as failed with `Tearing down "context" exceeded the test timeout` even though their assertions passed — run `npm run test:e2e -- --workers=2` on such a machine, and clear stale `node`/`chrome` processes before a run.
 
 ## Adding a tool
 
