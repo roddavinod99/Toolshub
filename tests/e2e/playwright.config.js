@@ -26,6 +26,12 @@ module.exports = {
     headless: !!process.env.CI,
     viewport: { width: 1280, height: 900 },
     ignoreHTTPSErrors: true,
+    /* The budget has to cover the browser context teardown, not only the
+       assertions: on a loaded machine the teardown alone can take longer
+       than 30 s, and a test whose assertions all passed would then be
+       reported as failed. Two files (homepage, all-tools) already ask for
+       60 s on their own; this puts the floor under the whole suite. */
+    timeout: 60_000,
     launchOptions: {
       args: process.env.CI
         ? ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"]
