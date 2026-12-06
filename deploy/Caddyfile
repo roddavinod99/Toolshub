@@ -15,8 +15,22 @@ www.devstackio.com {
 		Cross-Origin-Opener-Policy same-origin
 		# CSP — allow inline scripts/styles for the toolkit, self for assets,
 		# self for API calls proxied by Caddy, data: for images/fonts.
-		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"
+		# The Google Analytics origins are the set Google documents for
+		# "Google Analytics without any Ads features" (gtag.js loaded from
+		# googletagmanager.com, beacons to *.google-analytics.com). The tag is
+		# loaded only after the reader opts in (assets/js/analytics.js), and
+		# the site runs no ad features, so no Ads or doubleclick origin is
+		# listed. Without these the browser blocks the tag in production.
+		# https://developers.google.com/tag-platform/security/guides/csp
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; font-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"
 	}
+	# The API proxy. server.js answers /api/* on the loopback interface;
+	# Caddy forwards those requests to it and serves everything else from
+	# the release directory. reverse_proxy is ordered before file_server in
+	# Caddy's directive order, so the match is made before the static server
+	# sees the request. The upstream is not reachable from the internet:
+	# server.js binds 127.0.0.1 unless HOST says otherwise.
+	reverse_proxy /api/* 127.0.0.1:9876
 	file_server
 }
 
