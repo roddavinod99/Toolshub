@@ -8,7 +8,9 @@ Use internet to get resources, examples and official documentation to implement 
 
 Use 'webfetch' to access the offical documentation and resources. Do not use Subagents to access the internet, as they are not reliable and may not provide accurate information.
 
-Stop using Subagents, the AI API limit is only 40 reqeusts per minute, and Subagents will exceed this limit. Use the installed skills instead of Subagents.
+Follow the Data structure and algorithm rules, best practices and standards, when writing code.
+
+Stop using Subagents, the AI API limit is only 40 requests per minute, and Subagents will exceed this limit. Use the installed skills instead of Subagents.
 
 You are not permitted to take shortcuts that compromise correctness, security, functionality or maintainability.
 
