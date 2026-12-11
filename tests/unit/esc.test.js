@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Unit tests: HTML escaping (site.js esc / TB_esc)
+   DevstackIO Tools — Unit tests: HTML escaping (site.js esc / TB_esc)
    Enterprise-grade: XSS prevention must be deterministic and complete.
    ========================================================================== */
 

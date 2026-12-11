@@ -1,4 +1,12 @@
-# Devstackio Tools — Full Elements-Panel Audit Report
+# DevstackIO Tools — Full Elements-Panel Audit Report
+
+> **Historical audit (2026-12-03), kept for provenance.** It is not a current
+> inventory. The `inspection-results/` artefacts referenced below are not in this
+> repository. The page count has also moved on: `tools/` now holds 12 category
+> pages plus 189 tool HTML pages — 184 live tools from `assets/js/registry.js` and
+> 5 companion `*-formula` pages that are linked from their tools but are not
+> registered or listed in `sitemap.xml`. Re-run the sweep before relying on these
+> numbers.
 
 **Date:** Thu Dec 03 2026  
 **Server:** `http://127.0.0.1:9876` (hybrid static + API server, `server.js`)  
@@ -147,7 +155,7 @@ All upstream APIs (Frankfurter, Open-Meteo, Nager.Date v4, PokéAPI) respond cor
 
 ## Conclusion
 
-All 213 pages across the Devstackio Tools website load successfully (HTTP 200, 0 failures). Every DevTools panel section was examined:
+All 213 pages across the DevstackIO Tools website load successfully (HTTP 200, 0 failures). Every DevTools panel section was examined:
 
 - **Elements/DOM:** valid, complete markup on every page
 - **Styles/Computed:** consistent computed styles, no broken values

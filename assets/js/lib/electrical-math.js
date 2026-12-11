@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — electrical maths library  (global: TEM)
+   DevstackIO Tools — electrical maths library  (global: TEM)
    Ohm's law, the power law, SI prefix formatting and decibel conversion,
    shared by the electrical calculators. Plain script, no modules, so tool
    pages work from file:// too.

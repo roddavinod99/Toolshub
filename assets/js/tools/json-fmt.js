@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — JSON Formatter
+   DevstackIO Tools — JSON Formatter
    Pretty print, minify and validate JSON, point at the exact line and
    column of a syntax error, count the shape of the document, and give any
    node you click a JSON Pointer.

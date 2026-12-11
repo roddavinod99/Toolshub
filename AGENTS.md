@@ -1,4 +1,4 @@
-# Devstackio Tools — agent notes
+# DevstackIO Tools — agent notes
 
 Hybrid static + API server of free browser tools (calculators, converters, networking, security, text, image, developer, color, generators). Static HTML/CSS/JS is served by `server.js`, which also proxies public API calls through `/api/*`. Marketing/legal pages live at the repo root; each tool page lives at `tools/<category>/<id>.html` (the category page itself, which lists the tools, is `tools/<category>.html`); shared JS/CSS live in `assets/js` and `assets/css`; API routes live in `server.js`.
 
@@ -61,7 +61,7 @@ Proxy rules the browser depends on:
 
 - E2E runs Chromium only (owner decision 2026-12-06). `npm run test:e2e` starts its own test server through the config's `webServer` block; `npm test` starts one first and the config reuses it. CI goes headless with `--no-sandbox`, 2 retries, 3 workers. Pages load over HTTP via the dev server — never `file://`.
 - `tests/unit/registry.test.js` enforces: tool ids kebab-case, status `live`/`wip`/`planned`, category exists, every `live` tool has `assets/js/tools/<id>.js` on disk.
-- `npm test` was green on 2026-12-06 (196 unit, 351 E2E on Chromium) after the frontend-review fixes recorded in `docs/superpowers/plans/2026-12-06-frontend-review-fixes.md`; the Task 0 baseline is in `2026-12-06-baseline.md`. Do not claim it is green without running it; a failure that is not in that baseline is new.
+- `npm test` was green on 2026-12-11 (200 unit, 381 E2E on Chromium). The earlier post-frontend-review run on 2026-12-06 was 196 unit / 351 E2E; that work is recorded in `docs/superpowers/plans/2026-12-06-frontend-review-fixes.md` and its baseline in `docs/superpowers/plans/2026-12-06-baseline.md`. Do not claim it is green without running it; a failure that is not in the recorded baseline is new.
 - The E2E budget (`timeout: 60_000` in `tests/e2e/playwright.config.js`) has to cover the browser-context teardown, not only the assertions. With less than about 3 GB free, four Chromium workers starve the teardown and tests are reported as failed with `Tearing down "context" exceeded the test timeout` even though their assertions passed — run `npm run test:e2e -- --workers=2` on such a machine, and clear stale `node`/`chrome` processes before a run.
 
 ## Adding a tool
@@ -76,7 +76,7 @@ Proxy rules the browser depends on:
 Every tool page is a shell; the shared runtime in `assets/js/toolkit.js` owns the chrome.
 
 - The page loads `assets/js/toolkit.js` **before** its own script, and the tool script calls `TK.mount("<id>", render)`.
-- The toolkit owns the breadcrumb, the category header, the "About this tool" section and the sibling chips. The tool fills `#tool-root` itself.
+- The toolkit owns the page head (category and tool id, plus an "All <category> tools" link), the "About this tool" section and the sibling chips. The tool fills `#tool-root` itself. Visible breadcrumbs were removed; every tool page still carries a `BreadcrumbList` in its JSON-LD.
 - `#tool-root` ships **empty** in the HTML. Markup inside it is overwritten, and the page then carries two copies of the tool.
 - The render function may carry an `about` property; the toolkit renders it under the tool. Put the explanation of what the numbers mean, what is not included and where the request goes in that text.
 - Use the shared vocabulary from `assets/css/tool.css` — `.wb`, `.pane`, `.pane-h`, `.pane-b`, `.field`, `.lbl`, `.inp`, `.sel`, `.out`, `.statgrid`, `.stat`, `.callout`, `.tbl`, `.tbl-wrap`, `.chips`, `.chip`, `.out-line`, `.copy`. Do not add a tool-specific CSS block; a bespoke class set is how the four API tools stopped matching the site.
@@ -97,7 +97,7 @@ Every tool page is a shell; the shared runtime in `assets/js/toolkit.js` owns th
 
 ## Deploy
 
-See `deploy/README.md`: Oracle VM + Caddy. The release pipeline is built — `npm run package` produces `dist/` from the repo root; `npm run package:check` verifies completeness. Release flow: `npm ci`, `npm audit --omit=dev --audit-level=high`, `npm test`, `npm run package:check`, `npm run package`, then atomic symlink swap `releases/<id> -> current` and `systemctl restart devstackio-api`. Verify `/package-lock.json` returns 404 and `/api/health` returns 200 on the published release.
+See `deploy/README.md`: Oracle VM + Caddy. The release pipeline is built — `npm run package` produces `dist/` from the repo root; `npm run package:check` verifies completeness. Release flow: `npm ci`, `npm audit --omit=dev --audit-level=high`, `npm test`, `npm run package:check`, `npm run package`, then atomic symlink swap `releases/<id> -> current` and `systemctl restart devstackio-api`. `dist/` ships neither `node_modules` nor `package-lock.json`, so the VM keeps one production dependency tree at `/srv/devstackio/node_modules` (`npm ci --omit=dev`), refreshed when the lockfile changes. Verify `/package-lock.json` returns 404 and `/api/health` returns 200 on the published release. A push to `main` that passes the gate publishes itself through `.github/workflows/ci.yml` and `deploy/publish-release.sh`, but only once the four `DEPLOY_*` secrets exist; without them the deploy job fails and nothing is published.
 
 **Runtime.** Node 24 or 26 (`"engines": { "node": ">=24" }` in `package.json`; Node 20 reached end of life in April 2026). `playwright` is a dev dependency — a production install (`npm ci --omit=dev`) does not pull it or its browser download.
 

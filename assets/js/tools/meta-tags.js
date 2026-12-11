@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Meta Tag Generator
+   DevstackIO Tools — Meta Tag Generator
    Builds standard HTML <meta> tags: charset, viewport, robots, description,
    author, theme color and more. Output is copyable and downloadable as a
    snippet to paste into the document head. Everything runs in this tab.

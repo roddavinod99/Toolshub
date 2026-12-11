@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Simple Calculator
+   DevstackIO Tools — Simple Calculator
    Four-function desk calculator: add, subtract, multiply, divide, percent,
    sign, memory and a running history. Immediate execution, so the display
    always shows one number and the line above shows what produced it.

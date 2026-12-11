@@ -1,5 +1,11 @@
 # Fix Broken API Tools + Site-Wide Font Regression — Implementation Plan
 
+> **Historical plan (2026-11-30).** Kept as the record of that work. It predates the
+> tool-page restructure and the toolkit cleanup, so `tools/<id>.html` now lives at
+> `tools/<category>/<id>.html` and the toolkit no longer renders a visible
+> breadcrumb (the JSON-LD `BreadcrumbList` remains). Current conventions are in
+> `AGENTS.md`.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Make the four API-backed tools (`currency-live`, `weather-live`, `holidays-live`, `pokemon-api`) actually work and match the site's design system, and restore the site-wide typography that broke in commit `22d95cf`.

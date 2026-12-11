@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — toolkit
+   DevstackIO Tools — toolkit
    Shared helpers for every tool page: encoding, hashing, clipboard, storage,
    the page chrome, and a tiny UI vocabulary. Plain globals, no modules,
    so tool pages work from the file system too.
@@ -732,7 +732,7 @@
     var root = document.getElementById("tool-root");
     if (!tool || !root) return;
 
-    document.title = tool.name + " — Devstackio Tools";
+    document.title = tool.name + " — DevstackIO Tools";
     buildChrome(tool, root);
 
     var fn = TB_TOOLS[id];

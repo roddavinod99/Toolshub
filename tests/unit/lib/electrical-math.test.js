@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Unit tests: electrical maths library (TEM)
+   DevstackIO Tools — Unit tests: electrical maths library (TEM)
    Ohm's law and the power law: any two of V, I, R, P determine the other
    two. Also SI prefix formatting and the decibel conversions.
    ========================================================================== */

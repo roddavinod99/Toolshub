@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Roman numeral converter
+   DevstackIO Tools — Roman numeral converter
    Standard Roman numerals from 1 to 3999, with the greedy subtraction shown
    step by step and a strict parser that rejects additive variants.
    ========================================================================== */

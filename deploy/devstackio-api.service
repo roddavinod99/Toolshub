@@ -1,4 +1,4 @@
-# systemd unit for the Devstackio Tools API proxy (server.js).
+# systemd unit for the DevstackIO Tools API proxy (server.js).
 #
 # server.js serves the packaged release and answers /api/*; Caddy sits in
 # front of it, terminates TLS, serves the static files itself and forwards
@@ -9,7 +9,10 @@
 #   sudo useradd --system --home /srv/devstackio --shell /usr/sbin/nologin devstackio
 #   sudo cp deploy/devstackio-api.service /etc/systemd/system/
 #   sudo systemctl daemon-reload
-#   sudo systemctl enable --now devstackio-api
+#   sudo systemctl enable devstackio-api
+#
+# Enable only: the unit runs server.js from /srv/devstackio/current, so the
+# first start has to wait until a release is in place.
 #
 # The release directory must be readable by the devstackio user:
 #   sudo chown -R root:devstackio /srv/devstackio/releases/<release-id>
@@ -19,8 +22,8 @@
 # Restart: sudo systemctl restart devstackio-api
 
 [Unit]
-Description=Devstackio Tools API proxy (server.js)
-Documentation=file:///srv/devstackio/current/deploy/README.md
+Description=DevstackIO Tools API proxy (server.js)
+Documentation=https://github.com/roddavinod99/Toolshub/blob/main/deploy/README.md
 After=network-online.target
 Wants=network-online.target
 

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — PDF to Images
+   DevstackIO Tools — PDF to Images
    Extract embedded images from a PDF file. Each image inside the PDF is
    saved as a separate PNG. Everything runs in this tab. Nothing is uploaded.
    ========================================================================== */

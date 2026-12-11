@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — SHA-2 / SHA-3 hasher
+   DevstackIO Tools — SHA-2 / SHA-3 hasher
    Digest text or a file with SHA-256, SHA-384, SHA-512, SHA3-256, SHA3-512
    and the rest of the family, then say plainly where each one belongs.
    ========================================================================== */

@@ -1,4 +1,15 @@
-# Devstackio Tools — Deployment Readiness Assessment
+> **Superseded — historical record, kept for provenance.** This assessment was
+> generated on 2026-12-01 and updated on 2026-12-02. It is not the current state.
+> The live runbook is [`deploy/README.md`](deploy/README.md) and current test and
+> release facts are in [`AGENTS.md`](AGENTS.md). Verified on 2026-12-11: 184 live
+> tools in 12 categories plus 5 companion formula pages; allow-list packaging ships
+> 476 files; `npm test` green at 200 unit + 381 Chromium E2E;
+> `npm audit --omit=dev --audit-level=high` clean; `deploy/Caddyfile`,
+> `deploy/devstackio-api.service` and `Dockerfile` are in the repository. Counts
+> quoted below (196 pages, 184 scripts, 90 unit, 897 E2E) are from that earlier
+> snapshot and no longer apply.
+
+# DevstackIO Tools — Deployment Readiness Assessment
 
 **Generated:** 2026-12-01  
 **Assessed by:** DevOps Engineer skill analysis  
@@ -128,7 +139,7 @@ www.devstackio.com {
 ```ini
 # /etc/systemd/system/devstackio.service
 [Unit]
-Description=Devstackio Tools API Server
+Description=DevstackIO Tools API Server
 After=network.target
 
 [Service]

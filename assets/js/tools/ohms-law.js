@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Ohm's Law Calculator
+   DevstackIO Tools — Ohm's Law Calculator
    Enter any two of voltage, current, resistance and power; the other two
    are worked out with Ohm's law and the power law. Client-side only.
    ========================================================================== */

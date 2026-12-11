@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — E2E tests: SEO metadata
+   DevstackIO Tools — E2E tests: SEO metadata
    Enterprise-grade: canonical URLs, Open Graph, JSON-LD, robots on every page.
    ========================================================================== */
 
@@ -44,7 +44,7 @@ for (const p of PAGES) {
     await page.goto(p);
     const siteName = page.locator('meta[property="og:site_name"]');
     if ((await siteName.count()) === 0) return;
-    await expect(siteName).toHaveAttribute("content", "Devstackio Tools");
+    await expect(siteName).toHaveAttribute("content", "DevstackIO Tools");
   });
 
   test(`${p} has valid JSON-LD`, async ({ page }) => {

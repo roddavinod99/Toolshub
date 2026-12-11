@@ -15,8 +15,9 @@ if they do.
 2. Obtain an approved commit/snapshot. On that exact snapshot run `npm ci`,
    `npm audit --omit=dev --audit-level=high`, `npm test`,
    `npm run package`, then `npm run package:check`. Stop if any check fails.
-   The tests and audit were green on `main` as of 2026-12-07 (196 unit,
-   351 Chromium E2E, 0 audit findings); a failure on a later snapshot is new.
+   The tests and audit were green on `main` as of 2026-12-11 (200 unit,
+   381 Chromium E2E, 0 audit findings); the previous gate on 2026-12-07 was
+   196 unit / 351 E2E. A failure on a later snapshot is new.
 3. Verify the packaged release contains only intended public files:
    `npm run package` builds `dist/` from an allow-list and
    `npm run package:check` asserts the result. Record a release ID and
@@ -67,8 +68,11 @@ internet ──443──▶ Caddy ──┬── static files ──▶ /srv/de
   sudo useradd --system --home /srv/devstackio --shell /usr/sbin/nologin devstackio
   sudo cp deploy/devstackio-api.service /etc/systemd/system/
   sudo systemctl daemon-reload
-  sudo systemctl enable --now devstackio-api
+  sudo systemctl enable devstackio-api
   ```
+
+  `enable` only: the first start happens after the first release is in place,
+  because the unit runs `server.js` from `/srv/devstackio/current`.
 
   The unit runs `server.js` from `/srv/devstackio/current` as the
   unprivileged `devstackio` user with `PORT=9876`, restarts on failure and
@@ -77,11 +81,49 @@ internet ──443──▶ Caddy ──┬── static files ──▶ /srv/de
   `MemoryDenyWriteExecute`: V8's JIT needs writable-then-executable pages
   and Node 24+ dies at startup with that directive. Check it with
   `systemctl status devstackio-api` and `journalctl -u devstackio-api`.
-- Give the deploy account write access to `/srv/devstackio/releases` but not
-  `/etc/caddy` or TLS private keys. The Caddy service needs read access to the
-  published release; the `devstackio` user needs read access to the
-  release it runs from (`chown -R root:devstackio`, `chmod -R g+rX`). Use a
-  dedicated operator account with SSH keys.
+- Install the API's production dependencies once, outside the document root.
+  The packaged release deliberately contains neither `node_modules` nor
+  `package-lock.json` (the lockfile must answer 404 on the live site), so keep
+  a shared tree at `/srv/devstackio/node_modules`; Node finds it by walking up
+  from `/srv/devstackio/current`:
+
+  ```sh
+  sudo cp package.json package-lock.json /srv/devstackio/
+  cd /srv/devstackio && sudo npm ci --omit=dev
+  sudo chmod -R g+rX /srv/devstackio/node_modules
+  ```
+
+  Re-run `npm ci` there whenever the approved snapshot changes `package.json`
+  or the lockfile, then restart the API service. The manifests sit above the
+  Caddy root and are never served.
+- Install the publish wrapper and let the deploy account run only that wrapper:
+
+  ```sh
+  sudo install -m 0755 deploy/publish-release.sh /usr/local/sbin/devstackio-publish
+  echo '<deploy-user> ALL=(root) NOPASSWD: /usr/local/sbin/devstackio-publish' \
+    | sudo tee /etc/sudoers.d/devstackio-publish
+  sudo chmod 0440 /etc/sudoers.d/devstackio-publish
+  sudo visudo -cf /etc/sudoers.d/devstackio-publish
+  ```
+
+  The wrapper extracts a tarball into a new release, switches `current`,
+  restarts the API service and rolls back if `/api/health` fails. The deploy
+  account gets no other root rights.
+- Create the release root and give the deploy account SSH key access only. The
+  publish wrapper creates and owns each release as root, so the account needs
+  neither write access to `/srv/devstackio/releases` nor `/etc/caddy` or the
+  TLS private keys:
+
+  ```sh
+  sudo mkdir -p /srv/devstackio/releases
+  sudo chown root:devstackio /srv/devstackio /srv/devstackio/releases
+  sudo chmod 2775 /srv/devstackio /srv/devstackio/releases
+  ```
+
+  Caddy serves from the release and the `devstackio` user runs the API from it,
+  so both need read access; the wrapper sets `chown -R root:devstackio` and
+  `chmod -R g+rX` on every release. Use a dedicated operator account with SSH
+  keys.
 
 ## Cloudflare security (domain edge)
 
@@ -128,7 +170,9 @@ Before pointing DNS at the Oracle VM, configure Cloudflare as the edge proxy:
 
 For each approved release, copy the contents of `dist/` to a **new** directory
 `/srv/devstackio/releases/<release-id>/`; do not overwrite the active release.
-Make it readable by the service user and verify the artifact checksum. Then
+If the snapshot changed `package.json` or `package-lock.json`, refresh the
+shared dependency tree first (see Prepare the VM) and restart the API service.
+Make the release readable by the service user and verify the artifact checksum. Then
 atomically switch the link and restart the API service (it reads `server.js`
 from `current` at start, so a new release is not live until it restarts):
 
@@ -157,3 +201,43 @@ A `502` from `/api/*` means Caddy cannot reach `127.0.0.1:9876` — check
 Check Caddy logs with `journalctl -u caddy` and the API logs with
 `journalctl -u devstackio-api`. Keep at least one verified prior release
 until the new one has survived the monitoring window.
+
+## Automatic deployment from GitHub
+
+`.github/workflows/ci.yml` runs the tests, packages `dist/` and verifies it on
+every push and pull request. On a push to `main` it then deploys, but only if
+the test job passed: it downloads the same packaged artifact, uploads it as a
+tarball, calls `devstackio-publish` through sudo, and smoke-tests the public
+site.
+
+Required repository secrets (Settings → Secrets and variables → Actions):
+
+| Secret | Value |
+| --- | --- |
+| `DEPLOY_HOST` | VM public IP or hostname |
+| `DEPLOY_USER` | the unprivileged deploy account |
+| `DEPLOY_SSH_KEY` | private half of a dedicated Ed25519 key |
+| `DEPLOY_KNOWN_HOSTS` | pinned host key from `ssh-keyscan -H <host>` |
+
+One-time setup on the operator machine:
+
+```sh
+ssh-keygen -t ed25519 -C "github-deploy" -f deploy_key
+ssh-copy-id -i deploy_key.pub deploy@<VM_IP>
+ssh-keyscan -H <VM_IP> > known_hosts
+
+gh secret set DEPLOY_SSH_KEY < deploy_key
+gh secret set DEPLOY_KNOWN_HOSTS < known_hosts
+gh secret set DEPLOY_HOST --body <VM_IP>
+gh secret set DEPLOY_USER --body deploy
+```
+
+Install the wrapper and its sudoers entry on the VM as described under
+Prepare the VM. The job uses the `production` GitHub Environment, so add
+required reviewers there if a human should approve each release. The release
+id is `<commit>-<run number>`, which keeps reruns from colliding.
+
+Dependencies are not part of the release artifact. If a deploy changes
+`package.json` or `package-lock.json`, run the shared `npm ci --omit=dev` step
+on the VM first; otherwise the new `server.js` starts against the previous
+tree. The workflow does not touch `/srv/devstackio/node_modules`.

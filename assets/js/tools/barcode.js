@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Barcode Generator
+   DevstackIO Tools — Barcode Generator
    A thin, validated front end to JsBarcode 3.12.3 (MIT). The library draws
    the bars; this file owns the format rules, check digits and error messages
    so an invalid value is explained instead of silently rejected.
@@ -12,7 +12,7 @@
     CODE128: {
       label: "Code 128",
       hint: "Any printable ASCII character. The library picks the A, B or C subset.",
-      sample: "Devstackio Tools-2026"
+      sample: "DevstackIO Tools-2026"
     },
     CODE39: {
       label: "Code 39",

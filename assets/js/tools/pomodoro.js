@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Pomodoro Timer
+   DevstackIO Tools — Pomodoro Timer
    A work and break timer for the Pomodoro technique. Configure work and
    break intervals, run sessions, and track completed pomodoros. Audio and
    browser notifications are opt-in and run entirely in this tab.

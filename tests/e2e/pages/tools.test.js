@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — E2E tests: Tool pages
+   DevstackIO Tools — E2E tests: Tool pages
    Enterprise-grade: validates representative live tools render, execute,
    and expose correct metadata. Tests are parameterised so adding a new tool
    only requires adding its id to the list below.

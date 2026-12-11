@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — unit tests: analytics choice and loader
+   DevstackIO Tools — unit tests: analytics choice and loader
 
    Google Analytics 4 is opt-in. Nothing is sent to Google until the reader
    explicitly allows analytics in the banner, and the Google tag is not even

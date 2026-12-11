@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — codemod-pages.js
+   DevstackIO Tools — codemod-pages.js
    Rewrites the hand-authored HTML pages for the frontend-review plan. Every
    transform is a pure function of the page text and is idempotent, so a page
    can go through one twice and the second pass changes nothing.
@@ -13,7 +13,7 @@
      dedupe-inline-scripts    one inline theme script per page
      remove-block breadcrumb  drop the static <nav class="breadcrumb">
      remove-block see-also    drop the static <section class="see-also">
-     brand                    "Devstackio Tools" everywhere a page says it: title, share
+     brand                    "DevstackIO Tools" everywhere a page says it: title, share
                               titles, descriptions, JSON-LD name/description, prose and
                               human-readable attributes; lang="en-GB"
      theme-color              <meta name="theme-color"> after the color-scheme meta
@@ -177,10 +177,11 @@ function removeBlock(html, kind) {
 /* ------------------------------------------------------------------ brand */
 
 const BRAND_LOWER = "devstackio tools";
-const BRAND = "Devstackio Tools";
+const BRAND = "DevstackIO Tools";
 /* Whole words only: "devstackio toolsmith" and "mydevstackio tools" are not
-   the brand, and neither is the path /devstackio/tools. */
-const BRAND_RE = /(?<![\w-])devstackio tools(?![\w-])/g;
+   the brand, and neither is the path /devstackio/tools. Case-insensitive so
+   any stray casing is normalised to BRAND. */
+const BRAND_RE = /(?<![\w-])devstackio tools(?![\w-])/gi;
 const capitalise = (s) => s.replace(BRAND_RE, BRAND);
 
 /* Elements whose text is never prose: code, preformatted text, styles and

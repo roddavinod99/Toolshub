@@ -1,8 +1,14 @@
-# Devstackio Tools — Deployment Readiness Implementation Plan
+# DevstackIO Tools — Deployment Readiness Implementation Plan
+
+> **Historical plan (completed 2026-12-02).** Kept as the record of that work. Its
+> "Spec" line below points at `DEPLOYMENT_READINESS.md`, which is now itself a
+> historical record; current state and release rules live in `AGENTS.md` and
+> `deploy/README.md`. The flat `tools/<id>.html` paths quoted below have since
+> moved to `tools/<category>/<id>.html`.
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Make Devstackio Tools production-ready by rebuilding the packaging pipeline, fixing the Caddyfile CSP, adding CI/CD and a Dockerfile, running/documenting the test suite, verifying secret hygiene, and updating DEPLOYMENT_READINESS.md as each fix lands.
+**Goal:** Make DevstackIO Tools production-ready by rebuilding the packaging pipeline, fixing the Caddyfile CSP, adding CI/CD and a Dockerfile, running/documenting the test suite, verifying secret hygiene, and updating DEPLOYMENT_READINESS.md as each fix lands.
 
 **Architecture:** Hybrid static + API server. Source root served by `server.js` (Express) in dev; a packaged `dist/` artifact served by Caddy in production, with `/api/*` proxied to the Node server. Fixes are additive/minimal: new build scripts, a relaxed CSP header, a GitHub Actions workflow, a Dockerfile, and doc updates — no changes to tool behavior or API routes.
 

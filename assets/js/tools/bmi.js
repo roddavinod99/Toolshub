@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — BMI calculator
+   DevstackIO Tools — BMI calculator
    Complete independent rewrite. Zero code carried over from the previous
    version. Adult BMI with metric/imperial entry, WHO and Asian cut-offs,
    BMI Prime, healthy weight range, waist-to-height ratio, ponderal index,

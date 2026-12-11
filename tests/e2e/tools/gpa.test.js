@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — E2E: GPA Calculator
+   DevstackIO Tools — E2E: GPA Calculator
    A GPA is only right if the credits are weighted the way the reader
    expects and a broken row is never counted silently.
    ========================================================================== */

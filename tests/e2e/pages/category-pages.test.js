@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — E2E tests: Category pages
+   DevstackIO Tools — E2E tests: Category pages
    ========================================================================== */
 
 const { test, expect } = require("@playwright/test");

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — E2E: pointer target size
+   DevstackIO Tools — E2E: pointer target size
 
    WCAG 2.2 SC 2.5.8 (Target Size, Minimum) asks for targets of at least
    24 x 24 CSS pixels. A target that is smaller passes through the spacing

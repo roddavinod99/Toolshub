@@ -1,7 +1,7 @@
 {
   "name": "toolshub",
   "version": "1.0.0",
-  "description": "A bench of free calculators, networking, security, text, character, image, developer and colour tools. Everything runs in the browser.",
+  "description": "A bench of free calculators, networking, security, text, character, image, developer and colour tools. Most run in the browser; a few use a small API proxy.",
   "scripts": {
     "dev": "node server.js",
     "build": "node tests/build/gen-pages.js",

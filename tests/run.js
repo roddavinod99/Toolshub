@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — unified test runner
+   DevstackIO Tools — unified test runner
    Runs unit tests (Node) then E2E tests (Playwright against a local server).
    ========================================================================== */
 

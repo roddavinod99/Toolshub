@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — E2E tests: Accessibility — ARIA, labels, images
+   DevstackIO Tools — E2E tests: Accessibility — ARIA, labels, images
    Enterprise-grade: every image has alt, every control has a name.
    ========================================================================== */
 

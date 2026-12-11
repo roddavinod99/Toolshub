@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Subnet Visualizer
+   DevstackIO Tools — Subnet Visualizer
    Visual map of CIDR blocks showing network, broadcast, usable range,
    and VLSM breakdown. Interactive IPv4/IPv6 subnet visualization.
    ========================================================================== */

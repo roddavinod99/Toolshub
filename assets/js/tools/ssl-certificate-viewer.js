@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — SSL Certificate Viewer
+   DevstackIO Tools — SSL Certificate Viewer
    Parse and display SSL/TLS certificate details from PEM or certificate text.
    View issuer, validity, SANs, chain, and fingerprint.
    ========================================================================== */

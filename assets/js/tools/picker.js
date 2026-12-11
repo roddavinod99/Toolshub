@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Colour Picker from Image
+   DevstackIO Tools — Colour Picker from Image
    Read the exact colour of any pixel: hex, RGB, HSL and OKLCH, with a
    magnifier lens that follows the pointer.
    ========================================================================== */

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Sort & Deduplicate Lines
+   DevstackIO Tools — Sort & Deduplicate Lines
    Cleans a list: trim, drop blanks, remove duplicates, then sort by
    letters, numbers, length or a key column.
    ========================================================================== */

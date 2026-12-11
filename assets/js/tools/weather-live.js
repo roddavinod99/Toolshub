@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Live Weather
+   DevstackIO Tools — Live Weather
    Current conditions and a seven-day forecast for a pair of coordinates. The
    data comes from /api/weather on this site's own server, which calls the
    Open-Meteo API.

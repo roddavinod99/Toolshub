@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — E2E tests: Legal pages
+   DevstackIO Tools — E2E tests: Legal pages
    ========================================================================== */
 
 const { test, expect } = require("@playwright/test");

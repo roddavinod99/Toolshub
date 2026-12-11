@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — E2E tests: navigation surfaces
+   DevstackIO Tools — E2E tests: navigation surfaces
    Every page that lists or links a tool must hand the browser the real
    tools/<category>/<id>.html path. These are the surfaces that broke when
    the tool pages moved out of tools/ into category folders.

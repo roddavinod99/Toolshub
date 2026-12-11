@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Time Duration Calculator
+   DevstackIO Tools — Time Duration Calculator
    The gap between two clock times, with an optional break and an overnight
    rule. It is a timesheet tool, not a time-zone converter.
    ========================================================================== */

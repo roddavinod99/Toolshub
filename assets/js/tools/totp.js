@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — TOTP code generator
+   DevstackIO Tools — TOTP code generator
    RFC 6238 codes from your own Base32 secret. HMAC-SHA1 by default, with
    SHA-256 and SHA-512 available. The secret never leaves this tab.
    ========================================================================== */
@@ -191,7 +191,7 @@
       '<div class="field">' +
       '<label class="lbl" for="totp-issuer"><span>issuer</span></label>' +
       '<input class="inp" id="totp-issuer" type="text" autocomplete="off" ' +
-      'spellcheck="false" value="Devstackio Tools">' +
+      'spellcheck="false" value="DevstackIO Tools">' +
       "</div>" +
       '<div class="field">' +
       '<label class="lbl" for="totp-account"><span>account</span></label>' +
@@ -342,7 +342,7 @@
         el.meter.setAttribute("data-tone", remaining > s.step / 2 ? "ok" : "warn");
       }
 
-      var issuer = el.issuer.value || "Devstackio Tools";
+      var issuer = el.issuer.value || "DevstackIO Tools";
       var account = el.account.value || "user@example.com";
       var algoName = s.algo === "sha256" ? "SHA256" : s.algo === "sha512" ? "SHA512" : "SHA1";
       el.uri.textContent =

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — E2E tests: Homepage
+   DevstackIO Tools — E2E tests: Homepage
    Enterprise-grade: validates the entry point renders correctly, is
    accessible, and has working navigation to all categories.
    ========================================================================== */

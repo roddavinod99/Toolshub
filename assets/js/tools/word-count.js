@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Word Counter
+   DevstackIO Tools — Word Counter
    Live counts for words, characters, sentences, paragraphs, lines and
    unique words, then the word count turned into reading time, speaking
    time and the time left before a deadline.

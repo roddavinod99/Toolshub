@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — UTM Link Builder
+   DevstackIO Tools — UTM Link Builder
    Builds campaign tracking URLs with source, medium, campaign, term and
    content parameters. Output is copyable and downloadable. Everything runs
    in this tab. Nothing is uploaded.

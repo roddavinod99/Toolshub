@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — gen-pages.js (placeholder)
+   DevstackIO Tools — gen-pages.js (placeholder)
    Static HTML pages are authored by hand; there is no build-time page
    generation. This script exists so `npm run build` does not crash.
    ========================================================================== */

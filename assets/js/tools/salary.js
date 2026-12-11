@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Salary Converter
+   DevstackIO Tools — Salary Converter
    One pay figure in, six common pay periods out. The working year is set by
    the hours, days and weeks controls rather than hidden in the tool.
    ========================================================================== */

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — MIME Type Lookup
+   DevstackIO Tools — MIME Type Lookup
    Uses the vendored mime-db 1.54.0 data (MIT). Extension to type and type to
    extension are both indexed at load, so the lookup is local and instant.
    ========================================================================== */

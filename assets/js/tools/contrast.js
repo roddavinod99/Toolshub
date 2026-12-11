@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — WCAG Contrast Checker
+   DevstackIO Tools — WCAG Contrast Checker
    Two colours in, the ratio out. WCAG 2.1 grades for body text, large text
    and interface parts, the APCA lightness contrast value, and the nearest
    colour that clears the threshold you picked.

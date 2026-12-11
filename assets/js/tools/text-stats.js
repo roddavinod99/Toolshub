@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Reading & Write Stats
+   DevstackIO Tools — Reading & Write Stats
    The shape of a piece of text: long and short lines, the length of the
    words and sentences, repeated phrases, and a reading level from the
    Flesch formulas.

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — SVG to PNG
+   DevstackIO Tools — SVG to PNG
    Rasterize an SVG file to PNG at any scale, with optional background colour
    and custom dimensions. Runs entirely in this tab using the browser's canvas.
    Nothing is uploaded.

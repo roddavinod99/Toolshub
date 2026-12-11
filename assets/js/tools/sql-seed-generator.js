@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — SQL Seed Data Generator
+   DevstackIO Tools — SQL Seed Data Generator
    Generates INSERT statements for seeding a database table, with configurable
    column count, row count and data types. Everything runs in this tab.
    ========================================================================== */

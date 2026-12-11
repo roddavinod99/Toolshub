@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Resize & Crop
+   DevstackIO Tools — Resize & Crop
    Set exact dimensions, scale by a percentage, fit inside a box or cover it,
    then crop the result to a rectangle, a circle or a rounded square.
    ========================================================================== */

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Shopify Fee Calculator
+   DevstackIO Tools — Shopify Fee Calculator
    Shopify plan fees, transaction fees, and credit card rates for all plan tiers.
    Calculate Shopify fees including subscription, transaction, and card rates.
    ========================================================================== */

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — E2E: tool results are announced
+   DevstackIO Tools — E2E: tool results are announced
 
    A tool that computes something has to say the result out. The toolkit
    marks the tool's own output block as a polite live region after the tool

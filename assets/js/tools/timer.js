@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Countdown Timer
+   DevstackIO Tools — Countdown Timer
    A single countdown to zero: set any length of time, start it, pause it,
    and get a sound when it ends. The countdown is driven by the clock
    (Date.now), not by counting ticks, so a throttled background tab or a

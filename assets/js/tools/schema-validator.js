@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Schema.org Validator
+   DevstackIO Tools — Schema.org Validator
    Validate JSON-LD structured data against Schema.org vocabulary, check
    required properties, and report issues. Validate structured data for SEO.
    ========================================================================== */

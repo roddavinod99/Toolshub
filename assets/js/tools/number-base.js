@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — number base converter
+   DevstackIO Tools — number base converter
    Arbitrary precision integers and fractions between any two bases from 2
    to 36. The integer part is exact BigInt arithmetic; the fraction is
    expanded digit by digit and a repeating cycle is shown in parentheses.

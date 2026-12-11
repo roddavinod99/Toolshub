@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Payment Fee Calculator
+   DevstackIO Tools — Payment Fee Calculator
    The fee on a charge, or the charge needed to receive a target after the
    fee. The provider presets are examples, not live account pricing.
    ========================================================================== */

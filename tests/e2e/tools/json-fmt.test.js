@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — E2E: JSON Formatter tree accessibility
+   DevstackIO Tools — E2E: JSON Formatter tree accessibility
 
    The tree is a list of node buttons. Each one has to say what the node is
    (its key, its type and, for a branch, how many children it has), because

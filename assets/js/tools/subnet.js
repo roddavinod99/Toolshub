@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Subnet & CIDR calculator
+   DevstackIO Tools — Subnet & CIDR calculator
    Mask arithmetic on a 32 bit unsigned integer, a classification table for
    the special IPv4 ranges, and an equal split of a network into N subnets.
    ========================================================================== */

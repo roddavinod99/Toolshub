@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Unit tests: tool page architecture
+   DevstackIO Tools — Unit tests: tool page architecture
    Guards the contract every tool page shares with the shared runtime in
    assets/js/toolkit.js: the page ships an empty #tool-root for the toolkit
    to fill, loads toolkit.js, and the tool script registers itself with

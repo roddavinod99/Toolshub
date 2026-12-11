@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — URL Encode & Decode
+   DevstackIO Tools — URL Encode & Decode
    Percent encoding with a choice of safe character sets, a decoder that
    says what it could not read, and a query string reader that turns
    parameters into a table and back again.

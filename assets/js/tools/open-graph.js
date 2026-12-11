@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Open Graph Preview
+   DevstackIO Tools — Open Graph Preview
    Generates Open Graph and Twitter card meta tags for social sharing, with a
    preview of how the link card will look. Everything runs in this tab.
    ========================================================================== */

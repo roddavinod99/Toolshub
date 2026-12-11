@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Schema Markup Generator
+   DevstackIO Tools — Schema Markup Generator
    Generates JSON-LD structured data: organisation, person, product, article
    and breadcrumb. Output is copyable and downloadable as a .json-ld file.
    Everything runs in this tab. Nothing is uploaded.

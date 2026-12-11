@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Unit tests: one inline theme script per page
+   DevstackIO Tools — Unit tests: one inline theme script per page
 
    Every page used to carry the same theme script twice: once for the
    theme and the contrast together, and once for the contrast alone. The

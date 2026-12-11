@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — entropy and randomness meter
+   DevstackIO Tools — entropy and randomness meter
    Shannon entropy, character class coverage, a chi-squared look at whether
    the string is really random, the patterns it betrays, and what brute force
    would cost to break it.

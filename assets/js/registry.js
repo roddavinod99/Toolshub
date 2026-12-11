@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — tool registry
+   DevstackIO Tools — tool registry
    Single source of truth. Drives the homepage category grid, the build-queue
    list, every category page, and the search index. Adding a tool means
    adding one entry here.

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Image Compressor
+   DevstackIO Tools — Image Compressor
    Re-encode a picture at a chosen quality and width, compare the byte
    counts against the original, and keep the smaller file.
    ========================================================================== */

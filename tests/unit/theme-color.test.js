@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Unit tests: the theme-color meta on every page
+   DevstackIO Tools — Unit tests: the theme-color meta on every page
 
    The codemod adds one theme-color meta to each of the 213 hand-authored
    pages, right after the color-scheme meta. The E2E file samples three

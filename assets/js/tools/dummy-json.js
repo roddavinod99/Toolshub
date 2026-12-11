@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Dummy JSON Generator
+   DevstackIO Tools — Dummy JSON Generator
    Build repeatable fake records from local word lists. The seed drives a
    small deterministic PRNG, so the same seed and settings always produce
    the same data. Nothing is fetched and nothing is uploaded.
@@ -217,7 +217,7 @@
       '<div class="field">' +
       '<label class="lbl" for="dummy-seed"><span>seed</span></label>' +
       '<div style="display:flex;gap:8px">' +
-      '<input class="inp" id="dummy-seed" type="text" spellcheck="false" autocomplete="off" value="Devstackio Tools-2026">' +
+      '<input class="inp" id="dummy-seed" type="text" spellcheck="false" autocomplete="off" value="DevstackIO Tools-2026">' +
       '<button class="btn btn--quiet btn--sm" type="button" id="dummy-new-seed">new</button>' +
       "</div>" +
       '<p class="hint">The same seed and settings always give the same records.</p>' +
@@ -343,7 +343,7 @@
       var selected = selectedFields();
       var nested = el.shape.value === "nested";
       var format = el.format.value;
-      var seedText = el.seed.value.trim() || "Devstackio Tools";
+      var seedText = el.seed.value.trim() || "DevstackIO Tools";
 
       el.fieldCount.textContent = String(selected.length);
       el.error.hidden = true;

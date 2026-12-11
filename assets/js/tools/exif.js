@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — EXIF Viewer & Stripper
+   DevstackIO Tools — EXIF Viewer & Stripper
    Reads the APP1 segment of a JPEG by hand: find the TIFF header, walk IFD0,
    the Exif IFD and the GPS IFD, then decode the tags. Stripping rewrites the
    file without the metadata.

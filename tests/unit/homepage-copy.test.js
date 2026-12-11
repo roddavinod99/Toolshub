@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Unit tests: homepage copy
+   DevstackIO Tools — Unit tests: homepage copy
    index.html is authored by hand, so its numbers drift whenever a tool is
    added. The lede under "Pick a Tool" is the one sentence that states the
    size of the bench, and it is held to the registry: the static text is the

@@ -6,9 +6,13 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   lint-and-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
       - name: Checkout repository
@@ -17,7 +21,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
 
       - name: Install dependencies
@@ -39,14 +43,72 @@ jobs:
 
       - name: Build package
         run: npm run package
-        # Only once the packaging pipeline is rebuilt (it is).
 
-      - name: Verify dist/ completeness
+      - name: Verify packaged release
+        run: npm run package:check
+
+      - name: Upload packaged release
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    needs: lint-and-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    environment: production
+
+    steps:
+      - name: Download packaged release
+        uses: actions/download-artifact@v4
+        with:
+          name: site-dist
+          path: dist
+
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
         run: |
-          TOOL_COUNT=$(ls tools/*.html | wc -l)
-          DIST_COUNT=$(ls dist/tools/*.html | wc -l)
-          if [ "$TOOL_COUNT" -ne "$DIST_COUNT" ]; then
-            echo "Mismatch: $TOOL_COUNT source tools vs $DIST_COUNT packaged tools"
-            exit 1
-          fi
-          echo "All $TOOL_COUNT tools packaged"
+          set -euo pipefail
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$SSH_KEY" > "$HOME/.ssh/deploy_key"
+          chmod 600 "$HOME/.ssh/deploy_key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 644 "$HOME/.ssh/known_hosts"
+
+      - name: Upload release tarball
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          set -euo pipefail
+          RELEASE="${GITHUB_SHA::12}-${GITHUB_RUN_NUMBER}"
+          tar -czf "/tmp/${RELEASE}.tgz" -C dist .
+          scp -i "$HOME/.ssh/deploy_key" -o IdentitiesOnly=yes \
+            "/tmp/${RELEASE}.tgz" "${DEPLOY_USER}@${DEPLOY_HOST}:/tmp/${RELEASE}.tgz"
+
+      - name: Publish release
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          set -euo pipefail
+          RELEASE="${GITHUB_SHA::12}-${GITHUB_RUN_NUMBER}"
+          ssh -i "$HOME/.ssh/deploy_key" -o IdentitiesOnly=yes \
+            "${DEPLOY_USER}@${DEPLOY_HOST}" \
+            "sudo /usr/local/sbin/devstackio-publish '${RELEASE}' '/tmp/${RELEASE}.tgz'"
+
+      - name: Smoke test the published site
+        run: |
+          set -euo pipefail
+          curl -fsS https://www.devstackio.com/api/health
+          test "$(curl -s -o /dev/null -w '%{http_code}' https://www.devstackio.com/package-lock.json)" = "404"
+          test "$(curl -s -o /dev/null -w '%{http_code}' https://www.devstackio.com/tools/calculators/bmi.html)" = "200"

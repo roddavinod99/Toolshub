@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — loan & EMI calculator
+   DevstackIO Tools — loan & EMI calculator
    Rebuilt from scratch. Fixed-rate amortisation: monthly payment, total
    interest, total payable, a scrollable schedule showing every payment, plus
    an extra-payment mode that shows how soon the loan clears and how much

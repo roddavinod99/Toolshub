@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Loan Calculator
+   DevstackIO Tools — Loan Calculator
    Amortization schedule with extra payments, balloon payment, and loan comparison.
    Calculate mortgage, auto, and personal loan payments with full breakdown.
    ========================================================================== */

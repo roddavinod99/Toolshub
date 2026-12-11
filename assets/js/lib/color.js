@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — colour library  (global: TCL)
+   DevstackIO Tools — colour library  (global: TCL)
    A small convenience layer over the vendored colorjs.io engine (MIT), which
    implements CSS Color 4 exactly: sRGB, HSL, HSV, HWB, Lab, LCH, OKLab,
    OKLCH, Display P3, plus WCAG and APCA contrast.

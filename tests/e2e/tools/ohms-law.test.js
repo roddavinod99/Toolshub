@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — E2E: Ohm's Law Calculator
+   DevstackIO Tools — E2E: Ohm's Law Calculator
    The calculator is close to useless if the arithmetic is right but the
    wiring is wrong, so these tests drive the real page: first paint, both
    directions of the law, SI unit conversion and the refusal states.

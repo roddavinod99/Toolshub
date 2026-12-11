@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Terms & Conditions Generator
+   DevstackIO Tools — Terms & Conditions Generator
    Terms of service for SaaS, e-commerce, marketplaces, and apps with
    customizable clauses. Generate TOS for your business.
    ========================================================================== */

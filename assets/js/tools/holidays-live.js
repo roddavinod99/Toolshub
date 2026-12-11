@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Public Holidays
+   DevstackIO Tools — Public Holidays
    Public holidays for a country and year. The list comes from /api/holidays
    on this site's own server, which calls the Nager.Date API, and the
    country list comes from /api/countries on the same server.

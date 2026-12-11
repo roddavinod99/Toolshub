@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Traceroute visualiser
+   DevstackIO Tools — Traceroute visualiser
    A browser cannot run traceroute, so the page parses output that was pasted
    in: the Windows tracert layout and the Linux and macOS traceroute layout,
    with timeouts and the !X error codes.

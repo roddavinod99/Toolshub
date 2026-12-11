@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Image Format Converter
+   DevstackIO Tools — Image Format Converter
    Re-encode a picture as PNG, JPEG, WebP, GIF or AVIF, with a runtime test of
    what this browser can actually encode.
    ========================================================================== */

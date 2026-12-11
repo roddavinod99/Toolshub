@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Break-Even Calculator
+   DevstackIO Tools — Break-Even Calculator
    Fixed costs divided by contribution per unit, the revenue at that point,
    and the profit or loss at any volume.
    ========================================================================== */

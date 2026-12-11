@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Live Currency Converter
+   DevstackIO Tools — Live Currency Converter
    Converts between currencies at the latest published exchange rate. The rate
    comes from /api/convert on this site's own server, which calls the
    Frankfurter API; the base-currency table comes from /api/latest-rates.

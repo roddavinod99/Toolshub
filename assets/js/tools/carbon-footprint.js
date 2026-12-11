@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Carbon Footprint Calculator
+   DevstackIO Tools — Carbon Footprint Calculator
    Personal carbon footprint from transport, home energy, diet, and consumption
    with reduction tips. Calculate CO2e emissions and offset options.
    ========================================================================== */

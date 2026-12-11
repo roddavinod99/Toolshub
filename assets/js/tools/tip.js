@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — tip calculator
+   DevstackIO Tools — tip calculator
    Bill, tip percentage, tax treatment and the split between people.
    ========================================================================== */
 

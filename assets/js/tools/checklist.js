@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Checklist Generator
+   DevstackIO Tools — Checklist Generator
    Build checklists with items, status tracking and progress percentage.
    Checklists can be saved locally and copied as Markdown or plain text.
    Everything runs in this tab. Nothing is uploaded.

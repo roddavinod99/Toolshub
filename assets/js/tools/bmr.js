@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — BMR and macro calculator
+   DevstackIO Tools — BMR and macro calculator
    Mifflin-St Jeor basal metabolic rate, an activity multiplier, daily energy
    target, macro split, BMI and a body fat estimate.
    ========================================================================== */

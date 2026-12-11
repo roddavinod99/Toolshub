@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Unit tests: tool registry
+   DevstackIO Tools — Unit tests: tool registry
    Enterprise-grade: validates the single source of truth for all tools.
    ========================================================================== */
 
