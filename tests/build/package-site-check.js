@@ -11,6 +11,7 @@
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
+const { shipsFromRoot, neverShip } = require("./package-site");
 
 const ROOT = path.resolve(__dirname, "..", "..");
 const DIST = path.join(ROOT, "dist");
@@ -128,6 +129,15 @@ const shipped = walk(DIST);
 const strayLogs = shipped.filter((f) => f.endsWith(".log"));
 if (strayLogs.length > 0) {
   fail(strayLogs.length + " log file(s) shipped in dist/, e.g. " + strayLogs[0]);
+}
+const unexpected = shipped.filter((file) => {
+  const rel = path.relative(DIST, file);
+  const rootEntry = rel.split(path.sep)[0];
+  return !shipsFromRoot(rootEntry) || neverShip(rel) ||
+    !fs.existsSync(path.join(ROOT, rel));
+});
+if (unexpected.length) {
+  fail(unexpected.length + " unexpected file(s) shipped, e.g. " + path.relative(DIST, unexpected[0]));
 }
 if (!failures) {
   console.log(

@@ -223,6 +223,15 @@
         })
         .then(function (res) {
           if (!res.ok) {
+            if (res.data && res.data.error === "missing_conversion_parameters") {
+              throw new Error("Enter an amount and both currencies to convert.");
+            }
+            if (res.data && res.data.error === "invalid_currency_code") {
+              throw new Error("Choose valid currencies before converting.");
+            }
+            if (res.data && res.data.error === "invalid_amount") {
+              throw new Error("Enter a positive amount before converting.");
+            }
             if (res.data && res.data.error === "rate_not_found") {
               throw new Error("No published rate for " + state.from + " to " + state.to + ".");
             }

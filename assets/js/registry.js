@@ -206,7 +206,7 @@
       desc: "Convert hourly wage to annual, monthly, weekly, daily with overtime and benefits factor. Complements salary to hourly conversion.",
       keys: ["hourly", "annual", "salary", "wage", "overtime", "convert", "hourly to salary", "hourly to annual"] },
     { id: "currency-converter", cat: "converters", name: "Currency Converter", status: "live",
-      desc: "160+ currencies with live rates (optional API) or static fallback, historical rates, and rate alerts. Convert money between any currencies.",
+      desc: "Convert between currencies using published reference rates or approximate offline rates. Look up historical dates and convert lists of amounts.",
       keys: ["currency", "exchange rate", "forex", "convert", "money", "international", "fx", "currency converter"] },
     { id: "privacy-policy-generator", cat: "generators", name: "Privacy Policy Generator", status: "live",
       desc: "GDPR, CCPA, LGPD, PIPEDA compliant privacy policy with modular sections and plain English. Generate legal policies for websites and apps.",

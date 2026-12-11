@@ -118,26 +118,6 @@
 
   function render(root) {
     root.innerHTML =
-      "<style>" +
-      "#wo-stage{position:relative;width:100%;max-width:440px;margin:0 auto;aspect-ratio:1/1;touch-action:manipulation}" +
-      "#wo-stage.is-spinning{cursor:default}" +
-      "#wo-stage:not(.is-spinning){cursor:pointer}" +
-      "#wo-wheel{width:100%;height:100%}" +
-      "#wo-wheel svg{display:block;width:100%;height:100%;overflow:visible}" +
-      "#wo-canvas{position:absolute;top:0;left:0;pointer-events:none}" +
-      "#wo-pointer{transform-box:fill-box;transform-origin:50% 0%;transition:transform 70ms ease-out}" +
-      ".wo-slice{stroke:var(--panel);stroke-width:1;transition:stroke 140ms ease,stroke-width 140ms ease}" +
-      ".wo-slice--win{stroke:var(--signal);stroke-width:4}" +
-      ".wo-label{font-family:var(--ff-mono);fill:var(--ink);fill-opacity:.92}" +
-      ".wo-empty{display:flex;align-items:center;justify-content:center;height:100%;min-height:180px;color:var(--ink-faint);font-size:13px;border:1px dashed var(--rule);border-radius:var(--radius)}" +
-      ".wo-name{font-family:var(--ff-ui);font-weight:650;font-size:clamp(26px,4.6vw,42px);line-height:1.1;letter-spacing:-.02em;color:var(--ink);overflow-wrap:anywhere}" +
-      ".wo-name--spin{color:var(--ink-faint);font-weight:400;font-size:clamp(18px,3vw,24px)}" +
-      ".wo-name--pop{animation:wo-pop 460ms cubic-bezier(.2,1.4,.4,1) both}" +
-      "@keyframes wo-pop{0%{transform:scale(.88);opacity:.35}100%{transform:scale(1);opacity:1}}" +
-      ".wo-result{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)}" +
-      ".wo-hist{display:flex;flex-wrap:wrap;gap:6px}" +
-      "@media (prefers-reduced-motion:reduce){.wo-name--pop{animation:none}#wo-pointer{transition:none}}" +
-      "</style>" +
 
       '<div class="wb wb--split">' +
 

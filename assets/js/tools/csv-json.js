@@ -476,14 +476,6 @@
 
   function render(root) {
     root.innerHTML =
-      "<style>" +
-      ".cj-err{border:1px solid var(--bad-line);border-left:2px solid var(--bad);" +
-      "border-radius:var(--radius);background:var(--bad-soft);padding:11px 12px;" +
-      "font-size:var(--step--1);line-height:1.5}" +
-      ".cj-err b{font-family:var(--ff-mono);font-size:var(--step--2);color:var(--ink)}" +
-      ".cj-err div{font-family:var(--ff-mono);font-size:var(--step--2);" +
-      "overflow-wrap:anywhere;margin-top:4px}" +
-      "</style>" +
       '<div class="wb wb--split">' +
       '<div class="pane">' +
       '<div class="pane-h"><b>Input</b><span id="cj-in-label" class="faint">CSV</span></div>' +

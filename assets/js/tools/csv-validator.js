@@ -46,64 +46,7 @@
 
   function render(root) {
     root.innerHTML =
-      '<div class="wb wb--split"><style>' +
-  '.btn:active, .seg button:active, .copy:active {' +
-  '  transform: scale(0.96);' +
-  '}' +
-  '.copy.is-copied {' +
-  '  background: var(--signal);' +
-  '  color: var(--ink-faint);' +
-  '  border-color: var(--signal);' +
-  '  animation: anim-pop 220ms var(--ease);' +
-  '}' +
-  '@keyframes anim-pop {' +
-  '  0% { transform: scale(1); }' +
-  '  50% { transform: scale(0.92); opacity: 1; }' +
-  '  100% { transform: scale(1); opacity: 1; }' +
-  '}' +
-  '.out.is-popping {' +
-  '  animation: anim-result-pop 300ms var(--ease);' +
-  '}' +
-  '@keyframes anim-result-pop {' +
-  '  0% { transform: scale(1); opacity: 0.85; }' +
-  '  50% { transform: scale(1.06); opacity: 1; }' +
-  '  100% { transform: scale(1); opacity: 1; }' +
-  '}' +
-  '.out.is-entering {' +
-  '  animation: anim-result-enter 350ms var(--ease);' +
-  '}' +
-  '@keyframes anim-result-enter {' +
-  '  0% { transform: translateY(8px); opacity: 0.6; }' +
-  '  100% { transform: translateY(0); opacity: 1; }' +
-  '}' +
-  '.callout.is-shaking {' +
-  '  animation: anim-shake 400ms var(--ease);' +
-  '}' +
-  '@keyframes anim-shake {' +
-  '  0%, 100% { transform: translateX(0); }' +
-  '  25% { transform: translateX(-5px); }' +
-  '  75% { transform: translateX(5px); }' +
-  '}' +
-  '.callout.is-success {' +
-  '  background: var(--ok);' +
-  '  color: #ffffff;' +
-  '  animation: anim-success 400ms var(--ease);' +
-  '}' +
-  '@keyframes anim-success {' +
-  '  0% { background: var(--panel-2); }' +
-  '  50% { background: var(--ok); }' +
-  '  100% { background: var(--panel-2); }' +
-  '}' +
-  '@media (prefers-reduced-motion: reduce) {' +
-  '  .btn:active, .seg button:active, .copy:active,' +
-  '  .copy.is-copied, .out.is-popping, .out.is-entering,' +
-  '  .callout.is-shaking, .callout.is-success {' +
-  '    animation: none !important;' +
-  '    transform: none !important;' +
-  '    opacity: 1 !important;' +
-  '  }' +
-  '}' +
-  '</style>' +
+      '<div class="wb wb--split">' +
       '<div class="pane">' +
       '<div class="pane-h"><b>Source</b></div>' +
       '<div class="pane-b">' +

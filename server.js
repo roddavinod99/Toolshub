@@ -39,10 +39,11 @@ app.get("/api/health", (_req, res) => {
 
 /* Currency — Frankfurter (no key, CORS-friendly, server-proxied anyway) */
 const CURRENCY_CODE = /^[A-Za-z]{3}$/;
+const FRANKFURTER_API = (process.env.FRANKFURTER_API || "https://api.frankfurter.dev/v1").replace(/\/+$/, "");
 
 app.get("/api/currencies", async (_req, res) => {
   try {
-    const r = await fetch("https://api.frankfurter.dev/v1/currencies");
+    const r = await fetch(`${FRANKFURTER_API}/currencies`);
     if (!r.ok) throw new Error("currencies failed");
     res.json(await r.json());
   } catch (e) {
@@ -53,7 +54,7 @@ app.get("/api/currencies", async (_req, res) => {
 app.get("/api/convert", async (req, res) => {
   const { from, to, amount } = req.query;
   if (!from || !to || !amount) {
-    return res.status(400).json({ error: "from, to and amount required" });
+    return res.status(400).json({ error: "missing_conversion_parameters" });
   }
   if (!CURRENCY_CODE.test(from) || !CURRENCY_CODE.test(to)) {
     return res.status(400).json({ error: "invalid_currency_code" });
@@ -62,12 +63,21 @@ app.get("/api/convert", async (req, res) => {
   if (!isFinite(value) || value <= 0) {
     return res.status(400).json({ error: "invalid_amount" });
   }
+  if (from.toUpperCase() === to.toUpperCase()) {
+    return res.json({
+      from: from.toUpperCase(), to: to.toUpperCase(),
+      rate: 1, result: value, amount: value, date: null
+    });
+  }
   try {
     /* Frankfurter has no /convert endpoint: the rate comes from /latest for
        the pair and the multiplication happens here. */
     const r = await fetch(
-      `https://api.frankfurter.dev/v1/latest?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`
+      `${FRANKFURTER_API}/latest?base=${encodeURIComponent(from.toUpperCase())}&symbols=${encodeURIComponent(to.toUpperCase())}`
     );
+    if (r.status === 404 || r.status === 400 || r.status === 422) {
+      return res.status(404).json({ error: "rate_not_found" });
+    }
     if (!r.ok) throw new Error("convert failed");
     const data = await r.json();
     const rate = data.rates && data.rates[to.toUpperCase()];
@@ -88,15 +98,25 @@ app.get("/api/convert", async (req, res) => {
 });
 
 app.get("/api/latest-rates", async (req, res) => {
-  const { base } = req.query;
-  if (base && !CURRENCY_CODE.test(base)) {
+  const { base, date } = req.query;
+  if (base !== undefined && (typeof base !== "string" || !CURRENCY_CODE.test(base))) {
     return res.status(400).json({ error: "invalid_currency_code" });
   }
-  const url = base
-    ? `https://api.frankfurter.dev/v1/latest?base=${encodeURIComponent(base)}`
-    : "https://api.frankfurter.dev/v1/latest";
+  if (date !== undefined && (
+    typeof date !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+    Number.isNaN(Date.parse(date)) ||
+    new Date(date).toISOString().slice(0, 10) !== date ||
+    date > new Date().toISOString().slice(0, 10)
+  )) {
+    return res.status(400).json({ error: "invalid_date" });
+  }
+  const url = `${FRANKFURTER_API}/${date || "latest"}${base ? `?base=${encodeURIComponent(base.toUpperCase())}` : ""}`;
   try {
     const r = await fetch(url);
+    if (r.status === 404 || r.status === 400 || r.status === 422) {
+      return res.status(404).json({ error: "no_rates_found" });
+    }
     if (!r.ok) throw new Error("rates failed");
     res.json(await r.json());
   } catch (e) {
@@ -127,7 +147,7 @@ app.get("/api/weather", async (req, res) => {
   const lat = Number(latitude);
   const lon = Number(longitude);
   if (!latitude || !longitude || !isFinite(lat) || !isFinite(lon)) {
-    return res.status(400).json({ error: "latitude and longitude required" });
+    return res.status(400).json({ error: "missing_coordinates" });
   }
   if (lat < -90 || lat > 90 || lon < -180 || lon > 180) {
     return res.status(400).json({ error: "coordinates_out_of_range" });
@@ -186,7 +206,7 @@ app.get("/api/countries", async (_req, res) => {
 app.get("/api/holidays", async (req, res) => {
   const { country, year } = req.query;
   if (!country || !year) {
-    return res.status(400).json({ error: "country and year required" });
+    return res.status(400).json({ error: "missing_holiday_parameters" });
   }
   if (!COUNTRY_CODE.test(country)) {
     return res.status(400).json({ error: "invalid_country_code" });

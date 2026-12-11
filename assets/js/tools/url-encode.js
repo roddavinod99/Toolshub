@@ -179,11 +179,6 @@
 
   function render(root) {
     root.innerHTML =
-      "<style>" +
-      ".out-line b{min-width:0;overflow-wrap:anywhere;text-align:right}" +
-      ".ue-warn{font-family:var(--ff-mono);font-size:var(--step--2);" +
-      "color:var(--bad);margin-top:8px;line-height:1.5}" +
-      "</style>" +
       '<div class="wb wb--split">' +
       '<div class="pane">' +
       '<div class="pane-h"><b>Percent encoding</b><span id="ue-size" class="faint">—</span></div>' +

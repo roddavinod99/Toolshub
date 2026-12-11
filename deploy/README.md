@@ -13,10 +13,10 @@ if they do.
    ports 80/443. Confirm DNS ownership and whether `devstackio.com` and
    `tools.devstackio.com` already host other content.
 2. Obtain an approved commit/snapshot. On that exact snapshot run `npm ci`,
-   `npm audit --omit=dev --audit-level=high`, `npm test` and
-   `npm run package:check`. Stop if any check fails. All four are green on
-   `main` as of 2026-12-07 (196 unit, 351 Chromium E2E, 0 audit findings);
-   a failure on a later snapshot is new.
+   `npm audit --omit=dev --audit-level=high`, `npm test`,
+   `npm run package`, then `npm run package:check`. Stop if any check fails.
+   The tests and audit were green on `main` as of 2026-12-07 (196 unit,
+   351 Chromium E2E, 0 audit findings); a failure on a later snapshot is new.
 3. Verify the packaged release contains only intended public files:
    `npm run package` builds `dist/` from an allow-list and
    `npm run package:check` asserts the result. Record a release ID and
@@ -128,9 +128,9 @@ Before pointing DNS at the Oracle VM, configure Cloudflare as the edge proxy:
 
 For each approved release, copy the contents of `dist/` to a **new** directory
 `/srv/devstackio/releases/<release-id>/`; do not overwrite the active release.
-Make it readable by the service user, verify the artifact checksum, restart
-the API service (it reads `server.js` from `current` at start, so a new
-release is not live until it restarts), then atomically switch the link:
+Make it readable by the service user and verify the artifact checksum. Then
+atomically switch the link and restart the API service (it reads `server.js`
+from `current` at start, so a new release is not live until it restarts):
 
 ```sh
 sudo chown -R root:devstackio /srv/devstackio/releases/<release-id>

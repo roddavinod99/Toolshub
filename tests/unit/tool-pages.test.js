@@ -33,6 +33,17 @@ function loadRegistry() {
 const TB = loadRegistry();
 const liveTools = TB.tools.filter((tool) => tool.status === "live");
 
+test("currency converter descriptions and privacy note match the proxied reference-rate behavior", () => {
+  const description = TB.byId["currency-converter"].desc;
+  const html = fs.readFileSync(path.join(ROOT, "tools", "converters", "currency-converter.html"), "utf8");
+  assert.match(description, /published reference rates/);
+  assert.doesNotMatch(description, /live rates|rate alerts|160\+/i);
+  assert.strictEqual(html.split(description).length - 1, 5, "page metadata and lede should match the registry");
+  assert.doesNotMatch(html, /live rates|rate alerts|160\+ currencies/i);
+  assert.match(html, /currency and date.*our API/i);
+  assert.doesNotMatch(html, /Nothing you enter is uploaded or sent to a server/);
+});
+
 function pagePath(tool) {
   return path.join(ROOT, "tools", tool.cat, tool.id + ".html");
 }
@@ -224,6 +235,73 @@ test("the server does not let a changed tool script sit in a browser cache", asy
       `${asset} must be revalidated by the browser: "${cc}"`
     );
   }
+});
+
+test("API routes return named errors for missing parameters without calling upstream", async (t) => {
+  const child = await startServer();
+  t.after(() => child.kill());
+  for (const [route, error] of [
+    ["/api/convert?from=USD&to=EUR", "missing_conversion_parameters"],
+    ["/api/weather?latitude=12", "missing_coordinates"],
+    ["/api/holidays?country=US", "missing_holiday_parameters"],
+  ]) {
+    const response = await fetch(`http://127.0.0.1:${SERVER_PORT}${route}`);
+    assert.strictEqual(response.status, 400, route);
+    assert.deepStrictEqual(await response.json(), { error }, route);
+  }
+});
+
+test("currency proxy uses the documented pair and historical-date queries", async (t) => {
+  const calls = [];
+  const upstream = http.createServer((req, res) => {
+    calls.push(req.url);
+    res.setHeader("content-type", "application/json");
+    res.end(JSON.stringify({
+      base: "USD", date: "2024-05-15", rates: { EUR: 0.92319 },
+    }));
+  });
+  await new Promise((resolve) => upstream.listen(0, "127.0.0.1", resolve));
+  t.after(() => upstream.close());
+  const child = await startServer({
+    FRANKFURTER_API: `http://127.0.0.1:${upstream.address().port}/v1`,
+  });
+  t.after(() => child.kill());
+  const origin = `http://127.0.0.1:${SERVER_PORT}`;
+
+  for (const query of [
+    "from=USD&from=EUR&to=EUR&amount=10",
+    "from=USD&to=EUR&to=GBP&amount=10",
+    "from=USD&to=EUR&amount=10&amount=20",
+  ]) {
+    const invalid = await fetch(`${origin}/api/convert?${query}`);
+    assert.strictEqual(invalid.status, 400, query);
+    assert.match((await invalid.json()).error, /^invalid_/);
+  }
+  assert.strictEqual(calls.length, 0, "ambiguous parameters must not reach the upstream");
+
+  const identity = await fetch(`${origin}/api/convert?from=USD&to=USD&amount=10`);
+  assert.strictEqual(identity.status, 200);
+  assert.deepStrictEqual(await identity.json(), {
+    from: "USD", to: "USD", amount: 10, rate: 1, result: 10, date: null,
+  });
+  assert.strictEqual(calls.length, 0, "an identity conversion needs no exchange-rate request");
+
+  const convert = await fetch(`${origin}/api/convert?from=USD&to=EUR&amount=10`);
+  assert.strictEqual(convert.status, 200);
+  assert.strictEqual((await convert.json()).result, 9.2319);
+  assert.strictEqual(calls[0], "/v1/latest?base=USD&symbols=EUR");
+
+  const history = await fetch(`${origin}/api/latest-rates?base=USD&date=2024-05-15`);
+  assert.strictEqual(history.status, 200);
+  assert.strictEqual((await history.json()).date, "2024-05-15");
+  assert.strictEqual(calls[1], "/v1/2024-05-15?base=USD");
+
+  for (const date of ["2024-02-30", "2024-5-15", "2999-01-01", "2024-05-15/../latest"]) {
+    const invalid = await fetch(`${origin}/api/latest-rates?base=USD&date=${encodeURIComponent(date)}`);
+    assert.strictEqual(invalid.status, 400);
+    assert.deepStrictEqual(await invalid.json(), { error: "invalid_date" });
+  }
+  assert.strictEqual(calls.length, 2, "invalid dates must not reach the upstream");
 });
 
 /* ------------------------------------------------------------- holidays proxy */

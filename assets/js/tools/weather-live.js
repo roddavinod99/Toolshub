@@ -261,6 +261,9 @@
         })
         .then(function (res) {
           if (!res.ok) {
+            if (res.data && res.data.error === "missing_coordinates") {
+              throw new Error("Enter both latitude and longitude before looking up the weather.");
+            }
             if (res.data && res.data.error === "coordinates_out_of_range") {
               throw new Error("Those coordinates are outside the range the weather service accepts.");
             }

@@ -175,35 +175,6 @@
 
   function render(root) {
     root.innerHTML =
-      "<style>" +
-      ".df-row{display:flex;align-items:flex-start;font-family:var(--ff-mono);" +
-      "font-size:var(--step--2);line-height:1.6;white-space:pre-wrap;" +
-      "overflow-wrap:anywhere;padding:1px 0}" +
-      ".df-ln{flex:none;width:3.1em;text-align:right;padding-right:8px;" +
-      "color:var(--ink-faint);user-select:none}" +
-      ".df-sign{flex:none;width:1.1em;text-align:center;color:var(--ink-faint)}" +
-      ".df-text{flex:1 1 auto;min-width:0}" +
-      ".df-row--add{background:var(--ok-soft)}" +
-      ".df-row--add .df-sign{color:var(--ok);font-weight:600}" +
-      ".df-row--del{background:var(--bad-soft)}" +
-      ".df-row--del .df-sign{color:var(--bad);font-weight:600}" +
-      ".df-two{display:grid;grid-template-columns:1fr 1fr;gap:0;" +
-      "border:var(--hairline);border-radius:var(--radius);overflow:hidden}" +
-      ".df-side{border-right:1px solid var(--rule);min-width:0}" +
-      ".df-side:last-child{border-right:0}" +
-      ".df-head{display:grid;grid-template-columns:1fr 1fr;font-family:var(--ff-mono);" +
-      "font-size:var(--step--2);color:var(--ink-faint);background:var(--panel-3);" +
-      "border-bottom:var(--hairline)}" +
-      ".df-head div{padding:6px 10px;min-width:0;overflow-wrap:anywhere}" +
-      ".df-head div+div{border-left:1px solid var(--rule)}" +
-      ".df-w{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--ff-mono);" +
-      "font-size:var(--step--2);line-height:1.6;padding:1px 0}" +
-      ".df-w-add{background:var(--ok-soft-strong)}" +
-      ".df-w-del{background:var(--bad-soft-strong);text-decoration:line-through;" +
-      "text-decoration-color:var(--bad-line)}" +
-      "@media (max-width:760px){.df-two{grid-template-columns:1fr}" +
-      ".df-side{border-right:0;border-bottom:1px solid var(--rule)}}" +
-      "</style>" +
       '<div class="wb">' +
       '<div class="wb wb--even" style="margin-top:0">' +
       '<div class="pane">' +

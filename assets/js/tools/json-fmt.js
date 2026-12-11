@@ -312,35 +312,6 @@
 
   function render(root) {
     root.innerHTML =
-      "<style>" +
-      ".jf-err{border:1px solid var(--bad-line);border-left:2px solid var(--bad);" +
-      "border-radius:var(--radius);background:var(--bad-soft);padding:11px 12px}" +
-      ".jf-err b{display:block;font-family:var(--ff-mono);font-size:var(--step--2);" +
-      "color:var(--ink);margin-bottom:5px}" +
-      ".jf-err-msg{font-family:var(--ff-mono);font-size:var(--step--2);" +
-      "line-height:1.5;overflow-wrap:anywhere}" +
-      ".jf-err-loc{font-family:var(--ff-mono);font-size:var(--step--2);" +
-      "color:var(--signal-text);margin-top:4px}" +
-      ".jf-src{margin:9px 0 0;font-family:var(--ff-mono);font-size:var(--step--2);" +
-      "line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}" +
-      ".jf-ctx{color:var(--ink-faint);display:block}" +
-      ".jf-bad{color:var(--ink);display:block;background:var(--bad-soft-strong);" +
-      "border-left:2px solid var(--bad);padding-left:4px;margin-left:-6px}" +
-      ".jf-ln{display:inline-block;min-width:2.4em;text-align:right;" +
-      "margin-right:8px;color:var(--ink-faint)}" +
-      ".jf-ul{list-style:none;margin:0;padding:0 0 0 14px;" +
-      "border-left:1px dotted var(--rule)}" +
-      ".jf-root{padding-left:0;border-left:0}" +
-      ".jf-key{font-family:var(--ff-mono);font-size:var(--step--2);color:var(--signal-text);" +
-      "background:transparent;border:0;padding:1px 4px;border-radius:2px;cursor:pointer;" +
-      "max-width:100%;overflow-wrap:anywhere;text-align:left}" +
-      ".jf-key:hover{background:var(--signal-soft)}" +
-      ".jf-type-object,.jf-type-array,.jf-type-string,.jf-type-number," +
-      ".jf-type-null,.jf-type-bool{font-family:var(--ff-mono);font-size:var(--step--2);" +
-      "color:var(--ink-faint);margin-left:6px}" +
-      ".jf-leaf{font-size:var(--step--2);margin-left:8px;color:var(--ink-mid);" +
-      "overflow-wrap:anywhere}" +
-      "</style>" +
       '<div class="wb wb--split">' +
       '<div class="pane">' +
       '<div class="pane-h"><b>Source</b>' +

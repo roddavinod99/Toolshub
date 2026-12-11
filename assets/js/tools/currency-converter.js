@@ -1,7 +1,7 @@
 /* ==========================================================================
    Devstackio Tools — Currency Converter
-   160+ currencies with live rates (optional API) or static fallback,
-   historical rates, and rate alerts. Convert money between any currencies.
+   Reference rates (optional API), historical dates, and approximate
+   static fallback. Converts individual or bulk amounts.
    ========================================================================== */
 
 (function () {
@@ -219,15 +219,15 @@
       '<label class="lbl" for="cc-source"><span>rate source</span></label>' +
       '<select class="sel" id="cc-source">' +
       '<option value="static">Static (built-in, offline)</option>' +
-      '<option value="api">Live API (exchangerate.host)</option>' +
+      '<option value="api">Published reference rates (Frankfurter)</option>' +
       '</select>' +
-      '<p class="hint" id="cc-source-hint">Static rates are approximate (updated periodically). API provides live rates.</p>' +
+      '<p class="hint" id="cc-source-hint">Static rates are approximate. Frankfurter publishes reference rates, not live trading quotes.</p>' +
       '</div>' +
 
       '<div class="field" id="cc-date-wrapper" hidden>' +
       '<label class="lbl" for="cc-date"><span>historical date</span></label>' +
       '<input class="inp" id="cc-date" type="date">' +
-      '<p class="hint">Available with API source. Static rates are current only.</p>' +
+      '<p class="hint">Available with the reference-rate source. Static rates are current only.</p>' +
       '</div>' +
 
       '<div class="callout" data-tone="warn" id="cc-disclaimer" hidden>' +
@@ -300,6 +300,7 @@
 
     var currentRates = STATIC_RATES;
     var lastFetched = null;
+    var rateRequest = 0;
 
     function populateSelects() {
       var html = CURRENCIES.map(function(c) {
@@ -312,36 +313,65 @@
     }
 
     function fetchRates(base, date) {
-      var url = "https://api.exchangerate.host/" + (date ? date + "/" : "latest/");
-      url += "?base=" + base + "&places=6";
-      return fetch(url).then(function(res) { return res.json(); });
+      var url = (document.body.getAttribute("data-root") || "") +
+        "api/latest-rates?base=" + encodeURIComponent(base);
+      if (date) url += "&date=" + encodeURIComponent(date);
+      return fetch(url).then(function(res) {
+        return res.json().then(function(data) {
+          if (!res.ok) {
+            if (data.error === "invalid_date") throw new Error("Choose a valid date in the past.");
+            if (data.error === "invalid_currency_code") throw new Error("Choose a valid base currency.");
+            if (data.error === "no_rates_found") throw new Error("No published rates for that date and currency.");
+            throw new Error("The rate service is unavailable. Try again later.");
+          }
+          return data;
+        });
+      });
     }
 
     function updateRates() {
       var base = el.from.value;
       var date = el.date.value || null;
       var source = el.source.value;
+      var request = ++rateRequest;
 
       if (source === "static") {
         currentRates = STATIC_RATES;
         lastFetched = "static (built-in)";
+        el.empty.textContent = "Enter an amount and select currencies to convert.";
         TK.toast("Using static rates");
+        if (el.amount.value) convert();
         return Promise.resolve();
       }
 
-      TK.toast("Fetching live rates…");
+      currentRates = null;
+      el.result.hidden = true;
+      el.breakdown.hidden = true;
+      el.disclaimer.hidden = true;
+      el.bulkOut.hidden = true;
+      el.empty.hidden = false;
+      el.empty.textContent = "Loading published rates…";
+      TK.toast("Fetching published rates…");
       return fetchRates(base, date).then(function(data) {
+        if (request !== rateRequest) return;
         if (!data.rates) throw new Error("No rates in response");
-        currentRates = { USD: 1 };
+        currentRates = {};
+        currentRates[base] = 1;
         Object.keys(data.rates).forEach(function(k) {
           currentRates[k] = data.rates[k];
         });
-        lastFetched = data.date || "live";
-        TK.toast("Live rates loaded (" + lastFetched + ")");
+        lastFetched = typeof data.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(data.date)
+          ? data.date : "published";
+        TK.toast("Published rates loaded (" + lastFetched + ")");
+        el.empty.textContent = "Enter an amount and select currencies to convert.";
+        if (el.amount.value) convert();
       }).catch(function(err) {
-        TK.toast("API failed, using static: " + err.message);
+        if (request !== rateRequest) return;
+        TK.toast(err.message + " Using approximate static rates instead.");
         currentRates = STATIC_RATES;
         lastFetched = "static (fallback)";
+        el.empty.textContent = "Using approximate static rates; published rates are unavailable.";
+        if (el.amount.value) convert();
       });
     }
 
@@ -367,6 +397,7 @@
     }
 
     function convert() {
+      if (!currentRates) return;
       var fromCode = el.from.value;
       var toCode = el.to.value;
       var amount = parseFloat(el.amount.value);
@@ -385,7 +416,12 @@
       var inverse = getRate(toCode, fromCode, currentRates);
 
       if (!rate) {
-        TK.toast("Rate not available for this pair");
+        el.result.hidden = true;
+        el.breakdown.hidden = true;
+        el.disclaimer.hidden = true;
+        el.bulkOut.hidden = true;
+        el.empty.hidden = false;
+        el.empty.textContent = "No published rate for this pair. Choose another pair or use Static (approximate) rates.";
         return;
       }
 
@@ -393,6 +429,10 @@
     }
 
     function bulkConvert() {
+      if (!currentRates) {
+        TK.toast("Wait for published rates to load");
+        return;
+      }
       var lines = el.bulk.value.trim().split(/\n+/);
       var amounts = lines.map(function(l) { return parseFloat(l.trim()); }).filter(function(n) { return !isNaN(n) && n >= 0; });
       if (!amounts.length) {
@@ -428,7 +468,8 @@
       var temp = el.from.value;
       el.from.value = el.to.value;
       el.to.value = temp;
-      convert();
+      if (el.source.value === "api") updateRates();
+      else convert();
     }
 
     function reset() {
@@ -445,6 +486,7 @@
       el.bulk.value = "";
       el.bulkOut.hidden = true;
       el.bulkOut.textContent = "";
+      updateRates();
     }
 
     el.source.addEventListener("change", function() {
@@ -452,16 +494,23 @@
       if (el.source.value === "api" && !el.date.value) {
         el.date.valueAsDate = new Date();
       }
+      updateRates();
     });
+    el.date.addEventListener("change", updateRates);
 
     el.swap.addEventListener("click", swap);
     el.reset.addEventListener("click", reset);
     el.bulkCalc.addEventListener("click", bulkConvert);
     el.bulkCopy.addEventListener("click", copyBulk);
 
-    [el.from, el.to, el.amount].forEach(function(input) {
+    el.from.addEventListener("change", function() {
+      if (el.source.value === "api") updateRates();
+      else convert();
+    });
+    [el.to, el.amount].forEach(function(input) {
       input.addEventListener("change", convert);
     });
+    el.amount.addEventListener("input", convert);
 
     el.amount.addEventListener("keydown", function(e) {
       if (e.key === "Enter") convert();

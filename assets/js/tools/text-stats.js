@@ -167,21 +167,6 @@
 
   function render(root) {
     root.innerHTML =
-      "<style>" +
-      ".ts-chart{display:flex;gap:5px;align-items:flex-end;height:132px;" +
-      "padding-top:10px;border-bottom:1px solid var(--rule)}" +
-      ".ts-col{flex:1 1 0;min-width:0;height:100%;display:flex;" +
-      "flex-direction:column;justify-content:flex-end;align-items:center}" +
-      ".ts-col-bar{width:100%;min-height:2px;background:var(--signal);" +
-      "border-radius:2px 2px 0 0}" +
-      ".ts-col-lbl{font-family:var(--ff-mono);font-size:10px;color:var(--ink-faint);" +
-      "margin-top:5px;line-height:1.1;text-align:center}" +
-      ".ts-col-n{font-family:var(--ff-mono);font-size:10px;color:var(--ink-mid);" +
-      "margin-top:2px;line-height:1.1}" +
-      ".ts-long{font-family:var(--ff-mono);font-size:var(--step--1);" +
-      "line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;" +
-      "max-height:120px;overflow:auto}" +
-      "</style>" +
       '<div class="wb wb--split">' +
       '<div class="pane">' +
       '<div class="pane-h"><b>Text</b>' +

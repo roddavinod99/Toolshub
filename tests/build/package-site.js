@@ -97,19 +97,24 @@ function copyRecursive(src, dest, rel) {
   }
 }
 
-/* Clean dist, then mirror the site into it. */
-if (fs.existsSync(DIST)) fs.rmSync(DIST, { recursive: true });
-fs.mkdirSync(DIST, { recursive: true });
+/* The checker shares the exact same allow-list without running the build. */
+module.exports = { shipsFromRoot, neverShip };
 
-let copied = 0;
-for (const entry of fs.readdirSync(ROOT)) {
-  const rel = entry;
-  if (!shipsFromRoot(rel)) {
-    skipped++;
-    continue;
+if (require.main === module) {
+  /* Clean dist, then mirror the site into it. */
+  if (fs.existsSync(DIST)) fs.rmSync(DIST, { recursive: true });
+  fs.mkdirSync(DIST, { recursive: true });
+
+  let copied = 0;
+  for (const entry of fs.readdirSync(ROOT)) {
+    const rel = entry;
+    if (!shipsFromRoot(rel)) {
+      skipped++;
+      continue;
+    }
+    copyRecursive(path.join(ROOT, rel), path.join(DIST, rel), rel);
+    copied++;
   }
-  copyRecursive(path.join(ROOT, rel), path.join(DIST, rel), rel);
-  copied++;
-}
 
-console.log(`Packaged to dist/ — copied ${copied} top-level entries, skipped ${skipped} paths.`);
+  console.log(`Packaged to dist/ — copied ${copied} top-level entries, skipped ${skipped} paths.`);
+}

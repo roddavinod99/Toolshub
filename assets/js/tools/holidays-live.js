@@ -205,6 +205,15 @@
         })
         .then(function (res) {
           if (!res.ok) {
+            if (res.data && res.data.error === "missing_holiday_parameters") {
+              throw new Error("Choose a country and year before looking up holidays.");
+            }
+            if (res.data && res.data.error === "invalid_country_code") {
+              throw new Error("Choose a valid country from the list.");
+            }
+            if (res.data && res.data.error === "invalid_year") {
+              throw new Error("Choose a year between 1900 and 2100.");
+            }
             if (res.data && res.data.error === "no_holidays_found") {
               /* The service holds a limited range of years for each country.
                  No list is an answer, not a failure. */

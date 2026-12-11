@@ -228,36 +228,6 @@
 
   function render(root) {
     root.innerHTML =
-      "<style>" +
-      ".mdh-preview{border:1px solid var(--rule);border-radius:var(--radius);" +
-      "background:var(--panel);padding:14px 16px;font-family:'Inter Tight',system-ui,sans-serif;" +
-      "font-size:var(--step--1);line-height:1.65;color:var(--ink-mid);overflow-wrap:anywhere}" +
-      ".mdh-preview>:first-child{margin-top:0}" +
-      ".mdh-preview>:last-child{margin-bottom:0}" +
-      ".mdh-preview h1,.mdh-preview h2,.mdh-preview h3,.mdh-preview h4,.mdh-preview h5,.mdh-preview h6" +
-      "{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);line-height:1.25;" +
-      "margin:18px 0 8px;font-weight:600}" +
-      ".mdh-preview h1{font-size:1.5em}.mdh-preview h2{font-size:1.28em}.mdh-preview h3{font-size:1.12em}" +
-      ".mdh-preview p,.mdh-preview ul,.mdh-preview ol,.mdh-preview blockquote,.mdh-preview pre," +
-      ".mdh-preview table{margin:0 0 12px}" +
-      ".mdh-preview ul,.mdh-preview ol{padding-left:22px}" +
-      ".mdh-preview li{margin:3px 0}" +
-      ".mdh-preview a{color:var(--signal-text)}" +
-      ".mdh-preview code{font-family:var(--ff-mono);font-size:.92em;background:var(--panel-3);" +
-      "padding:1px 4px;border-radius:4px}" +
-      ".mdh-preview pre{background:var(--panel-3);padding:12px 13px;border-radius:var(--radius);" +
-      "overflow:auto;border:var(--hairline)}" +
-      ".mdh-preview pre code{background:none;padding:0}" +
-      ".mdh-preview blockquote{margin-left:0;padding-left:12px;border-left:2px solid var(--signal-line);" +
-      "color:var(--ink-dim)}" +
-      ".mdh-preview table{border-collapse:collapse;width:100%;font-size:.96em}" +
-      ".mdh-preview th,.mdh-preview td{border:1px solid var(--rule);padding:6px 8px;text-align:left}" +
-      ".mdh-preview th{background:var(--panel-3);color:var(--ink)}" +
-      ".mdh-preview img{max-width:100%;height:auto}" +
-      ".mdh-preview hr{border:0;border-top:1px solid var(--rule);margin:16px 0}" +
-      ".mdh-preview input[type=checkbox]{margin-right:6px}" +
-      "@media (max-width:760px){.mdh-preview{font-size:var(--step--2)}}" +
-      "</style>" +
 
       '<div class="wb wb--split">' +
       '<div class="pane">' +
