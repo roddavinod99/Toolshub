@@ -5,11 +5,8 @@
 # /api/* here. The server binds the loopback interface only, so port 9876
 # is never reachable from the internet.
 #
-# Install:
-#   sudo useradd --system --home /srv/devstackio --shell /usr/sbin/nologin devstackio
-#   sudo cp deploy/devstackio-api.service /etc/systemd/system/
-#   sudo systemctl daemon-reload
-#   sudo systemctl enable --now devstackio-api
+# Provision users/directories and install the unit as described in deploy/README.md.
+# Enable the service before the first release; activation starts it.
 #
 # The public directory and private sibling node_modules must be readable by
 # devstackio; Caddy serves public/ only and must NOT read node_modules/.

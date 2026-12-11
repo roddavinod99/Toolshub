@@ -17,6 +17,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
 
       - name: Setup Node
         uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
@@ -63,3 +65,88 @@ jobs:
           path: ${{ runner.temp }}/deploy/
           if-no-files-found: error
           retention-days: 7
+
+  deploy-production:
+    needs: lint-and-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    concurrency:
+      group: production-oracle
+      cancel-in-progress: false
+    steps:
+      - name: Checkout deployment scripts
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        # The private repository needs the checkout's short-lived GITHUB_TOKEN
+        # to read the live main ref. Checkout removes it in post-job cleanup.
+
+      - name: Fetch checked release
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release-${{ github.sha }}
+          path: ${{ runner.temp }}/release
+
+      - name: Prepare pinned SSH identity
+        shell: bash
+        env:
+          DEPLOY_HOST: ${{ secrets.ORACLE_DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.ORACLE_DEPLOY_USER }}
+          DEPLOY_KEY: ${{ secrets.ORACLE_DEPLOY_KEY }}
+          DEPLOY_HOST_KEY: ${{ secrets.ORACLE_HOST_KEY }}
+        run: |
+          set -euo pipefail
+          [[ "$DEPLOY_HOST" =~ ^[a-zA-Z0-9.-]+$ && "$DEPLOY_USER" =~ ^[a-z_][a-z0-9_-]*$ ]]
+          [[ -n "$DEPLOY_KEY" && -n "$DEPLOY_HOST_KEY" ]]
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$DEPLOY_KEY" > "$HOME/.ssh/oracle_deploy"
+          chmod 600 "$HOME/.ssh/oracle_deploy"
+          printf '%s\n' "$DEPLOY_HOST_KEY" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/known_hosts"
+          ssh-keygen -F "$DEPLOY_HOST" -f "$HOME/.ssh/known_hosts" >/dev/null
+          {
+            echo "Host oracle-deploy"
+            echo "    HostName $DEPLOY_HOST"
+            echo "    User $DEPLOY_USER"
+            echo "    IdentityFile $HOME/.ssh/oracle_deploy"
+            echo "    IdentitiesOnly yes"
+            echo "    StrictHostKeyChecking yes"
+            echo "    UserKnownHostsFile $HOME/.ssh/known_hosts"
+            echo "    BatchMode yes"
+          } > "$HOME/.ssh/config"
+          chmod 600 "$HOME/.ssh/config"
+
+      - name: Transfer and activate checked SHA
+        shell: bash
+        env:
+          RELEASE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          check_tip() {
+            bash deploy/check-main-tip.sh "$RELEASE_SHA"
+          }
+          check_tip
+          ssh oracle-deploy "mkdir -m 700 -- /srv/devstackio/staging/$RELEASE_SHA"
+          scp "$RUNNER_TEMP/release/release.tar.gz" "$RUNNER_TEMP/release/release.tar.gz.sha256" \
+            deploy/install-release.sh deploy/activate.sh \
+            "oracle-deploy:/srv/devstackio/staging/$RELEASE_SHA/"
+          ssh oracle-deploy "bash /srv/devstackio/staging/$RELEASE_SHA/install-release.sh $RELEASE_SHA"
+          check_tip
+          previous=$(ssh oracle-deploy "if test -L /srv/devstackio/current; then readlink /srv/devstackio/current; fi")
+          ssh oracle-deploy "bash /srv/devstackio/staging/$RELEASE_SHA/activate.sh $RELEASE_SHA"
+          if curl --fail --silent --show-error --max-time 10 https://www.devstackio.com/ -o /dev/null &&
+             curl --fail --silent --show-error --max-time 10 https://www.devstackio.com/tools/calculators/age.html -o /dev/null &&
+             curl --fail --silent --show-error --max-time 10 https://www.devstackio.com/api/health | jq -e '.ok == true and .service == "devstackio-tools"' >/dev/null &&
+             status=$(curl --silent --show-error --max-time 10 -o /dev/null -w '%{http_code}' https://www.devstackio.com/package-lock.json) &&
+             test "$status" = 404; then
+            echo "Release $RELEASE_SHA passed public checks"
+          else
+            echo "Public verification failed; restoring previous release" >&2
+            if [[ "$previous" =~ ^releases/[0-9a-f]{40}$ ]]; then
+              ssh oracle-deploy "bash /srv/devstackio/staging/$RELEASE_SHA/activate.sh ${previous#releases/}"
+            else
+              echo "First release has no rollback target: operator intervention required" >&2
+            fi
+            exit 1
+          fi
