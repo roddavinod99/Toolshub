@@ -41,6 +41,7 @@ WORKDIR /app
 ENV NODE_ENV=production \
     PORT=9876 \
     HOST=0.0.0.0 \
+    STATIC_ROOT=/app/dist \
     NAGER_API=https://date.nager.at/api/v4
 
 # Production dependencies only, straight from the lockfile.

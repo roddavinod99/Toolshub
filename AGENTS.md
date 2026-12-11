@@ -85,7 +85,7 @@ Every tool page is a shell; the shared runtime in `assets/js/toolkit.js` owns th
 ### Traps
 
 - `site.js` dispatches `tb:ready` on `document.body`. A listener on `document` only sees it because the event **bubbles**. `new CustomEvent("tb:ready")` without `{ bubbles: true }` never reaches a document listener, so the tool never mounts and the page silently does nothing.
-- The server answers a missing asset with `404`. Only an extensionless request that accepts HTML falls back to `index.html`. A missing font answered with the home page arrives as `text/html` and the browser reports an OTS decode error instead of a plain 404.
+- The server answers a missing asset and an unknown page with `404`. An HTML navigation receives `404.html` with the 404 status and `noindex`, never `index.html` with a 200. A 200 whose body is unrelated to the URL is a soft 404, and a catch-all returning the home page turns every typo into a duplicate of it. A missing font answered with the home page arrives as `text/html` and the browser reports an OTS decode error instead of a plain 404.
 - `@font-face` sources in `assets/css/base.css` must point at files that exist under `assets/fonts/`; the OFL licences for the shipped fonts live in `assets/fonts/licenses/`. The fonts are Inter Tight and JetBrains Mono — the Geist files were never added to the repository.
 - A CSS rule that a media query is meant to override has to come **after** the media query, or the cascade gives the wide-screen rule to every width. The closing note on the home page was a four-column grid at 320px because its base rule sat below the rule that collapses it.
 

@@ -23,12 +23,16 @@
   <url><loc>https://www.devstackio.com/tools/web.html</loc><lastmod>2026-11-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.devstackio.com/tools/productivity.html</loc><lastmod>2026-11-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.devstackio.com/tools/calculators/bmi.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.devstackio.com/tools/calculators/bmi-formula.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.devstackio.com/tools/calculators/emi.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.devstackio.com/tools/calculators/emi-formula.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.devstackio.com/tools/calculators/percentage.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.devstackio.com/tools/calculators/pct-change.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.devstackio.com/tools/calculators/percentage-change-formula.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.devstackio.com/tools/calculators/age.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.devstackio.com/tools/calculators/date-diff.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.devstackio.com/tools/calculators/compound.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.devstackio.com/tools/calculators/compound-interest-formula.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.devstackio.com/tools/calculators/discount.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.devstackio.com/tools/calculators/tip.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.devstackio.com/tools/calculators/units.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -199,6 +203,7 @@
   <url><loc>https://www.devstackio.com/tools/calculators/gpa.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.devstackio.com/tools/calculators/simple-calc.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.devstackio.com/tools/calculators/ohms-law.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.devstackio.com/tools/calculators/ohms-law-formula.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.devstackio.com/tools/calculators/sci-calc.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.devstackio.com/tools/productivity/stopwatch.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.devstackio.com/tools/productivity/timer.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>

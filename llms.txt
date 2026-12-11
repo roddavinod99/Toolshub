@@ -1,10 +1,10 @@
 # Devstackio Tools
 
-> A bench of 141 free calculators and utility tools. Everything runs in your browser. Nothing you paste, drop or type is uploaded, logged or stored on a server.
+> A bench of 184 free calculators and utility tools. Everything runs in your browser. Nothing you paste, drop or type is uploaded, logged or stored on a server.
 
 ## Tools
 
-All 141 tools are grouped into 12 categories: Calculators, Networking, Security, Text, Character, Image, Developer, Color, Converters, Generators, Web and SEO, Productivity.
+All 184 tools are grouped into 12 categories: Calculators, Networking, Security, Text, Character, Image, Developer, Color, Converters, Generators, Web and SEO, Productivity.
 
 ## Legal
 

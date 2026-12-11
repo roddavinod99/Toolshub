@@ -1,10 +1,15 @@
 # Devstackio Tools robots.txt
 # Production origin: https://www.devstackio.com/
+#
+# Google applies the single most specific matching user-agent group and does
+# NOT combine it with the `*` group (RFC 9309; Google's robots.txt spec).
+# A named group that says only "Allow: /" therefore cancels every Disallow
+# below for that crawler. Search and social bots are deliberately left to the
+# `*` group; only AdsBot (which never reads `*`) and the AI-training crawlers
+# need a group of their own.
 
-# CRITICAL: Ensure ads.txt is accessible to ALL bots
 User-agent: *
-Allow: /ads.txt
-Allow: /app-ads.txt
+Allow: /
 Disallow: /api/
 Disallow: /admin/
 Disallow: /private/
@@ -14,64 +19,30 @@ Disallow: /*?*utm_
 Disallow: /*?*fbclid=
 Disallow: /*?*gclid=
 
-# Allow Ad-Related Bots
-User-agent: AmazonAdBot
+# AdsBot crawlers are not matched by `*`; they must be named explicitly.
+User-agent: AdsBot-Google
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /account/
 
 User-agent: Mediapartners-Google
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /account/
 
-User-agent: AdsBot-Google
+User-agent: AmazonAdBot
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /account/
 
-# Allow Search Engine Bots
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Slurp
-Allow: /
-
-User-agent: DuckDuckBot
-Allow: /
-
-User-agent: Baiduspider
-Allow: /
-
-User-agent: YandexBot
-Allow: /
-
-User-agent: Applebot
-Allow: /
-
-# Allow Social Media Bots
-User-agent: facebookexternalhit
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: LinkedInBot
-Allow: /
-
-User-agent: Pinterestbot
-Allow: /
-
-User-agent: Slackbot
-Allow: /
-
-User-agent: WhatsApp
-Allow: /
-
-User-agent: TelegramBot
-Allow: /
-
-User-agent: Discordbot
-Allow: /
-
-# Block AI Training Crawlers
+# AI training crawlers — separate from Google Search. Blocking Google-Extended
+# does not affect Search indexing or ranking.
 User-agent: GPTBot
 Disallow: /
 

@@ -9,10 +9,15 @@
 
 const express = require("express");
 const cors = require("cors");
+const fs = require("fs");
 const path = require("path");
 const fetch = require("node-fetch");
 
-const root = path.resolve(__dirname);
+/* The directory the static site is served from. It is the repository root in
+   a source checkout and when systemd runs server.js from the release
+   symlink. The Docker image keeps the packaged release in /app/dist, so it
+   sets STATIC_ROOT to that directory. */
+const root = path.resolve(process.env.STATIC_ROOT || __dirname);
 const PORT = Number(process.env.PORT || 9876);
 
 const app = express();
@@ -281,18 +286,23 @@ app.use((req, res, next) => {
 
 app.use(express.static(root));
 
-/* Fallback: serve index.html for unknown *page* routes (SPA-style) so a
-   direct tool URL still works when the server is in front.
+/* Fallback for anything not served above.
 
-   A missing asset must not be answered with the home page. Doing that hides
-   the real fault behind a 200: a font that is absent from disk arrives as
-   index.html with Content-Type: text/html, and the browser reports a MIME
-   or OTS decode error instead of a plain 404. Only an extensionless request
-   that accepts HTML is a navigation; everything else is a 404. */
+   A missing page answers 404, not the home page with a 200. Google treats a
+   200 response whose content is unrelated to the URL as a soft 404, and a
+   catch-all that returns index.html for every unknown path turns every typo
+   and every made-up URL into a duplicate of the home page. The custom
+   404.html is sent with a 404 status, which is the signal a crawler needs;
+   an unrecognised API route answers JSON so a fetch does not receive HTML. */
+const notFoundPage = path.join(root, "404.html");
+
 app.use((req, res) => {
+  if (req.path === "/api" || req.path.startsWith("/api/")) {
+    return res.status(404).json({ error: "not_found" });
+  }
   const acceptsHtml = (req.headers.accept || "").includes("text/html");
-  if (path.extname(req.path) === "" && acceptsHtml) {
-    return res.sendFile(path.join(root, "index.html"));
+  if (acceptsHtml && fs.existsSync(notFoundPage)) {
+    return res.status(404).sendFile(notFoundPage);
   }
   res.status(404).type("text/plain").send("Not found");
 });

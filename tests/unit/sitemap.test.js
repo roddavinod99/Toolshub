@@ -48,3 +48,37 @@ test("every sitemap URL points at a file that exists", () => {
   });
   assert.deepStrictEqual(missing, [], `sitemap URLs with no file: ${missing.join(", ")}`);
 });
+
+/* A page that is not marked noindex is a page Google may index, so it has to
+   be discoverable from the sitemap even when it is not a registry tool (the
+   formula pages are the case that exposed this). */
+test("every indexable HTML page is in the sitemap", () => {
+  const listed = new Set(paths);
+
+  function walk(dir) {
+    const found = [];
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (
+        entry.isDirectory() &&
+        !["node_modules", "dist", "tests", ".git", ".agents", ".codegraph", ".superpowers", ".playwright-mcp", "docs", "research"].includes(entry.name)
+      ) {
+        found.push(...walk(path.join(dir, entry.name)));
+      } else if (entry.name.endsWith(".html")) {
+        found.push(path.join(dir, entry.name));
+      }
+    }
+    return found;
+  }
+
+  const missing = [];
+  for (const file of walk(ROOT)) {
+    const src = fs.readFileSync(file, "utf8");
+    const robots = (src.match(/<meta[^>]+name=["']robots["'][^>]*content=["']([^"']+)["']/i) || [])[1] || "";
+    if (/noindex/i.test(robots)) continue;
+    const rel = path.relative(ROOT, file).split(path.sep).join("/");
+    const url = rel === "index.html" ? "/" : `/${rel}`;
+    if (!listed.has(url)) missing.push(url);
+  }
+
+  assert.deepStrictEqual(missing, [], `indexable pages missing from sitemap.xml: ${missing.join(", ")}`);
+});

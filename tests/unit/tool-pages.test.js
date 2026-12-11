@@ -201,7 +201,7 @@ test("the server answers a missing asset with 404, not the home page", async (t)
   );
 });
 
-test("the server still serves the home page for an extensionless navigation", async (t) => {
+test("an unknown navigation answers 404, not the home page", async (t) => {
   const child = await startServer();
   t.after(() => child.kill());
 
@@ -210,8 +210,16 @@ test("the server still serves the home page for an extensionless navigation", as
   });
   const body = await res.text();
 
-  assert.strictEqual(res.status, 200, `navigation should be 200, got ${res.status}`);
-  assert.match(body, /<!DOCTYPE html/i, "navigation should fall back to the home page");
+  /* A 200 whose body is the home page is a soft 404: Google cannot tell the
+     URL apart from the real home page and treats it as a duplicate. A real
+     missing page answers 404 with the 404 page. */
+  assert.strictEqual(res.status, 404, `unknown navigation should be 404, got ${res.status}`);
+  assert.match(body, /<!DOCTYPE html/i, "navigation should receive the 404 page");
+  assert.match(body, /noindex/i, "the 404 page must not be indexed");
+  assert.ok(
+    !/Free tools that run in your browser/i.test(body),
+    "an unknown URL must not be answered with the home page"
+  );
 });
 
 test("the server does not let a changed tool script sit in a browser cache", async (t) => {
