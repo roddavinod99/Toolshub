@@ -1,8 +1,8 @@
 # Oracle VM launch runbook
 
 This repository is a hybrid static + API site. Caddy serves **only**
-`/srv/devstackio/current/public`; the sibling `node_modules/` is private
-and is used only by `server.js` for `/api/*`. Never serve a source checkout.
+`/srv/devstackio/current/public`; sibling `server.js`, `package.json` and
+`node_modules/` are private and used only by the API. Never serve a source checkout.
 The example `Caddyfile` initially serves `www` only; decide separately whether
 the apex and existing `tools` hostname should redirect, and preserve `{uri}`
 if they do.
@@ -17,11 +17,11 @@ if they do.
    `npm ci --ignore-scripts`, a production dependency audit, unit and Chromium
    tests, `npm run package` and `npm run package:check`. It builds production
    dependencies from the same lockfile (`npm ci --omit=dev --ignore-scripts`).
-3. Verify the packaged release contains only intended public files:
-   `npm run package` builds `dist/` from an allow-list and
-   `npm run package:check` asserts the result. Record a release ID and
-   checksum of the packaged artifact. Do not put credentials or a Git
-   checkout under the public document root.
+3. Verify the checked artifact: `npm run package` builds `dist/` from an
+   allow-list and `npm run package:check` asserts that package. The Oracle
+   bundle moves API runtime files out of `public/` and omits Docker build
+   files; inspect its archive listing and checksum. Do not put credentials
+   or a Git checkout under the public document root.
 4. Separately approve any DNS, firewall, Caddy, or systemd changes. The
    GitHub deploy job does **not** make those changes. Do not run VM setup or
    deploy to production without explicit owner approval.
@@ -102,7 +102,7 @@ internet ──443──▶ Caddy ──┬── static files ──▶ /srv/de
   devstackio-deploy ALL=(root) NOPASSWD: /usr/bin/systemctl restart devstackio-api.service
   ```
 
-  The unit runs `server.js` from `/srv/devstackio/current/public` as the
+  The unit runs private `server.js` from `/srv/devstackio/current` as the
   unprivileged `devstackio` user with `PORT=9876`, restarts on failure and
   is sandboxed (`ProtectSystem=strict`, `PrivateTmp`, no capabilities,
   `AF_INET`/`AF_INET6` only). It deliberately does **not** set
@@ -112,9 +112,11 @@ internet ──443──▶ Caddy ──┬── static files ──▶ /srv/de
   Start it after the first release has been installed; activation restarts it.
   The deploy account owns `releases/`, `staging/`, and `current` only, never
   `/etc/caddy`, service units, or TLS keys. The install script sets private
-  `node_modules/` to group-readable by `devstackio` and inaccessible to
-  `caddy` even if the old Caddy root is accidentally active. Verify using
+  `server.js`, `package.json` and `node_modules/` to group-readable by
+  `devstackio` and inaccessible to `caddy` even if the old Caddy root is
+  accidentally active. Verify using
   `sudo -u caddy test ! -r /srv/devstackio/current/node_modules/express/package.json`
+  and `sudo -u caddy test ! -r /srv/devstackio/current/server.js`
   after activation, and `sudo -u devstackio test -r
   /srv/devstackio/current/node_modules/express/package.json`.
 
@@ -198,7 +200,8 @@ Before pointing DNS at the Oracle VM, configure Cloudflare as the edge proxy:
 
 The deploy job stages the checked archive and two scripts privately in
 `/srv/devstackio/staging/<sha>/`. `install-release.sh` checks its SHA-256
-checksum and installs `releases/<sha>/{public,node_modules}`; it never
+checksum and installs `releases/<sha>/` with public assets under `public/`
+and private API entrypoint and dependencies beside it; it never
 overwrites an existing release. `activate.sh` atomically switches `current`,
 restarts the API and polls loopback health. If restart or health fails, it
 restores the old link and restarts the previous API. The job then checks

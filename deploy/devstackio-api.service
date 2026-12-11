@@ -8,8 +8,8 @@
 # Provision users/directories and install the unit as described in deploy/README.md.
 # Enable the service before the first release; activation starts it.
 #
-# The public directory and private sibling node_modules must be readable by
-# devstackio; Caddy serves public/ only and must NOT read node_modules/.
+# The private server.js and node_modules must be readable by devstackio;
+# Caddy serves only public/ and must not read either private sibling.
 #
 # Logs:    journalctl -u devstackio-api
 # Restart: sudo systemctl restart devstackio-api
@@ -26,9 +26,10 @@ Wants=network-online.target
 Type=exec
 User=devstackio
 Group=devstackio
-WorkingDirectory=/srv/devstackio/current/public
+WorkingDirectory=/srv/devstackio/current
 Environment=NODE_ENV=production
 Environment=PORT=9876
+Environment=STATIC_ROOT=/srv/devstackio/current/public
 # NAGER_API is left at the server's default (https://date.nager.at/api/v4).
 # Set it here only to point the holidays tool at a different upstream.
 ExecStart=/usr/bin/node server.js

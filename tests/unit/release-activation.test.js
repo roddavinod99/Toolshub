@@ -48,7 +48,8 @@ exit 0
     const folder = path.join(root, "releases", sha);
     fs.mkdirSync(path.join(folder, "public"), { recursive: true });
     fs.mkdirSync(path.join(folder, "node_modules", "express"), { recursive: true });
-    fs.writeFileSync(path.join(folder, "public", "server.js"), "server");
+    fs.writeFileSync(path.join(folder, "server.js"), "server");
+    fs.writeFileSync(path.join(folder, "package.json"), "{}");
     fs.writeFileSync(path.join(folder, "public", "index.html"), "site");
     return folder;
   };
@@ -81,7 +82,7 @@ test("invalid SHA or missing files cannot change the current release", { skip },
     assert.notEqual(site.run("../etc/passwd").status, 0);
     assert.notEqual(site.run(newSha).status, 0);
     site.release(newSha);
-    fs.rmSync(path.join(site.root, "releases", newSha, "public", "server.js"));
+    fs.rmSync(path.join(site.root, "releases", newSha, "server.js"));
     assert.notEqual(site.run(newSha).status, 0);
     assert.equal(site.current(), `releases/${oldSha}`);
     assert.equal(fs.readFileSync(path.join(site.root, "restarts"), "utf8").trim(), "restart");
@@ -90,12 +91,12 @@ test("invalid SHA or missing files cannot change the current release", { skip },
   }
 });
 
-test("server resolves runtime modules from beside the public directory", () => {
+test("private server resolves runtime modules from the release directory", () => {
   const site = fixture();
   try {
     const release = site.release(newSha);
     fs.writeFileSync(path.join(release, "node_modules", "express", "index.js"), "module.exports = 1");
-    const fromServer = createRequire(path.join(release, "public", "server.js"));
+    const fromServer = createRequire(path.join(release, "server.js"));
     assert.equal(fromServer("express"), 1);
   } finally {
     site.cleanup();

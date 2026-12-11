@@ -21,6 +21,9 @@ test("release bundle keeps runtime dependencies out of the public site", {
     fs.mkdirSync(path.join(project, "node_modules", "express"), { recursive: true });
     fs.writeFileSync(path.join(project, "dist", "index.html"), "site");
     fs.writeFileSync(path.join(project, "dist", "server.js"), "server");
+    fs.writeFileSync(path.join(project, "dist", "package.json"), "{}");
+    fs.writeFileSync(path.join(project, "dist", "Dockerfile"), "private build config");
+    fs.writeFileSync(path.join(project, "dist", ".dockerignore"), "private build config");
     fs.writeFileSync(path.join(project, "node_modules", "express", "index.js"), "private");
     fs.writeFileSync(path.join(project, "package-lock.json"), "lock");
     const toBash = (value) => process.platform === "win32"
@@ -38,7 +41,12 @@ test("release bundle keeps runtime dependencies out of the public site", {
     assert.equal(listing.status, 0, listing.stderr);
     const names = listing.stdout.trim().split(/\r?\n/);
     assert.ok(names.includes("public/index.html"));
-    assert.ok(names.includes("public/server.js"));
+    assert.ok(names.includes("server.js"));
+    assert.ok(names.includes("package.json"));
+    assert.ok(!names.includes("public/server.js"));
+    assert.ok(!names.includes("public/package.json"));
+    assert.ok(!names.includes("public/Dockerfile"));
+    assert.ok(!names.includes("public/.dockerignore"));
     assert.ok(names.includes("node_modules/express/index.js"));
     assert.ok(!names.some((name) => name.startsWith("public/node_modules/")));
     assert.ok(!names.some((name) => name.endsWith("package-lock.json")));

@@ -24,10 +24,11 @@ test("installer creates a versioned release without moving current, rejects dupl
     fs.mkdirSync(stage, { recursive: true });
     fs.mkdirSync(path.join(root, "releases"));
     fs.writeFileSync(path.join(content, "public", "index.html"), "site");
-    fs.writeFileSync(path.join(content, "public", "server.js"), "server");
+    fs.writeFileSync(path.join(content, "server.js"), "server");
+    fs.writeFileSync(path.join(content, "package.json"), "{}");
     fs.writeFileSync(path.join(content, "node_modules", "express", "index.js"), "private");
     const archive = path.join(stage, "release.tar.gz");
-    const pack = spawnSync(bash, ["-c", 'tar -C "$1" -czf "$2" public node_modules && (cd "$3" && sha256sum release.tar.gz > release.tar.gz.sha256)', "bash", unix(content), unix(archive), unix(stage)], { encoding: "utf8" });
+    const pack = spawnSync(bash, ["-c", 'tar -C "$1" -czf "$2" public server.js package.json node_modules && (cd "$3" && sha256sum release.tar.gz > release.tar.gz.sha256)', "bash", unix(content), unix(archive), unix(stage)], { encoding: "utf8" });
     assert.equal(pack.status, 0, pack.stderr);
     const run = (id) => spawnSync(bash, [unix(script), id], {
       env: { ...process.env, DEPLOY_ROOT: unix(root), DEPLOY_GROUP: "" }, encoding: "utf8"
@@ -35,10 +36,16 @@ test("installer creates a versioned release without moving current, rejects dupl
     assert.notEqual(run("../outside").status, 0);
     assert.equal(run(sha).status, 0);
     assert.equal(fs.readFileSync(path.join(root, "releases", sha, "public", "index.html"), "utf8"), "site");
+    assert.equal(fs.readFileSync(path.join(root, "releases", sha, "server.js"), "utf8"), "server");
+    assert.equal(fs.existsSync(path.join(root, "releases", sha, "public", "server.js")), false);
     assert.equal(fs.readFileSync(path.join(root, "releases", sha, "node_modules", "express", "index.js"), "utf8"), "private");
     if (process.platform !== "win32") {
       const mode = fs.statSync(path.join(root, "releases", sha, "node_modules")).mode & 0o777;
       assert.equal(mode & 0o007, 0, "other users must not traverse private dependencies");
+      const serverMode = fs.statSync(path.join(root, "releases", sha, "server.js")).mode & 0o777;
+      assert.equal(serverMode & 0o007, 0, "Caddy must not read the API source through an old root");
+      const packageMode = fs.statSync(path.join(root, "releases", sha, "package.json")).mode & 0o777;
+      assert.equal(packageMode & 0o007, 0, "Caddy must not read package metadata through an old root");
     }
     assert.equal(fs.existsSync(path.join(root, "current")), false);
     assert.notEqual(run(sha).status, 0);

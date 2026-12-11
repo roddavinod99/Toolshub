@@ -4,7 +4,7 @@
 
 **Goal:** Make a checked push to `main` produce an approved, rollback-capable release on the Oracle VM.
 
-**Architecture:** CI builds and tests `dist/`, then creates production `node_modules` from the same lockfile. The deploy job transfers one artifact to an unprivileged account, stages a versioned release with `public/` and private `node_modules/`, atomically switches `current`, and restarts/verifies the API. Caddy serves only `current/public`; GitHub's production environment gates the deploy job.
+**Architecture:** CI builds and tests `dist/`, then creates production `node_modules` from the same lockfile. The deploy job transfers one artifact to an unprivileged account, stages a versioned release with `public/` and private `server.js`, `package.json`, and `node_modules/`, atomically switches `current`, and restarts/verifies the API. Caddy serves only `current/public`; GitHub's production environment gates the deploy job.
 
 **Tech Stack:** GitHub Actions, Node 26/npm, OpenSSH, Bash, Caddy, systemd.
 
@@ -14,7 +14,7 @@
 
 - `package.json` declares Node >=24; use Node 26 on CI and the VM.
 - No keys or checkout beneath `/srv/devstackio/current/public`.
-- `node_modules/` is readable by the API service but not by Caddy, including during configuration transition.
+- Private API files and `node_modules/` are readable by the API service but not by Caddy, including during configuration transition.
 - No direct public access to port 9876.
 - Only an approved `main` push deploys; serialize production deploys.
 - Never mutate an active release in place; retain the previous target.
@@ -41,7 +41,7 @@
 
 - [ ] Add a test asserting the CI workflow uses Node 26, audits production dependencies, runs unit and E2E tests, then `npm run package` and `npm run package:check`.
 - [ ] Run the focused unit test; observe the current Node 20 and manual file-count check fail it.
-- [ ] Update the workflow to use Node 26 and the package checker. Preserve PR validation, and construct the deployment artifact only from the checked `main` push; install production dependencies with `npm ci --omit=dev` after checks. Keep `dist/` and `node_modules/` in separate archive paths.
+- [ ] Update the workflow to use Node 26 and the package checker. Preserve PR validation, and construct the deployment artifact only from the checked `main` push; install production dependencies with `npm ci --omit=dev` after checks. Keep browser-facing files and private runtime files in separate archive paths.
 - [ ] Run the focused test and the existing unit suite; check archive contents do not include repository secrets, docs, or `package-lock.json` inside `public/`.
 
 ### Task 2: Add a safe versioned release activation procedure
@@ -53,13 +53,13 @@
 - Modify: `deploy/devstackio-api.service`
 
 **Interfaces:**
-- Consumes: a validated full SHA release ID and an already staged release at `/srv/devstackio/releases/<sha>/` with `public/` and `node_modules/`. GitHub transfers this script to a private staging directory, not the public root.
+- Consumes: a validated full SHA release ID and an already staged release at `/srv/devstackio/releases/<sha>/` with `public/` and private `server.js`, `package.json`, and `node_modules/`. GitHub transfers this script to a private staging directory, not the public root.
 - Produces: atomic `current` switch, API restart/health verification, automatic restoration of the previous target on failure; nonzero exit if deployment did not succeed.
 
 - [ ] Write tests with a temporary release tree and stubbed service/health commands for initial release, existing release, invalid SHA, missing files, repeat invocation, and restart/health failure rollback.
 - [ ] Run the tests and confirm the missing script and old Caddy/systemd roots fail as expected.
 - [ ] Implement activation with strict shell options, validated SHA/path, immutable target, captured previous symlink, atomic replacement, and rollback trap. Keep all server operations on localhost; permit only a narrowly scoped systemd restart privilege for the deploy account.
-- [ ] Point Caddy to `current/public`, keep `/api/*` proxy unchanged, and update the service working directory to `current/public`. Verify Node resolves modules from its parent release directory.
+- [ ] Point Caddy to `current/public`, keep `/api/*` proxy unchanged, and update the service working directory to `current` with `STATIC_ROOT=current/public`. Verify Node resolves modules from its release directory.
 - [ ] Confirm the private dependency directory remains inaccessible to Caddy even if the previous Caddyfile is still active. Provision the new config before switching the first release.
 - [ ] Run the integration and unit tests, validate shell syntax and Caddy config where the tools are available.
 

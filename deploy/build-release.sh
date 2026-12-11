@@ -14,6 +14,9 @@ test ! -e "$output/release.tar.gz.sha256"
 stage=$(mktemp -d)
 trap 'rm -rf -- "$stage"' EXIT
 cp -a "$project/dist" "$stage/public"
+mv -- "$stage/public/server.js" "$stage/server.js"
+mv -- "$stage/public/package.json" "$stage/package.json"
+rm -f -- "$stage/public/Dockerfile" "$stage/public/.dockerignore"
 cp -a "$project/node_modules" "$stage/node_modules"
-tar -C "$stage" -czf "$output/release.tar.gz" public node_modules
+tar -C "$stage" -czf "$output/release.tar.gz" public server.js package.json node_modules
 (cd "$output" && sha256sum release.tar.gz > release.tar.gz.sha256)

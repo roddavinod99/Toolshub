@@ -17,7 +17,7 @@ switched=0
 
 if [[ -L "$release" || ! -d "$release" ||
       -L "$release/public" || ! -f "$release/public/index.html" ||
-      ! -f "$release/public/server.js" ||
+      ! -f "$release/server.js" || ! -f "$release/package.json" ||
       -L "$release/node_modules" || ! -d "$release/node_modules" ]]; then
   echo "Release is incomplete or contains an unsafe root symlink: $sha" >&2
   exit 1

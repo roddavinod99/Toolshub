@@ -15,7 +15,9 @@ release="$root/releases/$sha"
 mkdir -- "$release"
 trap 'echo "Release staging failed; inspect $release before retrying" >&2' ERR
 tar --no-same-owner -C "$release" -xzf "$stage/release.tar.gz"
-[[ -f "$release/public/index.html" && -f "$release/public/server.js" &&
+[[ -f "$release/public/index.html" && -f "$release/server.js" &&
+   -f "$release/package.json" && ! -e "$release/public/server.js" &&
+   ! -e "$release/public/package.json" &&
    -d "$release/node_modules" && ! -L "$release/public" && ! -L "$release/node_modules" ]] || {
   echo "Incomplete or unsafe release" >&2
   exit 1
@@ -24,7 +26,9 @@ tar --no-same-owner -C "$release" -xzf "$stage/release.tar.gz"
 # including while an old Caddyfile still serves current/ instead of current/public/.
 chmod 755 "$release" "$release/public"
 chmod -R u=rwX,g=rX,o= "$release/node_modules"
+chmod 640 "$release/server.js" "$release/package.json"
 if [[ -n "${DEPLOY_GROUP-devstackio}" ]]; then
   chgrp -R "${DEPLOY_GROUP-devstackio}" "$release/node_modules"
+  chgrp "${DEPLOY_GROUP-devstackio}" "$release/server.js" "$release/package.json"
 fi
 echo "Installed release $sha; current unchanged"
