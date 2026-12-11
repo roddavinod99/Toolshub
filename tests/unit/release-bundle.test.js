@@ -32,7 +32,9 @@ test("release bundle keeps runtime dependencies out of the public site", {
     assert.equal(result.status, 0, result.stderr);
     const archive = path.join(output, "release.tar.gz");
     assert.ok(fs.statSync(archive).size > 0);
-    const listing = spawnSync("tar", ["-tzf", archive], { encoding: "utf8" });
+    const listing = spawnSync(bash, ["-c", 'tar -tzf "$1"', "bash", toBash(archive)], {
+      encoding: "utf8"
+    });
     assert.equal(listing.status, 0, listing.stderr);
     const names = listing.stdout.trim().split(/\r?\n/);
     assert.ok(names.includes("public/index.html"));
