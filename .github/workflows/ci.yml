@@ -6,22 +6,26 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   lint-and-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
         with:
-          node-version: '20'
+          node-version: '26'
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Security audit
         run: npm audit --omit=dev --audit-level=high
@@ -39,14 +43,23 @@ jobs:
 
       - name: Build package
         run: npm run package
-        # Only once the packaging pipeline is rebuilt (it is).
 
-      - name: Verify dist/ completeness
-        run: |
-          TOOL_COUNT=$(ls tools/*.html | wc -l)
-          DIST_COUNT=$(ls dist/tools/*.html | wc -l)
-          if [ "$TOOL_COUNT" -ne "$DIST_COUNT" ]; then
-            echo "Mismatch: $TOOL_COUNT source tools vs $DIST_COUNT packaged tools"
-            exit 1
-          fi
-          echo "All $TOOL_COUNT tools packaged"
+      - name: Verify public release
+        run: npm run package:check
+
+      - name: Install production dependencies
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: npm ci --omit=dev --ignore-scripts
+
+      - name: Bundle checked release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: bash deploy/build-release.sh "$PWD" "$RUNNER_TEMP/deploy"
+
+      - name: Upload release artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@5d5d22a31266ced268874388b861e4b58bb5c2f3 # v4.3.1
+        with:
+          name: release-${{ github.sha }}
+          path: ${{ runner.temp }}/deploy/
+          if-no-files-found: error
+          retention-days: 7
