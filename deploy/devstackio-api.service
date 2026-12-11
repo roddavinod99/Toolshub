@@ -11,16 +11,15 @@
 #   sudo systemctl daemon-reload
 #   sudo systemctl enable --now devstackio-api
 #
-# The release directory must be readable by the devstackio user:
-#   sudo chown -R root:devstackio /srv/devstackio/releases/<release-id>
-#   sudo chmod -R g+rX /srv/devstackio/releases/<release-id>
+# The public directory and private sibling node_modules must be readable by
+# devstackio; Caddy serves public/ only and must NOT read node_modules/.
 #
 # Logs:    journalctl -u devstackio-api
 # Restart: sudo systemctl restart devstackio-api
 
 [Unit]
 Description=Devstackio Tools API proxy (server.js)
-Documentation=file:///srv/devstackio/current/deploy/README.md
+Documentation=https://github.com/roddavinod99/Toolshub/blob/main/deploy/README.md
 After=network-online.target
 Wants=network-online.target
 
@@ -30,7 +29,7 @@ Wants=network-online.target
 Type=exec
 User=devstackio
 Group=devstackio
-WorkingDirectory=/srv/devstackio/current
+WorkingDirectory=/srv/devstackio/current/public
 Environment=NODE_ENV=production
 Environment=PORT=9876
 # NAGER_API is left at the server's default (https://date.nager.at/api/v4).

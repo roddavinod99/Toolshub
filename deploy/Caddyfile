@@ -1,5 +1,5 @@
 www.devstackio.com {
-	root * /srv/devstackio/current
+	root * /srv/devstackio/current/public
 	encode zstd gzip
 	header {
 		# Security basics
