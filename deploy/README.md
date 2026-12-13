@@ -133,12 +133,23 @@ Before pointing DNS at the Oracle VM, configure Cloudflare as the edge proxy:
 For each approved release, copy the contents of `dist/` to a **new** directory
 `/srv/devstackio/releases/<release-id>/`; do not overwrite the active release.
 Make it readable by the service user and verify the artifact checksum. Then
-atomically switch the link and restart the API service (it reads `server.js`
+install the production dependencies the API server needs (`express`, `sharp`,
+`cors`, `busboy`, `node-fetch`) from the lockfile — `package.json` ships in
+the release, so copy `package-lock.json` from the source checkout into the
+release directory first (Caddy blocks `/package-lock.json` from being served,
+so it can sit on disk without being public):
+
+```sh
+sudo cp /path/to/source/package-lock.json /srv/devstackio/releases/<release-id>/
+sudo chown -R root:devstackio /srv/devstackio/releases/<release-id>
+sudo chmod -R g+rX /srv/devstackio/releases/<release-id>
+sudo -u devstackio npm ci --omit=dev --prefix /srv/devstackio/releases/<release-id>
+```
+
+Then atomically switch the link and restart the API service (it reads `server.js`
 from `current` at start, so a new release is not live until it restarts):
 
 ```sh
-sudo chown -R root:devstackio /srv/devstackio/releases/<release-id>
-sudo chmod -R g+rX /srv/devstackio/releases/<release-id>
 cd /srv/devstackio
 ln -s releases/<release-id> current.next
 mv -Tf current.next current

@@ -304,13 +304,13 @@
             return toBlob(c, f.mime, f.lossy ? q : undefined).then(function (blob) {
               if (!blob || blob.type !== f.mime) {
                 // Browser encoder failed, fall back to server
-                return convertServer(f, c, q, maxW);
+                return convertServer(f, c, q, maxW, results);
               }
               results.push({ f: f, ok: true, size: blob.size, blob: blob, source: "browser" });
             });
           } else {
             // No browser encoder, use server
-            return convertServer(f, c, q, maxW);
+            return convertServer(f, c, q, maxW, results);
           }
         });
       });
@@ -320,7 +320,7 @@
       });
     }
 
-    function convertServer(f, canvas, quality, maxWidth) {
+    function convertServer(f, canvas, quality, maxWidth, results) {
       return new Promise(function (resolve) {
         // Convert canvas to blob for upload
         canvas.toBlob(function (blob) {

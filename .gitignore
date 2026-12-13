@@ -51,3 +51,7 @@ opencode.jsonc
 # Playwright test artifacts (screenshots, traces, videos)
 test-results/
 playwright-report/
+
+
+# Demo
+Demo/
