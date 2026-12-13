@@ -92,6 +92,11 @@ function makeBrowser(options) {
   const document = {
     readyState: "complete",
     body: body,
+    documentElement: {
+      hasAttribute: function (name) {
+        return name === "data-no-analytics" && settings.noAnalytics === true;
+      }
+    },
     head: {
       appendChild: function (el) { scripts.push(el.src); }
     },
@@ -179,6 +184,26 @@ function makeBrowser(options) {
 }
 
 /* ------------------------------------------------------------ consent state */
+
+/* A page marked data-no-analytics is never measured: the tool pages that
+   handle an Aadhaar or PAN image opt out, so not even a pageview reaches
+   Google even when the reader allowed analytics elsewhere. */
+test("a page marked data-no-analytics sends nothing at all", () => {
+  const browser = makeBrowser({
+    noAnalytics: true,
+    stored: JSON.stringify({ analytics: true, updated: new Date().toISOString() })
+  });
+  browser.loadAll();
+  assert.equal(browser.sandbox.dataLayer, undefined, "no dataLayer, no consent command, no tag");
+  assert.equal(browser.sandbox.gtag, undefined, "no gtag function either");
+  assert.deepEqual(browser.scripts, [], "no Google script was added");
+});
+
+test("the identity-document tool pages carry the opt-out", () => {
+  ["tools/gov/aadhaar-masking.html", "tools/gov/pan-photo-resizer.html"].forEach(function (file) {
+    assert.match(read(file), /<html [^>]*data-no-analytics/, file + " must opt out of analytics");
+  });
+});
 
 test("analytics is off until the reader accepts", () => {
   const browser = makeBrowser();

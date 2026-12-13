@@ -24,7 +24,7 @@
     var icon = isError ? "✗" : "✓";
     var html = '<div class="result ' + cls + '">' +
       '<span class="icon">' + icon + '</span>' +
-      '<span class="details">' + result + '</span>' +
+      '<span class="details">' + TK.esc(result) + '</span>' +
       '</div>';
     return html;
   }
@@ -112,7 +112,7 @@
           return (
             '<div class="result ok">' +
               '<span class="icon">✓</span>' +
-              '<span class="details" style="display:block;word-break:break-word;overflow-wrap:anywhere;white-space:pre-wrap"><b>Path:</b> ' + path + '<br><b>Value:</b> ' + valueStr + '</span>' +
+              '<span class="details" style="display:block;word-break:break-word;overflow-wrap:anywhere;white-space:pre-wrap"><b>Path:</b> ' + TK.esc(path) + '<br><b>Value:</b> ' + TK.esc(valueStr) + '</span>' +
             '</div>'
           );
         }).join("");

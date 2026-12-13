@@ -17,6 +17,7 @@ const port = new URL(baseURL).port || "9876";
 module.exports = {
   testDir: __dirname,
   fullyParallel: true,
+  timeout: 60_000,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 3 : undefined,
@@ -31,7 +32,6 @@ module.exports = {
        than 30 s, and a test whose assertions all passed would then be
        reported as failed. Two files (homepage, all-tools) already ask for
        60 s on their own; this puts the floor under the whole suite. */
-    timeout: 60_000,
     launchOptions: {
       args: process.env.CI
         ? ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"]

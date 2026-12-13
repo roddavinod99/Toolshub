@@ -22,15 +22,24 @@
     }
   }
 
+  function esc(str) {
+    if (window.TK && typeof window.TK.esc === "function") return window.TK.esc(str);
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   function fmtResult(isValid, details, cleaned) {
     var cls = isValid ? "ok" : "bad";
     var icon = isValid ? "✓" : "✗";
     var label = isValid ? "Valid" : "Invalid";
-    var copyHtml = cleaned ? '<button class="copy" data-copy="' + cleaned + '" title="Copy IBAN">Copy</button>' : '';
+    var copyHtml = cleaned ? '<button class="copy" data-copy="' + esc(cleaned) + '" title="Copy IBAN">Copy</button>' : '';
     var html = '<div class="result ' + cls + '">' +
       '<span class="icon">' + icon + '</span>' +
       '<span class="label">' + label + '</span>' +
-      '<span class="details">' + details + '</span>' +
+      '<span class="details">' + esc(details) + '</span>' +
       copyHtml +
       '</div>';
     return html;

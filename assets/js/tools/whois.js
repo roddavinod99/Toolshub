@@ -1,13 +1,13 @@
 /* ==========================================================================
    Devstackio Tools — WHOIS lookup
-   An opt-in RDAP query to the public redirector rdap.org, plus a local
-   parser so a copied RDAP document can be read without asking anyone.
+   An opt-in RDAP lookup through this site's server, plus a local parser
+   so a copied RDAP document can be read without asking anyone.
    ========================================================================== */
 
 (function () {
   "use strict";
 
-  var ENDPOINT = "https://rdap.org";
+  var API_BASE = (document.body.getAttribute("data-root") || "") + "api";
 
   var SAMPLE = {
     objectClassName: "domain",
@@ -78,7 +78,7 @@
   }
 
   function requestUrl(target) {
-    return ENDPOINT + (isIp(target) ? "/ip/" : "/domain/") + encodeURIComponent(target);
+    return API_BASE + "/rdap?target=" + encodeURIComponent(target);
   }
 
   function fmtDate(iso) {
@@ -234,10 +234,9 @@
       "</div>" +
       '<div class="note" id="who-disclosure">' +
       "<b>What leaves this page.</b> Pressing the button sends one request to " +
-      "rdap.org, a public RDAP service that redirects to the registry for the " +
-      "domain. The registry sees your IP address and the name you typed, and " +
-      "so does rdap.org. Nothing else is sent, and nothing is sent anywhere " +
-      "else." +
+      "this site's server with the domain or IP address. The server consults " +
+      "IANA's RDAP bootstrap data and requests the corresponding registry. " +
+      "The registry sees the server's IP address and the name you typed." +
       "</div>" +
       '<div class="field" style="margin-top:18px">' +
       '<div class="lbl"><span>read a copied record</span></div>' +
@@ -446,24 +445,25 @@
       var url = requestUrl(target);
       el.url.textContent = url;
       el.status.textContent = "querying";
-      el.result.innerHTML = '<div class="callout">Asking rdap.org about ' + TK.esc(target) + "…</div>";
+      el.result.innerHTML = '<div class="callout">Asking the registry about ' + TK.esc(target) + "…</div>";
 
       fetch(url, { headers: { Accept: "application/rdap+json, application/json" } })
         .then(function (res) {
-          if (res.status === 404) {
-            return res.text().then(function (body) {
-              throw new Error("NOT_FOUND:" + (body || "").slice(0, 80));
-            });
-          }
-          if (!res.ok) {
-            return res.text().then(function (body) {
-              throw new Error("HTTP " + res.status + ": " + (body || "").slice(0, 120));
-            });
-          }
-          return res.json();
+          return res.json().then(function (data) {
+            return { ok: res.ok, data: data };
+          });
         })
-        .then(function (json) {
-          showRecord(json, "looked up");
+        .then(function (result) {
+          if (!result.ok) {
+            if (result.data && result.data.error === "rdap_not_found") {
+              throw new Error("NOT_FOUND");
+            }
+            if (result.data && result.data.error === "invalid_rdap_target") {
+              throw new Error("That domain or IP address is not valid.");
+            }
+            throw new Error("The RDAP lookup service is unavailable. Try again in a moment.");
+          }
+          showRecord(result.data, "looked up");
         })
         .catch(function (err) {
           var msg = err && err.message ? err.message : String(err);
@@ -478,8 +478,7 @@
           el.result.innerHTML =
             '<div class="callout" data-tone="bad"><b>The lookup did not come back.</b> ' +
             TK.esc(msg) +
-            " The browser may have blocked the request, or the registry was unreachable. " +
-            "Nothing else was sent.</div>";
+            "</div>";
         });
     }
 
@@ -543,9 +542,8 @@
     "<p><b>RDAP, not the old whois protocol.</b> The old WHOIS protocol " +
     "listens on port 43 and returns free text that every registry writes " +
     "differently. RDAP is its replacement: a JSON document served over " +
-    "HTTPS. The page asks rdap.org, a public redirector, which sends the " +
-    "request on to the registry that owns the name and returns the " +
-    "document.</p>" +
+    "HTTPS. This site's server uses IANA's RDAP bootstrap registry to find " +
+    "the authoritative service and requests the document.</p>" +
     "<p><b>What is in the document.</b> The events array holds the " +
     "registration date, the expiry date and the date of the last change. The " +
     "status array holds the registry codes, such as client delete " +
@@ -560,9 +558,10 @@
     "<p><b>Reading a document yourself.</b> The panel on the left parses an " +
     "RDAP document that you paste in. That happens entirely in the page, and " +
     "the text you paste is never sent anywhere.</p>" +
-    "<p><b>Privacy.</b> The lookup is opt-in. One request goes to rdap.org " +
-    "and on to the registry, carrying the name you typed. Nothing else " +
-    "leaves the page.</p>";
+    "<p><b>Privacy.</b> The lookup is opt-in. The domain or IP is sent to " +
+    "this site's server, which consults IANA's bootstrap data and sends the " +
+    "lookup to the authoritative registry. The registry sees the server's " +
+    "IP address and the name you typed. Nothing else is sent.</p>";
 
   TK.mount("whois", render);
 })();

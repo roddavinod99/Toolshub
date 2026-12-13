@@ -72,9 +72,8 @@
 
   function timeText(iso) {
     if (!iso) return "—";
-    var d = new Date(iso);
-    if (isNaN(d.getTime())) return iso;
-    return d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+    var match = /^\d{4}-\d{2}-\d{2}T(\d{2}:\d{2})/.exec(iso);
+    return match ? match[1] : iso;
   }
 
   function render(root) {
@@ -204,7 +203,9 @@
         current.precipitation === null || current.precipitation === undefined
           ? "—"
           : numText(current.precipitation, 1) + " mm";
-      el.time.textContent = meta.timezone || "—";
+      var localTime = timeText(current.time);
+      el.time.textContent =
+        localTime === "—" ? "—" : localTime + (meta.timezone ? " (" + meta.timezone + ")" : "");
       el.place.textContent = meta.latitude !== undefined
         ? meta.latitude + ", " + meta.longitude
         : "";

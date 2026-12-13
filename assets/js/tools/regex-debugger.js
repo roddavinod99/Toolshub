@@ -193,18 +193,27 @@
     }
   }
 
+  function esc(str) {
+    if (window.TK && typeof window.TK.esc === "function") return window.TK.esc(str);
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   function highlightMatches(text, matches) {
-    if (!matches.length) return text;
+    if (!matches.length) return esc(text);
 
     var result = '';
     var lastIndex = 0;
 
     matches.forEach(function (m) {
-      result += text.slice(lastIndex, m.index);
-      result += '<mark>' + m.full.replace(/</g, '<').replace(/>/g, '>') + '</mark>';
+      result += esc(text.slice(lastIndex, m.index));
+      result += '<mark>' + esc(m.full) + '</mark>';
       lastIndex = m.index + m.full.length;
     });
-    result += text.slice(lastIndex);
+    result += esc(text.slice(lastIndex));
 
     return result;
   }
@@ -299,8 +308,8 @@
         var cls = 'exp-' + part.type;
         return (
           '<div class="exp-part ' + cls + '">' +
-            '<span class="exp-token">' + part.text.replace(/</g, '<').replace(/>/g, '>') + '</span>' +
-            '<span class="exp-desc">' + part.explanation + '</span>' +
+            '<span class="exp-token">' + esc(part.text) + '</span>' +
+            '<span class="exp-desc">' + esc(part.explanation) + '</span>' +
           '</div>'
         );
       }).join('');
@@ -308,7 +317,7 @@
 
       // Render matches
       if (!testResult.success) {
-        output.innerHTML = '<div class="result bad"><span class="icon">✗</span><span class="details">Error: ' + testResult.error + '</span></div>';
+        output.innerHTML = '<div class="result bad"><span class="icon">✗</span><span class="details">Error: ' + esc(testResult.error) + '</span></div>';
         status.textContent = "Error: " + testResult.error;
         return;
       }
@@ -332,19 +341,19 @@
       var matchHtml = matches.map(function (m, idx) {
         var groupsHtml = m.groups.length > 0
           ? '<div class="match-groups"><b>Groups:</b> ' + m.groups.map(function (g, i) {
-              return '<code>$' + (i + 1) + '</code> = ' + JSON.stringify(g);
+              return '<code>$' + (i + 1) + '</code> = ' + esc(JSON.stringify(g));
             }).join(', ') + '</div>'
           : '';
         var namedGroupsHtml = Object.keys(m.namedGroups).length > 0
           ? '<div class="match-groups"><b>Named Groups:</b> ' + Object.entries(m.namedGroups).map(function (e) {
-              return '<code>' + e[0] + '</code> = ' + JSON.stringify(e[1]);
+              return '<code>' + esc(e[0]) + '</code> = ' + esc(JSON.stringify(e[1]));
             }).join(', ') + '</div>'
           : '';
 
         return (
           '<div class="match-result">' +
             '<div class="match-header"><span class="match-idx">Match ' + (idx + 1) + '</span> at index ' + m.index + '</div>' +
-            '<div class="match-full"><b>Match:</b> <code>' + m.full.replace(/</g, '<').replace(/>/g, '>') + '</code></div>' +
+            '<div class="match-full"><b>Match:</b> <code>' + esc(m.full) + '</code></div>' +
             groupsHtml + namedGroupsHtml +
           '</div>'
         );

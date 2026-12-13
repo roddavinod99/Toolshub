@@ -251,6 +251,18 @@
     return null;
   }
 
+  /* Clear all output when input is invalid so stale data is never shown. */
+  function clearOutput() {
+    el.out.textContent = "";
+    el.sizeOut.textContent = "—";
+    el.sizeIn.textContent = "—";
+    el.depth.textContent = "—";
+    el.keys.textContent = "—";
+    el.arrays.textContent = "—";
+    el.leaves.textContent = "—";
+    el.tree.innerHTML = "";
+  }
+
   /* Turn a parser message into a line and a column. Chrome reports a byte
      offset in the message; the line and column are derived from it so the
      numbers do not depend on the browser version. */
@@ -589,9 +601,7 @@
         el.valid.textContent = "invalid";
         el.valid.style.color = "var(--bad)";
         showError(message, loc, text);
-        el.out.textContent = lastGood === null ? "" : lastGood;
-        el.sizeOut.textContent = lastGood === null ? "—" : fmtBytes(bytesOf(lastGood));
-        el.bytesOut.textContent = lastGood === null ? "—" : fmtBytes(bytesOf(lastGood));
+        clearOutput();
         return;
       }
 

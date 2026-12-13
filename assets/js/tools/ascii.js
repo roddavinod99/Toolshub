@@ -467,10 +467,14 @@
     if (row.hex.toLowerCase() === s || row.hex.slice(2).toLowerCase() === s) return true;
     if (row.oct === q || row.bin === q) return true;
     if (row.char === q) return true;
-    if (row.name.toLowerCase().indexOf(s) > -1) return true;
-    if (row.desc.toLowerCase().indexOf(s) > -1) return true;
-    if (row.entity.toLowerCase().indexOf(s) > -1) return true;
-    if (row.escape.toLowerCase().indexOf(s) > -1) return true;
+    if (row.name.toLowerCase() === s) return true;
+    if (row.desc.toLowerCase() === s) return true;
+    if (row.entity.toLowerCase() === s) return true;
+    if (row.escape.toLowerCase() === s) return true;
+    if (row.name.toLowerCase().indexOf(s) === 0) return true;
+    if (row.desc.toLowerCase().indexOf(s) === 0) return true;
+    if (row.entity.toLowerCase().indexOf(s) === 0) return true;
+    if (row.escape.toLowerCase().indexOf(s) === 0) return true;
     return false;
   }
 

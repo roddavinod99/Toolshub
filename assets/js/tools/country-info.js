@@ -61,7 +61,7 @@
         '<div class="country-header">' +
           renderFlag(country) +
           '<div class="country-name-wrap">' +
-            '<h3 class="country-name">' + country.name + '</h3>' +
+            '<h2 class="country-name">' + country.name + '</h2>' +
             '<span class="country-code">[' + country.cca2 + '] ' + country.cca3 + (country.ccn3 ? ' · ' + country.ccn3 : '') + '</span>' +
           '</div>' +
         '</div>' +

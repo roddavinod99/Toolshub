@@ -48,6 +48,46 @@
       label: "Pharmacode",
       hint: "A whole number from 3 to 131070, used on pharmaceutical packaging.",
       sample: "1234"
+    },
+    qrcode: {
+      label: "QR Code",
+      hint: "2D matrix code for URLs, text, contact info. Supports alphanumeric, binary, kanji.",
+      sample: "https://devstackio.com"
+    },
+    datamatrix: {
+      label: "Data Matrix",
+      hint: "Compact 2D matrix code for small items. Supports alphanumeric and binary data.",
+      sample: "DM123456789"
+    },
+    pdf417: {
+      label: "PDF417",
+      hint: "Stacked linear 2D barcode for IDs, transport, inventory. High data capacity.",
+      sample: "PDF417-EXAMPLE-2026"
+    },
+    aztec: {
+      label: "Aztec Code",
+      hint: "Compact 2D code for tickets, boarding passes. No quiet zone required.",
+      sample: "AZTEC-2026-TICKET"
+    },
+    codabar: {
+      label: "Codabar",
+      hint: "Library, blood bank, photo lab use. Digits, A-D, $ + - . / :. Start/stop: A B C D.",
+      sample: "A123456789B"
+    },
+    code93: {
+      label: "Code 93",
+      hint: "Enhanced Code 39 with full ASCII. Digits, A-Z, space, $ % + - . /.",
+      sample: "CODE93-TEST"
+    },
+    rss14: {
+      label: "RSS-14 (GS1 DataBar)",
+      hint: "GS1 DataBar for fresh produce, coupons. 14 digits with check digit.",
+      sample: "01234567890128"
+    },
+    telepen: {
+      label: "Telepen",
+      hint: "Library, university use. Full ASCII via two-character encoding. Numeric compression.",
+      sample: "TELEPEN123"
     }
   };
 
@@ -134,6 +174,108 @@
       return { value: String(n), note: "" };
     }
 
+    // QR Code - accepts any text, URL, etc.
+    if (format === "qrcode") {
+      if (v.length > 2953) {
+        return { error: "QR Code capacity exceeded. Maximum 2953 alphanumeric characters." };
+      }
+      return { value: v, note: "" };
+    }
+
+    // Data Matrix - accepts alphanumeric and binary
+    if (format === "datamatrix") {
+      if (v.length > 2335) {
+        return { error: "Data Matrix capacity exceeded. Maximum 2335 alphanumeric characters." };
+      }
+      return { value: v, note: "" };
+    }
+
+    // PDF417 - high capacity stacked barcode
+    if (format === "pdf417") {
+      if (v.length > 1850) {
+        return { error: "PDF417 capacity exceeded. Maximum 1850 text characters." };
+      }
+      return { value: v, note: "" };
+    }
+
+    // Aztec Code - compact 2D
+    if (format === "aztec") {
+      if (v.length > 3067) {
+        return { error: "Aztec Code capacity exceeded. Maximum 3067 alphanumeric characters." };
+      }
+      return { value: v, note: "" };
+    }
+
+    // Codabar - digits, A-D, $ + - . / :
+    if (format === "codabar") {
+      var upperCodabar = v.toUpperCase();
+      if (!/^[0-9A-D\$\+\-\.\/\:]+$/.test(upperCodabar)) {
+        return { error: "Codabar accepts digits, A-D, $ + - . / : only." };
+      }
+      // Check start/stop characters
+      if (upperCodabar.length < 2) {
+        return { error: "Codabar needs at least start and stop characters (A, B, C, or D)." };
+      }
+      var startChar = upperCodabar.charAt(0);
+      var stopChar = upperCodabar.charAt(upperCodabar.length - 1);
+      if (!/^[ABCD]$/.test(startChar) || !/^[ABCD]$/.test(stopChar)) {
+        return { error: "Codabar must start and end with A, B, C, or D." };
+      }
+      return {
+        value: upperCodabar,
+        note: upperCodabar === v ? "" : "Lowercase was converted to uppercase for Codabar."
+      };
+    }
+
+    // Code 93 - enhanced Code 39 with full ASCII
+    if (format === "code93") {
+      if (!/^[\x20-\x7e]+$/.test(v)) {
+        return { error: "Code 93 accepts printable ASCII characters only." };
+      }
+      if (v.length > 80) {
+        return { error: "Keep Code 93 values to 80 characters or fewer." };
+      }
+      return { value: v, note: "" };
+    }
+
+    // RSS-14 (GS1 DataBar) - 14 digits with check digit
+    if (format === "rss14") {
+      var vRss = v.trim();
+      if (!/^\d+$/.test(vRss)) {
+        return { error: "RSS-14 accepts digits only." };
+      }
+      if (vRss.length !== 13 && vRss.length !== 14) {
+        return {
+          error: "RSS-14 needs 13 digits, or 14 with the check digit. You entered " + vRss.length + "."
+        };
+      }
+      if (vRss.length === 13) {
+        var addedRss = checkDigit(vRss);
+        return {
+          value: vRss + addedRss,
+          note: "Check digit " + addedRss + " will be added, giving " + vRss + addedRss + "."
+        };
+      }
+      var expectedRss = checkDigit(vRss.slice(0, 13));
+      if (Number(vRss.charAt(13)) !== expectedRss) {
+        return {
+          error: "The check digit is " + vRss.charAt(13) + ", but RSS-14 expects " + expectedRss + ". Use " + vRss.slice(0, 13) + expectedRss + "."
+        };
+      }
+      return { value: vRss, note: "The check digit is correct." };
+    }
+
+    // Telepen - full ASCII via two-character encoding
+    if (format === "telepen") {
+      if (!/^[\x20-\x7e]+$/.test(v)) {
+        return { error: "Telepen accepts printable ASCII characters only." };
+      }
+      if (v.length > 60) {
+        return { error: "Keep Telepen values to 60 characters or fewer." };
+      }
+      return { value: v, note: "" };
+    }
+
     return { error: "That format is not supported." };
   }
 
@@ -143,7 +285,7 @@
         FORMATS[id].label + "</option>";
     }).join("");
 
-    var samples = ["EAN13", "CODE128", "CODE39", "UPC", "ITF14", "pharmacode"].map(function (id) {
+    var samples = ["EAN13", "CODE128", "CODE39", "UPC", "ITF14", "pharmacode", "qrcode", "datamatrix", "pdf417", "aztec", "codabar", "code93", "rss14", "telepen"].map(function (id) {
       return '<button class="chip" type="button" data-barcode-sample="' + id + '">' +
         FORMATS[id].label + "</button>";
     }).join("");
@@ -405,8 +547,17 @@
     "UPC-A are retail numbers whose last digit is a check digit; ITF-14 is the " +
     "same idea for cartons. MSI is a numeric shelf-label format, and Pharmacode " +
     "is a small numeric code used on medicine packaging.</p>" +
-    "<p><b>Check digits.</b> For EAN, UPC and ITF-14 the tool computes the " +
-    "check digit from the data digits, using alternating weights of 3 and 1 " +
+    "<p><b>2D Matrix Codes.</b> QR Code stores URLs, text, and contact info " +
+    "with error correction. Data Matrix is compact for small items. PDF417 is " +
+    "a stacked linear 2D code with high capacity for IDs and transport. Aztec " +
+    "Code is compact with no quiet zone, used for tickets and boarding passes.</p>" +
+    "<p><b>Specialized Linear Codes.</b> Codabar uses digits and A-D with " +
+    "start/stop characters for libraries and blood banks. Code 93 extends " +
+    "Code 39 with full ASCII support. RSS-14 (GS1 DataBar) is a 14-digit " +
+    "format for fresh produce and coupons with a check digit. Telepen encodes " +
+    "full ASCII via two-character pairs for library and university use.</p>" +
+    "<p><b>Check digits.</b> For EAN, UPC, ITF-14 and RSS-14 the tool computes " +
+    "the check digit from the data digits, using alternating weights of 3 and 1 " +
     "from the right. If you supply a full number with a wrong check digit it " +
     "says what the correct one is. If you supply only the data digits it " +
     "shows the digit that will be added. JsBarcode 3.12.3 (MIT) draws the " +

@@ -14,7 +14,8 @@
     "test": "node tests/run.js",
     "test:unit": "node --test tests/unit/",
     "test:e2e": "playwright test --config tests/e2e/playwright.config.js",
-    "qa": "npm run test:unit && npm run test:e2e"
+    "qa": "npm run test:unit && npm run test:e2e",
+    "update-schema-org": "node scripts/update-schema-org.js"
   },
   "keywords": [
     "calculators",
@@ -31,12 +32,15 @@
     "node": ">=24"
   },
   "dependencies": {
+    "busboy": "^1.6.0",
     "cors": "^2.8.5",
     "express": "^4.21.2",
-    "node-fetch": "^2.7.0"
+    "node-fetch": "^2.7.0",
+    "sharp": "^0.33.5"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
-    "playwright": "^1.65.2"
+    "playwright": "^1.65.2",
+    "prettier": "^3.10.2"
   }
 }

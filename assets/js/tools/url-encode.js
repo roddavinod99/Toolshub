@@ -110,6 +110,8 @@
       i++;
     }
     flush();
+    // Strip trailing sentence punctuation that is not part of the URL
+    out = out.replace(/[.!?]+$/, "");
     return { text: out, warnings: warnings };
   }
 

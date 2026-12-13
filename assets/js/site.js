@@ -749,7 +749,7 @@
   function buildSidebar() {
     /* The drawer is off-canvas when closed, so it must also be inert: a
        transform keeps it hidden from sight but not from the tab order, and
-       its close button plus 184 links would sit in front of the skip link. */
+       its close button plus 198 links would sit in front of the skip link. */
     var html =
       '<div class="tb-sidebar" id="tb-sidebar" role="dialog" aria-modal="true" ' +
       'aria-labelledby="tb-sidebar-title" aria-hidden="true" inert>' +

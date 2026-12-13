@@ -297,7 +297,7 @@
       html += row("time", formatTime(seconds), "bw-time-out");
       if (isFinite(seconds)) {
         html += row("time in seconds", TK.fmt(seconds, 1), "bw-seconds");
-        html += row("speed needed for 1 minute", formatSize((effective / 8) * 60), "bw-per-minute");
+        html += row("amount in one minute", formatSize((effective / 8) * 60), "bw-per-minute");
       }
       el.rows.innerHTML = html;
 

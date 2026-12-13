@@ -14,9 +14,12 @@
     if (TB_GEOIP) { cb(TB_GEOIP); return; }
     if (window.TB_GEOIP) {
       TB_GEOIP = window.TB_GEOIP;
+      // Binary search requires ordered range starts.
+      TB_GEOIP.sort(function (a, b) { return a.start - b.start; });
       cb(TB_GEOIP);
     } else {
       console.error("GeoIP data not loaded");
+      TB_GEOIP = [];
       cb([]);
     }
   }

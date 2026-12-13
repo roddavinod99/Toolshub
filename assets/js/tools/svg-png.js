@@ -213,7 +213,7 @@
         '<div class="stat"><b>' + size.w + '</b><span>width</span></div>' +
         '<div class="stat"><b>' + size.h + '</b><span>height</span></div>' +
         '<div class="stat"><b>' + state.scale + '×</b><span>scale</span></div>' +
-        '<div class="stat"><b>' + state.fileName + '</b><span>source</span></div>';
+        '<div class="stat"><b>' + TK.esc(state.fileName || "image") + '</b><span>source</span></div>';
 
       el.download.disabled = false;
       el.download.onclick = function () {

@@ -541,4 +541,105 @@
       }
     }
   };
+
+  // Non-EU European countries with VAT
+  var NON_EU_VAT = {
+    NO: {
+      name: "Norway",
+      localName: "Merverdiavgiftsregisteret",
+      abbreviation: "MVA",
+      format: "NO999999999MVA",
+      pattern: /^NO\d{9}MVA$/,
+      validate: function (value) {
+        var num = value.slice(2, 11);
+        if (!/^\d{9}$/.test(num)) return false;
+        var weights = [3, 2, 7, 6, 5, 4, 3, 2];
+        var sum = 0;
+        for (var i = 0; i < 8; i++) {
+          sum += parseInt(num[i], 10) * weights[i];
+        }
+        var check = 11 - (sum % 11);
+        if (check === 11) check = 0;
+        if (check === 10) return false;
+        return parseInt(num[8], 10) === check;
+      }
+    },
+    CH: {
+      name: "Switzerland",
+      localName: "Mehrwertsteuernummer / Numéro TVA / Numero IVA",
+      abbreviation: "MWST/TVA/IVA",
+      format: "CHE-999.999.999 MWST",
+      pattern: /^CHE-\d{3}\.\d{3}\.\d{3}\s?(MWST|TVA|IVA)$/i,
+      validate: function (value) {
+        var match = /^CHE-(\d{3})\.(\d{3})\.(\d{3})\s?(MWST|TVA|IVA)$/i.exec(value);
+        if (!match) return false;
+        var num = match[1] + match[2] + match[3];
+        var weights = [5, 4, 3, 2, 7, 6, 5, 4];
+        var sum = 0;
+        for (var i = 0; i < 8; i++) {
+          sum += parseInt(num[i], 10) * weights[i];
+        }
+        var check = 11 - (sum % 11);
+        if (check === 11) check = 0;
+        if (check === 10) return false;
+        return parseInt(num[8], 10) === check;
+      }
+    },
+    GB: {
+      name: "United Kingdom",
+      localName: "VAT Registration Number",
+      abbreviation: "VAT",
+      format: "GB999999999 or GB999999999999 or GBGD999 or GBHA999",
+      pattern: /^GB(\d{9}|\d{12}|GD\d{3}|HA\d{3})$/,
+      validate: function (value) {
+        var num = value.slice(2);
+        // Standard 9-digit
+        if (/^\d{9}$/.test(num)) {
+          var weights = [8, 7, 6, 5, 4, 3, 2];
+          var sum = 0;
+          for (var i = 0; i < 7; i++) {
+            sum += parseInt(num[i], 10) * weights[i];
+          }
+          var check = sum % 97;
+          return parseInt(num.slice(7), 10) === check;
+        }
+        // 12-digit (branches)
+        if (/^\d{12}$/.test(num)) {
+          var weights12 = [8, 7, 6, 5, 4, 3, 2, 10, 9, 8, 7];
+          var sum12 = 0;
+          for (var i12 = 0; i12 < 11; i12++) {
+            sum12 += parseInt(num[i12], 10) * weights12[i12];
+          }
+          var check12 = sum12 % 97;
+          return parseInt(num.slice(10), 10) === check12;
+        }
+        // Government departments (GD) and Health Authorities (HA)
+        if (/^(GD|HA)\d{3}$/.test(num)) {
+          return true;
+        }
+        return false;
+      }
+    },
+    XI: {
+      name: "Northern Ireland (UK)",
+      localName: "VAT Registration Number (NI)",
+      abbreviation: "VAT",
+      format: "XI999999999",
+      pattern: /^XI\d{9}$/,
+      validate: function (value) {
+        var num = value.slice(2);
+        if (!/^\d{9}$/.test(num)) return false;
+        var weights = [8, 7, 6, 5, 4, 3, 2];
+        var sum = 0;
+        for (var i = 0; i < 7; i++) {
+          sum += parseInt(num[i], 10) * weights[i];
+        }
+        var check = sum % 97;
+        return parseInt(num.slice(7), 10) === check;
+      }
+    }
+  };
+
+  // Merge non-EU countries
+  Object.assign(window.TB_VAT_RULES, NON_EU_VAT);
 })();

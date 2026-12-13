@@ -7,7 +7,6 @@
    ========================================================================== */
 
 const { test, expect } = require("@playwright/test");
-
 const BASE_URL = process.env.TEST_BASE_URL || "http://127.0.0.1:9876";
 
 /* The home page and the category page are slow to paint on a loaded
@@ -29,92 +28,97 @@ async function focusBody(page) {
   });
 }
 
-test("by default, / focuses the search box", async ({ page }) => {
-  await page.goto(BASE_URL + "/");
-  await ready(page);
-  await focusBody(page);
-  await page.keyboard.press("/");
-  await expect(page.locator("#q")).toBeFocused();
-});
+/* The shortcut handler is shared; the text bench exercises search and filter. */
+const SHORTCUT_PAGES = ["/tools/text.html"];
 
-test("the toggle turns the shortcuts off and the choice survives a reload", async ({ page }) => {
-  await page.goto(BASE_URL + "/");
-  await ready(page);
-  const keys = page.locator("#keys");
-  await expect(keys).toHaveAttribute("aria-pressed", "true");
-  await expect(keys).toHaveAttribute("aria-label", /turn off keyboard shortcuts/i);
+for (const p of SHORTCUT_PAGES) {
+  test(`${p} by default, / focuses the search box`, async ({ page }) => {
+    await page.goto(BASE_URL + p);
+    await ready(page);
+    await focusBody(page);
+    await page.keyboard.press("/");
+    await expect(page.locator("#q")).toBeFocused();
+  });
 
-  await keys.click();
-  await expect(keys).toHaveAttribute("aria-pressed", "false");
-  await expect(keys).toHaveAttribute("aria-label", /turn on keyboard shortcuts/i);
-  expect(await page.evaluate(() => localStorage.getItem("tb-keys"))).toBe("off");
+  test(`${p} the toggle turns the shortcuts off and the choice survives a reload`, async ({ page }) => {
+    await page.goto(BASE_URL + p);
+    await ready(page);
+    const keys = page.locator("#keys");
+    await expect(keys).toHaveAttribute("aria-pressed", "true");
+    await expect(keys).toHaveAttribute("aria-label", /turn off keyboard shortcuts/i);
 
-  await page.reload();
-  await ready(page);
-  await focusBody(page);
-  await page.keyboard.press("/");
-  const focused = await page.evaluate(() => document.activeElement.id);
-  expect(focused).toBe("");
-  expect(await page.evaluate(() => document.activeElement.tagName)).toBe("BODY");
-});
+    await keys.click();
+    await expect(keys).toHaveAttribute("aria-pressed", "false");
+    await expect(keys).toHaveAttribute("aria-label", /turn on keyboard shortcuts/i);
+    expect(await page.evaluate(() => localStorage.getItem("tb-keys"))).toBe("off");
 
-test("turning the shortcuts back on restores them", async ({ page }) => {
-  await page.goto(BASE_URL + "/");
-  await ready(page);
-  await page.locator("#keys").click();
-  await expect(page.locator("#keys")).toHaveAttribute("aria-pressed", "false");
-  await page.locator("#keys").click();
-  await expect(page.locator("#keys")).toHaveAttribute("aria-pressed", "true");
-  expect(await page.evaluate(() => localStorage.getItem("tb-keys"))).toBeNull();
+    await page.reload();
+    await ready(page);
+    await focusBody(page);
+    await page.keyboard.press("/");
+    const focused = await page.evaluate(() => document.activeElement.id);
+    expect(focused).toBe("");
+    expect(await page.evaluate(() => document.activeElement.tagName)).toBe("BODY");
+  });
 
-  await focusBody(page);
-  await page.keyboard.press("/");
-  await expect(page.locator("#q")).toBeFocused();
-});
+  test(`${p} turning the shortcuts back on restores them`, async ({ page }) => {
+    await page.goto(BASE_URL + p);
+    await ready(page);
+    await page.locator("#keys").click();
+    await expect(page.locator("#keys")).toHaveAttribute("aria-pressed", "false");
+    await page.locator("#keys").click();
+    await expect(page.locator("#keys")).toHaveAttribute("aria-pressed", "true");
+    expect(await page.evaluate(() => localStorage.getItem("tb-keys"))).toBeNull();
 
-test("f does not filter a bench when the shortcuts are off", async ({ page }) => {
-  await page.goto(BASE_URL + "/tools/text.html");
-  await ready(page);
-  await page.locator("#keys").click();
-  await focusBody(page);
-  await page.keyboard.press("f");
-  expect(await page.evaluate(() => document.activeElement.id)).not.toBe("filter");
-});
+    await focusBody(page);
+    await page.keyboard.press("/");
+    await expect(page.locator("#q")).toBeFocused();
+  });
 
-test("f filters a bench when the shortcuts are on", async ({ page }) => {
-  await page.goto(BASE_URL + "/tools/text.html");
-  await ready(page);
-  await focusBody(page);
-  await page.keyboard.press("f");
-  await expect(page.locator("#filter")).toBeFocused();
-});
+  test(`${p} f does not filter a bench when the shortcuts are off`, async ({ page }) => {
+    await page.goto(BASE_URL + p);
+    await ready(page);
+    await page.locator("#keys").click();
+    await focusBody(page);
+    await page.keyboard.press("f");
+    expect(await page.evaluate(() => document.activeElement.id)).not.toBe("filter");
+  });
 
-test("typing in a field is never blocked, even with the shortcuts off", async ({ page }) => {
-  await page.goto(BASE_URL + "/");
-  await ready(page);
-  await page.locator("#keys").click();
-  await page.locator("#q").focus();
-  await page.keyboard.type("/");
-  await expect(page.locator("#q")).toHaveValue("/");
-});
+  test(`${p} f filters a bench when the shortcuts are on`, async ({ page }) => {
+    await page.goto(BASE_URL + p);
+    await ready(page);
+    await focusBody(page);
+    await page.keyboard.press("f");
+    await expect(page.locator("#filter")).toBeFocused();
+  });
 
-test("Ctrl+K opens the search whatever the toggle says", async ({ page }) => {
-  await page.goto(BASE_URL + "/");
-  await ready(page);
-  await page.locator("#keys").click();
-  await focusBody(page);
-  await page.keyboard.press("Control+k");
-  await expect(page.locator("#q")).toBeFocused();
-});
+  test(`${p} typing in a field is never blocked, even with the shortcuts off`, async ({ page }) => {
+    await page.goto(BASE_URL + p);
+    await ready(page);
+    await page.locator("#keys").click();
+    await page.locator("#q").focus();
+    await page.keyboard.type("/");
+    await expect(page.locator("#q")).toHaveValue("/");
+  });
 
-test("the toggle is reachable by keyboard and says whether it is pressed", async ({ page }) => {
-  await page.goto(BASE_URL + "/");
-  await ready(page);
-  const keys = page.locator("#keys");
-  await keys.focus();
-  await expect(keys).toBeFocused();
-  const snapshot = await page.locator("body").ariaSnapshot();
-  expect(snapshot).toMatch(/keys/i);
-  await page.keyboard.press("Enter");
-  await expect(keys).toHaveAttribute("aria-pressed", "false");
-});
+  test(`${p} Ctrl+K opens the search whatever the toggle says`, async ({ page }) => {
+    await page.goto(BASE_URL + p);
+    await ready(page);
+    await page.locator("#keys").click();
+    await focusBody(page);
+    await page.keyboard.press("Control+k");
+    await expect(page.locator("#q")).toBeFocused();
+  });
+
+  test(`${p} the toggle is reachable by keyboard and says whether it is pressed`, async ({ page }) => {
+    await page.goto(BASE_URL + p);
+    await ready(page);
+    const keys = page.locator("#keys");
+    await keys.focus();
+    await expect(keys).toBeFocused();
+    const snapshot = await page.locator("body").ariaSnapshot();
+    expect(snapshot).toMatch(/keys/i);
+    await page.keyboard.press("Enter");
+    await expect(keys).toHaveAttribute("aria-pressed", "false");
+  });
+}

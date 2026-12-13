@@ -44,7 +44,7 @@
       '<div class="pane-h"><b>Preview</b><span id="mdp-mode-name" class="faint">—</span></div>' +
       '<div class="pane-b">' +
       '<div id="mdp-frame-wrap" style="border:1px solid var(--rule);border-radius:var(--radius);background:var(--panel);height:340px;overflow:hidden;position:relative;margin-bottom:12px">' +
-      '<iframe id="mdp-frame" src="about:blank" style="width:100%;height:100%;border:0" sandbox="allow-same-origin"></iframe>' +
+      '<iframe id="mdp-frame" src="about:blank" style="width:100%;height:100%;border:0" sandbox=""></iframe>' +
       '</div>' +
       '<div class="out" id="mdp-html" style="margin-top:14px;max-height:220px;overflow:auto;display:none"></div>' +
       '<div class="btn-row" style="margin-top:12px">' +
@@ -115,6 +115,41 @@
       );
     }
 
+    function sanitizePreview(rawHtml) {
+      var doc = new DOMParser().parseFromString(String(rawHtml == null ? "" : rawHtml), "text/html");
+      var dropTags = {
+        SCRIPT: 1, STYLE: 1, IFRAME: 1, OBJECT: 1, EMBED: 1,
+        FORM: 1, TEXTAREA: 1, SELECT: 1, BUTTON: 1,
+        META: 1, LINK: 1, BASE: 1, TITLE: 1, HEAD: 1,
+        NOSCRIPT: 1, TEMPLATE: 1, SVG: 1, MATH: 1
+      };
+      function cleanNode(node) {
+        Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+          if (child.nodeType === 8) { node.removeChild(child); return; }
+          if (child.nodeType !== 1) return;
+          if (dropTags[child.tagName]) { node.removeChild(child); return; }
+          cleanNode(child);
+          Array.prototype.slice.call(child.attributes).forEach(function (attr) {
+            var name = attr.name.toLowerCase();
+            var val = attr.value || "";
+            if (name.indexOf("on") === 0 || name === "srcdoc") {
+              child.removeAttribute(attr.name);
+              return;
+            }
+            if (name === "href" || name === "src" || name === "xlink:href" || name === "formaction") {
+              var probe = val.replace(/[\u0000-\u0020\u007F]+/g, "").toLowerCase();
+              if (/^(javascript|vbscript|file):/.test(probe) ||
+                  (/^data:/.test(probe) && !(name === "src" && child.tagName === "IMG" && /^data:image\/(png|jpe?g|gif|webp|avif|bmp);base64,/i.test(probe)))) {
+                child.removeAttribute(attr.name);
+              }
+            }
+          });
+        });
+      }
+      cleanNode(doc.body);
+      return doc.body.innerHTML;
+    }
+
     function renderPreview() {
       var md = el.input.value;
       var html;
@@ -123,15 +158,8 @@
       } catch (e) {
         html = "<p>Markdown parse error.</p>";
       }
-      var page = htmlPage(html);
-      try {
-        var doc = el.frame.contentDocument || el.frame.contentWindow.document;
-        doc.open();
-        doc.write(page);
-        doc.close();
-      } catch (e) {
-        /* sandboxed iframe may not be accessible cross-origin; fall back to raw HTML */
-      }
+      var page = htmlPage(sanitizePreview(html));
+      el.frame.srcdoc = page;
       el.htmlOut.textContent = html;
       el.count.textContent = TK.fmt(md.length, 0) + " characters";
     }

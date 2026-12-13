@@ -96,6 +96,13 @@
       name: "Productivity",
       blurb: "Timers, planners, invoices and focus tools for getting work done.",
       icon: "clock"
+    },
+    {
+      id: "gov",
+      code: "GOV-13",
+      name: "Government",
+      blurb: "Indian forms, identity documents and exam uploads, handled on-device.",
+      icon: "shield"
     }
   ];
 
@@ -715,7 +722,51 @@
       keys: ["holidays", "public holidays", "bank holidays", "calendar", "country", "vacation"] },
     { id: "pokemon-api", cat: "developer", name: "Pokédex Lookup", status: "live",
       desc: "Pokémon data lookup — stats, types, height, weight and sprites from the PokéAPI. Search by name or Pokédex number.",
-      keys: ["pokemon", "pokédex", "pokedex", "stats", "types", "nintendo", "game"] }
+      keys: ["pokemon", "pokédex", "pokedex", "stats", "types", "nintendo", "game"] },
+
+    /* ------------------------------------------------------------ government */
+    { id: "passport-photo", cat: "gov", name: "Passport Size Photo Maker", status: "live",
+      desc: "Crop a photo to 35 × 45 mm or any passport standard at the print resolution you choose, with a file-size limit.",
+      keys: ["passport photo", "passport size", "35x45", "visa photo", "photo maker", "crop", "print size"] },
+    { id: "aadhaar-masking", cat: "gov", name: "Aadhaar Masking Tool", status: "live",
+      desc: "Cover the Aadhaar number, QR code or address with solid boxes and download a masked copy. Nothing is uploaded.",
+      keys: ["aadhaar", "mask", "redact", "hide aadhaar number", "identity", "black box", "share safely"] },
+    { id: "exam-photo-checker", cat: "gov", name: "Exam Photo & Signature Checker", status: "live",
+      desc: "Measure a photo or signature against SSC, RRB, UPSC, NTA and PAN upload rules and name the rule it breaks.",
+      keys: ["exam photo", "photo checker", "signature size", "upload rules", "photo rejected", "ssc", "rrb", "neet"] },
+    { id: "pan-photo-resizer", cat: "gov", name: "PAN Card Photo Resizer", status: "live",
+      desc: "Make the 213 × 213 px PAN photo and the 45 × 20 mm signature under the KB limit the application asks for.",
+      keys: ["pan", "pan card", "pan photo", "pan signature", "nsdl", "utiitsl", "213x213"] },
+    { id: "ssc-photo-resizer", cat: "gov", name: "SSC Photo & Signature Resizer", status: "live",
+      desc: "SSC upload sizes: photo 100 × 120 px at 20–50 KB, signature 100 × 60 px at 10–20 KB.",
+      keys: ["ssc", "ssc photo", "ssc signature", "100x120", "100x60", "staff selection commission"] },
+    { id: "rrb-photo-resizer", cat: "gov", name: "RRB Photo Resizer", status: "live",
+      desc: "Railway recruitment upload sizes: 320 × 240 px photo and 320 × 80 px signature under the KB ceiling.",
+      keys: ["rrb", "railway", "rrb photo", "rrb signature", "320x240", "ntpc", "group d"] },
+    { id: "gst-invoice", cat: "gov", name: "GST Invoice Generator", status: "live",
+      desc: "Tax invoice with HSN, CGST/SGST or IGST, a rate-wise summary and the amount in words. Prints to PDF.",
+      keys: ["gst invoice", "tax invoice", "cgst", "sgst", "igst", "hsn", "invoice format", "gstin"] },
+    { id: "rent-receipt", cat: "gov", name: "Rent Receipt Generator", status: "live",
+      desc: "A rent receipt per month for an HRA claim, with the amount in words and the landlord's PAN. Prints to PDF.",
+      keys: ["rent receipt", "hra", "house rent allowance", "landlord pan", "rent receipt format", "income tax"] },
+    { id: "neet-photo-resizer", cat: "gov", name: "NEET Photo Resizer", status: "live",
+      desc: "The NTA upload set for NEET: 35 × 45 mm photo, 35 × 15 mm signature and thumb impression, inside the KB window.",
+      keys: ["neet", "neet photo", "nta", "thumb impression", "signature", "35x45", "neet application"] },
+    { id: "jee-photo-resizer", cat: "gov", name: "JEE Photo Resizer", status: "live",
+      desc: "JEE Main upload sizes from the NTA: 35 × 45 mm photograph and 35 × 15 mm signature, JPEG, under the limit.",
+      keys: ["jee", "jee main", "nta", "jee photo", "jee signature", "35x45", "jee application"] },
+    { id: "ifsc-finder", cat: "gov", name: "IFSC Code Finder", status: "live",
+      desc: "Look up the bank, branch and address behind an IFSC code, and which payment rails the branch supports.",
+      keys: ["ifsc", "ifsc code", "bank branch", "neft", "rtgs", "imps", "branch lookup"] },
+    { id: "pin-code-finder", cat: "gov", name: "PIN Code Finder", status: "live",
+      desc: "Find every post office under an Indian PIN code, with its district, state and delivery status.",
+      keys: ["pin code", "pincode", "postal code", "post office", "india post", "zip code india"] },
+    { id: "govt-exam-age", cat: "gov", name: "Government Exam Age Calculator", status: "live",
+      desc: "Completed age on the cut-off date, category relaxation, and the birth dates that still qualify.",
+      keys: ["age calculator", "age limit", "cut off date", "obc relaxation", "government exam", "eligibility age"] },
+    { id: "pdf-signature", cat: "gov", name: "PDF Digital Signature Validator", status: "live",
+      desc: "Check whether a signed PDF's bytes still match its signature, and read the certificate it carries.",
+      keys: ["pdf signature", "digital signature", "dsa", "csc", "certificate", "signature valid", "tampered pdf"] }
   ];
 
   /* --------------------------------------------------------------- helpers */

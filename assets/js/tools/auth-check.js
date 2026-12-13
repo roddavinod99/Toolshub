@@ -288,6 +288,26 @@
       } else {
         lines.push("No particular mix of characters is required.");
       }
+      if (p.noRepeat) {
+        lines.push(
+          "The same character cannot appear three times in a row."
+        );
+      }
+      if (p.noSequence) {
+        lines.push(
+          "Runs of four characters in a row, such as abcd or 4321, are not allowed."
+        );
+      }
+      if (p.noRepeat) {
+        lines.push(
+          "The same character cannot appear three times in a row."
+        );
+      }
+      if (p.noSequence) {
+        lines.push(
+          "Runs of four characters in a row, such as abcd or 4321, are not allowed."
+        );
+      }
 
       if (p.common) {
         lines.push(

@@ -1,0 +1,69 @@
+name: Update Schema.org Vocabulary
+
+on:
+  schedule:
+    # Run on the 1st of every month at 02:00 UTC
+    - cron: '0 2 1 * *'
+  workflow_dispatch: # Allow manual trigger
+
+jobs:
+  update-schema:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Run Schema.org update script
+        run: node scripts/update-schema-org.js
+
+      - name: Check for changes
+        id: changes
+        run: |
+          if git diff --quiet assets/js/tools/schema-validator.js; then
+            echo "changed=false" >> $GITHUB_OUTPUT
+            echo "No changes to Schema.org vocabulary"
+          else
+            echo "changed=true" >> $GITHUB_OUTPUT
+            echo "Schema.org vocabulary has been updated"
+          fi
+
+      - name: Create Pull Request
+        if: steps.changes.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "chore: update Schema.org vocabulary to latest release"
+          title: "chore: update Schema.org vocabulary (monthly)"
+          body: |
+            This PR updates the Schema.org vocabulary in `assets/js/tools/schema-validator.js` to the latest release.
+            
+            The update was performed automatically by the monthly scheduled workflow.
+            
+            **Changes:**
+            - Fetched latest Schema.org JSON-LD from schema.org
+            - Regenerated SCHEMA_ORG object with all types, properties, and required fields
+            - Preserved existing validator logic
+            
+            Please review the changes and run tests before merging.
+          branch: update-schema-org
+          delete-branch: true
+          labels: |
+            dependencies
+            automated
+          reviewers: |
+            roddavinod99

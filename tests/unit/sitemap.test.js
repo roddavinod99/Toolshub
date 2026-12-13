@@ -60,7 +60,20 @@ test("every indexable HTML page is in the sitemap", () => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       if (
         entry.isDirectory() &&
-        !["node_modules", "dist", "tests", ".git", ".agents", ".codegraph", ".superpowers", ".playwright-mcp", "docs", "research"].includes(entry.name)
+        ![
+          "node_modules",
+          "dist",
+          "tests",
+          ".git",
+          ".agents",
+          ".codegraph",
+          ".superpowers",
+          ".playwright-mcp",
+          "docs",
+          "research",
+          "test-results",
+          "playwright-report",
+        ].includes(entry.name)
       ) {
         found.push(...walk(path.join(dir, entry.name)));
       } else if (entry.name.endsWith(".html")) {

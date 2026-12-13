@@ -223,6 +223,15 @@
     return results;
   }
 
+  function esc(str) {
+    if (window.TK && typeof window.TK.esc === "function") return window.TK.esc(str);
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   // Format issue for display
   function formatIssue(issue) {
     var cls = issue.type === "error" ? "bad" : (issue.type === "warning" ? "bad" : "ok");
@@ -231,8 +240,8 @@
     return (
       '<div class="result ' + cls + '">' +
         '<span class="icon">' + icon + '</span>' +
-        '<span class="label">' + label + '</span>' +
-        '<span class="details">' + issue.message + (issue.field ? " (field: " + issue.field + ")" : "") + (issue.value ? " | Value: " + issue.value : "") + '</span>' +
+        '<span class="label">' + esc(label) + '</span>' +
+        '<span class="details">' + esc(issue.message) + (issue.field ? " (field: " + esc(issue.field) + ")" : "") + (issue.value ? " | Value: " + esc(issue.value) : "") + '</span>' +
       '</div>'
     );
   }
@@ -371,12 +380,12 @@
   }
 
   render.about =
-    "<p><b>What it validates:</b> Checks sitemap.xml files against the sitemap protocol (sitemaps.org). Validates XML structure, required fields, URL format, date formats, and common best practices.</    </p>" +
-    "<p><b>Supported formats:</b> Both sitemap files (<code><urlset></code>) and sitemap index files (<code><sitemapindex></code>).</p>" +
+    "<p><b>What it validates:</b> Checks sitemap.xml files against the sitemap protocol (sitemaps.org). Validates XML structure, required fields, URL format, date formats, and common best practices.</p>" +
+    "<p><b>Supported formats:</b> Both sitemap files (<code>&lt;urlset&gt;</code>) and sitemap index files (<code>&lt;sitemapindex&gt;</code>).</p>" +
     "<p><b>Checks performed:</b></p>" +
     "<ul>" +
     "<li><b>XML well-formedness</b> - Valid XML structure and sitemap namespace</li>" +
-    "<li><b>Required fields</b> - <code><loc></code> is required for each URL</li>" +
+    "<li><b>Required fields</b> - <code>&lt;loc&gt;</code> is required for each URL</li>" +
     "<li><b>URL format</b> - Valid HTTP/HTTPS URLs, no spaces, under 2048 chars</li>" +
     "<li><b>Date format</b> - <code>lastmod</code> in W3C Datetime format (YYYY-MM-DD or YYYY-MM-DDThh:mm:ss+TZD)</li>" +
     "<li><b>changefreq values</b> - Must be one of: always, hourly, daily, weekly, monthly, yearly, never</li>" +

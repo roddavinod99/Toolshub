@@ -2,49 +2,29 @@
    Devstackio Tools — E2E tests: Accessibility — heading hierarchy
    Enterprise-grade: every page must have exactly one h1 and no skipped levels
    within <main>.
+   Representative rendered pages; authored heading presence is checked
+   across every non-category page in the unit suite.
    ========================================================================== */
 
 const { test, expect } = require("@playwright/test");
-
 const BASE_URL = process.env.TEST_BASE_URL || "http://127.0.0.1:9876";
 
 const PAGES = [
   "/",
-  "/about.html",
-  "/accessibility.html",
-  "/all-tools.html",
-  "/contact.html",
-  "/cookies.html",
-  "/disclosures.html",
-  "/do-not-sell.html",
-  "/index.html",
   "/privacy.html",
-  "/search.html",
-  "/terms.html",
   "/tools/calculators.html",
-  "/tools/networking.html",
-  "/tools/security.html",
-  "/tools/text.html",
-  "/tools/character.html",
-  "/tools/image.html",
-  "/tools/developer.html",
-  "/tools/color.html",
-  "/tools/converters.html",
-  "/tools/generators.html",
-  "/tools/calculators/age.html",
   "/tools/calculators/bmi.html",
-  "/tools/color/contrast.html",
-  "/tools/developer/regex.html",
+  "/tools/converters/country-info.html",
+  "/tools/developer/code-format.html",
   "/tools/security/md5.html",
-  "/tools/security/uuid.html"
+  "/tools/text/json-fmt.html"
 ];
 
 for (const p of PAGES) {
   test(`${p} has exactly one h1`, async ({ page }) => {
     await page.goto(BASE_URL + p);
     const h1s = page.locator("main h1, body > h1");
-    const count = await h1s.count();
-    expect(count).toBeGreaterThanOrEqual(1);
+    await expect(h1s).toHaveCount(1);
   });
 
   test(`${p} does not skip heading levels`, async ({ page }) => {

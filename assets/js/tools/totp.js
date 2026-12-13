@@ -331,6 +331,8 @@
 
       var elapsed = now % s.step;
       var remaining = s.step - elapsed;
+      if (remaining === s.step) remaining = 0;
+      if (remaining === s.step) remaining = 0;
       if (fixed !== "") {
         el.remaining.textContent = fixed;
         el.meter.firstElementChild.style.width = "0%";

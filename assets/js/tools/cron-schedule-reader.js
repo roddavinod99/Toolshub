@@ -249,13 +249,13 @@
 
       var desc = getCronDescription(expr);
       if (desc.startsWith("Cron expression must")) {
-        descEl.innerHTML = '<div class="result bad"><span class="icon">✗</span><span class="details">' + desc + '</span></div>';
+        descEl.innerHTML = '<div class="result bad"><span class="icon">✗</span><span class="details">' + TK.esc(desc) + '</span></div>';
         runsEl.innerHTML = "";
         status.textContent = "Invalid expression";
         return;
       }
 
-      descEl.innerHTML = '<div class="result ok"><span class="icon">✓</span><span class="details">' + desc + '</span></div>';
+      descEl.innerHTML = '<div class="result ok"><span class="icon">✓</span><span class="details">' + TK.esc(desc) + '</span></div>';
 
       var runs = getNextRuns(expr, count, tz);
       if (runs.length === 0) {

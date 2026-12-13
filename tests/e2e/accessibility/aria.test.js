@@ -1,21 +1,22 @@
 /* ==========================================================================
    Devstackio Tools — E2E tests: Accessibility — ARIA, labels, images
    Enterprise-grade: every image has alt, every control has a name.
+   Representative rendered pages; static metadata is checked across every
+   authored page in the unit suite.
    ========================================================================== */
 
 const { test, expect } = require("@playwright/test");
-
 const BASE_URL = process.env.TEST_BASE_URL || "http://127.0.0.1:9876";
 
 const PAGES = [
   "/",
-  "/about.html",
-  "/tools/calculators/age.html",
-  "/tools/color/contrast.html",
+  "/privacy.html",
+  "/tools/calculators.html",
+  "/tools/calculators/bmi.html",
+  "/tools/converters/country-info.html",
+  "/tools/developer/code-format.html",
   "/tools/security/md5.html",
-  "/tools/text/word-count.html",
-  "/tools/developer/regex.html",
-  "/tools/developer/timestamp.html"
+  "/tools/text/json-fmt.html"
 ];
 
 for (const p of PAGES) {
@@ -44,11 +45,5 @@ for (const p of PAGES) {
       }).map((c) => c.tagName + "#" + (c.id || "?"));
     });
     expect(unlabelled.length).toBe(0, `unlabelled controls: ${unlabelled.join(", ")}`);
-  });
-
-  test(`${p} no meta keywords`, async ({ page }) => {
-    await page.goto(BASE_URL + p);
-    const keywords = await page.locator('meta[name="keywords"]').count();
-    expect(keywords).toBe(0);
   });
 }

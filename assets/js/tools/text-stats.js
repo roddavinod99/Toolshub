@@ -78,12 +78,10 @@
     if (!t) return [];
     var out = [];
     var start = 0;
-    var seen = false;
     var n = t.length;
     var i = 0;
     while (i < n) {
       var ch = t.charAt(i);
-      if (!/\s/.test(ch)) seen = true;
       if (ch === "." || ch === "!" || ch === "?" || ch === "…") {
         if (
           ch === "." &&
@@ -98,20 +96,16 @@
         var j = i + 1;
         while (j < n && /[.!?…]/.test(t.charAt(j))) j++;
         while (j < n && /["'”’)\]]/.test(t.charAt(j))) j++;
-        if (j >= n || /\s/.test(t.charAt(j))) {
-          var piece = t.slice(start, i + 1).trim();
-          if (piece) out.push(piece);
-          start = j;
-          seen = false;
-          i = j;
-          continue;
-        }
+        var piece = t.slice(start, j).trim();
+        if (piece) out.push(piece);
+        start = j;
+        i = j;
+        continue;
       }
       i++;
     }
     var tail = t.slice(start).trim();
-    if (tail && seen) out.push(tail);
-    else if (tail && out.length === 0) out.push(tail);
+    if (tail) out.push(tail);
     return out;
   }
 
@@ -298,6 +292,7 @@
       var paras = splitParagraphs(text);
       var rawWords = text.trim() ? text.trim().split(/\s+/) : [];
       var words = [];
+      var sents = splitSentences(text);
       for (var i = 0; i < rawWords.length; i++) {
         var w = stripEdges(rawWords[i]);
         if (w) words.push(w);

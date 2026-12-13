@@ -9,6 +9,12 @@
   "use strict";
   if (location.hostname !== "www.devstackio.com") return;
 
+  /* A page that handles an identity document says so in its <html> tag and
+     gets no measurement at all, not even a pageview: a reader who allowed
+     analytics elsewhere should still not have "visited the Aadhaar masking
+     tool" recorded. */
+  if (document.documentElement.hasAttribute("data-no-analytics")) return;
+
   var ID = "G-TLJG5X1F8F";
   var loaded = false;
   window.dataLayer = window.dataLayer || [];

@@ -53,6 +53,7 @@
 
   function parseDER(der) {
     try {
+      if (!der || der.length === 0) throw new Error("Empty certificate data");
       var cert = {};
       var asn1 = ASN1.parse(der);
 

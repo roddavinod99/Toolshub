@@ -1,7 +1,8 @@
 /* ==========================================================================
    Devstackio Tools — Image Format Converter
    Re-encode a picture as PNG, JPEG, WebP, GIF or AVIF, with a runtime test of
-   what this browser can actually encode.
+   what this browser can actually encode. Falls back to server-side conversion
+   for formats the browser cannot encode.
    ========================================================================== */
 
 (function () {
@@ -47,6 +48,24 @@
       note: "Lossy or lossless. The smallest of the five for photos.",
       browsers: "Chrome 85+, Edge 85+, Firefox 93+, Safari 16.4+.",
       lossy: true
+    },
+    {
+      mime: "image/tiff",
+      ext: "tiff",
+      label: "TIFF",
+      note: "Lossless, high quality. Used in printing and archival.",
+      browsers: "No browser encoder. Server-side only.",
+      lossy: false,
+      serverOnly: true
+    },
+    {
+      mime: "image/heic",
+      ext: "heic",
+      label: "HEIC",
+      note: "High efficiency format used by Apple devices.",
+      browsers: "No browser encoder. Server-side only.",
+      lossy: true,
+      serverOnly: true
     }
   ];
 
@@ -209,12 +228,13 @@
     function paintSupport() {
       el.support.innerHTML = FORMATS.map(function (f) {
         var ok = supports(f);
+        var serverOnly = f.serverOnly;
+        var status = ok ? "can encode" : (serverOnly ? "server only" : "no encoder");
+        var cls = ok ? "ok" : (serverOnly ? "warn" : "bad");
         return (
           "<tr>" +
-          "<td>" + f.label + "</td>" +
-          '<td class="' + (ok ? "ok" : "bad") + '">' +
-          (ok ? "can encode" : "no encoder") +
-          "</td>" +
+          "<td>" + f.label + (serverOnly ? ' <span class="chip" style="font-size:11px;padding:1px 6px">server</span>' : '') + "</td>" +
+          '<td class="' + cls + '">' + status + "</td>" +
           "<td>" + TK.esc(f.browsers) + "</td>" +
           "</tr>"
         );
@@ -272,28 +292,72 @@
       state.canvas = c;
       var q = TK.num(el.quality.value, 0.92);
       var orig = state.file.size;
+      var maxW = el.maxOn.checked ? Math.round(TK.num(el.max.value, 1600)) : 0;
       el.rows.innerHTML = '<tr><td colspan="4" class="faint">Encoding…</td></tr>';
       el.notes.innerHTML = "";
       var chain = Promise.resolve();
       var results = [];
       FORMATS.forEach(function (f) {
         chain = chain.then(function () {
-          if (!supports(f)) {
-            results.push({ f: f, ok: false, size: 0 });
-            return null;
+          // Try browser encoding first
+          if (supports(f) && !f.serverOnly) {
+            return toBlob(c, f.mime, f.lossy ? q : undefined).then(function (blob) {
+              if (!blob || blob.type !== f.mime) {
+                // Browser encoder failed, fall back to server
+                return convertServer(f, c, q, maxW);
+              }
+              results.push({ f: f, ok: true, size: blob.size, blob: blob, source: "browser" });
+            });
+          } else {
+            // No browser encoder, use server
+            return convertServer(f, c, q, maxW);
           }
-          return toBlob(c, f.mime, f.lossy ? q : undefined).then(function (blob) {
-            if (!blob || blob.type !== f.mime) {
-              results.push({ f: f, ok: false, size: 0 });
-              return null;
-            }
-            results.push({ f: f, ok: true, size: blob.size, blob: blob });
-          });
         });
       });
       return chain.then(function () {
         state.results = results;
         paintRows(orig);
+      });
+    }
+
+    function convertServer(f, canvas, quality, maxWidth) {
+      return new Promise(function (resolve) {
+        // Convert canvas to blob for upload
+        canvas.toBlob(function (blob) {
+          if (!blob) {
+            results.push({ f: f, ok: false, size: 0, source: "server" });
+            resolve();
+            return;
+          }
+          
+          var formData = new FormData();
+          formData.append("file", blob, "source.png");
+          formData.append("format", f.mime);
+          formData.append("quality", String(Math.round(quality * 100)));
+          if (maxWidth > 0) formData.append("maxWidth", String(maxWidth));
+          
+          fetch("/api/convert", { method: "POST", body: formData })
+            .then(function (resp) {
+              if (!resp.ok) {
+                return resp.json().then(function (err) { throw new Error(err.error || "server_error"); });
+              }
+              return resp.blob();
+            })
+            .then(function (serverBlob) {
+              if (!serverBlob) {
+                results.push({ f: f, ok: false, size: 0, source: "server" });
+                resolve();
+                return;
+              }
+              results.push({ f: f, ok: true, size: serverBlob.size, blob: serverBlob, source: "server" });
+              resolve();
+            })
+            .catch(function (err) {
+              console.warn("Server conversion failed for " + f.mime + ":", err);
+              results.push({ f: f, ok: false, size: 0, source: "server" });
+              resolve();
+            });
+        }, "image/png");
       });
     }
 
@@ -304,19 +368,21 @@
           if (state.results[i].f === f) r = state.results[i];
         }
         if (!r || !r.ok) {
+          var msg = f.serverOnly ? "server only" : "no encoder";
           return (
             "<tr>" +
             "<td>" + f.label + "</td>" +
             '<td class="num faint">—</td>' +
-            '<td class="bad">no encoder</td>' +
+            '<td class="bad">' + msg + '</td>' +
             '<td><button class="copy" type="button" disabled>download</button></td>' +
             "</tr>"
           );
         }
         var d = orig > 0 ? ((r.size - orig) / orig) * 100 : 0;
+        var sourceBadge = r.source === "server" ? ' <span class="chip" style="font-size:11px;padding:1px 6px">server</span>' : '';
         return (
           "<tr>" +
-          "<td>" + f.label + "</td>" +
+          "<td>" + f.label + sourceBadge + "</td>" +
           '<td class="num">' + TK.bytes(r.size) + "</td>" +
           '<td class="' + (d <= 0 ? "ok" : "") + '">' +
           (d === 0 ? "same" : (d > 0 ? "+" : "") + d.toFixed(0) + "%") +
@@ -327,7 +393,7 @@
       }).join("");
 
       var missing = FORMATS.filter(function (f) {
-        return !supports(f);
+        return !supports(f) && !f.serverOnly;
       });
       if (missing.length) {
         el.notes.innerHTML = missing
@@ -376,7 +442,7 @@
         if (state.results[i].f.mime === mime) r = state.results[i];
       }
       if (!r || !r.ok) {
-        TK.toast("This browser cannot encode that format");
+        TK.toast("This format could not be encoded");
         return;
       }
       TK.download(baseName(state.file.name) + "." + r.f.ext, r.blob, r.f.mime);
@@ -393,7 +459,7 @@
         if (state.results[i].f.mime === mime) r = state.results[i];
       }
       if (!r || !r.ok) {
-        TK.toast("This browser cannot encode that format");
+        TK.toast("This format could not be encoded");
         return;
       }
       TK.download(baseName(state.file.name) + "." + r.f.ext, r.blob, r.f.mime);
@@ -478,14 +544,20 @@
     "<p><b>What it does.</b> The picture is decoded to a canvas and re-encoded " +
     "once per format with <code>canvas.toBlob</code>. The sizes in the table are " +
     "the real byte counts of those encodes, not estimates.</p>" +
+    "<p><b>Server-side fallback.</b> When a browser lacks an encoder for a format " +
+    "(e.g., AVIF in Firefox, WebP in Safari < 14, or TIFF/HEIC everywhere), the tool " +
+    "automatically sends the image to the server where <a href=\"https://sharp.pixelplumbing.com/\" target=\"_blank\" rel=\"noopener\">sharp</a> " +
+    "re-encodes it. Formats marked with a \"server\" badge are server-only. The upload " +
+    "is temporary and the converted file is returned directly — nothing is stored.</p>" +
     "<p><b>Why some formats are greyed out.</b> Browsers ship decoders and " +
     "encoders on separate schedules. A browser can display WebP and still have no " +
     "WebP encoder, and the same goes for AVIF and GIF. When <code>toDataURL</code> " +
     "is asked for a format it does not have, it quietly returns PNG instead, so the " +
     "page compares the data URL prefix with the format it asked for. That test runs " +
     "in this tab, once, and the result is what the table shows.</p>" +
-    "<p><b>Privacy.</b> Everything happens on a canvas in this page. No upload, " +
-    "no network request.</p>";
+    "<p><b>Privacy.</b> Browser encoding happens on a canvas in this page. Server " +
+    "encoding uploads the image temporarily to our API; the file is processed in " +
+    "memory and returned immediately. No persistent storage.</p>";
 
   TK.mount("convert", render);
 })();

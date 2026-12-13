@@ -81,3 +81,83 @@ test("no eval or innerHTML with user-controlled data in tool scripts", async ({ 
     }
   }
 });
+
+test("JSONPath Tester escapes path, value, and error output", async ({ page }) => {
+  await page.goto(BASE_URL + "/tools/developer/jsonpath-tester.html");
+  const hostile = '<img src=x onerror=window.__jpXss=1>';
+  await page.fill("#jsonpath-json", JSON.stringify({ name: hostile }));
+  await page.fill("#jsonpath-query", "$.name");
+  await page.click("#jsonpath-run");
+
+  const outText = await page.locator("#jsonpath-output").textContent();
+  expect(outText).toContain(hostile);
+  expect(await page.locator("#jsonpath-output img").count()).toBe(0);
+  expect(await page.evaluate(() => window.__jpXss)).toBeUndefined();
+});
+
+test("Regex Debugger escapes matched text, explanation, and error output", async ({ page }) => {
+  await page.goto(BASE_URL + "/tools/developer/regex-debugger.html");
+  const hostile = '<img src=x onerror=window.__rxXss=1>';
+  await page.fill("#regex-pattern", hostile);
+  await page.fill("#regex-test", hostile);
+  await page.click("#regex-run");
+
+  const outText = await page.locator("#regex-output").textContent();
+  expect(outText).toContain(hostile);
+  expect(await page.locator("#regex-output img").count()).toBe(0);
+  expect(await page.locator("#regex-explanation img").count()).toBe(0);
+  expect(await page.evaluate(() => window.__rxXss)).toBeUndefined();
+});
+
+test("Sitemap Validator escapes URL values and parser errors", async ({ page }) => {
+  await page.goto(BASE_URL + "/tools/web/sitemap-validator.html");
+  const hostile = 'http://example.com/<img src=x onerror=window.__smXss=1>';
+  await page.fill(
+    "#sitemap-xml",
+    `<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc><![CDATA[${hostile}]]></loc></url></urlset>`
+  );
+  await page.click("#sitemap-validate");
+
+  expect(await page.locator("#sitemap-results img").count()).toBe(0);
+  expect(await page.evaluate(() => window.__smXss)).toBeUndefined();
+});
+
+test("Cron Schedule Reader escapes expression descriptions", async ({ page }) => {
+  await page.goto(BASE_URL + "/tools/developer/cron-schedule-reader.html");
+  const hostile = '<svg>';
+  await page.fill("#cron-expr", `* * * * * ${hostile}`);
+  await page.click("#cron-calc");
+
+  const descText = await page.locator("#cron-description").textContent();
+  expect(descText).toContain(hostile);
+  expect(await page.locator("#cron-description svg").count()).toBe(0);
+  expect(await page.evaluate(() => window.__crXss)).toBeUndefined();
+});
+
+test("IBAN and VAT Validators escape attribute breakout payloads", async ({ page }) => {
+  await page.goto(BASE_URL + "/tools/security/iban-validator.html");
+  const payload = 'XX"><img src=x onerror="&#119;indow.__ibanXss=1">';
+  await page.fill("#iban-input", payload);
+  await page.click("#iban-validate");
+  expect(await page.locator("#iban-output img").count()).toBe(0);
+  expect(await page.evaluate(() => window.__ibanXss)).toBeUndefined();
+
+  await page.goto(BASE_URL + "/tools/security/vat-validator.html");
+  await page.fill("#vat-input", payload);
+  await page.click("#vat-validate");
+  expect(await page.locator("#vat-output img").count()).toBe(0);
+  expect(await page.evaluate(() => window.__vatXss)).toBeUndefined();
+});
+
+test("Markdown Preview isolates iframe with empty sandbox and strips script tags", async ({ page }) => {
+  await page.goto(BASE_URL + "/tools/text/markdown-preview.html");
+  const sandboxAttr = await page.locator("#mdp-frame").getAttribute("sandbox");
+  expect(sandboxAttr).toBe("");
+
+  await page.fill("#mdp-in", '# Hello\n\n<script>window.__mdXss=1</script><img src="x" onerror="window.__mdXss=2">');
+  await page.waitForTimeout(200);
+  const srcdoc = await page.locator("#mdp-frame").getAttribute("srcdoc");
+  expect(srcdoc).not.toContain("<script>");
+  expect(srcdoc).not.toContain("onerror=");
+  expect(await page.evaluate(() => window.__mdXss)).toBeUndefined();
+});

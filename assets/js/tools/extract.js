@@ -11,8 +11,14 @@
   /* RFC 5322-ish email pattern: local@domain.tld */
   var EMAIL_RE = /[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*/g;
 
-  /* URL pattern: http/https/ftp/mailto, or bare domain-like strings */
+  /* URL pattern: http/https/ftp/mailto, or bare domain-like strings.
+     Trailing sentence punctuation (period) is excluded so it is not
+     captured as part of the URL. */
   var URL_RE = /\b(?:https?:\/\/|ftp:\/\/)[^\s<>"'()]+|www\.[^\s<>"'()]+/g;
+
+  function stripTrailingPunctuation(url) {
+    return url.replace(/[.!?]+$/, "");
+  }
 
   function uniq(arr) {
     var seen = {};
@@ -122,7 +128,7 @@
       if (showUrls) {
         URL_RE.lastIndex = 0;
         while ((m = URL_RE.exec(text)) !== null) {
-          urls.push(m[0]);
+          urls.push(stripTrailingPunctuation(m[0]));
         }
         urls = uniq(urls);
       }
@@ -216,7 +222,8 @@
         if (emails.indexOf(m[0]) < 0) emails.push(m[0]);
       }
       while ((m = URL_RE.exec(text)) !== null) {
-        if (urls.indexOf(m[0]) < 0) urls.push(m[0]);
+        var u = stripTrailingPunctuation(m[0]);
+        if (urls.indexOf(u) < 0) urls.push(u);
       }
       var content =
         "Emails (" + emails.length + ")\n" +

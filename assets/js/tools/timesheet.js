@@ -220,6 +220,23 @@
       computeTotals();
     });
 
+    root.querySelector("[data-ts-sample='week']").addEventListener("click", function () {
+      state.entries = [
+        { date: "2026-12-07", timeIn: "09:00", timeOut: "12:00", breakMin: 30, project: "Project A" },
+        { date: "2026-12-07", timeIn: "13:00", timeOut: "17:00", breakMin: 0, project: "Project A" },
+        { date: "2026-12-08", timeIn: "09:30", timeOut: "12:30", breakMin: 15, project: "Project B" },
+        { date: "2026-12-08", timeIn: "13:30", timeOut: "17:30", breakMin: 0, project: "Project B" },
+        { date: "2026-12-09", timeIn: "08:00", timeOut: "12:00", breakMin: 0, project: "Project A" },
+        { date: "2026-12-09", timeIn: "13:00", timeOut: "18:00", breakMin: 30, project: "Project C" },
+        { date: "2026-12-10", timeIn: "09:00", timeOut: "17:00", breakMin: 60, project: "Project A" },
+        { date: "2026-12-11", timeIn: "10:00", timeOut: "14:00", breakMin: 0, project: "Project B" },
+        { date: "2026-12-12", timeIn: "", timeOut: "", breakMin: 0, project: "" },
+        { date: "2026-12-13", timeIn: "", timeOut: "", breakMin: 0, project: "" }
+      ];
+      renderEntries();
+      computeTotals();
+    });
+
     el.copy.addEventListener("click", function () {
       var lines = ["Timesheet", "========", ""];
       lines.push("Hourly rate: $" + formatCurrency(Number(el.hourly.value) || 0));

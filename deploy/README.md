@@ -12,11 +12,15 @@ if they do.
 1. Confirm the VM runs Ubuntu, has a stable public IP and no conflicting site on
    ports 80/443. Confirm DNS ownership and whether `devstackio.com` and
    `tools.devstackio.com` already host other content.
-2. Obtain an approved commit/snapshot. On that exact snapshot run `npm ci`,
+2. Obtain an approved commit/snapshot. On a CI runner or isolated staging
+   machine, **not the production VM**, run `npm ci`,
    `npm audit --omit=dev --audit-level=high`, `npm test`,
-   `npm run package`, then `npm run package:check`. Stop if any check fails.
+   `npm run package`, then `npm run package:check` on that exact snapshot.
+   Stop if any check fails. Do not install Chromium or the test dependencies
+   on the production VM; after promotion run only the read-only checks below.
    The tests and audit were green on `main` as of 2026-12-07 (196 unit,
-   351 Chromium E2E, 0 audit findings); a failure on a later snapshot is new.
+   351 Chromium E2E, 0 audit findings); that historical count does not
+   establish the status of the current suite.
 3. Verify the packaged release contains only intended public files:
    `npm run package` builds `dist/` from an allow-list and
    `npm run package:check` asserts the result. Record a release ID and

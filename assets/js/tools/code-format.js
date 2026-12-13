@@ -1,438 +1,16 @@
 /* ==========================================================================
    Devstackio Tools — Code Formatter
-   Format JavaScript, CSS and HTML with consistent indentation and brace
-   placement. Everything runs in this tab. Nothing is uploaded.
+   Format JavaScript, CSS and HTML with Prettier in this tab.
    ========================================================================== */
 
 (function () {
   "use strict";
 
-  /* ---------------------------------------------------------------- js */
-
-  /* Very small JavaScript formatter: indentation and brace placement.
-     Handles braces, parentheses, brackets, semicolons and newlines. */
-  function formatJS(text) {
-    var out = "";
-    var indent = 0;
-    var i = 0;
-    var len = text.length;
-    var inString = false;
-    var stringChar = "";
-    var inLineComment = false;
-    var inBlockComment = false;
-    var pendingNewline = false;
-    var lastNonSpace = "";
-
-    function isWhitespace(ch) {
-      return ch === " " || ch === "\t" || ch === "\n" || ch === "\r";
-    }
-
-    function push(ch) {
-      out += ch;
-    }
-
-    function newline() {
-      if (pendingNewline) return;
-      push("\n");
-      for (var k = 0; k < indent; k++) push("  ");
-      pendingNewline = true;
-    }
-
-    while (i < len) {
-      var ch = text.charAt(i);
-      var next = text.charAt(i + 1);
-
-      /* String handling. */
-      if (inString) {
-        push(ch);
-        if (ch === "\\") {
-          push(text.charAt(i + 1));
-          i += 2;
-          continue;
-        }
-        if (ch === stringChar) inString = false;
-        i++;
-        continue;
-      }
-
-      /* Line comment. */
-      if (inLineComment) {
-        push(ch);
-        if (ch === "\n") {
-          inLineComment = false;
-          pendingNewline = true;
-        }
-        i++;
-        continue;
-      }
-
-      /* Block comment. */
-      if (inBlockComment) {
-        push(ch);
-        if (ch === "*" && next === "/") {
-          push("/");
-          inBlockComment = false;
-          i += 2;
-          pendingNewline = true;
-          continue;
-        }
-        i++;
-        continue;
-      }
-
-      if (ch === "\n" || ch === "\r") {
-        pendingNewline = true;
-        i++;
-        continue;
-      }
-
-      if (isWhitespace(ch)) {
-        i++;
-        continue;
-      }
-
-      /* Comments. */
-      if (ch === "/" && next === "/") {
-        inLineComment = true;
-        push("//");
-        i += 2;
-        continue;
-      }
-      if (ch === "/" && next === "*") {
-        inBlockComment = true;
-        push("/*");
-        i += 2;
-        continue;
-      }
-
-      /* Strings. */
-      if (ch === '"' || ch === "'" || ch === "`") {
-        if (pendingNewline) { newline(); pendingNewline = false; }
-        inString = true;
-        stringChar = ch;
-        push(ch);
-        i++;
-        continue;
-      }
-
-      if (pendingNewline) { newline(); pendingNewline = false; }
-
-      /* Opening brace. */
-      if (ch === "{") {
-        push("{");
-        indent++;
-        pendingNewline = true;
-        i++;
-        continue;
-      }
-
-      /* Closing brace. */
-      if (ch === "}") {
-        if (indent > 0) indent--;
-        if (pendingNewline) { newline(); pendingNewline = false; }
-        newline();
-        push("}");
-        pendingNewline = true;
-        i++;
-        continue;
-      }
-
-      /* Semicolon. */
-      if (ch === ";") {
-        push(";");
-        pendingNewline = true;
-        i++;
-        continue;
-      }
-
-      /* Parens and brackets - keep inline but reset pending newline after. */
-      if (ch === "(" || ch === "[" || ch === ")" || ch === "]") {
-        push(ch);
-        i++;
-        continue;
-      }
-
-      /* Comma - space after. */
-      if (ch === ",") {
-        push(", ");
-        i++;
-        continue;
-      }
-
-      push(ch);
-      i++;
-    }
-
-    return out.replace(/\n{3,}/g, "\n\n").replace(/\n+$/, "") + "\n";
-  }
-
-  /* ---------------------------------------------------------------- css */
-
-  function formatCSS(text) {
-    var out = "";
-    var indent = 0;
-    var i = 0;
-    var len = text.length;
-    var inString = false;
-    var stringChar = "";
-    var inLineComment = false;
-    var inBlockComment = false;
-    var pendingNewline = false;
-
-    function isWhitespace(ch) {
-      return ch === " " || ch === "\t" || ch === "\n" || ch === "\r";
-    }
-
-    function push(ch) {
-      out += ch;
-    }
-
-    function newline() {
-      if (pendingNewline) return;
-      push("\n");
-      for (var k = 0; k < indent; k++) push("  ");
-      pendingNewline = true;
-    }
-
-    while (i < len) {
-      var ch = text.charAt(i);
-      var next = text.charAt(i + 1);
-
-      if (inString) {
-        push(ch);
-        if (ch === "\\") { push(text.charAt(i + 1)); i += 2; continue; }
-        if (ch === stringChar) inString = false;
-        i++;
-        continue;
-      }
-
-      if (inLineComment) {
-        push(ch);
-        if (ch === "\n") { inLineComment = false; pendingNewline = true; }
-        i++;
-        continue;
-      }
-
-      if (inBlockComment) {
-        push(ch);
-        if (ch === "*" && next === "/") { push("/"); inBlockComment = false; i += 2; pendingNewline = true; continue; }
-        i++;
-        continue;
-      }
-
-      if (ch === "\n" || ch === "\r") { pendingNewline = true; i++; continue; }
-      if (isWhitespace(ch)) { i++; continue; }
-
-      if (ch === "/" && next === "/") { inLineComment = true; push("//"); i += 2; continue; }
-      if (ch === "/" && next === "*") { inBlockComment = true; push("/*"); i += 2; continue; }
-
-      if (ch === '"' || ch === "'") {
-        if (pendingNewline) { newline(); pendingNewline = false; }
-        inString = true; stringChar = ch; push(ch); i++; continue;
-      }
-
-      if (pendingNewline) { newline(); pendingNewline = false; }
-
-      if (ch === "{") {
-        push(" {");
-        indent++;
-        pendingNewline = true;
-        i++;
-        continue;
-      }
-
-      if (ch === "}") {
-        if (indent > 0) indent--;
-        if (pendingNewline) { newline(); pendingNewline = false; }
-        newline();
-        push("}");
-        pendingNewline = true;
-        i++;
-        continue;
-      }
-
-      if (ch === ";") {
-        push(";");
-        pendingNewline = true;
-        i++;
-        continue;
-      }
-
-      if (ch === ":") {
-        push(": ");
-        i++;
-        continue;
-      }
-
-      if (ch === ",") {
-        push(", ");
-        i++;
-        continue;
-      }
-
-      push(ch);
-      i++;
-    }
-
-    return out.replace(/\n{3,}/g, "\n\n").replace(/\n+$/, "") + "\n";
-  }
-
-  /* ---------------------------------------------------------------- html */
-
-  var VOID = {};
-  ("area base br col embed hr img input link meta param source track wbr")
-    .split(" ")
-    .forEach(function (t) { if (t) VOID[t] = true; });
-
-  function formatHTML(text) {
-    var out = "";
-    var indent = 0;
-    var i = 0;
-    var len = text.length;
-    var inTag = false;
-    var inAttr = false;
-    var attrQuote = "";
-    var pendingNewline = false;
-    var buffer = "";
-
-    function flushBuffer() {
-      if (buffer) {
-        var trimmed = buffer.replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
-        if (trimmed) {
-          if (pendingNewline) { pushNewline(); pendingNewline = false; }
-          push(trimmed);
-        }
-        buffer = "";
-      }
-    }
-
-    function push(ch) { out += ch; }
-    function pushNewline() {
-      if (pendingNewline) return;
-      push("\n");
-      for (var k = 0; k < indent; k++) push("  ");
-      pendingNewline = true;
-    }
-    function pushIndent() {
-      pushNewline();
-    }
-
-    while (i < len) {
-      var ch = text.charAt(i);
-      var next = text.charAt(i + 1);
-
-      if (inAttr) {
-        buffer += ch;
-        if (ch === attrQuote) inAttr = false;
-        i++;
-        continue;
-      }
-
-      if (inTag) {
-        buffer += ch;
-        if (ch === ">") {
-          flushBuffer();
-          var tag = buffer;
-          buffer = "";
-          inTag = false;
-
-          var m = /^<\s*(\/?)([a-zA-Z0-9]+)/.exec(tag);
-          if (m) {
-            var close = m[1] === "/";
-            var name = m[2].toLowerCase();
-
-            if (!close && !VOID[name]) {
-              indent++;
-              pushIndent();
-              push(tag);
-            } else if (close) {
-              if (indent > 0) indent--;
-              pushIndent();
-              push(tag);
-            } else {
-              /* void element */
-              if (pendingNewline) { pushNewline(); pendingNewline = false; }
-              push(tag);
-            }
-          } else {
-            push(tag);
-          }
-          pendingNewline = true;
-          i++;
-          continue;
-        }
-        if (ch === '"' || ch === "'") { attrQuote = ch; inAttr = true; }
-        i++;
-        continue;
-      }
-
-      if (ch === "<") {
-        flushBuffer();
-        if (next === "!") {
-          /* Comment or doctype. */
-          if (text.substr(i, 4) === "<!--") {
-            var end = text.indexOf("-->", i);
-            if (end < 0) end = len - 1;
-            pushIndent();
-            push(text.substring(i, end + 3));
-            pendingNewline = true;
-            i = end + 3;
-            continue;
-          }
-          if (text.substr(i, 9) === "<!DOCTYPE") {
-            var end2 = text.indexOf(">", i);
-            if (end2 < 0) end2 = len - 1;
-            pushIndent();
-            push(text.substring(i, end2 + 1));
-            pendingNewline = true;
-            i = end2 + 1;
-            continue;
-          }
-        }
-        if (next === "/") {
-          /* Closing tag. */
-          var end = text.indexOf(">", i);
-          if (end < 0) end = len - 1;
-          if (indent > 0) indent--;
-          pushIndent();
-          push(text.substring(i, end + 1));
-          pendingNewline = true;
-          i = end + 1;
-          continue;
-        }
-        /* Opening tag. */
-        inTag = true;
-        buffer = "<";
-        i++;
-        continue;
-      }
-
-      if (ch === "\n" || ch === "\r") { pendingNewline = true; i++; continue; }
-      if (isWhiteSpace(ch)) { buffer += " "; i++; continue; }
-      buffer += ch;
-      i++;
-    }
-
-    flushBuffer();
-    return out.replace(/\n{3,}/g, "\n\n").replace(/\n+$/, "") + "\n";
-
-    function isWhiteSpace(c) {
-      return c === " " || c === "\t" || c === "\n" || c === "\r";
-    }
-  }
-
-  /* ---------------------------------------------------------------- modes */
-
   var MODES = [
-    { id: "js", label: "JavaScript", ext: "js", run: formatJS,
-      desc: "Indent braces, semicolons and statements." },
-    { id: "css", label: "CSS", ext: "css", run: formatCSS,
-      desc: "Indent rules, declarations and blocks." },
-    { id: "html", label: "HTML", ext: "html", run: formatHTML,
-      desc: "Indent tags and keep void elements inline." }
+    { id: "js", label: "JavaScript", ext: "js", parser: "babel", desc: "Format JavaScript syntax." },
+    { id: "css", label: "CSS", ext: "css", parser: "css", desc: "Format CSS rules and declarations." },
+    { id: "html", label: "HTML", ext: "html", parser: "html", desc: "Format HTML while preserving text." }
   ];
-
-  /* --------------------------------------------------------------- render */
 
   function render(root) {
     root.innerHTML =
@@ -480,7 +58,8 @@
     };
 
     var mode = "js";
-
+    var renderId = 0;
+    var lastFormatted = null;
     var SAMPLES = [
       {
         label: "JavaScript",
@@ -496,26 +75,26 @@
       }
     ];
 
-    el.modes.innerHTML = MODES.map(function (m) {
+    el.modes.innerHTML = MODES.map(function (item) {
       return (
         '<button type="button" id="cf-mode-' +
-        m.id +
+        item.id +
         '" data-mode="' +
-        m.id +
+        item.id +
         '" aria-pressed="' +
-        (m.id === mode ? "true" : "false") +
+        (item.id === mode ? "true" : "false") +
         '">' +
-        TK.esc(m.label) +
+        TK.esc(item.label) +
         "</button>"
       );
     }).join("");
 
-    el.samples.innerHTML = SAMPLES.map(function (s, i) {
+    el.samples.innerHTML = SAMPLES.map(function (sample, index) {
       return (
         '<button type="button" data-sample="' +
-        i +
+        index +
         '">' +
-        TK.esc(s.label) +
+        TK.esc(sample.label) +
         "</button>"
       );
     }).join("");
@@ -528,40 +107,73 @@
     }
 
     function markActive() {
-      var btns = TK.$$("[data-mode]", el.modes);
-      btns.forEach(function (b) {
-        var on = b.getAttribute("data-mode") === mode;
-        b.setAttribute("aria-pressed", on ? "true" : "false");
-        b.style.background = on ? "var(--signal-soft)" : "transparent";
-        b.style.color = on ? "var(--signal-text)" : "var(--ink-dim)";
-        b.style.borderColor = on ? "var(--signal-line)" : "var(--rule)";
+      TK.$$("[data-mode]", el.modes).forEach(function (button) {
+        var active = button.getAttribute("data-mode") === mode;
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+        button.style.background = active ? "var(--signal-soft)" : "transparent";
+        button.style.color = active ? "var(--signal-text)" : "var(--ink-dim)";
+        button.style.borderColor = active ? "var(--signal-line)" : "var(--rule)";
       });
       el.modeName.textContent = currentMode().label;
       el.modeName.title = currentMode().desc;
     }
 
+    function showFormatError(error, id) {
+      if (id !== renderId) return;
+      lastFormatted = null;
+      var message = error && error.message ? error.message : "Unknown formatting error.";
+      el.out.innerHTML =
+        '<div class="callout" data-tone="bad">Could not format this input. Check its syntax and try again. ' +
+        TK.esc(message) +
+        "</div>";
+    }
+
     function paint() {
+      var id = ++renderId;
       var text = el.input.value;
-      var m = currentMode();
-      var out = m.run(text);
-      el.out.textContent = out;
+      var selectedMode = currentMode();
+      lastFormatted = null;
+      el.out.textContent = "Formatting…";
       el.count.textContent = TK.fmt(text.length, 0) + " characters";
       markActive();
+
+      try {
+        var plugins = selectedMode.parser === "babel"
+          ? [window.prettierPlugins.babel, window.prettierPlugins.estree]
+          : selectedMode.parser === "css"
+            ? [window.prettierPlugins.postcss]
+            : [window.prettierPlugins.html];
+        var result = window.prettier.format(text, {
+          parser: selectedMode.parser,
+          plugins: plugins
+        });
+        Promise.resolve(result)
+          .then(function (formatted) {
+            if (id !== renderId) return;
+            lastFormatted = formatted;
+            el.out.textContent = formatted;
+          })
+          .catch(function (error) {
+            showFormatError(error, id);
+          });
+      } catch (error) {
+        showFormatError(error, id);
+      }
     }
 
     el.input.addEventListener("input", TK.debounce(paint, 80));
 
-    el.modes.addEventListener("click", function (e) {
-      var btn = e.target.closest("[data-mode]");
-      if (!btn) return;
-      mode = btn.getAttribute("data-mode");
+    el.modes.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-mode]");
+      if (!button) return;
+      mode = button.getAttribute("data-mode");
       paint();
     });
 
-    el.samples.addEventListener("click", function (e) {
-      var btn = e.target.closest("[data-sample]");
-      if (!btn) return;
-      el.input.value = SAMPLES[parseInt(btn.getAttribute("data-sample"), 10)].text;
+    el.samples.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-sample]");
+      if (!button) return;
+      el.input.value = SAMPLES[parseInt(button.getAttribute("data-sample"), 10)].text;
       paint();
     });
 
@@ -572,35 +184,33 @@
     });
 
     root.querySelector("#cf-copy").addEventListener("click", function () {
-      if (!el.out.textContent) return TK.toast("Nothing to copy yet");
-      TK.copyFrom(this, el.out.textContent);
+      if (lastFormatted === null) return TK.toast("Nothing to copy yet");
+      TK.copyFrom(this, lastFormatted);
     });
 
     root.querySelector("#cf-apply").addEventListener("click", function () {
-      if (!el.out.textContent) return TK.toast("Nothing to apply yet");
-      el.input.value = el.out.textContent;
+      if (lastFormatted === null) return TK.toast("Nothing to apply yet");
+      el.input.value = lastFormatted;
       paint();
       TK.toast("Source replaced");
     });
 
     root.querySelector("#cf-download").addEventListener("click", function () {
-      if (!el.out.textContent) return TK.toast("Nothing to download yet");
-      TK.download(currentMode().id + ".txt", el.out.textContent, "text/plain");
+      if (lastFormatted === null) return TK.toast("Nothing to download yet");
+      TK.download(currentMode().id + ".txt", lastFormatted, "text/plain");
     });
 
     paint();
   }
 
   render.about =
-    "<p><b>What it does.</b> Formats JavaScript, CSS and HTML code with " +
-    "consistent indentation, brace placement and spacing. Pick a language, " +
-    "paste your code, and the formatted result updates as you type.</p>" +
-    "<p><b>Languages.</b> JavaScript formatting indents blocks, semicolons " +
-    "and statements. CSS formatting indents rules and declarations. HTML " +
-    "formatting indents opening and closing tags and keeps void elements " +
-    "(br, img, input and so on) inline.</p>" +
-    "<p><b>Privacy.</b> The formatting happens in this tab. Nothing is " +
-    "uploaded or stored.</p>";
+    "<p><b>What it does.</b> Formats JavaScript, CSS and HTML with the " +
+    "syntax-aware Prettier formatter. Select a language, paste code and " +
+    "copy, download or reuse the result.</p>" +
+    "<p><b>Errors.</b> Invalid input is reported instead of returning " +
+    "output that could silently change the meaning of your code.</p>" +
+    "<p><b>Privacy.</b> Formatting runs locally in this tab. The formatter " +
+    "library is served with the page; your input is not uploaded.</p>";
 
   TK.mount("code-format", render);
 })();

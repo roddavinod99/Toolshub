@@ -161,6 +161,141 @@
     return refs;
   }
 
+  /* --------------------------------------------------------------- PDF.js layout extraction */
+
+  var pdfjsLib = null;
+  var pdfjsLoading = null;
+
+  function loadPdfjs() {
+    if (pdfjsLib) return Promise.resolve(pdfjsLib);
+    if (pdfjsLoading) return pdfjsLoading;
+
+    pdfjsLoading = new Promise(function (resolve, reject) {
+      // Load PDF.js from CDN
+      var script = document.createElement("script");
+      script.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.min.mjs";
+      script.type = "module";
+      script.onload = function () {
+        // PDF.js is loaded as ES module, we need to import it
+        import("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.min.mjs")
+          .then(function (lib) {
+            lib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.worker.min.mjs";
+            pdfjsLib = lib;
+            resolve(lib);
+          })
+          .catch(reject);
+      };
+      script.onerror = function () {
+        reject(new Error("Failed to load PDF.js from CDN"));
+      };
+      document.head.appendChild(script);
+    });
+
+    return pdfjsLoading;
+  }
+
+  async function extractTextWithLayout(bytes, options) {
+    if (!pdfjsLib) await loadPdfjs();
+
+    var loadingTask = pdfjsLib.getDocument({ data: bytes });
+    var pdf = await loadingTask.promise;
+    var numPages = pdf.numPages;
+    var allText = [];
+
+    for (var pageNum = 1; pageNum <= numPages; pageNum++) {
+      var page = await pdf.getPage(pageNum);
+      var textContent = await page.getTextContent({
+        disableCombineTextItems: false,
+        includeMarkedContent: false
+      });
+
+      var pageText = reconstructLayout(textContent.items, options);
+      
+      if (options.separatePages) {
+        allText.push("=== Page " + pageNum + " ===");
+        allText.push(pageText);
+        allText.push("");
+      } else {
+        allText.push(pageText);
+      }
+    }
+
+    return allText.join("\n").replace(/\n{3,}/g, "\n\n").replace(/\n+$/, "");
+  }
+
+  function reconstructLayout(items, options) {
+    if (!items || items.length === 0) return "";
+
+    // Group items by Y coordinate (lines)
+    var lines = {};
+    var yTolerance = 2; // pixels
+
+    items.forEach(function (item) {
+      if (!item.str || item.str.trim() === "") return;
+      
+      // Get transform matrix: [a, b, c, d, e, f]
+      // e = x, f = y (translation)
+      var transform = item.transform || [1, 0, 0, 1, 0, 0];
+      var x = transform[4];
+      var y = transform[5];
+      
+      // Handle rotation
+      var rotation = Math.atan2(transform[1], transform[0]) * 180 / Math.PI;
+      
+      // Find matching line (within yTolerance)
+      var matchedY = null;
+      for (var existingY in lines) {
+        if (Math.abs(y - existingY) <= yTolerance) {
+          matchedY = existingY;
+          break;
+        }
+      }
+      
+      if (matchedY === null) {
+        matchedY = y;
+        lines[matchedY] = [];
+      }
+      
+      lines[matchedY].push({
+        text: item.str,
+        x: x,
+        y: y,
+        width: item.width || 0,
+        height: item.height || 0,
+        rotation: rotation,
+        fontName: item.fontName || ""
+      });
+    });
+
+    // Sort lines by Y (top to bottom)
+    var sortedYs = Object.keys(lines).map(Number).sort(function (a, b) { return a - b; });
+    
+    var outputLines = [];
+    sortedYs.forEach(function (y) {
+      var lineItems = lines[y];
+      // Sort items by X (left to right)
+      lineItems.sort(function (a, b) { return a.x - b.x; });
+      
+      var lineText = "";
+      var lastX = null;
+      
+      lineItems.forEach(function (item) {
+        if (lastX !== null && item.x > lastX + 5) {
+          // Add spacing based on gap
+          var gap = item.x - lastX;
+          var spaces = Math.max(1, Math.round(gap / 8)); // approximate character width
+          lineText += " ".repeat(spaces);
+        }
+        lineText += item.text;
+        lastX = item.x + (item.width || item.text.length * 8);
+      });
+      
+      outputLines.push(lineText);
+    });
+
+    return outputLines.join("\n");
+  }
+
   /* --------------------------------------------------------------- render */
 
   function render(root) {
@@ -180,7 +315,7 @@
       '<div class="field" style="margin-top:12px">' +
       '<div class="lbl"><span>options</span></div>' +
       '<div class="chk" style="margin:0"><label for="pdftext-pages"><input type="checkbox" id="pdftext-pages" checked> separate pages</label></div>' +
-      '<div class="chk" style="margin:0"><label for="pdftext-layout" style="margin-left:14px"><input type="checkbox" id="pdftext-layout" disabled> preserve layout</label></div>' +
+      '<div class="chk" style="margin:0"><label for="pdftext-layout" style="margin-left:14px"><input type="checkbox" id="pdftext-layout"> preserve layout (PDF.js)</label></div>' +
       '</div>' +
       "</div>" +
       "</div>" +
@@ -215,7 +350,8 @@
       fileSize: 0,
       pageCount: 0,
       charCount: 0,
-      extracted: ""
+      extracted: "",
+      useLayout: false
     };
 
     /* ------------------------------------------------------------- main */
@@ -282,53 +418,69 @@
 
       state.pageCount = pages.length;
 
-      /* Extract text from each page. */
-      var allText = [];
-      for (var pi = 0; pi < pages.length; pi++) {
-        var pageNum = pages[pi];
-        var contentRefs = getPageContents(pageNum, objs);
-        var pageText = [];
-        for (var ci = 0; ci < contentRefs.length; ci++) {
-          var contentNum = contentRefs[ci];
-          var contentBody = objs[contentNum];
-          if (!contentBody) continue;
-          /* Find the stream data between "stream" and "endstream". */
-          var streamMatch = /stream\r?\n([\s\S]*?)\r?\nendstream/.exec(contentBody);
-          if (!streamMatch) continue;
-          var streamData = streamMatch[1];
-          var filter = dictGet(contentBody, "Filter");
-
-          var decoded;
-          if (filter && /FlateDecode/.test(filter)) {
-            var decBytes = await decompress(stringToBytes(streamData));
-            if (decBytes) {
-              decoded = bytesToString(decBytes);
-            } else {
-              decoded = streamData;
-            }
-          } else {
-            decoded = streamData;
-          }
-
-          var texts = extractTextFromStream(decoded);
-          pageText = pageText.concat(texts);
-        }
-        var pageStr = pageText.join(" ");
-        if (state.separatePages.checked) {
-          allText.push("=== Page " + (pi + 1) + " ===");
-          allText.push(pageStr);
-          allText.push("");
+      var allText = "";
+      try {
+        if (state.useLayout) {
+          // Use PDF.js for layout preservation
+          allText = await extractTextWithLayout(bytes, {
+            separatePages: state.separatePages.checked
+          });
         } else {
-          allText.push(pageStr);
+          // Use legacy regex-based extraction
+          var legacyText = [];
+          for (var pi = 0; pi < pages.length; pi++) {
+            var pageNum = pages[pi];
+            var contentRefs = getPageContents(pageNum, objs);
+            var pageText = [];
+            for (var ci = 0; ci < contentRefs.length; ci++) {
+              var contentNum = contentRefs[ci];
+              var contentBody = objs[contentNum];
+              if (!contentBody) continue;
+              /* Find the stream data between "stream" and "endstream". */
+              var streamMatch = /stream\r?\n([\s\S]*?)\r?\nendstream/.exec(contentBody);
+              if (!streamMatch) continue;
+              var streamData = streamMatch[1];
+              var filter = dictGet(contentBody, "Filter");
+
+              var decoded;
+              if (filter && /FlateDecode/.test(filter)) {
+                var decBytes = await decompress(stringToBytes(streamData));
+                if (decBytes) {
+                  decoded = bytesToString(decBytes);
+                } else {
+                  decoded = streamData;
+                }
+              } else {
+                decoded = streamData;
+              }
+
+              var texts = extractTextFromStream(decoded);
+              pageText = pageText.concat(texts);
+            }
+            var pageStr = pageText.join(" ");
+            if (state.separatePages.checked) {
+              legacyText.push("=== Page " + (pi + 1) + " ===");
+              legacyText.push(pageStr);
+              legacyText.push("");
+            } else {
+              legacyText.push(pageStr);
+            }
+          }
+          allText = legacyText.join("\n").replace(/\n{3,}/g, "\n\n").replace(/\n+$/, "");
         }
+      } catch (e) {
+        console.error("PDF processing error:", e);
+        TK.toast("PDF processing failed: " + e.message);
+        return;
       }
 
-      state.extracted = allText.join("\n").replace(/\n{3,}/g, "\n\n").replace(/\n+$/, "");
+      state.extracted = allText;
       state.charCount = state.extracted.length;
 
       el.out.textContent = state.extracted;
       el.stat.textContent = state.pageCount + " page" + (state.pageCount === 1 ? "" : "s") +
-        " · " + state.charCount + " characters";
+        " · " + state.charCount + " characters" +
+        (state.useLayout ? " (layout preserved)" : "");
 
       el.copy.disabled = !state.extracted;
       el.download.disabled = !state.extracted;
@@ -353,18 +505,30 @@
       }
     });
 
+    el.preserveLayout.addEventListener("change", function () {
+      state.useLayout = this.checked;
+      if (state.fileName) {
+        // Re-process with new setting
+        loadFileAsBytes(el.fileInput.files[0]).then(function (bytes) {
+          processPdf(bytes, state.fileName, state.fileSize);
+        });
+      }
+    });
+
     el.clear.addEventListener("click", function () {
       state.fileName = null;
       state.fileSize = 0;
       state.pageCount = 0;
       state.charCount = 0;
       state.extracted = "";
+      state.useLayout = false;
       el.fileInput.value = "";
       el.info.textContent = "—";
       el.out.textContent = "";
       el.stat.textContent = "—";
       el.copy.disabled = true;
       el.download.disabled = true;
+      el.preserveLayout.checked = false;
     });
 
     el.copy.addEventListener("click", function () {
@@ -397,12 +561,18 @@
     "structure, walks the page tree, decompresses content streams (FlateDecode " +
     "via the browser's CompressionStream API) and pulls out the rendered text " +
     "strings from Tj and TJ operators.</p>" +
+    "<p><b>Layout preservation (PDF.js).</b> When the \"Preserve layout\" option " +
+    "is enabled, the tool uses <a href=\"https://mozilla.github.io/pdf.js/\" target=\"_blank\" rel=\"noopener\">PDF.js</a> " +
+    "to extract text with position information. Text items are grouped by their " +
+    "Y coordinates (lines) and sorted by X coordinates (left-to-right), " +
+    "reconstructing the visual layout including columns and spacing.</p>" +
     "<p><b>Limitations.</b> Works best on digitally-created PDFs (Word, web " +
     "pages, etc.) where text is stored as Unicode strings. Scanned PDFs " +
     "(images) and PDFs with custom font encodings may produce incomplete or " +
-    "garbled output. Layout preservation is not supported in this version.</p>" +
+    "garbled output. The legacy mode (layout off) uses regex-based extraction " +
+    "which is faster but loses all layout information.</p>" +
     "<p><b>Privacy.</b> Everything happens in this tab. Nothing is uploaded " +
-    "or stored.</p>";
+    "or stored. PDF.js is loaded from a CDN when layout mode is first used.</p>";
 
   TK.mount("pdf-text", render);
 })();

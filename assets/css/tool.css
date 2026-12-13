@@ -962,6 +962,12 @@ html[data-theme="light"] .out--well {
   color: var(--ink);
 }
 
+.callout[data-tone="warn"] {
+  border-color: var(--warn-line);
+  background: var(--warn-soft);
+  color: var(--ink);
+}
+
 /* file drop */
 
 .drop {

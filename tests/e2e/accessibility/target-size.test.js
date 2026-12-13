@@ -15,7 +15,6 @@
    ========================================================================== */
 
 const { test, expect } = require("@playwright/test");
-
 const BASE_URL = process.env.TEST_BASE_URL || "http://127.0.0.1:9876";
 
 const VIEWPORT = { width: 390, height: 844 };
@@ -93,64 +92,69 @@ const MEASURE = function (selectors) {
   };
 };
 
-test("every target on the home page meets SC 2.5.8", async ({ page }) => {
-  await page.setViewportSize(VIEWPORT);
-  await page.goto(BASE_URL + "/");
-  await page.waitForFunction(() => document.documentElement.getAttribute("data-tb-ready") === "true");
+/* The shared masthead, sidebar, footer and filter need one rendered category. */
+const TARGET_PAGES = ["/tools/text.html"];
 
-  const result = await page.evaluate(MEASURE, [
-    "#footer a", "#footer button", "#masthead a", "#masthead button", "#masthead input"
-  ]);
-  expect(result.count).toBeGreaterThan(10);
-  expect(result.offenders, result.offenders.join("\n")).toEqual([]);
-});
+for (const p of TARGET_PAGES) {
+  test(`${p} every target meets SC 2.5.8`, async ({ page }) => {
+    await page.setViewportSize(VIEWPORT);
+    await page.goto(BASE_URL + p);
+    await page.waitForFunction(() => document.documentElement.getAttribute("data-tb-ready") === "true");
 
-test("the sidebar targets meet SC 2.5.8", async ({ page }) => {
-  await page.setViewportSize(VIEWPORT);
-  await page.goto(BASE_URL + "/");
-  await page.waitForFunction(() => document.documentElement.getAttribute("data-tb-ready") === "true");
-  await page.click("#tb-sidebar-toggle");
-  await page.waitForTimeout(400);
-
-  const result = await page.evaluate(MEASURE, ["#tb-sidebar a", "#tb-sidebar button"]);
-  expect(result.count).toBeGreaterThan(10);
-  expect(result.offenders, result.offenders.join("\n")).toEqual([]);
-});
-
-test("the footer's link lists give every link a 24 px target", async ({ page }) => {
-  await page.setViewportSize(VIEWPORT);
-  await page.goto(BASE_URL + "/");
-  await page.waitForFunction(() => document.documentElement.getAttribute("data-tb-ready") === "true");
-
-  /* The links in the footer's lists. The one link inside the sentence in
-     the footer base line is left alone: SC 2.5.8 excepts targets that are
-     in a sentence, because their size is set by the line height. */
-  const links = await page.evaluate(function () {
-    const out = [];
-    document.querySelectorAll("#footer .footer-cols a, #footer nav a").forEach(function (a) {
-      const r = a.getBoundingClientRect();
-      out.push({ text: (a.textContent || "").trim().slice(0, 24), h: Math.round(r.height), w: Math.round(r.width) });
-    });
-    return out;
+    const result = await page.evaluate(MEASURE, [
+      "#footer a", "#footer button", "#masthead a", "#masthead button", "#masthead input"
+    ]);
+    expect(result.count).toBeGreaterThan(10);
+    expect(result.offenders, result.offenders.join("\n")).toEqual([]);
   });
 
-  expect(links.length).toBeGreaterThan(20);
-  const short = links.filter(function (l) { return l.h < 24; });
-  expect(
-    short.map(function (l) { return "'" + l.text + "' " + l.w + "x" + l.h; }).join(", "),
-    "every footer list link needs a 24 px target"
-  ).toBe("");
-});
+  test(`${p} the sidebar targets meet SC 2.5.8`, async ({ page }) => {
+    await page.setViewportSize(VIEWPORT);
+    await page.goto(BASE_URL + p);
+    await page.waitForFunction(() => document.documentElement.getAttribute("data-tb-ready") === "true");
+    await page.click("#tb-sidebar-toggle");
+    await page.waitForTimeout(400);
 
-test("the category filter is a 24 px target", async ({ page }) => {
-  await page.setViewportSize(VIEWPORT);
-  await page.goto(BASE_URL + "/tools/text.html");
-  await page.waitForFunction(() => document.documentElement.getAttribute("data-tb-ready") === "true");
+    const result = await page.evaluate(MEASURE, ["#tb-sidebar a", "#tb-sidebar button"]);
+    expect(result.count).toBeGreaterThan(10);
+    expect(result.offenders, result.offenders.join("\n")).toEqual([]);
+  });
 
-  const filter = page.locator("#filter");
-  const box = await filter.boundingBox();
-  expect(box.height).toBeGreaterThanOrEqual(24);
+  test(`${p} the footer's link lists give every link a 24 px target`, async ({ page }) => {
+    await page.setViewportSize(VIEWPORT);
+    await page.goto(BASE_URL + p);
+    await page.waitForFunction(() => document.documentElement.getAttribute("data-tb-ready") === "true");
 
-  const result = await page.evaluate(MEASURE, ["#filter"]);
-  expect(result.offenders, result.offenders.join("\n")).toEqual([]);
-});
+    /* The links in the footer's lists. The one link inside the sentence in
+       the footer base line is left alone: SC 2.5.8 excepts targets that are
+       in a sentence, because their size is set by the line height. */
+    const links = await page.evaluate(function () {
+      const out = [];
+      document.querySelectorAll("#footer .footer-cols a, #footer nav a").forEach(function (a) {
+        const r = a.getBoundingClientRect();
+        out.push({ text: (a.textContent || "").trim().slice(0, 24), h: Math.round(r.height), w: Math.round(r.width) });
+      });
+      return out;
+    });
+
+    expect(links.length).toBeGreaterThan(20);
+    const short = links.filter(function (l) { return l.h < 24; });
+    expect(
+      short.map(function (l) { return "'" + l.text + "' " + l.w + "x" + l.h; }).join(", "),
+      "every footer list link needs a 24 px target"
+    ).toBe("");
+  });
+
+  test(`${p} the category filter is a 24 px target`, async ({ page }) => {
+    await page.setViewportSize(VIEWPORT);
+    await page.goto(BASE_URL + p);
+    await page.waitForFunction(() => document.documentElement.getAttribute("data-tb-ready") === "true");
+
+    const filter = page.locator("#filter");
+    const box = await filter.boundingBox();
+    expect(box.height).toBeGreaterThanOrEqual(24);
+
+    const result = await page.evaluate(MEASURE, ["#filter"]);
+    expect(result.offenders, result.offenders.join("\n")).toEqual([]);
+  });
+}

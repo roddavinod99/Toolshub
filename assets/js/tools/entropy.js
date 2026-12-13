@@ -227,7 +227,7 @@
     var space = 1;
     if (len > 0 && distinct > 0) {
       space = Math.pow(distinct, len);
-      space = space / penalty;
+      space = Math.max(1, Math.floor(space / penalty));
     }
 
     return {
