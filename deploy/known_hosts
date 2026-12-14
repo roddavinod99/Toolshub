@@ -1,0 +1,15 @@
+# SSH host keys for the Devstackio production VM (129.225.167.119).
+#
+# Pinned so the deploy job fails closed if the host key ever changes. The
+# fingerprints below were read from the VM over an authenticated admin session
+# and match the key OpenSSH recorded on the operator workstation:
+#
+#   256  SHA256:p/8A3nyNXUdwE/dBUDARwEh2EiRaODZu25xfRBck27Q  (ED25519)
+#   3072 SHA256:KQYqhnwQj54Lbw+8ctlSEVAx7zXFwiRDpYEUNW5X0Uw  (RSA)
+#
+# Verify with: ssh-keygen -lf deploy/known_hosts
+#
+# The plain hostname form matches port 22 only. If DEPLOY_PORT is changed,
+# replace these lines with the "[host]:port" form.
+129.225.167.119 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGGs30COavmaUxF39yN9oKuoe4JPf2KcAwv44c7QSN7w
+129.225.167.119 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCc3Y1Z1IDUdpzn5IRO8dL/Bdtu8lFqeqrsz0Qv6lApqfsuG1RO/pHq+eP6v5679J4Ww6Djo0eU8rXzpy/b8vpibfeR/B3DyQ1cT1CMx7yCJKrd62e8BrfXc82Lx8Anhh1ze/DM+xbxyAgrrv4vCvOqgJ9HZqLwz86ibrXD3XjLGGv42p8UJirqgQjmQ/ZUmIMGFt6VPuG9LqquXnK5a5vNlY5m9ktyG+HJOj6LqWLHMMIJK35u4Yhg7tNIcklUv5g+aZQBYoymItpi2JEP41HoBAUaMIGAx7Y0b6D60hYiGwrVwM6kLTdJMF4JOWWhcOQ7ExVFswAR5slD7g9EWUy1SxkpVotLjnxhnlxuKXWFv4Nauw7IYGGpJAsnUYFPOhLh6XTFec1yWE99GIbOv1dmvK7/03uPAoS/oFmvPiKeKe1bb/hjgzFwhYYkyxJOPNR+dV5f7As7R+GkpzCHG8TLrKtbg3wm0+jJwU6u+5ij6ic+/ssoS9Ji0DMrQ7ApXrU=

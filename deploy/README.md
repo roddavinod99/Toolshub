@@ -3,9 +3,12 @@
 This repository is a hybrid static + API site: the static files plus a Node
 server (`server.js`) that proxies `/api/*`. Serve **only** the packaged release
 from `/srv/devstackio/current/public`, never the release parent or source checkout.
-The example `Caddyfile` initially serves `www` only; decide separately whether
-the apex and existing `tools` hostname should redirect, and preserve `{uri}`
-if they do.
+
+Production is deployed **only by GitHub Actions** (`.github/workflows/deploy.yml`).
+A successful `CI` run on `main` produces a release; the `Deploy` workflow builds
+the bundle, ships it to the VM and swaps the live symlink. There is no manual
+release path, and a deploy still waits for the owner's approval — see
+[Deployment through GitHub Actions](#deployment-through-github-actions).
 
 ## Before any production change
 
@@ -44,6 +47,107 @@ internet ──443──▶ Caddy ──┬── static files ──▶ /srv/de
                           └── /api/* ──▶ 127.0.0.1:9876 (server.js)
 ```
 
+## Deployment through GitHub Actions
+
+`.github/workflows/deploy.yml` is the only way a release reaches the VM.
+
+**When it runs.** The `Deploy` workflow is triggered by `workflow_run` on the
+`CI` workflow. The job is gated to `workflow_run.event == 'push'`,
+`head_branch == 'main'` and `conclusion == 'success'`, so the weekly schedule,
+a manually dispatched CI run and every pull-request run are excluded. A pull
+request can therefore never reach the production host with the deploy secrets.
+The workflow can also be started by hand from the Actions tab.
+
+**The approval gate.** The job declares `environment: production`. That
+environment is configured with:
+
+- **Required reviewers** — the owner must approve each deploy.
+- **Deployment branches and tags** — only `main` may deploy.
+- *Prevent self-review* off, so the owner can approve their own deploy.
+
+**What the job does.**
+
+1. Checks out the exact commit CI validated (`workflow_run.head_sha`, not the
+   default-branch tip) and installs dependencies on Node 26 — the runtime the
+   VM uses.
+2. `npm audit --omit=dev --audit-level=high`, `npm run package`,
+   `npm run package:check`, `npm run release:smoke`. The smoke test stages
+   `dist/`, runs `npm ci --omit=dev --ignore-scripts`, loads `sharp` and
+   `express`, walks every sitemap URL and checks the retired-URL 404 list.
+3. Builds one archive — `public/` (the packaged `dist/`), `server.js`,
+   `package.json`, `package-lock.json` — plus its SHA-256 checksum file.
+4. Uploads the archive, the checksum and `deploy/release.sh` over SSH to
+   `/home/deploy/incoming/<release-id>/` on the VM.
+5. Runs `deploy/release.sh` as the unprivileged `deploy` account. The script
+   validates the release id, verifies the checksum, asks the privileged helper
+   for a staging directory, unpacks, installs the production dependencies with
+   `npm ci --omit=dev --ignore-scripts`, proves every dependency resolves
+   inside the release and that the native modules load on this architecture,
+   then calls the helper's `publish`.
+6. Verifies the live site from the runner: `/`, `/robots.txt`, `/sitemap.xml`,
+   one tool page and `/api/health` must answer `200`; `/package.json`,
+   `/package-lock.json` and `/server.js` must answer `404`.
+7. Uploads the bundle and checksum as a workflow artifact.
+
+**Secrets** (repository-level, under *Settings → Secrets and variables →
+Actions*):
+
+| Secret | Value |
+| --- | --- |
+| `DEPLOY_HOST` | `129.225.167.119` |
+| `DEPLOY_PORT` | `22` |
+| `DEPLOY_USER` | `deploy` |
+| `DEPLOY_SSH_KEY` | the private key of the CI deploy keypair |
+
+The deploy key's public half is the only entry in the `deploy` account's
+`authorized_keys`, and it carries the `restrict` option: no PTY, no port
+forwarding, no agent forwarding. The private key never lives in the repository.
+
+**Host key pinning.** The job uses `deploy/known_hosts` with
+`StrictHostKeyChecking=yes`, so a changed host key fails the deploy instead of
+being accepted silently. Verify the pinned fingerprints against the VM with
+`ssh-keygen -lf deploy/known_hosts`.
+
+## The deploy account and the privileged helper
+
+The `deploy` system account is the only identity the CI job can use. It has
+no password and no interactive shell session; it can run exactly one command
+with sudo:
+
+```
+deploy ALL=(root) NOPASSWD: /usr/local/sbin/devstackio-release
+```
+
+`/usr/local/sbin/devstackio-release` is root-owned and is the only place where
+the deployment touches root. It accepts a fixed set of subcommands:
+
+| Subcommand | What it does |
+| --- | --- |
+| `stage <release-id>` | Create `/srv/devstackio/staging/<release-id>` owned by `deploy` and print its path |
+| `publish <release-id>` | Move the staged tree into `releases/`, lock its permissions down, swap `current`, restart the API, reload Caddy |
+| `rollback` | Restore the release recorded in `.previous-release` |
+| `status` | Print the current release, the rollback target and the release list |
+
+The helper enforces the rules that matter:
+
+- A release id must match `[A-Za-z0-9._-]`, be at most 64 characters, contain
+  at least one alphanumeric and never be `.`, `..` or start with `-`.
+- `/srv/devstackio`, `releases/` and `staging/` must be real directories, not
+  symlinks.
+- The staged tree must contain `server.js`, `package.json`,
+  `package-lock.json` and `public/index.html`.
+- A release that is live or that is the rollback target is never overwritten.
+- After the move the tree is re-owned `root:devstackio`, made unreadable to
+  the world except for `public/`, and then asserted: `caddy` can read
+  `public/index.html`, `devstackio` can read `server.js`, and `devstackio`
+  **cannot** write `node_modules`.
+- `caddy validate` must pass before anything goes live.
+- The previous release is recorded before the symlink swap, the API service is
+  restarted (it reads `server.js` from `current` at start), and a service that
+  fails to start triggers an automatic rollback.
+
+Neither service account can write the release tree or either parent directory.
+
 ## Prepare the VM
 
 - In OCI, allow TCP 80/443 from the internet on the instance NSG or subnet
@@ -51,20 +155,19 @@ internet ──443──▶ Caddy ──┬── static files ──▶ /srv/de
   (TCP 22) to the operator's source IP. Confirm public subnet routing through
   an Internet Gateway. Do not expose any development/test port — including
   9876.
-- Point `www.devstackio.com` A record to the stable public IP. Add AAAA only
-  if IPv6 routing is configured and tested. Do not repoint existing apex or
-  `tools` records until their intended behavior is confirmed.
+- Point `www.devstackio.com` at the stable public IP. `devstackio.com` is a
+  CNAME to `www.devstackio.com`, and the origin redirects the apex to the
+  canonical host. `tools.devstackio.com` does not resolve and is not in use.
 - Install Node.js 24 or 26 (the Active LTS lines; Node 20 reached end of
   life in April 2026) from NodeSource or the distro package. `package.json`
-  declares `"engines": { "node": ">=24" }`.
+  declares `"engines": { "node": ">=24" }`. The VM runs Node 26.
 - Install Caddy from its [official package repository](https://caddyserver.com/docs/install)
   and configure it as a managed service. Copy `deploy/Caddyfile` into the
   service's configured Caddyfile location. Validate with
   `sudo caddy validate --config /etc/caddy/Caddyfile` before reloading with
-  `sudo systemctl reload caddy`. Let Caddy manage TLS certificates. The
-  Caddyfile proxies `/api/*` to `127.0.0.1:9876` and lists the Google
-  Analytics origins in its CSP; without those the browser blocks the
-  analytics tag in production.
+  `sudo systemctl reload caddy`. The Caddyfile proxies `/api/*` to
+  `127.0.0.1:9876` and lists the Google Analytics origins in its CSP; without
+  those the browser blocks the analytics tag in production.
 - Install the API service: create its user, copy the unit, enable it.
 
   ```sh
@@ -86,89 +189,109 @@ internet ──443──▶ Caddy ──┬── static files ──▶ /srv/de
   of the fresh staging directory during installation. Neither service
   account should have write access to the release or either parent.
 
+## TLS: the Cloudflare Origin CA certificate
+
+The origin serves a **Cloudflare Origin CA** certificate, not a public one.
+The `www` record is proxied, so an ACME HTTP-01 or TLS-ALPN-01 challenge
+cannot reach the origin at all; ACME would also break permanently if origin
+ingress is ever restricted to Cloudflare's IP ranges. The Origin CA
+certificate is the documented way to serve a proxied origin and works with
+SSL/TLS mode **Full (strict)**.
+
+The certificate and key live at `/etc/caddy/tls/devstackio-origin.pem` and
+`/etc/caddy/tls/devstackio-origin.key`, and the Caddyfile loads them
+explicitly:
+
+```
+tls /etc/caddy/tls/devstackio-origin.pem /etc/caddy/tls/devstackio-origin.key
+```
+
+The key is `0640 root:caddy`. The certificate covers `devstackio.com` and
+`*.devstackio.com` and is valid for 15 years.
+
+**To replace or rotate it:** create a new certificate in the Cloudflare
+dashboard under *SSL/TLS → Origin Server → Origin Certificates → Create
+Certificate* ("Generate private key and CSR with Cloudflare", RSA 2048,
+hostnames `devstackio.com` and `*.devstackio.com`), then install it:
+
+```sh
+sudo install -m 0644 -o root -g root   devstackio-origin.pem /etc/caddy/tls/devstackio-origin.pem
+sudo install -m 0640 -o root -g caddy  devstackio-origin.key /etc/caddy/tls/devstackio-origin.key
+sudo caddy validate --config /etc/caddy/Caddyfile
+sudo systemctl reload caddy
+```
+
+The private key is shown only once in the dashboard. Keep a copy outside the
+repository, or generate a fresh certificate rather than losing it. Confirm the
+result with `curl -s -o /dev/null -w '%{http_code}\n' https://www.devstackio.com/`
+— `526` means Cloudflare rejected the origin certificate; `404` means the
+origin is serving and no release is live yet.
+
 ## Cloudflare security (domain edge)
 
-Before pointing DNS at the Oracle VM, configure Cloudflare as the edge proxy:
+The zone is configured as follows:
 
-1. **Add domain to Cloudflare**: Add `www.devstackio.com` (and optionally
-   `devstackio.com` and `tools.devstackio.com`) as a managed domain. Update the
-   domain registrar's nameservers to point to Cloudflare.
-2. **DNS records**: Create an `A` record for `www.devstackio.com` pointing to
-   the Oracle VM public IP. Enable the **orange-cloud (proxied)** proxy status
-   so traffic flows through Cloudflare's edge. Do the same for `devstackio.com`
-   if you plan to redirect it.
-3. **SSL/TLS encryption mode**: Set to **Full (strict)** — this encrypts traffic
-   from Cloudflare to the origin VM and validates the origin certificate.
-4. **Always Use HTTPS**: Enable so all HTTP requests are redirected to HTTPS.
-5. **Minimum TLS version**: Set to TLS 1.2 or 1.3 to reject legacy protocols.
-6. **Web Application Firewall (WAF)**: Enable the managed WAF rule set to block
+1. **DNS records**: `devstackio.com` is an `A` record pointing at the Oracle
+   VM public IP, and `www.devstackio.com` is a `CNAME` to `devstackio.com`.
+   Both are proxied (orange cloud).
+2. **SSL/TLS encryption mode**: **Full (strict)**. Cloudflare validates the
+   origin certificate, so a bad or missing certificate produces `526`.
+3. **Always Use HTTPS**: enabled, so plain HTTP is redirected at the edge.
+4. **Origin CA certificate**: created under *SSL/TLS → Origin Server* and
+   installed on the VM as described above.
+
+Still recommended, and safe to add:
+
+5. **Minimum TLS version**: set to TLS 1.2 or 1.3 to reject legacy protocols.
+6. **Web Application Firewall (WAF)**: enable the managed WAF rule set to block
    common web attacks (SQL injection, XSS, path traversal, etc.). Fine-tune
    sensitivity if false positives occur.
-7. **DDoS protection**: Ensure network-layer DDoS protection is active (enabled
+7. **DDoS protection**: ensure network-layer DDoS protection is active (enabled
    by default on Cloudflare). Configure rate limiting rules for sensitive
    endpoints if needed.
-8. **Bot management**: Enable Cloudflare bot management or bot fight mode to
+8. **Bot management**: enable Cloudflare bot management or bot fight mode to
    block malicious automated traffic.
-9. **Disable direct origin access**: In OCI, restrict inbound TCP 80/443 to
+9. **Disable direct origin access**: in OCI, restrict inbound TCP 80/443 to
    Cloudflare IP ranges only (obtain from
    https://www.cloudflare.com/ips/). This ensures all traffic passes through
    Cloudflare and bypassing the proxy is not possible.
 
 ## Oracle VM hardening
 
-- **Guest firewall**: In addition to OCI NSG/security lists, configure the VM's
-  host firewall (e.g., `ufw` or `firewalld`) to allow only TCP 80/443 inbound
-  and restrict SSH (TCP 22) to the operator's source IP.
-- **SSH hardening**: Use key-based authentication only, disable password
+- **Guest firewall**: the guest already accepts TCP 22/80/443 and rejects the
+  rest. Do not install `ufw` on an Oracle image without checking the rule set
+  first — replacing the existing `iptables` rules can lock out SSH.
+- **SSH hardening**: use key-based authentication only, disable password
   authentication, disable root login, and change the default SSH port if
   desired.
-- **Automatic security updates**: Enable unattended security updates for the OS
+- **Automatic security updates**: enable unattended security updates for the OS
   and installed packages.
-- **Fail2ban**: Optionally install Fail2ban to block repeated SSH login
-  failures.
+- **Fail2ban**: enable Fail2ban to block repeated SSH login failures.
 
 ## Release and rollback
 
-Run from the verified bundle directory on the target VM as the deploy
-operator. Replace `RELEASE_ID` with a unique identifier. Install on the
-target architecture before locking down permissions. Do not copy a workstation's
-`node_modules`. On the first migration, load the new Caddy root **before**
-switching links, or take the old site offline during the change. Never point
-the old Caddy root at the new layout.
+A release is identified by the commit SHA it was built from. The live release
+is `/srv/devstackio/current`, a symlink into `/srv/devstackio/releases/`, and
+the release to fall back to is recorded in `/srv/devstackio/.previous-release`.
+
+**Deploying** is done by GitHub Actions only — push to `main`, let `CI` pass,
+approve the `production` deployment, and the `Deploy` workflow does the rest.
+Do not copy files to the VM by hand and do not restart Caddy or the API service
+around a release; the helper owns that sequence.
+
+**Rolling back** is also done by the helper, as the `deploy` account:
 
 ```sh
-set -eu
-release=/srv/devstackio/releases/RELEASE_ID
-sudo mkdir -m 0700 "$release"
-sudo chown "$(id -u):$(id -g)" "$release"
-cp -R dist "$release/public"
-cp server.js package.json package-lock.json "$release/"
-(cd "$release" && npm ci --omit=dev --ignore-scripts && node -e 'require("sharp"); require("express")')
-sudo chown -R root:devstackio "$release"
-sudo chmod -R u=rwX,g=rX,o= "$release"
-sudo chmod 0751 "$release"
-sudo chmod -R a+rX "$release/public"
-sudo -u caddy test -r "$release/public/index.html"
-sudo -u devstackio test -r "$release/server.js"
-sudo -u devstackio test ! -w "$release/node_modules"
+sudo /usr/local/sbin/devstackio-release status
+sudo /usr/local/sbin/devstackio-release rollback
 ```
 
-Then atomically switch the link and restart the API service (it reads `server.js`
-from `current` at start, so a new release is not live until it restarts):
-
-```sh
-cd /srv/devstackio
-sudo ln -s "$release" current.next
-sudo mv -Tf current.next current
-sudo systemctl restart devstackio-api
-```
-
-Record the previous `current` target before switching. To roll back, set
-`release` to that previous absolute path and repeat the link commands.
-Restore the matching service unit, run `sudo systemctl daemon-reload` and
-restart the API. Restore the matching validated Caddyfile and reload Caddy
-only after switching back. If DNS was changed, determine whether it
-also needs to be reverted.
+The rollback restores the recorded previous release, restarts the API and
+reloads Caddy. Record the previous `current` target before switching. If a
+service unit or the Caddyfile changed with the release, restore the matching
+unit, run `sudo systemctl daemon-reload` and restart the API. Restore the
+matching validated Caddyfile and reload Caddy only after switching back. If
+DNS was changed, determine whether it also needs to be reverted.
 
 After switching, verify HTTPS and certificate, homepage, representative tool
 and legal pages, `robots.txt`, `sitemap.xml`, missing-path 404, redirects, and
