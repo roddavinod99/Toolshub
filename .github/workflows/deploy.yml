@@ -8,6 +8,9 @@ on:
 
 permissions:
   contents: read
+  # Reading the CI workflow's runs is what lets a manually dispatched deploy
+  # confirm that this exact commit already passed CI.
+  actions: read
 
 # One production release at a time. A release that is already running is
 # never cancelled halfway through the symlink swap.
@@ -38,6 +41,27 @@ jobs:
       DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
 
     steps:
+      - name: Require a successful CI run for this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # The workflow_run trigger already guarantees this: the job only runs
+          # for a CI run that concluded "success" on this exact commit. A
+          # manually dispatched run has to check for itself, so a commit whose
+          # unit or E2E tests failed can never be promoted.
+          if [ "$GITHUB_EVENT_NAME" = "workflow_run" ]; then
+            echo "Triggered by a successful CI run on $RELEASE_SHA."
+            exit 0
+          fi
+          conclusion=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$RELEASE_SHA&status=completed&per_page=20" \
+            --jq '.workflow_runs | map(select(.name == "CI")) | .[0].conclusion // "none"')
+          echo "Latest CI conclusion for $RELEASE_SHA: $conclusion"
+          [ "$conclusion" = "success" ] || {
+            echo "No successful CI run for $RELEASE_SHA; refusing to deploy."
+            exit 1
+          }
+
       - name: Checkout the validated commit
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
