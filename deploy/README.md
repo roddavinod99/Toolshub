@@ -21,8 +21,8 @@ release path, and a deploy still waits for the owner's approval — see
    `npm run package`, then `npm run package:check` on that exact snapshot.
    Stop if any check fails. Do not install Chromium or the test dependencies
    on the production VM; after promotion run only the read-only checks below.
-   Run `npm run release:smoke` and both Lighthouse profiles per
-   [the deployment checklist](../docs/DEPLOYMENT-CHECKLIST.md) before promotion.
+   Run `npm run release:smoke` before promotion. Full Lighthouse profiles
+   run weekly and on manual CI dispatch.
 3. Verify the packaged release contains only intended public files:
    `npm run package` builds `dist/` from an allow-list and
    `npm run package:check` asserts the result. Stage `dist/`, `server.js`,
@@ -52,7 +52,11 @@ internet ──443──▶ Caddy ──┬── static files ──▶ /srv/de
 `.github/workflows/deploy.yml` is the only way a release reaches the VM.
 
 **When it runs.** The `Deploy` workflow is triggered by `workflow_run` on the
-`CI` workflow. The job is gated to `workflow_run.event == 'push'`,
+`CI` workflow on `main`. CI skips changes confined to root Markdown files,
+Markdown under `docs/`, and `deploy/README.md`. Revisit these path filters
+before making CI a required PR check: skipped workflows can stay pending.
+Newer pushes supersede older CI runs on the same PR or on `main`.
+The deploy job is gated to `workflow_run.event == 'push'`,
 `head_branch == 'main'` and `conclusion == 'success'`, so the weekly schedule,
 a manually dispatched CI run and every pull-request run are excluded. A pull
 request can therefore never reach the production host with the deploy secrets.
@@ -75,16 +79,16 @@ environment is configured with:
    `dist/`, runs `npm ci --omit=dev --ignore-scripts`, loads `sharp` and
    `express`, walks every sitemap URL and checks the retired-URL 404 list.
 3. Builds one archive — `public/` (the packaged `dist/`), `server.js`,
-   `package.json`, `package-lock.json` — plus its SHA-256 checksum file.
-4. Checks the running origin CSP over SSH (see below), then uploads the
-   archive, the checksum and `deploy/release.sh` over SSH to
+   `package.json`, `package-lock.json` and `Caddyfile` — plus its SHA-256 checksum.
+4. Uploads the archive, the checksum and `deploy/release.sh` over SSH to
    `/home/deploy/incoming/<release-id>/` on the VM.
 5. Runs `deploy/release.sh` as the unprivileged `deploy` account. The script
    validates the release id, verifies the checksum, asks the privileged helper
    for a staging directory, unpacks, installs the production dependencies with
    `npm ci --omit=dev --ignore-scripts`, proves every dependency resolves
    inside the release and that the native modules load on this architecture,
-   then calls the helper's `publish`.
+   then calls `devstackio-publish` to publish the application and activate
+   the matching Caddyfile. The origin CSP is checked after reload.
 6. Uploads the bundle and checksum as a workflow artifact.
 
 `deploy/build-release.sh`, `install-release.sh`, `activate.sh` and
@@ -130,15 +134,15 @@ being accepted silently. Verify the pinned fingerprints against the VM with
 ## The deploy account and the privileged helper
 
 The `deploy` system account is the only identity the CI job can use. It has
-no password and no interactive shell session; it can run exactly one command
-with sudo:
+no password and no interactive shell session. Limit sudo to the installed
+helpers (see the one-time installation below):
 
 ```
-deploy ALL=(root) NOPASSWD: /usr/local/sbin/devstackio-release
+deploy ALL=(root) NOPASSWD: /usr/local/sbin/devstackio-release stage *, /usr/local/sbin/devstackio-release status, /usr/local/sbin/devstackio-publish
 ```
 
-`/usr/local/sbin/devstackio-release` is root-owned and is the only place where
-the deployment touches root. It accepts a fixed set of subcommands:
+`/usr/local/sbin/devstackio-release` is the existing root-owned helper.
+The publisher calls its `publish` and `rollback` subcommands as root:
 
 | Subcommand | What it does |
 | --- | --- |
@@ -332,35 +336,39 @@ visitor's browser either. If the cache rule is ever edited, re-check
 `cf-cache-status` on a response: `BYPASS` or `REVALIDATED` is correct, `HIT`
 with a growing `Age` is not.
 
-## Updating the origin CSP
+## One-time Caddy publisher installation
 
-Before upload, the workflow requests the resizer from Caddy on VM loopback
-and compares its enforced policy to `deploy/Caddyfile`. This catches a missed
-reload without relying on Cloudflare. The deploy account cannot install config.
-The check requires a working origin with the resizer already published.
+Before approving the first new deployment, an operator must install the
+publisher on an **existing** host with a working `current` release. First
+test on staging. Compare the approved `deploy/Caddyfile` with the host's
+configuration and reconcile any host-specific settings in the repo. Every
+deployment replaces the whole file. Review config changes as infrastructure
+changes: they control what the web server serves. Keep TLS keys on the VM.
 
-For a policy change, an operator should first compare the approved commit's
-`deploy/Caddyfile` with `/etc/caddy/Caddyfile`. Preserve any host-specific
-settings. For image uploads, add `blob:` to `img-src` and set `worker-src 'self';`
-as in the repository. Keep the existing script restrictions.
-
-On the VM, back up the current file, edit, then validate before reloading:
+From a trusted operator-owned copy of the reviewed `deploy/` files (never
+the deploy account's incoming directory), run:
 
 ```sh
-backup="/etc/caddy/Caddyfile.bak.$(date +%s)"
-sudo cp -a /etc/caddy/Caddyfile "$backup" && sudoedit /etc/caddy/Caddyfile
-sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
-curl -q -kfsS --noproxy '*' --max-time 10 --resolve www.devstackio.com:443:127.0.0.1 \
-  -D - -o /dev/null https://www.devstackio.com/tools/image/resize.html | grep -i '^content-security-policy:'
+sudo install -o root -g root -m 0755 publish-with-caddy.sh /usr/local/sbin/devstackio-publish
+sudo install -o root -g root -m 0644 check-origin-csp.js /usr/local/sbin/devstackio-check-origin-csp.js
+sudo visudo
+sudo visudo -c
 ```
 
-Use `-k` only for this loopback check with the Cloudflare Origin CA certificate.
-Check the public page in a fresh browser too: load a PNG in Resize and
-Compress, verify the source dimensions and export an image. If the origin
-matches but the public policy differs, inspect edge response rules.
-If validation, reload or service checks fail, restore the backup in the same
-shell with `sudo cp -a "$backup" /etc/caddy/Caddyfile`, validate and reload
-again. Retry the deployment once the origin serves the expected policy.
+Replace the old deploy rule wherever it is defined (use `visudo -f` for
+a drop-in) with the rule above. Confirm `sudo -l -U deploy` and that the
+existing helper preserves `Caddyfile` as a root-owned regular file during
+publish. The `caddy` account needs `/usr/bin/node`, `/usr/bin/caddy` and read
+access to its TLS files. Confirm the service loads `/etc/caddy/Caddyfile`.
+Only changes to the helpers themselves require another operator installation.
+
+After the existing helper activates the app, the publisher saves the old
+config as `/etc/caddy/Caddyfile.previous`, validates the new one as `caddy`,
+replaces the file and reloads the service. It compares the resizer's loopback
+response with the installed policy. Validation, reload or verification failure
+triggers restoration of both the old config and the previous release.
+On staging, verify successful reload and force a mismatched policy to test
+rollback. On production, load a PNG in Resize and Compress and export it.
 
 ## Verifying a release
 
@@ -421,15 +429,13 @@ around a release; the helper owns that sequence.
 
 ```sh
 sudo /usr/local/sbin/devstackio-release status
-sudo /usr/local/sbin/devstackio-release rollback
+sudo /usr/local/sbin/devstackio-publish rollback
 ```
 
-The rollback restores the recorded previous release, restarts the API and
-reloads Caddy. Record the previous `current` target before switching. If a
-service unit or the Caddyfile changed with the release, restore the matching
-unit, run `sudo systemctl daemon-reload` and restart the API. Restore the
-matching validated Caddyfile and reload Caddy only after switching back. If
-DNS was changed, determine whether it also needs to be reverted.
+The publisher restores the validated backup and calls the original helper
+to switch back and restart the API, then reloads Caddy. Use this paired rollback
+only after a successful publication with the new wrapper. For older releases,
+an operator must restore the corresponding config and use the original helper.
 
 After switching, verify HTTPS and certificate, homepage, representative tool
 and legal pages, `robots.txt`, `sitemap.xml`, missing-path 404, redirects, and

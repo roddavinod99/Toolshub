@@ -3,6 +3,7 @@ name: Deploy
 on:
   workflow_run:
     workflows: ['CI']
+    branches: [main]
     types: [completed]
   workflow_dispatch:
 
@@ -96,8 +97,9 @@ jobs:
           mkdir bundle
           mv dist bundle/public
           cp server.js package.json package-lock.json bundle/
+          cp deploy/Caddyfile bundle/
           tar --owner=0 --group=0 --numeric-owner -czf "release-$RELEASE_SHA.tar.gz" \
-            -C bundle public server.js package.json package-lock.json
+            -C bundle public server.js package.json package-lock.json Caddyfile
           sha256sum "release-$RELEASE_SHA.tar.gz" > "release-$RELEASE_SHA.tar.gz.sha256"
           cat "release-$RELEASE_SHA.tar.gz.sha256"
 
@@ -114,7 +116,7 @@ jobs:
           chmod 600 ~/.ssh/known_hosts
           ssh-keygen -lf ~/.ssh/known_hosts
 
-      - name: Verify origin CSP and upload the release
+      - name: Upload the release
         run: |
           set -euo pipefail
           common=(-i "$HOME/.ssh/deploy_key"
@@ -123,17 +125,13 @@ jobs:
                   -o IdentitiesOnly=yes
                   -o BatchMode=yes
                   -o ConnectTimeout=20)
-          # Loopback only: the VM uses an Origin CA certificate and the edge adds nonces.
-          ssh "${common[@]}" -p "$DEPLOY_PORT" "$DEPLOY_USER@$DEPLOY_HOST" \
-            'curl -q -kfsS --noproxy "*" --max-time 10 --resolve www.devstackio.com:443:127.0.0.1 -D - -o /dev/null https://www.devstackio.com/tools/image/resize.html' \
-            | node deploy/check-origin-csp.js
           ssh "${common[@]}" -p "$DEPLOY_PORT" "$DEPLOY_USER@$DEPLOY_HOST" \
             "mkdir -p /home/deploy/incoming/$RELEASE_SHA"
           scp "${common[@]}" -P "$DEPLOY_PORT" \
             "release-$RELEASE_SHA.tar.gz" "release-$RELEASE_SHA.tar.gz.sha256" deploy/release.sh \
             "$DEPLOY_USER@$DEPLOY_HOST:/home/deploy/incoming/$RELEASE_SHA/"
 
-      - name: Install the release
+      - name: Publish release, reload Caddy and verify origin CSP
         run: |
           set -euo pipefail
           common=(-i "$HOME/.ssh/deploy_key"

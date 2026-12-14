@@ -3,7 +3,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 
-const config = fs.readFileSync(path.join(__dirname, "Caddyfile"), "utf8");
+const config = fs.readFileSync(process.argv[2] || path.join(__dirname, "Caddyfile"), "utf8");
 const expected = /^[ \t]*Content-Security-Policy[ \t]+"([^"]+)"/m.exec(config)?.[1];
 const headers = fs.readFileSync(0, "utf8").split(/\r?\n/);
 // Browsers enforce all CSP headers together; a second stale one still blocks uploads.
