@@ -189,7 +189,7 @@
       var from = backwards ? b : a;
       var to = backwards ? a : b;
 
-      var totalDays = TDA.daysBetween(from, to);
+      var totalDays = TDA.daysBetween(from, to) + 1;
       var weeks = Math.floor(totalDays / 7);
       var leftover = totalDays % 7;
       var cal = TDA.calendarDiff(from, to);
@@ -234,7 +234,7 @@
         "\nworking days: " +
         TK.fmt(biz, 0) +
         " of " +
-        TK.fmt(totalDays + 1, 0) +
+        TK.fmt(totalDays, 0) +
         " dates in the range" +
         "\nboth ends of the range are counted";
 
