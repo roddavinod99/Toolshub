@@ -230,7 +230,38 @@
 
     el.download.addEventListener("click", function () {
       if (!state.text) return TK.toast("Nothing to download yet");
-      TK.download("csp-header.txt", state.text, "text/plain;charset=utf-8");
+      /* Save CSP header directly to disk via File System Access API (Chromium),
+         falling back to a regular download. */
+      if (TK.chromium.fileSystem) {
+        window.showSaveFilePicker({
+          suggestedName: "csp-header.txt",
+          types: [{ description: "Text file", accept: { "text/plain": [".txt"] } }]
+        }).then(function (handle) {
+          return handle.createWritable().then(function (writable) {
+            return writable.write(state.text).then(function () {
+              return writable.close();
+            });
+          });
+        }).then(function () {
+          TK.toast("CSP header saved to disk");
+        }).catch(function (err) {
+          if (err.name !== "AbortError") {
+            TK.download("csp-header.txt", state.text, "text/plain;charset=utf-8");
+            TK.toast("Could not save to disk, downloaded instead");
+          }
+        });
+      } else {
+        TK.download("csp-header.txt", state.text, "text/plain;charset=utf-8");
+      }
+    });
+
+    /* Share CSP header via Web Share API (Chromium/Android). */
+    el.copy.addEventListener("click", function () {
+      if (!state.text) return TK.toast("Nothing to copy yet");
+      if (navigator.share) {
+        navigator.share({ title: "CSP Header", text: state.text, url: window.location.href }).catch(function () {});
+      }
+      TK.copyFrom(el.copy, state.text);
     });
 
     build();

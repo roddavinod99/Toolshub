@@ -392,6 +392,38 @@
       el.a.focus();
     });
 
+    /* Open JSON from disk via File System Access API (Chromium). */
+    var openJsonFromDisk = document.createElement("button");
+    openJsonFromDisk.type = "button";
+    openJsonFromDisk.className = "btn btn--quiet btn--sm";
+    openJsonFromDisk.textContent = "open from disk…";
+    openJsonFromDisk.title = "Open a JSON file directly from disk (Chromium)";
+    openJsonFromDisk.addEventListener("click", function () {
+      if (!TK.chromium.fileSystem) {
+        TK.toast("File System Access API not available in this browser");
+        return;
+      }
+      window.showOpenFilePicker({
+        types: [{ description: "JSON files", accept: { "application/json": [".json"] } }],
+        multiple: false
+      }).then(function (handles) {
+        if (!handles.length) return;
+        return handles[0].getFile();
+      }).then(function (file) {
+        return file.text();
+      }).then(function (text) {
+        el.a.value = text;
+        var r = parseJson(text);
+        state.a = r;
+        el.countA.textContent = text.length + " chars";
+        if (r.error) el.countA.textContent += " — " + r.error;
+        renderOutput();
+      }).catch(function (err) {
+        if (err.name !== "AbortError") TK.toast("Could not open file: " + err.message);
+      });
+    });
+    el.a.parentNode.insertBefore(openJsonFromDisk, el.a.nextSibling);
+
     root.querySelector("#jfa-repair-a").addEventListener("click", function () {
       var r = parseJson(el.a.value);
       if (r.value && r.error && r.error.indexOf("Repaired") === 0) {
@@ -464,7 +496,39 @@
       }
       var text = el.out.textContent || el.out.innerText;
       if (!text) return TK.toast("Nothing to download");
-      TK.download(name, text, mime);
+      /* Save JSON directly to disk via File System Access API (Chromium),
+         falling back to a regular download. */
+      if (TK.chromium.fileSystem) {
+        window.showSaveFilePicker({
+          suggestedName: name,
+          types: [{ description: mime === "application/json" ? "JSON file" : "CSV file", accept: { [mime]: [mode === "csv" ? ".csv" : mode === "minified" ? ".min.json" : ".json"] } }]
+        }).then(function (handle) {
+          return handle.createWritable().then(function (writable) {
+            return writable.write(text).then(function () {
+              return writable.close();
+            });
+          });
+        }).then(function () {
+          TK.toast("Saved to disk");
+        }).catch(function (err) {
+          if (err.name !== "AbortError") {
+            TK.download(name, text, mime);
+            TK.toast("Could not save to disk, downloaded instead");
+          }
+        });
+      } else {
+        TK.download(name, text, mime);
+      }
+    });
+
+    /* Share JSON output via Web Share API (Chromium/Android). */
+    root.querySelector("#jfa-copy").addEventListener("click", function () {
+      var text = el.out.textContent || el.out.innerText;
+      if (!text) return TK.toast("Nothing to copy");
+      if (navigator.share) {
+        navigator.share({ title: "JSON output", text: text, url: window.location.href }).catch(function () {});
+      }
+      TK.copyFrom(this, text);
     });
 
     /* initial */

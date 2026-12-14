@@ -936,6 +936,181 @@
     });
   }
 
+  /* ----------------------------------------------------------- broadcast channel */
+
+  /* Keep theme/contrast/keyboard settings in sync across open tabs of this
+     site using the Broadcast Channel API. When a reader changes their choice
+     in one tab, other tabs follow automatically. Guarded so unit tests that
+     load site.js without toolkit.js don't break. */
+  if (typeof TK !== "undefined" && TK.broadcastChannel) {
+    TK.onBroadcast("theme", function (theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      TK.paintThemeColor(theme);
+    });
+    TK.onBroadcast("contrast", function (contrast) {
+      document.documentElement.setAttribute("data-contrast", contrast);
+    });
+    TK.onBroadcast("keys", function (on) {
+      document.body.dispatchEvent(new CustomEvent("tb:keys", { bubbles: true, detail: { on: !!on } }));
+    });
+  }
+
+  /* When the theme or contrast changes in this tab, broadcast it so other
+     tabs can follow. Wrapped so the existing toggle handlers keep working. */
+  if (typeof TK !== "undefined") {
+    var _applyTheme = TK.applyTheme;
+    TK.applyTheme = function (theme, remember) {
+      _applyTheme(theme, remember);
+      if (TK.broadcastChannel) TK.broadcastChannel.postMessage({ type: "theme", payload: theme });
+    };
+    var _applyContrast = TK.applyContrast;
+    TK.applyContrast = function (contrast, remember) {
+      _applyContrast(contrast, remember);
+      if (TK.broadcastChannel) TK.broadcastChannel.postMessage({ type: "contrast", payload: contrast });
+    };
+    var _setKeys = TK.setKeys;
+    TK.setKeys = function (on) {
+      _setKeys(on);
+      if (TK.broadcastChannel) TK.broadcastChannel.postMessage({ type: "keys", payload: on });
+    };
+  }
+
+  /* ------------------------------------------------------ page lifecycle */
+
+  /* Pause and resume tool work when the page is backgrounded or foregrounded,
+     so a reader switching tabs doesn't burn CPU on image processing or other
+     work that only matters while visible. */
+  if ("addEventListener" in document) {
+    document.addEventListener("freeze", function () {
+      document.body.dispatchEvent(new CustomEvent("tb:freeze", { bubbles: true }));
+    });
+    document.addEventListener("resume", function () {
+      document.body.dispatchEvent(new CustomEvent("tb:resume", { bubbles: true }));
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") {
+        document.body.dispatchEvent(new CustomEvent("tb:pause", { bubbles: true }));
+      } else if (document.visibilityState === "visible") {
+        document.body.dispatchEvent(new CustomEvent("tb:resume", { bubbles: true }));
+      }
+    });
+  }
+
+  /* ---------------------------------------------------- view transitions */
+
+  /* Smooth transitions between tool pages. Supported in Chromium 111+. */
+  if (typeof TK !== "undefined") {
+    TK.viewTransition = function (callback) {
+      if (document.startViewTransition) {
+        return document.startViewTransition(callback);
+      }
+      callback();
+      return { finished: Promise.resolve() };
+    };
+  }
+
+  /* ------------------------------------------------------- speculation rules */
+
+  /* Prefetch tool category pages on hover so they load instantly when the
+     reader clicks. Supported in Chromium 108+. Guarded against test
+     environments where document.createElement may not exist. */
+  if (typeof document !== "undefined" && document.createElement) {
+    (function () {
+      var spec = document.createElement("meta");
+      spec.httpEquiv = "speculation-rules";
+      spec.content = JSON.stringify({
+        prefetch: [
+          {
+            source: "list",
+            urls: ["/tools/*"]
+          }
+        ],
+        prerender: []
+      });
+      document.head.appendChild(spec);
+    })();
+  }
+
+  /* ------------------------------------------------------- virtual keyboard */
+
+  if (typeof TK !== "undefined" && TK.virtualKeyboard) {
+    TK.virtualKeyboard.overlay(document.activeElement);
+  }
+
+  /* ----------------------------------------------------- picture-in-picture */
+
+  if (typeof TK !== "undefined") {
+    TK.pictureInPicture = {
+      supported: !!document.pictureInPictureEnabled,
+      request: function (element) {
+        if (!document.pictureInPictureEnabled) return Promise.reject(new Error("PiP not supported"));
+        return element.requestPictureInPicture();
+      },
+      exit: function () {
+        if (!document.pictureInPictureEnabled) return Promise.resolve();
+        return document.exitPictureInPicture();
+      },
+      toggle: function (element) {
+        if (!document.pictureInPictureEnabled) return Promise.resolve();
+        if (document.pictureInPictureElement) {
+          return document.exitPictureInPicture();
+        }
+        return element.requestPictureInPicture();
+      }
+    };
+  }
+
+  /* ------------------------------------------------------- local fonts */
+
+  if (typeof TK !== "undefined") {
+    TK.fontAccess = {
+      supported: !!window.queryLocalFonts,
+      list: function () {
+        if (!window.queryLocalFonts) return Promise.resolve([]);
+        return window.queryLocalFonts().then(function (fonts) {
+          return fonts.map(function (f) {
+            return { family: f.family, fullName: f.fullName, postscriptName: f.postscriptName, style: f.style };
+          });
+        });
+      }
+    };
+  }
+
+  /* ----------------------------------------------------- window management */
+
+  if (typeof TK !== "undefined") {
+    TK.windowManagement = {
+      supported: !!window.getScreenDetails,
+      getScreens: function () {
+        if (!window.getScreenDetails) return Promise.resolve([]);
+        return window.getScreenDetails().then(function (details) {
+          return details.screens;
+        });
+      }
+    };
+  }
+
+  /* ---------------------------------------------------- media devices */
+
+  if (typeof TK !== "undefined") {
+    TK.mediaDevices = {
+      supported: !!navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === "function",
+      cameras: function () {
+        if (!TK.mediaDevices.supported) return Promise.resolve([]);
+        return navigator.mediaDevices.enumerateDevices().then(function (devices) {
+          return devices.filter(function (d) { return d.kind === "videoinput"; });
+        });
+      },
+      capture: function (videoElement) {
+        if (!TK.mediaDevices.supported) return Promise.reject(new Error("getUserMedia not supported"));
+        return navigator.mediaDevices.getUserMedia({ video: true }).then(function (stream) {
+          videoElement.srcObject = stream;
+          return stream;
+        });
+      }
+    };
+  }
+
   window.TB_pad = pad;
   window.TB_mountSearch = mountSearch;
   window.TB_keysEnabled = keysEnabled;

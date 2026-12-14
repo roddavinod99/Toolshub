@@ -1959,11 +1959,67 @@
       );
     });
 
+    /* Share QR code via Web Share API (Chromium/Android). */
     root.querySelector("#qr-png").addEventListener("click", function () {
       if (!state.qr) return;
       var canvas = el.canvas;
       canvas.toBlob(function (blob) {
-        downloadBlob(blob, "qrcode.png");
+        if (navigator.share) {
+          var file = new File([blob], "qrcode.png", { type: "image/png" });
+          navigator.share({ files: [file], title: "QR Code", text: "QR code from DevstackIO Tools" }).catch(function () {});
+          return;
+        }
+        if (TK.chromium.fileSystem) {
+          window.showSaveFilePicker({
+            suggestedName: "qrcode.png",
+            types: [{ description: "PNG image", accept: { "image/png": [".png"] } }]
+          }).then(function (handle) {
+            return handle.createWritable().then(function (writable) {
+              return writable.write(blob).then(function () {
+                return writable.close();
+              });
+            });
+          }).then(function () {
+            TK.toast("QR code saved to disk");
+          }).catch(function (err) {
+            if (err.name !== "AbortError") {
+              downloadBlob(blob, "qrcode.png");
+              TK.toast("Could not save to disk, downloaded instead");
+            }
+          });
+        } else {
+          downloadBlob(blob, "qrcode.png");
+        }
+      }, "image/png");
+    });
+
+    root.querySelector("#qr-png").addEventListener("click", function () {
+      if (!state.qr) return;
+      var canvas = el.canvas;
+      canvas.toBlob(function (blob) {
+        /* Save QR PNG directly to disk via File System Access API (Chromium),
+           falling back to a regular download. */
+        if (TK.chromium.fileSystem) {
+          window.showSaveFilePicker({
+            suggestedName: "qrcode.png",
+            types: [{ description: "PNG image", accept: { "image/png": [".png"] } }]
+          }).then(function (handle) {
+            return handle.createWritable().then(function (writable) {
+              return writable.write(blob).then(function () {
+                return writable.close();
+              });
+            });
+          }).then(function () {
+            TK.toast("QR code saved to disk");
+          }).catch(function (err) {
+            if (err.name !== "AbortError") {
+              downloadBlob(blob, "qrcode.png");
+              TK.toast("Could not save to disk, downloaded instead");
+            }
+          });
+        } else {
+          downloadBlob(blob, "qrcode.png");
+        }
       }, "image/png");
     });
 

@@ -362,16 +362,29 @@
 
         el.download.onclick = function () {
           var blob = new Blob([pdfBytes], { type: "application/pdf" });
-          var url = URL.createObjectURL(blob);
-          var link = document.createElement("a");
-          link.href = url;
-          link.download = "images.pdf";
-          document.body.appendChild(link);
-          link.click();
-          setTimeout(function () {
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
-          }, 400);
+          /* Save directly to disk via File System Access API (Chromium),
+             falling back to a regular download. */
+          if (TK.chromium.fileSystem) {
+            window.showSaveFilePicker({
+              suggestedName: "images.pdf",
+              types: [{ description: "PDF document", accept: { "application/pdf": [".pdf"] } }]
+            }).then(function (handle) {
+              return handle.createWritable().then(function (writable) {
+                return writable.write(blob).then(function () {
+                  return writable.close();
+                });
+              });
+            }).then(function () {
+              TK.toast("PDF saved to disk");
+            }).catch(function (err) {
+              if (err.name !== "AbortError") {
+                TK.download("images.pdf", blob, "application/pdf");
+                TK.toast("Could not save to disk, downloaded instead");
+              }
+            });
+          } else {
+            TK.download("images.pdf", blob, "application/pdf");
+          }
         };
       } catch (e) {
         TK.toast("PDF build failed: " + e.message);
@@ -408,6 +421,53 @@
         })(files[i]);
       }
     });
+
+    /* Open multiple images from disk via File System Access API (Chromium). */
+    var openFromDisk = document.createElement("button");
+    openFromDisk.type = "button";
+    openFromDisk.className = "btn btn--quiet btn--sm";
+    openFromDisk.textContent = "open from disk…";
+    openFromDisk.title = "Open images directly from disk (Chromium)";
+    openFromDisk.addEventListener("click", function () {
+      if (!TK.chromium.fileSystem) {
+        el.fileInput.click();
+        return;
+      }
+      window.showOpenFilePicker({
+        types: [{ description: "Image files", accept: { "image/*": [".png",".jpg",".jpeg",".gif",".webp",".avif",".bmp",".svg",".ico"] } }],
+        multiple: true
+      }).then(function (handles) {
+        if (!handles.length) return;
+        var pending = handles.length;
+        var loaded = 0;
+        var hasError = false;
+        handles.forEach(function (handle) {
+          handle.getFile().then(function (file) {
+            loadImage(file).then(function (result) {
+              state.images.push(result);
+              loaded++;
+              if (loaded === pending && !hasError) {
+                renderList();
+                buildAndRender();
+              }
+              URL.revokeObjectURL(result.url);
+            }, function (e) {
+              hasError = true;
+              loaded++;
+              TK.toast(e.message);
+              if (loaded === pending) {
+                renderList();
+                buildAndRender();
+              }
+            });
+          });
+        });
+      }).catch(function (err) {
+        if (err.name !== "AbortError") TK.toast("Could not open files: " + err.message);
+      });
+    });
+    var fileLabel = el.fileInput.parentNode;
+    fileLabel.insertAdjacentElement("afterend", openFromDisk);
 
     el.list.addEventListener("click", function (e) {
       var btn = e.target.closest("button");

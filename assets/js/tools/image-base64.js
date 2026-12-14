@@ -472,6 +472,51 @@
       TK.download(name + ".base64.txt", lastEncode, "text/plain");
     });
 
+    /* Open image from disk via File System Access API (Chromium). */
+    el.file.addEventListener("click", function () {
+      /* Re-click on the file input after a previous selection; reset so
+         the same file can be picked again. */
+      el.file.value = "";
+    });
+    var openFromDisk = document.createElement("button");
+    openFromDisk.type = "button";
+    openFromDisk.className = "btn btn--quiet btn--sm";
+    openFromDisk.textContent = "open from disk…";
+    openFromDisk.title = "Open an image directly from disk (Chromium)";
+    openFromDisk.addEventListener("click", function () {
+      if (!TK.chromium.fileSystem) {
+        el.file.click();
+        return;
+      }
+      window.showOpenFilePicker({
+        types: [{ description: "Image files", accept: { "image/*": [".png",".jpg",".jpeg",".gif",".webp",".avif",".bmp",".svg",".ico"] } }],
+        multiple: false
+      }).then(function (handles) {
+        if (!handles.length) return;
+        return handles[0].getFile();
+      }).then(function (file) {
+        takeFile(file);
+      }).catch(function (err) {
+        if (err.name !== "AbortError") TK.toast("Could not open file: " + err.message);
+      });
+    });
+    el.drop.parentNode.insertBefore(openFromDisk, el.drop.nextSibling);
+
+    /* Share decoded image via Web Share API (Chromium/Android). */
+    el.decodeDownload.addEventListener("click", function () {
+      if (!decodeState.url) return TK.toast("Nothing to share yet");
+      if (navigator.share) {
+        fetch(decodeState.url).then(function (r) { return r.blob(); }).then(function (blob) {
+          var file = new File([blob], decodeState.name, { type: decodeState.mime || "application/octet-stream" });
+          navigator.share({ files: [file], title: decodeState.name, text: "Decoded image from DevstackIO Tools" }).catch(function () {});
+        }).catch(function () {
+          TK.download(decodeState.name, decodeState.blob, decodeState.mime || "application/octet-stream");
+        });
+      } else {
+        TK.download(decodeState.name, decodeState.blob, decodeState.mime || "application/octet-stream");
+      }
+    });
+
     el.clear.addEventListener("click", function () {
       encodeState = { dataUrl: "", file: null, dims: "—" };
       el.file.value = "";

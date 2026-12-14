@@ -42,9 +42,32 @@ self.addEventListener("activate", function (event) {
           }
         })
       );
+    }).then(function () {
+      return self.registration.navigationPreload.enable();
     })
   );
 });
+
+self.addEventListener("fetch", function (event) {
+  var url = new URL(event.request.url);
+
+  /* Navigation preload: respond with cached shell while fetching fresh
+     content in parallel. Chromium 59+. */
+  if (event.preloadResponse) {
+    event.respondWith(
+      event.preloadResponse.then(function (response) {
+        if (response) return response;
+        return fetch(event.request);
+      })
+    );
+    return;
+  }
+
+  /* Never cache API calls — always go to the network. */
+  if (url.pathname.indexOf("/api/") === 0) {
+    event.respondWith(fetch(event.request));
+    return;
+  }
 
 self.addEventListener("fetch", function (event) {
   var url = new URL(event.request.url);
@@ -77,4 +100,22 @@ self.addEventListener("fetch", function (event) {
       });
     })
   );
+});
+
+/* ------------------------------------------------- background sync */
+
+/* Retry failed tool submissions when the reader comes back online.
+   Chromium 75+. The page registers the sync tag; when the network
+   returns, the sync event fires here and we retry pending work. */
+self.addEventListener("sync", function (event) {
+  if (event.tag === "sync-tool-data") {
+    event.waitUntil(
+      /* Signal any listening page clients to retry pending submissions. */
+      self.clients.matchAll({ includeUncontrolled: true }).then(function (clients) {
+        return Promise.all(clients.map(function (client) {
+          return client.postMessage({ type: "sync-tool-data" });
+        }));
+      })
+    );
+  }
 });

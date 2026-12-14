@@ -86,6 +86,192 @@
     storageBuckets: !!(navigator.storage && typeof navigator.storage.estimate === "function")
   };
 
+  /* ----------------------------------------------------------- indexeddb */
+
+  TK.idb = (function () {
+    var db;
+    var ready = new Promise(function (resolve) {
+      if (!window.indexedDB) {
+        resolve(null);
+        return;
+      }
+      var req = indexedDB.open("devstackio", 1);
+      req.onupgradeneeded = function () {
+        var d = req.result;
+        d.createObjectStore("presets", { keyPath: "id" });
+        d.createObjectStore("history", { keyPath: "id" });
+        d.createObjectStore("drafts", { keyPath: "id" });
+      };
+      req.onsuccess = function () {
+        db = req.result;
+        resolve(db);
+      };
+      req.onerror = function () {
+        resolve(null);
+      };
+    });
+    return {
+      get: function (store, key) {
+        return ready.then(function (d) {
+          if (!d) return Promise.resolve(undefined);
+          return new Promise(function (resolve, reject) {
+            var g = d.transaction(store, "readonly").objectStore(store).get(key);
+            g.onsuccess = function () { resolve(g.result); };
+            g.onerror = function () { reject(g.error); };
+          });
+        });
+      },
+      set: function (store, key, value) {
+        return ready.then(function (d) {
+          if (!d) return Promise.resolve();
+          return new Promise(function (resolve, reject) {
+            var tx = d.transaction(store, "readwrite");
+            tx.objectStore(store).put(value, key);
+            tx.onsuccess = function () { resolve(); };
+            tx.onerror = function () { reject(tx.error); };
+          });
+        });
+      },
+      delete: function (store, key) {
+        return ready.then(function (d) {
+          if (!d) return Promise.resolve();
+          return new Promise(function (resolve, reject) {
+            var tx = d.transaction(store, "readwrite");
+            tx.objectStore(store).delete(key);
+            tx.onsuccess = function () { resolve(); };
+            tx.onerror = function () { reject(tx.error); };
+          });
+        });
+      },
+      all: function (store) {
+        return ready.then(function (d) {
+          if (!d) return Promise.resolve([]);
+          return new Promise(function (resolve, reject) {
+            var g = d.transaction(store, "readonly").objectStore(store).getAll();
+            g.onsuccess = function () { resolve(g.result); };
+            g.onerror = function () { reject(g.error); };
+          });
+        });
+      }
+    };
+  })();
+
+  /* ----------------------------------------------------------- broadcast */
+
+  TK.broadcastChannel = null;
+  if (typeof BroadcastChannel !== "undefined") {
+    TK.broadcastChannel = new BroadcastChannel("devstackio-settings");
+  }
+
+  TK.broadcast = function (type, payload) {
+    if (TK.broadcastChannel) {
+      TK.broadcastChannel.postMessage({ type: type, payload: payload });
+    }
+  };
+
+  TK.onBroadcast = function (type, handler) {
+    if (TK.broadcastChannel) {
+      TK.broadcastChannel.onmessage = function (event) {
+        if (event.data.type === type) handler(event.data.payload);
+      };
+    }
+  };
+
+  /* --------------------------------------------------------------- share */
+
+  TK.share = function (title, text, url) {
+    if (!navigator.share) return Promise.reject(new Error("share not supported"));
+    return navigator.share({ title: title, text: text, url: url });
+  };
+
+  /* --------------------------------------------------------------- badge */
+
+  TK.badge = function (count) {
+    if (!navigator.setAppBadge) return Promise.resolve();
+    if (count && count > 0) return navigator.setAppBadge(count);
+    return navigator.clearAppBadge();
+  };
+
+  /* --------------------------------------------------------- picture-in-picture */
+
+  TK.pictureInPicture = {
+    supported: !!document.pictureInPictureEnabled,
+    request: function (element) {
+      if (!document.pictureInPictureEnabled) return Promise.reject(new Error("PiP not supported"));
+      return element.requestPictureInPicture();
+    },
+    exit: function () {
+      if (!document.pictureInPictureEnabled) return Promise.resolve();
+      return document.exitPictureInPicture();
+    },
+    toggle: function (element) {
+      if (!document.pictureInPictureEnabled) return Promise.resolve();
+      if (document.pictureInPictureElement) {
+        return document.exitPictureInPicture();
+      }
+      return element.requestPictureInPicture();
+    }
+  };
+
+  /* ------------------------------------------------------- local fonts */
+
+  TK.fontAccess = {
+    supported: !!window.queryLocalFonts,
+    list: function () {
+      if (!window.queryLocalFonts) return Promise.resolve([]);
+      return window.queryLocalFonts().then(function (fonts) {
+        return fonts.map(function (f) {
+          return { family: f.family, fullName: f.fullName, postscriptName: f.postscriptName, style: f.style };
+        });
+      });
+    }
+  };
+
+  /* ----------------------------------------------------- window management */
+
+  TK.windowManagement = {
+    supported: !!window.getScreenDetails,
+    getScreens: function () {
+      if (!window.getScreenDetails) return Promise.resolve([]);
+      return window.getScreenDetails().then(function (details) {
+        return details.screens;
+      });
+    }
+  };
+
+  /* ------------------------------------------------------- virtual keyboard */
+
+  TK.virtualKeyboard = {
+    supported: !!navigator.virtualKeyboard,
+    overlay: function (element) {
+      if (!navigator.virtualKeyboard) return;
+      navigator.virtualKeyboard.overlapsContent = true;
+    },
+    hide: function () {
+      if (!navigator.virtualKeyboard) return;
+      navigator.virtualKeyboard.hide();
+    }
+  };
+
+  /* ---------------------------------------------------- media devices */
+
+  TK.mediaDevices = {
+    supported: !!navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === "function",
+    cameras: function () {
+      if (!TK.mediaDevices.supported) return Promise.resolve([]);
+      return navigator.mediaDevices.enumerateDevices().then(function (devices) {
+        return devices.filter(function (d) { return d.kind === "videoinput"; });
+      });
+    },
+    capture: function (videoElement) {
+      if (!TK.mediaDevices.supported) return Promise.reject(new Error("getUserMedia not supported"));
+      return navigator.mediaDevices.getUserMedia({ video: true }).then(function (stream) {
+        videoElement.srcObject = stream;
+        return stream;
+      });
+    }
+  };
+
   /* Wake lock helper: acquires a screen wake lock and returns a release
      function, or a no-op release if the API is unavailable. */
   TK.wakeLock = function () {
