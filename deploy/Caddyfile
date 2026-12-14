@@ -1,4 +1,14 @@
+# Caddy is the only process reachable from the internet. It terminates TLS,
+# serves the static release from /srv/devstackio/current/public and forwards
+# every /api/* request to the Node server on 127.0.0.1:9876.
+#
+# The TLS files are loaded explicitly rather than obtained through ACME: the
+# www record is proxied by Cloudflare, so an HTTP-01 or TLS-ALPN-01 challenge
+# cannot reach this origin. Cloudflare's Origin CA certificate is the
+# documented way to serve a proxied origin. See /etc/caddy/tls/README.txt.
+
 www.devstackio.com {
+	tls /etc/caddy/tls/devstackio-origin.pem /etc/caddy/tls/devstackio-origin.key
 	root * /srv/devstackio/current/public
 	encode zstd gzip
 	header {
@@ -36,10 +46,15 @@ www.devstackio.com {
 	file_server
 }
 
-# Enable the apex redirect only after confirming devstackio.com is available
-# for this site and its DNS points at this VM:
-# devstackio.com {
-#     redir https://www.devstackio.com{uri} permanent
-# }
+# Plain HTTP reaches the origin only when someone bypasses Cloudflare. The
+# edge already redirects, so this is a backstop, not the primary path.
+http://www.devstackio.com {
+	redir https://www.devstackio.com{uri} permanent
+}
 
-# Likewise, migrate tools.devstackio.com only after confirming its current use.
+# The apex redirects to the canonical host. Remove this block if
+# devstackio.com is meant to serve something else.
+devstackio.com {
+	tls /etc/caddy/tls/devstackio-origin.pem /etc/caddy/tls/devstackio-origin.key
+	redir https://www.devstackio.com{uri} permanent
+}
