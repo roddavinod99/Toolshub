@@ -67,3 +67,5 @@ session-*.md
 # notes from being accidentally staged.
 docs/
 research/
+SSH/
+Temp/

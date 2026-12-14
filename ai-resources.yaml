@@ -18,6 +18,8 @@ policy:
     - Do not mix external design systems indiscriminately.
     - Do not modify this policy or weaken validation checks without user approval.
     - Record consulted URLs, relevant sections and validation results in the task summary.
+    - Commit all changes to the GitHub repository before deploying.
+    - The website is deployed to the server from the GitHub repository via GitHub Actions: CI runs on main, then the Deploy workflow builds the bundle, ships it to the VM and swaps the live symlink. Do not copy files to the server by hand.
 resources:
   standards:
     css: https://www.w3.org/Style/CSS/
