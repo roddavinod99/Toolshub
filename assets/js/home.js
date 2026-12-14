@@ -32,7 +32,7 @@
        the two can only ever differ until the registry loads */
     document.getElementById("cats-lede").textContent =
       t.categories + " workbenches, " + t.tools +
-      " tools. Each one opens in this tab and runs locally.";
+      " tools. Most run locally. Some use a server.";
 
     /* the bench-wide progress bar */
     var bar = document.getElementById("hero-progress");

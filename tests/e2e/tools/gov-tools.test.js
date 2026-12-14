@@ -273,6 +273,10 @@ test.describe("pin-code-finder", () => {
 
 test.describe("pdf-signature", () => {
   test("reports an intact signature and the certificate it carries", async ({ page }) => {
+    const uploads = [];
+    page.on("request", request => {
+      if (request.method() === "POST") uploads.push(request.url());
+    });
     await page.route("**/api/pdf-signature", (route) =>
       route.fulfill({
         json: {
@@ -308,8 +312,12 @@ test.describe("pdf-signature", () => {
       mimeType: "application/pdf",
       buffer: Buffer.from("%PDF-1.7 signed", "latin1")
     });
+    await expect(page.locator("#ps-status")).toHaveText("ready");
+    expect(uploads).toEqual([]);
+    await page.getByRole("button", { name: "Upload and verify" }).click();
 
     await expect(page.locator("#ps-integrity")).toHaveText("intact");
+    expect(uploads).toEqual([BASE_URL + "/api/pdf-signature"]);
     await expect(page.locator("#ps-verdict")).toContainText("not identity");
     await expect(page.locator("#ps-blocks")).toContainText("CN=Test Signer");
     await expect(page.locator("#ps-blocks")).toContainText("SHA256");
@@ -326,6 +334,7 @@ test.describe("pdf-signature", () => {
       mimeType: "application/pdf",
       buffer: Buffer.from("%PDF-1.4 plain", "latin1")
     });
+    await page.getByRole("button", { name: "Upload and verify" }).click();
 
     await expect(page.locator("#ps-empty")).toContainText("carries no digital signature");
     await expect(page.locator("#ps-empty")).not.toHaveAttribute("data-tone", "bad");

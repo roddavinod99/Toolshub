@@ -18,9 +18,8 @@ if they do.
    `npm run package`, then `npm run package:check` on that exact snapshot.
    Stop if any check fails. Do not install Chromium or the test dependencies
    on the production VM; after promotion run only the read-only checks below.
-   The tests and audit were green on `main` as of 2026-12-07 (196 unit,
-   351 Chromium E2E, 0 audit findings); that historical count does not
-   establish the status of the current suite.
+   Run `npm run release:smoke` and both Lighthouse profiles per
+   [the deployment checklist](../docs/DEPLOYMENT-CHECKLIST.md) before promotion.
 3. Verify the packaged release contains only intended public files:
    `npm run package` builds `dist/` from an allow-list and
    `npm run package:check` asserts the result. Stage `dist/`, `server.js`,
@@ -177,8 +176,8 @@ and legal pages, `robots.txt`, `sitemap.xml`, missing-path 404, redirects, and
 `/tools/calculators/weather-live.html` and `/api/weather` (all must be 404). Then verify the API
 through Caddy: `/api/health` must answer `200` with JSON, and one
 representative proxied tool (for example `/api/countries`) must answer `200`.
-A `502` from `/api/*` means Caddy cannot reach `127.0.0.1:9876` — check
-`systemctl status devstackio-api` first.
+A `502` from `/api/*` can indicate either an unreachable backend or a failed upstream.
+Compare `/api/health` through Caddy and directly on loopback before diagnosing the provider.
 Check Caddy logs with `journalctl -u caddy` and the API logs with
 `journalctl -u devstackio-api`. Keep at least one verified prior release
 until the new one has survived the monitoring window.

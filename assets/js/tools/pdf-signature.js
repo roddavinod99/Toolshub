@@ -34,9 +34,10 @@
       '<div class="pane-b">' +
       '<label class="drop" id="ps-drop" for="ps-file">' +
       "<b>Drop a signed PDF here</b>" +
-      "<span>or click to choose one &middot; it is sent to this site's own server</span>" +
+      "<span>or click to choose one &middot; stays on this device until you upload</span>" +
       '<input type="file" id="ps-file" accept="application/pdf,.pdf">' +
       "</label>" +
+      '<button type="button" class="btn btn--primary" id="ps-upload" disabled>Upload and verify</button>' +
       '<div class="callout" id="ps-note">A PDF that carries no signature is not an error — the tool tells you plainly that there is nothing to check.</div>' +
       '<div class="field">' +
       '<div class="lbl"><span>what is checked</span></div>' +
@@ -64,6 +65,7 @@
 
     var el = {
       file: root.querySelector("#ps-file"),
+      upload: root.querySelector("#ps-upload"),
       drop: root.querySelector("#ps-drop"),
       src: root.querySelector("#ps-src"),
       note: root.querySelector("#ps-note"),
@@ -87,8 +89,10 @@
     }
 
     function busy(on) {
-      el.status.textContent = on ? "checking" : "";
+      if (on) el.status.textContent = "checking";
+      else if (el.status.textContent === "checking") el.status.textContent = "failed";
       el.file.disabled = on;
+      el.upload.disabled = on || !selected;
     }
 
     function kb(n) {
@@ -229,8 +233,14 @@
       el.status.textContent = "checked";
     }
 
-    function check(file) {
-      if (!file) return;
+    var selected = null;
+    function select(file) {
+      if (!file || el.file.disabled) return;
+      selected = null;
+      el.upload.disabled = true;
+      el.result.hidden = true;
+      el.src.textContent = file.name;
+      el.status.textContent = "invalid";
       var isPdf =
         file.type === "application/pdf" || /\.pdf$/i.test(file.name || "");
       if (!isPdf) {
@@ -245,6 +255,15 @@
         return;
       }
 
+      selected = file;
+      el.upload.disabled = false;
+      el.status.textContent = "ready";
+      note("Upload this PDF to this site's server to check its signatures. It is processed in memory.");
+    }
+
+    TK.on(el.upload, "click", function () {
+      if (!selected || el.upload.disabled) return;
+      var file = selected;
       var mine = ++seq;
       busy(true);
       el.result.hidden = true;
@@ -306,14 +325,10 @@
         .then(function () {
           if (mine === seq) busy(false);
         });
-    }
+    });
 
     TK.on(el.file, "change", function () {
-      var f = el.file.files && el.file.files[0];
-      if (f) {
-        el.src.textContent = f.name;
-        check(f);
-      }
+      select(el.file.files && el.file.files[0]);
     });
     ["dragenter", "dragover"].forEach(function (ev) {
       TK.on(el.drop, ev, function (e) {
@@ -330,10 +345,7 @@
     TK.on(el.drop, "drop", function (e) {
       var dt = e.dataTransfer;
       var f = dt && dt.files && dt.files[0];
-      if (f) {
-        el.src.textContent = f.name;
-        check(f);
-      }
+      select(f);
     });
   }
 

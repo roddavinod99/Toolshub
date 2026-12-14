@@ -4,6 +4,9 @@
   "description": "A bench of free calculators, networking, security, text, character, image, developer and colour tools. Everything runs in the browser.",
   "scripts": {
     "dev": "node server.js",
+    "lighthouse": "node tests/performance/lighthouse.js",
+    "release:smoke": "node tests/performance/release.js",
+    "load:local": "node tests/performance/release.js --load",
     "build": "node tests/build/gen-pages.js",
     "categories": "node tests/build/gen-categories.js",
     "sitemap": "node tests/build/gen-sitemap.js",
@@ -39,6 +42,7 @@
     "sharp": "^0.35.6"
   },
   "devDependencies": {
+    "@lhci/cli": "0.17.0",
     "@playwright/test": "^1.65.2",
     "playwright": "^1.65.2",
     "prettier": "^3.10.2"

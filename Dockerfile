@@ -50,8 +50,8 @@ RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
 
 # The packaged release and the server that serves it. Owned by the
 # unprivileged node user that the base image already provides.
-COPY --from=builder --chown=node:node /app/dist ./dist
-COPY --chown=node:node server.js ./
+COPY --from=builder /app/dist ./dist
+COPY server.js ./
 
 USER node
 EXPOSE 9876

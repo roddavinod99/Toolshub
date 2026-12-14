@@ -102,20 +102,25 @@
     to our server. A few tools send data to our server for processing — the
     <b>image format converter</b> sends a PNG copy only when you choose
     “Upload and convert” for a format your browser cannot encode.
-    The <b>PDF signature verifier</b> uploads PDFs to check
-    for digital signatures. Uploaded files are processed in memory and are not
+    The <b>PDF signature verifier</b> sends the selected PDF to our server
+    only when you choose “Upload and verify”. Uploaded files are processed in memory and are not
     stored. Some tools make requests to third parties when you choose to use a
     network feature; see the next section. Do not enter sensitive data into a
     URL or hostname lookup. We do not intentionally include tool input in
     analytics events.</p>
 
     <h3>2.2 Tools that reach the network</h3>
-    <p>Some tools make browser requests when you request a lookup or fetch:</p>
+    <p>Some tools request data when you open them. Others wait for a lookup:</p>
     <ul>
-      <li><b>DNS</b> requests Google Public DNS; <b>WHOIS/RDAP</b> requests rdap.org; and
+      <li><b>DNS</b> requests Google Public DNS; <b>WHOIS/RDAP</b> sends the target to
+      our server for a registry lookup; and
       <b>port check</b> attempts to reach the host and port you enter from your browser.</li>
-      <li><b>Currency converter</b> can request rates from api.exchangerate.host when you
-      select live rates instead of built-in rates.</li>
+      <li>Our server requests currency data from Frankfurter, holiday lists from Nager.Date,
+      Pokémon data from PokéAPI, IFSC records from Razorpay and PIN data from Postal PIN Code.
+      Live currency, holidays and Pokémon pages can request initial data on opening.</li>
+      <li>Country cards load images from FlagCDN, Pokémon artwork may load from GitHub,
+      and Open Graph previews may request the image URL you enter. Image hosts can see your
+      IP address and the requested image path.</li>
       <li><b>CSP evaluator, robots.txt tester and schema validator</b> may fetch a URL you
       provide. Your browser connects to that address directly; the destination may see
       your IP address, request URL and browser details.</li>

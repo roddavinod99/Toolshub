@@ -73,6 +73,7 @@ test("every indexable HTML page is in the sitemap", () => {
           "research",
           "test-results",
           "playwright-report",
+          "lighthouse-reports",
         ].includes(entry.name)
       ) {
         found.push(...walk(path.join(dir, entry.name)));

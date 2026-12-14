@@ -1,5 +1,8 @@
 # Devstackio Tools — Deployment Readiness Assessment
 
+> Historical assessment only. For current findings and operational instructions use
+> [the release audit](docs/PRODUCTION-READINESS-AUDIT.md) and [runbook](deploy/README.md).
+
 **Generated:** 2026-12-01  
 **Assessed by:** DevOps Engineer skill analysis  
 **Project:** Hybrid static + API server (Node.js + Express + Caddy + Cloudflare)

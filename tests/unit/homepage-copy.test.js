@@ -30,13 +30,13 @@ const homeJs = fs.readFileSync(path.join(ROOT, "assets", "js", "home.js"), "utf8
 
 /* The sentence both sources must produce. One shape, so the static fallback
    and the script can never disagree about more than the numbers. */
-const LEDE_RE = /(\d+) workbenches, (\d+) tools\. Each one opens in this tab and runs locally\./;
+const LEDE_RE = /(\d+) workbenches, (\d+) tools\. Most run locally\. Some use a server\./;
 
 test("the static lede states the registry's category and tool counts", () => {
   const m = /<p id="cats-lede">([^<]*)<\/p>/.exec(html);
   assert.ok(m, 'index.html has no <p id="cats-lede">');
   const lede = LEDE_RE.exec(m[1]);
-  assert.ok(lede, `the lede does not read "N workbenches, N tools. Each one opens…": ${m[1]}`);
+  assert.ok(lede, `incorrect counts or processing disclosure: ${m[1]}`);
   assert.strictEqual(Number(lede[1]), TB.totals.categories, "workbench count is not the registry's");
   assert.strictEqual(Number(lede[2]), TB.totals.tools, "tool count is not the registry's");
 });
@@ -57,7 +57,7 @@ test("home.js writes the lede from TB.totals in the same sentence shape", () => 
   assert.match(expr, new RegExp(`${totals}\\.categories`), "the workbench count does not come from the registry");
   assert.match(expr, new RegExp(`${totals}\\.tools`), "the tool count does not come from the registry");
   assert.match(expr, /workbenches, /, "the sentence shape differs from the static lede");
-  assert.match(expr, / tools\. Each one opens in this tab and runs locally\./, "the sentence shape differs from the static lede");
+  assert.match(expr, / tools\. Most run locally\. Some use a server\./, "the sentence shape differs from the static lede");
 });
 
 test("the lede is set inside renderStat, which runs on tb:ready", () => {

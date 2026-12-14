@@ -215,7 +215,9 @@
     // Try multiple formats: "lat, lng", "lat lng", "lat° N, lng° W", DMS, etc.
     str = str.trim();
     var parts = str.split(/[,\s]+/);
-    if (parts.length >= 2) {
+    if (parts.length === 2 && parts.every(function (part) {
+      return /^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(part);
+    })) {
       var lat = parseFloat(parts[0]);
       var lng = parseFloat(parts[1]);
       if (!isNaN(lat) && !isNaN(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
@@ -223,10 +225,12 @@
       }
     }
     // Try DMS format
-    var dmsMatch = str.match(/(\d+)°\s*(\d+)'\s*([\d.]+)"\s*([NS])\s*,?\s*(\d+)°\s*(\d+)'\s*([\d.]+)"\s*([EW])/i);
+    var dmsMatch = str.match(/^(\d+)°\s*(\d+)'\s*(\d+(?:\.\d+)?)"\s*([NS])\s*,?\s*(\d+)°\s*(\d+)'\s*(\d+(?:\.\d+)?)"\s*([EW])$/i);
     if (dmsMatch) {
+      if ([2, 3, 6, 7].some(function (i) { return Number(dmsMatch[i]) >= 60; })) return null;
       var lat = parseInt(dmsMatch[1]) + parseInt(dmsMatch[2]) / 60 + parseFloat(dmsMatch[3]) / 3600;
       var lng = parseInt(dmsMatch[5]) + parseInt(dmsMatch[6]) / 60 + parseFloat(dmsMatch[7]) / 3600;
+      if (lat > 90 || lng > 180) return null;
       if (dmsMatch[4].toUpperCase() === "S") lat = -lat;
       if (dmsMatch[8].toUpperCase() === "W") lng = -lng;
       return { lat: lat, lng: lng };
@@ -251,7 +255,7 @@
 
   function parseMgrs(str) {
     str = str.trim().toUpperCase().replace(/\s+/g, "");
-    if (str.length >= 5) {
+    if (/^(?:0[1-9]|[1-5]\d|60)[C-HJ-NP-X][A-HJ-NP-Z]{2}(?:\d\d){1,5}$/.test(str)) {
       return str;
     }
     return null;
@@ -314,6 +318,8 @@
       var val = input.value.trim();
       if (!val) {
         status.textContent = "Please enter coordinates";
+        output.innerHTML = "";
+        document.getElementById("coord-copy-all").disabled = true;
         return;
       }
 
@@ -381,6 +387,7 @@
       if (!latLng) {
         status.textContent = "Could not parse coordinates. Try formats like: 51.5074, -0.1278";
         output.innerHTML = "";
+        document.getElementById("coord-copy-all").disabled = true;
         return;
       }
 

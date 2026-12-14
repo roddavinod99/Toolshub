@@ -43,7 +43,8 @@
 
   function renderFlag(country) {
     if (!country.flag) return "";
-    return '<img src="' + country.flag + '" alt="" class="flag" width="64" height="48">';
+    return '<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="' +
+      country.flag + '" alt="" class="flag" width="64" height="48">';
   }
 
   function renderCountryCard(country, idx) {
@@ -212,7 +213,7 @@
 
   render.about =
     "<p><b>Data source.</b> Country data from the <a href=\"https://github.com/mledoze/countries\" target=\"_blank\" rel=\"noopener\">mledoze/countries</a> dataset (MIT license), which aggregates ISO 3166, ISO 4217, ISO 639, UN, and other public sources. Flags from <a href=\"https://flagcdn.com\" target=\"_blank\" rel=\"noopener\">flagcdn.com</a>.</p>" +
-    "<p><b>Offline.</b> All 250+ countries are loaded once and cached in your browser. Nothing you search or copy is sent anywhere.</p>" +
+    "<p><b>Network use.</b> Search and copying use the local dataset. Flag images load from FlagCDN as cards approach the screen. The image URL identifies the country.</p>" +
     "<p><b>Fields.</b> Each card shows official name, ISO codes (alpha-2, alpha-3, numeric), IOC code, capital, region/subregion, population, area, timezones, currencies (with symbols), languages, calling codes, TLDs, driving side, week start, UN membership, and independence status.</p>" +
     "<p><b>Click any country code</b> (e.g. <code>[US]</code>) to copy it. Use the <b>Copy search results (JSON)</b> button to export filtered results.</p>";
 

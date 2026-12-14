@@ -2,16 +2,30 @@
   "ci": {
     "collect": {
       "numberOfRuns": 3,
-      "startServerCommand": "npx serve -s dist -l 9876",
       "url": [
         "http://127.0.0.1:9876/",
         "http://127.0.0.1:9876/tools/calculators.html",
         "http://127.0.0.1:9876/tools/calculators/simple-calc.html",
         "http://127.0.0.1:9876/tools/text/json-fmt.html",
-        "http://127.0.0.1:9876/tools/developer/qr.html"
+        "http://127.0.0.1:9876/tools/developer/qr.html",
+        "http://127.0.0.1:9876/all-tools.html",
+        "http://127.0.0.1:9876/search.html",
+        "http://127.0.0.1:9876/tools/calculators/emi.html",
+        "http://127.0.0.1:9876/tools/calculators/compound.html",
+        "http://127.0.0.1:9876/tools/text/word-count.html",
+        "http://127.0.0.1:9876/tools/image/convert.html",
+        "http://127.0.0.1:9876/tools/image/compress.html",
+        "http://127.0.0.1:9876/tools/converters/pdf-text.html",
+        "http://127.0.0.1:9876/tools/gov/pdf-signature.html",
+        "http://127.0.0.1:9876/tools/converters/currency-live.html",
+        "http://127.0.0.1:9876/tools/networking/dns.html",
+        "http://127.0.0.1:9876/privacy.html",
+        "http://127.0.0.1:9876/contact.html"
       ]
     },
     "assert": {
+      "includePassedAssertions": true,
+      "aggregationMethod": "median",
       "assertions": {
         "categories:performance": ["error", { "minScore": 0.9 }],
         "categories:accessibility": ["error", { "minScore": 0.95 }],
@@ -24,9 +38,6 @@
         "speed-index": ["error", { "maxNumericValue": 3000 }],
         "interactive": ["error", { "maxNumericValue": 3500 }]
       }
-    },
-    "upload": {
-      "target": "temporary-public-storage"
     }
   }
 }

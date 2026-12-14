@@ -414,6 +414,24 @@ test.describe("coordinate-converter", () => {
     await page.click("#coord-convert");
     await expect(page.locator("#coord-status")).toContainText("Latitude must be between");
     await expect(page.locator("#coord-output")).toBeEmpty();
+    await page.fill("#coord-input", "0, 181");
+    await page.click("#coord-convert");
+    await expect(page.locator("#coord-status")).toContainText("Longitude must be between");
+    await expect(page.locator("#coord-output")).toBeEmpty();
+  });
+
+  test("DMS respects west longitude and rejects impossible minutes", async ({ page }) => {
+    await page.fill("#coord-input", `51° 30' 0" N, 0° 15' 0" W`);
+    await page.click("#coord-convert");
+    await expect(page.locator("#coord-output")).toContainText("51.500000° N, 0.250000° W");
+    await page.fill("#coord-input", "");
+    await page.click("#coord-convert");
+    await expect(page.locator("#coord-output")).toBeEmpty();
+    await expect(page.locator("#coord-copy-all")).toBeDisabled();
+    await page.fill("#coord-input", `51° 60' 0" N, 0° 15' 0" W`);
+    await page.click("#coord-convert");
+    await expect(page.locator("#coord-output")).toBeEmpty();
+    await expect(page.locator("#coord-copy-all")).toBeDisabled();
   });
 
   test("southern UTM coordinates use the southern false northing", async ({ page }) => {

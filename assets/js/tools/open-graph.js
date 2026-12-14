@@ -271,7 +271,7 @@
       el.previewDomain.textContent = domainOf(url) || "example.com";
       el.previewTitle.textContent = title || "Page title";
       el.previewDesc.textContent = desc || "Page description";
-      if (image) {
+      if (image && !/^https?:\/\/example\.com\//i.test(image)) {
         el.previewImage.style.backgroundImage = "url(" + image + ")";
         el.previewImage.style.backgroundSize = "cover";
         el.previewImage.style.backgroundPosition = "center";

@@ -1170,6 +1170,10 @@ html:not([data-theme="light"]) .icon-sun {
 
 /* ---------------------------------------------------------------- footer */
 
+.footer:empty {
+  display: none;
+}
+
 .footer {
   border-top: var(--hairline);
   padding-block: 44px 56px;

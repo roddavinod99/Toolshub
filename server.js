@@ -1148,6 +1148,14 @@ app.use((req, res) => {
    a published port to reach it, so the Dockerfile sets HOST=0.0.0.0. */
 const HOST = process.env.HOST || "127.0.0.1";
 
-app.listen(PORT, HOST, () => {
+const server = app.listen(PORT, HOST, () => {
   console.log(`Devstackio hybrid server listening on http://${HOST}:${PORT}`);
 });
+
+function shutdown() {
+  server.close();
+  // Leave a second before systemd's TimeoutStopSec for forced connection cleanup.
+  setTimeout(() => server.closeAllConnections(), 9000).unref();
+}
+process.once("SIGTERM", shutdown);
+process.once("SIGINT", shutdown);

@@ -181,7 +181,7 @@
       " categories &middot; " + TB.totals.live + " live</span>" +
       '<span>network lookups may contact third parties when requested</span>' +
       '<span>GA4 runs on the production host</span>' +
-      '<span>By using the tools on this website, you agree to our <a href="terms.html">Terms and Conditions</a>.</span>' +
+      '<span>By using the tools on this website, you agree to our <a href="' + href("terms.html") + '">Terms and Conditions</a>.</span>' +
       '<span><button class="btn btn--quiet" id="tb-consent-control" type="button" aria-label="Change cookie choices">Change cookie choices</button></span>' +
       "</div>";
 
@@ -749,7 +749,7 @@
   function buildSidebar() {
     /* The drawer is off-canvas when closed, so it must also be inert: a
        transform keeps it hidden from sight but not from the tab order, and
-       its close button plus 198 links would sit in front of the skip link. */
+       its close button and links would sit in front of the skip link. */
     var html =
       '<div class="tb-sidebar" id="tb-sidebar" role="dialog" aria-modal="true" ' +
       'aria-labelledby="tb-sidebar-title" aria-hidden="true" inert>' +
@@ -759,28 +759,25 @@
       '</div>' +
       '<ul class="tb-sidebar-list" id="tb-sidebar-list">';
 
-    TB.categories.forEach(function (cat) {
-      var catTools = TB.tools.filter(function (t) {
-        return t.cat === cat.id && t.status === "live";
+    function populateDrawer() {
+      var list = document.getElementById("tb-sidebar-list");
+      if (list.firstChild) return;
+      var html = "";
+      TB.categories.forEach(function (cat) {
+        var catTools = TB.byCat[cat.id].filter(function (t) {
+          return t.status === "live";
+        });
+        if (!catTools.length) return;
+        html += '<li class="tb-sidebar-cat">' + esc(cat.name) +
+          ' <span class="tb-sidebar-count">' + catTools.length + "</span></li>";
+        catTools.forEach(function (t) {
+          html += '<li class="tb-sidebar-tool"><a href="' +
+            href("tools/" + t.cat + "/" + t.id + ".html") +
+            '">' + esc(t.name) + "</a></li>";
+        });
       });
-      if (catTools.length === 0) return;
-
-      html +=
-        '<li class="tb-sidebar-cat">' +
-        esc(cat.name) +
-        ' <span class="tb-sidebar-count">' +
-        catTools.length +
-        "</span></li>";
-
-      catTools.forEach(function (t) {
-        html +=
-          '<li class="tb-sidebar-tool"><a href="' +
-          href("tools/" + t.cat + "/" + t.id + ".html") +
-          '">' +
-          esc(t.name) +
-          "</a></li>";
-      });
-    });
+      list.innerHTML = html;
+    }
 
     html += "</ul></div>";
     html += '<div class="tb-sidebar-overlay" id="tb-sidebar-overlay"></div>';
@@ -820,6 +817,7 @@
     }
 
     function openSidebar() {
+      populateDrawer();
       lastFocused = document.activeElement;
       sidebar.removeAttribute("inert");
       sidebar.removeAttribute("aria-hidden");
@@ -891,10 +889,9 @@
       }
     });
 
-    var links = sidebar.querySelectorAll(".tb-sidebar-tool a");
-    for (var i = 0; i < links.length; i++) {
-      links[i].addEventListener("click", function () { closeSidebar(false); });
-    }
+    sidebar.addEventListener("click", function (event) {
+      if (event.target.closest(".tb-sidebar-tool a")) closeSidebar(false);
+    });
   }
 
   /* ----------------------------------------------------------------- boot */
