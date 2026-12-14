@@ -358,7 +358,10 @@
 
     function updateStats() {
       var h1Count = state.headings.filter(function(h) { return h.level === 1; }).length;
-      var maxDepth = state.headings.length ? Math.max.apply(null, state.headings.map(function(h) { return h.level; })) : 0;
+      var maxDepth = 0;
+      for (var hi = 0; hi < state.headings.length; hi++) {
+        if (state.headings[hi].level > maxDepth) maxDepth = state.headings[hi].level;
+      }
       var issues = validate(true);
 
       el.count.textContent = state.headings.length;

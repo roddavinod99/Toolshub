@@ -371,9 +371,9 @@
       Object.keys(directives).forEach(function(dir) {
         var analysis = analyzeDirective(dir, directives[dir]);
         directiveAnalyses[dir] = analysis;
-        allIssues.push.apply(allIssues, analysis.issues.map(function(issue) {
-          return { directive: dir, severity: issue.severity, message: issue.message, source: issue.source };
-        }));
+        analysis.issues.forEach(function(issue) {
+          allIssues.push({ directive: dir, severity: issue.severity, message: issue.message, source: issue.source });
+        });
       });
 
       showResults(allIssues, directiveAnalyses, Object.keys(directives).length);

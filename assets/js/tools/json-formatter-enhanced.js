@@ -136,7 +136,11 @@
         var p = path + "." + key;
         if (!(key in a)) changes.push({ path: p, type: "added", value: b[key] });
         else if (!(key in b)) changes.push({ path: p, type: "removed", value: a[key] });
-        else changes.push.apply(changes, diffJson(a[key], b[key], p));
+        else changes.push({ path: p, type: "removed", value: a[key] });
+        else {
+          var sub = diffJson(a[key], b[key], p);
+          for (var si = 0; si < sub.length; si++) changes.push(sub[si]);
+        }
       });
     } else if (Array.isArray(a)) {
       var maxLen = Math.max(a.length, b.length);
@@ -144,7 +148,11 @@
         var p = path + "[" + i + "]";
         if (i >= a.length) changes.push({ path: p, type: "added", value: b[i] });
         else if (i >= b.length) changes.push({ path: p, type: "removed", value: a[i] });
-        else changes.push.apply(changes, diffJson(a[i], b[i], p));
+        else changes.push({ path: p, type: "removed", value: a[i] });
+        else {
+          var sub = diffJson(a[i], b[i], p);
+          for (var si = 0; si < sub.length; si++) changes.push(sub[si]);
+        }
       }
     } else if (a !== b) {
       changes.push({ path: path, type: "changed", from: a, to: b });

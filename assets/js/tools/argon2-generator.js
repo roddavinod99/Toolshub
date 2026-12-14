@@ -420,8 +420,12 @@
 
       var total = performance.now() - startTotal;
       var avg = times.reduce(function(a, b) { return a + b; }, 0) / times.length;
-      var min = Math.min.apply(null, times);
-      var max = Math.max.apply(null, times);
+      var min = times[0];
+      var max = times[0];
+      for (var ti = 1; ti < times.length; ti++) {
+        if (times[ti] < min) min = times[ti];
+        if (times[ti] > max) max = times[ti];
+      }
 
       el.benchmarkResult.hidden = false;
       var html = "";

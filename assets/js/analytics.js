@@ -1,4 +1,4 @@
-/* Production-only GA4 with Google Consent Mode v2 (basic mode).
+/* Production-only Google tag with Consent Mode v2 (basic mode).
    Consent model: analytics is opt-in. Nothing is sent to Google until the
    reader explicitly allows analytics in the banner, and the Google tag is not
    loaded before that happens, so no data — not even the consent status —
@@ -35,17 +35,13 @@
   });
 
   gtag("js", new Date());
-  gtag("config", ID, {
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false
-  });
 
   function loadGtag() {
     if (loaded) return;
     loaded = true;
     var script = document.createElement("script");
     script.async = true;
-    script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ID);
+    script.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(ID);
     document.head.appendChild(script);
   }
 

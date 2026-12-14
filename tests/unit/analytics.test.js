@@ -332,17 +332,17 @@ test("GA4 requests gtag.js once after acceptance", () => {
   browser.loadAll();
   browser.click("cb-accept");
   assert.equal(browser.scripts.length, 1);
-  assert.match(browser.scripts[0], /googletagmanager\.com\/gtag\/js/);
+  assert.match(browser.scripts[0], /googletagmanager\.com\/gtm\.js/);
   assert.match(browser.scripts[0], new RegExp(GA_ID));
 });
 
-test("GA4 requests gtag.js once for a returning reader who already accepted", () => {
+test("GA4 requests gtm.js once for a returning reader who already accepted", () => {
   const browser = makeBrowser({
     stored: JSON.stringify({ analytics: true, updated: new Date().toISOString() })
   });
   browser.loadAll();
   assert.equal(browser.scripts.length, 1);
-  assert.match(browser.scripts[0], /googletagmanager\.com\/gtag\/js/);
+  assert.match(browser.scripts[0], /googletagmanager\.com\/gtm\.js/);
 });
 
 test("GA4 does not request gtag.js for a stored refusal", () => {

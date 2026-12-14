@@ -106,7 +106,7 @@
       } else if (!deepEqual(lval, rval)) {
         if (typeof lval === "object" && typeof rval === "object" && lval && rval) {
           var nested = diffObjects(lval, rval, newPath);
-          diffs.push.apply(diffs, nested);
+          for (var ni = 0; ni < nested.length; ni++) diffs.push(nested[ni]);
         } else {
           diffs.push({ path: newPath, type: "changed", left: lval, right: rval });
         }

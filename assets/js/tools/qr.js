@@ -186,9 +186,9 @@
         nameLen & 0xff, (nameLen >> 8) & 0xff,
         extraLen & 0xff, (extraLen >> 8) & 0xff
       ];
-      parts.push(String.fromCharCode.apply(null, header));
-      parts.push(String.fromCharCode.apply(null, nameBytes));
-      parts.push(String.fromCharCode.apply(null, data));
+      parts.push(new TextDecoder("latin1").decode(new Uint8Array(header)));
+      parts.push(new TextDecoder("latin1").decode(new Uint8Array(nameBytes)));
+      parts.push(new TextDecoder("latin1").decode(data));
       cd.push({
         name: f.name,
         nameLen: nameLen,
@@ -218,8 +218,8 @@
         0x00, 0x00,
         f.offset & 0xff, (f.offset >> 8) & 0xff, (f.offset >> 16) & 0xff, (f.offset >> 24) & 0xff
       ];
-      cdBytes.push(String.fromCharCode.apply(null, central));
-      cdBytes.push(String.fromCharCode.apply(null, nameBytes));
+      cdBytes.push(new TextDecoder("latin1").decode(new Uint8Array(central)));
+      cdBytes.push(new TextDecoder("latin1").decode(new Uint8Array(nameBytes)));
     }
     var eocd = [
       0x50, 0x4b, 0x05, 0x06,
@@ -230,7 +230,7 @@
       cdOffset & 0xff, (cdOffset >> 8) & 0xff, (cdOffset >> 16) & 0xff, (cdOffset >> 24) & 0xff,
       0x00, 0x00
     ];
-    parts.push(String.fromCharCode.apply(null, eocd));
+    parts.push(new TextDecoder("latin1").decode(new Uint8Array(eocd)));
     var out = [];
     for (var i = 0; i < parts.length; i++) {
       for (var j = 0; j < parts[i].length; j++) out.push(parts[i].charCodeAt(j));

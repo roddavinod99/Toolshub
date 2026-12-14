@@ -81,7 +81,7 @@
 
     function streamObject(dict, data) {
       var objNum = addObject(dict + "\nstream\n" +
-        String.fromCharCode.apply(null, data) + "\nendstream\nendobj");
+        new TextDecoder("latin1").decode(data) + "\nendstream\nendobj");
       return objNum;
     }
 

@@ -411,7 +411,9 @@
           var content = script.match(/<script[^>]*>([\s\S]*?)<\/script>/i);
           if (content) {
             var jsonLd = findJsonLd(content[1]);
-            if (jsonLd.length) results.push.apply(results, jsonLd);
+            if (jsonLd.length) {
+              for (var jli = 0; jli < jsonLd.length; jli++) results.push(jsonLd[jli]);
+            }
           }
         });
       }
