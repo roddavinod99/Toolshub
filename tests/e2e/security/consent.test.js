@@ -84,7 +84,7 @@ test("allowing analytics loads the Google tag once and reports granted", async (
   await page.locator("#cb-accept").click();
 
   await expect
-    .poll(() => googleRequests(page).filter(u => u.includes("gtag/js")).length, { timeout: 10000 })
+    .poll(() => googleRequests(page).filter(u => u.includes("gtm.js")).length, { timeout: 10000 })
     .toBe(1);
 
   const layer = await page.evaluate(() => window.dataLayer);
@@ -139,7 +139,7 @@ test("a stored acceptance loads the tag once, without a banner", async ({ page }
   await page.goto(BASE_URL + "/");
 
   await expect
-    .poll(() => googleRequests(page).filter(u => u.includes("gtag/js")).length, { timeout: 10000 })
+    .poll(() => googleRequests(page).filter(u => u.includes("gtm.js")).length, { timeout: 10000 })
     .toBe(1);
   await expect(page.locator("#consent-banner")).toHaveCount(0);
 });
@@ -155,7 +155,7 @@ test("withdrawing analytics removes the GA cookies and reports denied", async ({
   await page.goto(BASE_URL + "/");
   await page.locator("#cb-accept").click();
   await expect
-    .poll(() => googleRequests(page).filter(u => u.includes("gtag/js")).length, { timeout: 10000 })
+    .poll(() => googleRequests(page).filter(u => u.includes("gtm.js")).length, { timeout: 10000 })
     .toBe(1);
 
   /* The banner is gone after the grant; the footer's control brings it back. */
