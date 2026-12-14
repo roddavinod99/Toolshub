@@ -58,7 +58,7 @@ www.devstackio.com {
 	# Both rules carry a matcher. Caddy sorts a catch-all header last, and a
 	# catch-all would overwrite the HTML rule. /api/* is left alone because
 	# server.js sets its own Cache-Control on those responses.
-	@html path *.html / /index.html
+	@html path *.html / /index.html /manifest.json /sw.js
 	header @html Cache-Control "no-store"
 
 	@static not path *.html / /index.html /api/*

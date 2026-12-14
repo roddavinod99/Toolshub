@@ -926,6 +926,16 @@
     boot();
   }
 
+  /* Register the service worker for offline support and faster repeat visits.
+     The service worker is same-origin, so the existing `worker-src 'self'`
+     CSP directive already covers it. Guarded for non-browser environments. */
+  if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/sw.js").catch(function () {
+      /* Service worker registration failure is not fatal — the site works
+         offline or not, the reader just loses the cache benefit. */
+    });
+  }
+
   window.TB_pad = pad;
   window.TB_mountSearch = mountSearch;
   window.TB_keysEnabled = keysEnabled;
