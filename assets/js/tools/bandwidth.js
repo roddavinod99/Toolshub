@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Data transfer calculator
+   DevstackIO Tools — Data transfer calculator
    Time to move a given volume over a given link, with an efficiency factor
    for protocol overhead, and a table of what the same volume costs on the
    links people actually have.

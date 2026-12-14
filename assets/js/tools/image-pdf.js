@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Image to PDF
+   DevstackIO Tools — Image to PDF
    Combine multiple images into one PDF. Choose page size (A4 / Letter /
    auto-fit), orientation (portrait / landscape) and margins. Everything runs
    in this tab. Nothing is uploaded.

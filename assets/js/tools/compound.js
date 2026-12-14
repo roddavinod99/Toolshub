@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — compound interest
+   DevstackIO Tools — compound interest
    Future value on a compounding balance with an optional monthly payment,
    worked out on a monthly grid so the compounding frequency stays exact.
    ========================================================================== */

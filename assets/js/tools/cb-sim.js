@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Colour Blindness Simulator
+   DevstackIO Tools — Colour Blindness Simulator
    Put a design through normal vision, protanopia, deuteranopia,
    tritanopia and achromatopsia, then find the pairs of colours that stop
    being distinguishable along the way.

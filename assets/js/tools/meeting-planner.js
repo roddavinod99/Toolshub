@@ -2,7 +2,7 @@
   "use strict";
 
   /* =========================================================================
-     Devstackio Tools — Meeting Time Planner
+     DevstackIO Tools — Meeting Time Planner
      Pick the zones your team is in and the hours they work, and this scans a
      whole day to find the hours with the most people inside working hours.
 

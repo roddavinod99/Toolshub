@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Privacy Policy Generator
+   DevstackIO Tools — Privacy Policy Generator
    GDPR, CCPA, LGPD, PIPEDA compliant privacy policy with modular sections
    and plain English. Generate legal policies for websites and apps.
    ========================================================================== */

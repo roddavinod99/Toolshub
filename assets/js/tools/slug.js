@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Slug & Title Generator
+   DevstackIO Tools — Slug & Title Generator
    Turn a headline into a URL slug and a set of heading cases.
    ========================================================================== */
 

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Palette Extractor
+   DevstackIO Tools — Palette Extractor
    Quantise a photo and cluster it with k-means in OKLab, then hand back the
    dominant colours with their share of the picture.
    ========================================================================== */

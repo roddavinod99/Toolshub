@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — E2E tests: SEO metadata
+   DevstackIO Tools — E2E tests: SEO metadata
    Browser spot checks; all authored canonical URLs are checked by node:test.
    ========================================================================== */
 
@@ -28,7 +28,7 @@ for (const p of PAGES) {
     await page.goto(p);
     const siteName = page.locator('meta[property="og:site_name"]');
     await expect(siteName).toHaveCount(1);
-    await expect(siteName).toHaveAttribute("content", "Devstackio Tools");
+    await expect(siteName).toHaveAttribute("content", "DevstackIO Tools");
   });
 
   test(`${p} has valid JSON-LD`, async ({ page }) => {

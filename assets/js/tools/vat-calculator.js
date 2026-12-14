@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — VAT Calculator
+   DevstackIO Tools — VAT Calculator
    VAT inclusive and exclusive prices for EU, UK, AU, NZ, CA, IN, ZA
    with current rates. Calculate VAT from net or gross amounts.
    ========================================================================== */

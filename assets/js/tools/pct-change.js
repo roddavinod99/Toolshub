@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — percentage change
+   DevstackIO Tools — percentage change
    Rebuilt from scratch. Growth or fall between two values, the reverse
    (what it was before a change), and a target mode (what value hits a chosen
    percentage). Every figure shows its working. Nothing leaves the page.

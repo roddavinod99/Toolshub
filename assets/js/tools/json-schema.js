@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — JSON to JSON Schema
+   DevstackIO Tools — JSON to JSON Schema
    Draft 2020-12 output. The merge rules follow the useful part of
    to-json-schema (MIT): arrays are evidence for one item schema, not a tuple,
    and object shapes are merged by intersecting their required keys.

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — JSON Formatter Enhanced
+   DevstackIO Tools — JSON Formatter Enhanced
    Format, validate, minify, repair, query (JSONPath), diff, schema validate,
    tree view, CSV export. Everything runs in this tab. Nothing is uploaded.
    ========================================================================== */

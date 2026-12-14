@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Unit tests: dead CSS and the blog code nothing renders
+   DevstackIO Tools — Unit tests: dead CSS and the blog code nothing renders
 
    The site never had a blog. The stylesheets and the site script still
    carried a blog's worth of features — an article hero, a social share

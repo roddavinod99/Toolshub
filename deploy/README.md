@@ -89,10 +89,12 @@ environment is configured with:
 `deploy/build-release.sh`, `install-release.sh`, `activate.sh` and
 `check-main-tip.sh` are a second, self-contained release path kept from the
 Oracle work: artifact handoff, a re-check of the `main` tip before activation,
-and rollback when the post-activation check fails. **No workflow invokes them** —
-`deploy.yml` above is the live pipeline, and the two must not be used together.
-They are covered by `tests/unit/release-*.test.js` and `check-main-tip.test.js`;
-either wire one in and delete the other, or delete these.
+and rollback when the post-activation check fails. `deploy/publish-release.sh`
+is a third, older variant of the same idea. **No workflow invokes any of
+them** — `deploy.yml` above is the live pipeline, and they must not be used
+alongside it. The first four are covered by `tests/unit/release-*.test.js` and
+`check-main-tip.test.js`; `publish-release.sh` has no test. Either wire one in
+and delete the rest, or delete these.
 
 **There is no "is the public site answering?" step.** The public hostname is
 behind Cloudflare, which caches responses and runs its own bot protection: a

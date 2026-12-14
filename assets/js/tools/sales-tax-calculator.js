@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — US Sales Tax Calculator
+   DevstackIO Tools — US Sales Tax Calculator
    State and local sales tax for any US address, with nexus and marketplace
    facilitator rules. Calculate sales tax from ZIP code or city/state.
    ========================================================================== */

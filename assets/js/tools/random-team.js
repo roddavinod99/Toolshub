@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Random Team Maker
+   DevstackIO Tools — Random Team Maker
    Split a list of names into random teams of a chosen size. Uses
    cryptographic randomness for fair, unbiased team assignments.
    Everything runs in this tab. Nothing is uploaded.

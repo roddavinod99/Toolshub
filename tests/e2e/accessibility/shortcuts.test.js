@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — E2E tests: keyboard shortcuts
+   DevstackIO Tools — E2E tests: keyboard shortcuts
    WCAG 2.1 SC 2.1.4 (Character Key Shortcuts) asks for a mechanism to turn a
    single-character shortcut off. The site has one: a persisted toggle in the
    masthead. With it off, "/" and "f" do nothing, typing is never blocked,

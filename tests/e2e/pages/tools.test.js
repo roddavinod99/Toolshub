@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — E2E tests: Tool pages
+   DevstackIO Tools — E2E tests: Tool pages
    Validates every live tool renders without errors and exposes metadata.
    Detailed interactions are tested in their own focused specs.
    Tests are parameterised from the registry

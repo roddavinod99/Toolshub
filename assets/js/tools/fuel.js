@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — fuel cost calculator
+   DevstackIO Tools — fuel cost calculator
    Cost per trip, per 100 km and per mile, with the cost of a year on the road.
    Metric or imperial, litres or gallons.
    ========================================================================== */

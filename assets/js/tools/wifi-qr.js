@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Wi-Fi QR Code
+   DevstackIO Tools — Wi-Fi QR Code
    Encode a Wi-Fi network in the payload format phones understand:
    WIFI:T:<security>;S:<ssid>;P:<password>;H:true;;
    The reserved characters in a name or password are escaped with a backslash.

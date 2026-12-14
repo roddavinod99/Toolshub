@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — HTTP test server for E2E tests
+   DevstackIO Tools — HTTP test server for E2E tests
    Serves the repository root on an ephemeral port so Playwright can load
    pages over HTTP instead of file://. Stops itself when the process exits.
    ========================================================================== */

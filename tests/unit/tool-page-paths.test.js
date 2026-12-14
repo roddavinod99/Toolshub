@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Unit tests: tool page paths
+   DevstackIO Tools — Unit tests: tool page paths
    Tool pages live at tools/<category>/<id>.html and every link and canonical
    URL must say so. The 2026 restructure moved the files but four link
    builders kept emitting tools/<id>.html, which made every tool card on every

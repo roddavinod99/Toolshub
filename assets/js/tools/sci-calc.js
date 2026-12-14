@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Scientific Calculator
+   DevstackIO Tools — Scientific Calculator
    Expression-based scientific calculator with RapidTables-style layout.
    Shunting Yard parser. DEG/RAD modes. Memory, history, keyboard support.
    ========================================================================== */

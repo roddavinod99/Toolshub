@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — CSV Report Generator
+   DevstackIO Tools — CSV Report Generator
    Summarizes CSV data: column statistics, row counts, and basic aggregates
    (sum, average, min, max) for numeric columns. Everything runs in this tab.
    ========================================================================== */

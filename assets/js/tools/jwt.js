@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — JWT decoder
+   DevstackIO Tools — JWT decoder
    Read the header and the payload of a JSON Web Token, list the registered
    claims, check the expiry, and verify an HMAC signature if you hold the
    secret. The token never leaves the page.
@@ -498,7 +498,7 @@
       var payload = {
         iss: "https://issuer.example",
         sub: "user-42",
-        aud: "Devstackio Tools",
+        aud: "DevstackIO Tools",
         iat: now,
         nbf: now,
         exp: now + 3600,

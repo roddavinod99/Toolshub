@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Colour Mixer
+   DevstackIO Tools — Colour Mixer
    Blend two colours and read the result properly. Three blend spaces, every
    notation, the perceptual distance from each end, and a strip of the
    whole ramp between the two.

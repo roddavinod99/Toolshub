@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Income Tax Calculator
+   DevstackIO Tools — Income Tax Calculator
    Federal and state income tax for US, UK, CA, AU with brackets, deductions,
    and credits. Calculate take-home pay and tax liability.
    ========================================================================== */

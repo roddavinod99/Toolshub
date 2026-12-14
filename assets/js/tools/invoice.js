@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Invoice Generator
+   DevstackIO Tools — Invoice Generator
    Builds invoices, quotes, proformas, credit notes and receipts with
    per-line tax, discounts applied before tax, multi-currency totals, a
    deposit/balance and payment details with a SEPA QR. One HTML document is

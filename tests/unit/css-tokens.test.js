@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Unit tests: every CSS custom property is defined
+   DevstackIO Tools — Unit tests: every CSS custom property is defined
 
    The calculator block in tool.css names its colours by role — error,
    warning, success — and the site had no token for half of them: 17

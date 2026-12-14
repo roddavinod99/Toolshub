@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — fraction and decimal converter
+   DevstackIO Tools — fraction and decimal converter
    Exact decimal-to-fraction conversion with BigInt, repeating-cycle
    detection in both directions, mixed numbers and a bounded approximation.
    ========================================================================== */

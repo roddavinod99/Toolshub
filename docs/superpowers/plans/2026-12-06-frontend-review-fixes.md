@@ -1,4 +1,4 @@
-# Devstackio Tools — Frontend Review Fixes: Implementation Plan
+# DevstackIO Tools — Frontend Review Fixes: Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans, inline, one task at a time. Do **not** use superpowers:subagent-driven-development — `AGENTS.md` forbids subagents (40 requests/min API limit). Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -23,7 +23,7 @@ D1, D2, D5 and D8 were put to the owner as explicit choices and confirmed as the
 | D3 | Sibling navigation on tool pages | **Keep `.tool-more`** (JS-rendered, covered by `tests/e2e/pages/navigation.test.js:48`); delete the static, unstyled `.see-also` from 184 pages | Keep static `.see-also`, delete `.tool-more`, rewrite the E2E test | Task 12 |
 | D4 | Visible breadcrumb on tool pages | **Delete** the static `.breadcrumb` nav (no CSS anywhere, 72 px tall on mobile, duplicates the JSON-LD `BreadcrumbList` that search engines actually read, and `.tp-head` already links back to the category) | Style it in `tool.css` and delete `.tp-head`'s back link | Task 12 |
 | D5 | Single-key shortcuts (`/`, `f`, `r`, simple-calc `/`) | **Keep them, add a persisted on/off toggle** in the masthead (`aria-pressed`), gating every handler — satisfies WCAG 2.1.4 "turn off" | Remove single-key shortcuts, keep only Ctrl+K | Task 6 |
-| D6 | Brand casing and locale | **"Devstackio Tools"** everywhere (matches `og:site_name`, footer `<h2>`, `toolkit.js:732`, `tools.js:69`) and `lang="en-GB"` (matches `og:locale en_GB`, `inLanguage en-GB`, British spelling already used) | Lowercase brand everywhere | Task 4 |
+| D6 | Brand casing and locale | **"DevstackIO Tools"** everywhere (matches `og:site_name`, footer `<h2>`, `toolkit.js:732`, `tools.js:69`) and `lang="en-GB"` (matches `og:locale en_GB`, `inLanguage en-GB`, British spelling already used) | Lowercase brand everywhere | Task 4 |
 | D7 | Screen-reader result announcements | **Toolkit-level**: after mount, set `aria-live="polite"` on the tool's first `.out` (fallback `.statgrid`) — one change, 184 tools, zero tool-JS edits | Per-tool `TK.announce()` rollout (touches 176 tool scripts → each is a tool edit, see scope guard) | Task 10 |
 | D8 | Tool-specific JS edits | **Allowed only for contract-compliance bug fixes** (json-fmt tree `aria-expanded`, shortcut guard in 2 tools). The 16 injected `<style>` blocks are **deferred** to per-tool rebuild plans because `upgrade.md` §11 forbids incremental edits to a tool's implementation | Treat any tool-JS edit as a rebuild → Tasks 7 and 6b move to deferred | Tasks 6, 7 |
 
@@ -205,7 +205,7 @@ Expected: a non-empty failure list (AGENTS.md says the suite is not green). If t
   - `dedupeInlineScripts`: given a page with script A (sets theme+contrast) and script B (sets contrast only) → output has only A; given A, B, A, B (category page) → output has A, B once each; given two *different* scripts → both kept; running twice changes nothing.
   - `removeBlock(html, "breadcrumb")`: removes `<nav class="breadcrumb" …>…</nav>` including the case where `</nav>` is immediately followed by `<div id="tool-root"></div>` on the same line; leaves other navs alone.
   - `removeBlock(html, "see-also")`: removes `<section class="see-also" …>…</section>`.
-  - `brand`: `— devstackio tools</title>` → `— Devstackio Tools</title>`; same for `og:title` and `twitter:title` content; `"name":"devstackio tools"` → `"name":"Devstackio Tools"`; `<html lang="en"` → `<html lang="en-GB"`; does not touch `https://www.devstackio.com` or e-mail addresses.
+  - `brand`: `— devstackio tools</title>` → `— DevstackIO Tools</title>`; same for `og:title` and `twitter:title` content; `"name":"devstackio tools"` → `"name":"DevstackIO Tools"`; `<html lang="en"` → `<html lang="en-GB"`; does not touch `https://www.devstackio.com` or e-mail addresses.
   - `themeColor`: inserts `<meta name="theme-color" content="#111111">` after the `color-scheme` meta if absent; idempotent.
   - `pages()` returns ≥ 200 paths and none under `node_modules`/`dist`/`tests`.
 - [ ] **Step 2: Run** `node --test tests/unit/codemod.test.js` — Expected: all fail (module missing).
@@ -276,13 +276,13 @@ Expected: a non-empty failure list (AGENTS.md says the suite is not green). If t
 - Modify (via codemod `brand`, `--write`): all ≈ 210 HTML pages
 - Create: `tests/unit/brand.test.js`
 
-**Interfaces:** every page: `<html lang="en-GB"`, `<title>… — Devstackio Tools</title>`, `og:title`/`twitter:title` with the same suffix, JSON-LD `"name":"Devstackio Tools"`. `og:site_name` is already correct.
+**Interfaces:** every page: `<html lang="en-GB"`, `<title>… — DevstackIO Tools</title>`, `og:title`/`twitter:title` with the same suffix, JSON-LD `"name":"DevstackIO Tools"`. `og:site_name` is already correct.
 
-- [ ] **Step 1: Write the failing test** — enumerate every HTML file the codemod's `pages()` returns; for each assert: `/<html lang="en-GB"/`, `/<title>[^<]*— Devstackio Tools<\/title>/`, `!/>([^<]*)devstackio tools([^<]*)</` (no lowercase brand in a text node or attribute value that is not a URL), `!/"name":"devstackio tools"/`. Collect offenders into one assertion message.
+- [ ] **Step 1: Write the failing test** — enumerate every HTML file the codemod's `pages()` returns; for each assert: `/<html lang="en-GB"/`, `/<title>[^<]*— DevstackIO Tools<\/title>/`, `!/>([^<]*)devstackio tools([^<]*)</` (no lowercase brand in a text node or attribute value that is not a URL), `!/"name":"devstackio tools"/`. Collect offenders into one assertion message.
 - [ ] **Step 2: Run** `node --test tests/unit/brand.test.js` — Expected: fails with a long offender list (that list is the work).
 - [ ] **Step 3: Dry-run** `node tests/build/codemod-pages.js brand` — Expected: ≈ 210 files; spot-check 3 printed diffs.
 - [ ] **Step 4: Write** `node tests/build/codemod-pages.js brand --write`.
-- [ ] **Step 5: Bait B12** — `git diff -U0 -- index.html tools/text.html tools/text/json-fmt.html | Select-String '^[-+]' | Select-String -NotMatch 'devstackio tools|Devstackio Tools|lang="en'` — Expected: empty.
+- [ ] **Step 5: Bait B12** — `git diff -U0 -- index.html tools/text.html tools/text/json-fmt.html | Select-String '^[-+]' | Select-String -NotMatch 'devstackio tools|DevstackIO Tools|lang="en'` — Expected: empty.
 - [ ] **Step 6: Run** `node --test tests/unit/brand.test.js` — Expected: pass. Then `npm run test:unit`.
 - [ ] **Step 7: Bait B3** — load `/`, one tool page, one category page at 390 and 1280; confirm no new overflow (lang change should not affect layout, but measure).
 - [ ] **Step 8: Commit** — `git add -A -- '*.html' tests/unit/brand.test.js; git commit -m "fix(seo): consistent brand casing and en-GB locale on every page"`

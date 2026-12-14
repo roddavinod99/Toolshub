@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — PDF to Text
+   DevstackIO Tools — PDF to Text
    Extract text from a PDF file. Parses the PDF structure, decompresses
    content streams and pulls out the rendered text strings. Everything runs
    in this tab. Nothing is uploaded.

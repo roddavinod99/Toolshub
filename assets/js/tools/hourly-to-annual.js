@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Hourly to Annual Salary
+   DevstackIO Tools — Hourly to Annual Salary
    Convert hourly wage to annual, monthly, weekly, daily with overtime and
    benefits factor. Complements salary to hourly conversion.
    ========================================================================== */

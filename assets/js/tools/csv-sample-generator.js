@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — CSV Sample Data Generator
+   DevstackIO Tools — CSV Sample Data Generator
    Generates sample CSV data with configurable columns, rows and data types.
    Useful for testing, demos and prototypes. Everything runs in this tab.
    ========================================================================== */

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — E2E tests: the theme-color meta
+   DevstackIO Tools — E2E tests: the theme-color meta
 
    The browser chrome — the tab strip, the address bar on a phone — takes
    its colour from the page's theme-color meta. Without one, the browser

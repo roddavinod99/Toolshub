@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Text Diff
+   DevstackIO Tools — Text Diff
    Compares two blocks of text with the jsdiff engine and draws the result
    as a unified diff, a side by side table or a word level diff.
    ========================================================================== */

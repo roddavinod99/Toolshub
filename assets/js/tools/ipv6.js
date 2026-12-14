@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — IPv6 Calculator
+   DevstackIO Tools — IPv6 Calculator
    Parse, validate and manipulate IPv6 addresses. Shows the full 128-bit
    address, compressed form, reverse DNS (ip6.arpa), network/broadcast for a
    prefix, and whether it is link-local, multicast, loopback, etc. Uses

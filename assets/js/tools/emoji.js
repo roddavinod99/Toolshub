@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Emoji and symbol picker
+   DevstackIO Tools — Emoji and symbol picker
    Search the Unicode emoji catalogue and the printable symbol blocks by
    name, group or code point. Click a result to copy it.
    ========================================================================== */

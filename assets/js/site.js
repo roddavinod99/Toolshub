@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — shared site behaviour
+   DevstackIO Tools — shared site behaviour
    Masthead, footer, theme, and the global search index.
    Loaded on every page after registry.js. Plain script, no modules, so the
    site also works from the file system with no server.
@@ -93,7 +93,7 @@
     host.innerHTML =
       '<div class="wrap masthead-in">' +
       '<a class="brand" href="' + href("index.html") + '">' + MARK +
-      '<span>Devstackio Tools <em>/ ' + TB.totals.tools + "</em></span></a>" +
+      '<span>DevstackIO Tools <em>/ ' + TB.totals.tools + "</em></span></a>" +
       '<nav class="masthead-nav" aria-label="Main navigation">' +
       '<ul class="masthead-nav-list">' +
       '<li><a href="' + href("index.html") + '">Home</a></li>' +
@@ -133,7 +133,7 @@
 
     var html =
       '<div class="wrap footer-in">' +
-      '<div class="footer-brand"><h2>Devstackio Tools</h2>' +
+      '<div class="footer-brand"><h2>DevstackIO Tools</h2>' +
       "<p>Most tools process inputs in this browser tab. Network-enabled " +
       "lookups are described in our Privacy Policy.</p></div>" +
       '<nav aria-labelledby="footer-benches"><h2 id="footer-benches">Benches</h2><ul class="footer-cols">';
@@ -161,9 +161,9 @@
       '<li><a href="https://www.devstackio.com" target="_blank" rel="noopener">devstackio.com</a></li>' +
       "</ul></nav>" +
       '<nav aria-labelledby="footer-link-us"><h2 id="footer-link-us">Link to Us</h2><ul>' +
-      "<li>Help others find Devstackio Tools. Link to us:</li>" +
-      '<li><code>&lt;a href="https://www.devstackio.com/"&gt;Devstackio Tools&lt;/a&gt;</code></li>' +
-      '<li><a href="mailto:?subject=Recommend+Devstackio+Tools&amp;body=Check+out+https%3A%2F%2Fwww.devstackio.com%2F+for+free+online+calculators+and+tools.">Recommend Site</a></li>' +
+      "<li>Help others find DevstackIO Tools. Link to us:</li>" +
+      '<li><code>&lt;a href="https://www.devstackio.com/"&gt;DevstackIO Tools&lt;/a&gt;</code></li>' +
+      '<li><a href="mailto:?subject=Recommend+DevstackIO+Tools&amp;body=Check+out+https%3A%2F%2Fwww.devstackio.com%2F+for+free+online+calculators+and+tools.">Recommend Site</a></li>' +
       "</ul></nav>" +
       '<nav aria-labelledby="footer-legal"><h2 id="footer-legal">Legal</h2><ul>' +
       '<li><a href="' + href("privacy.html") + '">Privacy Policy</a></li>' +

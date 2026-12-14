@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Font and glyph tester
+   DevstackIO Tools — Font and glyph tester
    See the same string in every font the machine has, and check which of a
    chosen set of characters each one can actually draw.
    ========================================================================== */

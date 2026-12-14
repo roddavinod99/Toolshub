@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — E2E: Simple Calculator
+   DevstackIO Tools — E2E: Simple Calculator
    A desk calculator is only useful if the keys, the keyboard and the error
    states all agree, so these tests drive the real page.
    ========================================================================== */

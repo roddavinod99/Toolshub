@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — package-site-check.js
+   DevstackIO Tools — package-site-check.js
    Verifies the packaged dist/ artifact is complete: every category page must
    exist in dist/tools/, every live tool page in dist/tools/<category>/, and
    every live tool script in dist/assets/js/tools/. Exits non-zero on any

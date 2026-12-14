@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Timestamp Converter
+   DevstackIO Tools — Timestamp Converter
    Turn a Unix timestamp into a date, or a date into a timestamp, in UTC and
    in the browser's own time zone. Handles dates before 1970 and past 2038.
    ========================================================================== */

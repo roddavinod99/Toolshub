@@ -1,4 +1,4 @@
-# Devstackio Tools
+# DevstackIO Tools
 
 > A bench of 198 free calculators and utility tools. Almost everything runs in your browser and is never uploaded. The live lookups (currency, weather, holidays, IFSC, PIN code, PDF signature) go through this site's own server and nothing is stored there.
 

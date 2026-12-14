@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Unit tests: sitemap
+   DevstackIO Tools — Unit tests: sitemap
    sitemap.xml is authored by hand, so it drifts whenever a tool is added.
    These assertions hold it to the registry and to the files on disk.
    ========================================================================== */

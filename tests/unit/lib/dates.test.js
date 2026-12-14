@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Unit tests: dates library (TDA)
+   DevstackIO Tools — Unit tests: dates library (TDA)
    Enterprise-grade: deterministic, dependency-free, runs under Node.
    ========================================================================== */
 

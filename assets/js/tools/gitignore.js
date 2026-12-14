@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — gitignore Generator
+   DevstackIO Tools — gitignore Generator
    Pick the stack and get a real .gitignore, with a line-by-line idea of what
    each section is for.
    ========================================================================== */

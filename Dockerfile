@@ -1,5 +1,5 @@
 # Dockerfile
-# Devstackio Tools — hybrid static + API server in a reproducible image.
+# DevstackIO Tools — hybrid static + API server in a reproducible image.
 #
 # Build:  docker build -t devstackio-tools:<release-id> .
 # Run:    docker run -d -p 9876:9876 --name devstackio devstackio-tools:<release-id>

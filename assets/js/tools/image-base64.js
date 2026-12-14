@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — image and Base64
+   DevstackIO Tools — image and Base64
    Turn an image file into a data URL or raw Base64, and turn Base64 back
    into a downloadable image. Everything happens in this tab.
    ========================================================================== */

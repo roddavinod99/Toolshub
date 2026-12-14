@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Code Formatter
+   DevstackIO Tools — Code Formatter
    Format JavaScript, CSS and HTML with Prettier in this tab.
    ========================================================================== */
 

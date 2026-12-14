@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Argon2 & bcrypt Hash Generator
+   DevstackIO Tools — Argon2 & bcrypt Hash Generator
    Modern password hashing with Argon2id, Argon2i, Argon2d, and bcrypt.
    Configurable memory, time, and parallelism parameters.
    ========================================================================== */

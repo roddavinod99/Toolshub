@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Devstackio Tools — Unit tests: one brand, one locale
-   Every hand-authored page names the site the same way: "Devstackio Tools",
+   DevstackIO Tools — Unit tests: one brand, one locale
+   Every hand-authored page names the site the same way: "DevstackIO Tools",
    capitalised, wherever it appears — title, share titles, descriptions,
    JSON-LD, prose and human-readable attributes — and every page declares
    lang="en-GB". The lowercase form survives only inside URLs, e-mail
@@ -17,7 +17,7 @@ const path = require("node:path");
 const ROOT = path.resolve(__dirname, "..", "..");
 const { pages } = require(path.join(ROOT, "tests", "build", "codemod-pages.js"));
 
-const BRAND = "Devstackio Tools";
+const BRAND = "DevstackIO Tools";
 const LOWER = "devstackio tools";
 
 function read(rel) {
@@ -127,7 +127,7 @@ test("the brand is never glued into a longer word", () => {
   const offenders = [];
   for (const rel of pages()) {
     const html = read(rel);
-    for (const m of html.matchAll(/[\w-]devstackio tools|devstackio tools[\w-]/g)) {
+    for (const m of html.matchAll(/[\w-]devstackio\s+tools|devstackio\s+tools[\w-]/gi)) {
       offenders.push(`${rel}: …${html.slice(Math.max(0, m.index - 20), m.index + 30).replace(/\s+/g, " ")}…`);
     }
   }

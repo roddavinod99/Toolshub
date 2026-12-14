@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Unit tests: one sibling nav, no dead static nav
+   DevstackIO Tools — Unit tests: one sibling nav, no dead static nav
 
    Every tool page used to ship two static blocks the shared chrome
    replaces: a breadcrumb and a "See also" list. Neither had any style —

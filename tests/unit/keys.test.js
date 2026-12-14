@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — unit tests: the keyboard-shortcut toggle
+   DevstackIO Tools — unit tests: the keyboard-shortcut toggle
 
    WCAG 2.1 SC 2.1.4 (Character Key Shortcuts) asks for a mechanism to turn a
    single-character shortcut off. The site has one: a persisted toggle in the

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Currency Converter
+   DevstackIO Tools — Currency Converter
    Reference rates (optional API), historical dates, and approximate
    static fallback. Converts individual or bulk amounts.
    ========================================================================== */

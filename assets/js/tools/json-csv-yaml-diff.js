@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Multi-Format Structured Diff
+   DevstackIO Tools — Multi-Format Structured Diff
    Compare JSON, CSV, YAML, and XML files with semantic diff,
    ignoring formatting differences. Side-by-side and unified views.
    ========================================================================== */

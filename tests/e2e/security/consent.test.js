@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — E2E tests: analytics consent (opt-in)
+   DevstackIO Tools — E2E tests: analytics consent (opt-in)
 
    GA4 is opt-in. Before the reader allows analytics, the Google tag is not
    loaded and nothing is requested from Google at all — not even the consent

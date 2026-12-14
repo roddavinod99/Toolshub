@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Design Token Exporter
+   DevstackIO Tools — Design Token Exporter
    Export color palettes, spacing, typography as JSON, CSS custom properties,
    Figma tokens, Style Dictionary, and Theme UI formats.
    ========================================================================== */

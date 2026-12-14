@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Stripe Fee Calculator
+   DevstackIO Tools — Stripe Fee Calculator
    Stripe transaction fees for standard, express, and custom pricing,
    with net/gross calculation. Calculate Stripe fees for payments,
    refunds, and international cards.

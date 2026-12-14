@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — E2E: Countdown Timer
+   DevstackIO Tools — E2E: Countdown Timer
    A timer is only useful if it counts down accurately, pauses where you
    expect, survives a reload and says so when it is over.
    ========================================================================== */

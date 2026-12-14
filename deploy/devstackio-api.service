@@ -1,4 +1,4 @@
-# systemd unit for the Devstackio Tools API proxy (server.js).
+# systemd unit for the DevstackIO Tools API proxy (server.js).
 #
 # server.js serves the packaged release and answers /api/*; Caddy sits in
 # front of it, terminates TLS, serves the static files itself and forwards
@@ -19,7 +19,7 @@
 # Restart: sudo systemctl restart devstackio-api
 
 [Unit]
-Description=Devstackio Tools API proxy (server.js)
+Description=DevstackIO Tools API proxy (server.js)
 Documentation=https://github.com/roddavinod99/Toolshub/blob/main/deploy/README.md
 After=network-online.target
 Wants=network-online.target

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — gen-sitemap.js
+   DevstackIO Tools — gen-sitemap.js
    Validates that every URL in sitemap.xml points at a file that exists on
    disk. sitemap.xml is authored by hand; this script is the build-time check
    that it does not drift from the site.

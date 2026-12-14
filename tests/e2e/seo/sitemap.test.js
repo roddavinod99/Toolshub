@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — E2E tests: Sitemap and robots.txt
+   DevstackIO Tools — E2E tests: Sitemap and robots.txt
    ========================================================================== */
 
 const { test, expect } = require("@playwright/test");

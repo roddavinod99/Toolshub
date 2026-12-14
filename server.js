@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — hybrid static + API server
+   DevstackIO Tools — hybrid static + API server
    Serves static HTML/CSS/JS from the repo root and proxies public API
    requests through /api/* so browser code avoids CORS issues and no keys
    are exposed in frontend code.

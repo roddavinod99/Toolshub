@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Heading Tag Generator
+   DevstackIO Tools — Heading Tag Generator
    Semantic H1-H6 outline builder with accessibility checking and HTML/Markdown export.
    Build proper document structure.
    ========================================================================== */

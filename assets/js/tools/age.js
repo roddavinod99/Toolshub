@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — age calculator
+   DevstackIO Tools — age calculator
    Exact age, days lived, the next birthday and the dates of the ages that
    matter. Dates come from the shared date library.
    ========================================================================== */

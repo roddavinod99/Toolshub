@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — gen-pages.js
+   DevstackIO Tools — gen-pages.js
    Validates that every live tool in the registry has its HTML page and
    script on disk. Static HTML pages are authored by hand; this script is the
    build-time check that they exist.

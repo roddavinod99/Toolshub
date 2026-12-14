@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — date difference
+   DevstackIO Tools — date difference
    Days, weeks, calendar months, working days, and every date in between.
    ========================================================================== */
 

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Playwright configuration for E2E tests
+   DevstackIO Tools — Playwright configuration for E2E tests
    Deterministic, parallel, with CI/CD-friendly reporting.
    Chromium is the only browser project (owner decision, 2026-12-06). The
    webServer block below starts the test server when nothing is serving on

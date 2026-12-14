@@ -1,4 +1,4 @@
-/* Devstackio Tools — password generator */
+/* DevstackIO Tools — password generator */
 
 (function () {
   "use strict";
@@ -578,7 +578,7 @@
         String(d.getMonth() + 1).padStart(2, "0") +
         String(d.getDate()).padStart(2, "0");
       TK.download(
-        "Devstackio Tools-" + s.mode + "-" + stamp + ".txt",
+        "DevstackIO Tools-" + s.mode + "-" + stamp + ".txt",
         values.join("\r\n") + "\r\n",
         "text/plain"
       );

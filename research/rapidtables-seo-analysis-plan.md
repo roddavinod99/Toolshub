@@ -1,11 +1,18 @@
 # SEO Analysis of rapidtables.com → Growth Plan for devstackio tools
 
-**Source site:** https://www.rapidtables.com  
-**Target site:** Devstackio Tools (this repo) — https://www.devstackio.com/  
-**Prepared:** Thu Dec 03 2026  
-**Status:** Plan only — no changes applied to the project.  
-**Explicit exclusion:** No programmatic SEO (no set of N URLs that all render the same tool, e.g. a unit-calculator with one URL per unit pair).  
+**Source site:** https://www.rapidtables.com
+**Target site:** DevstackIO Tools (this repo) — https://www.devstackio.com/
+**Prepared:** Thu Dec 03 2026
+**Status:** Plan only — no changes applied to the project.
+**Explicit exclusion:** No programmatic SEO (no set of N URLs that all render the same tool, e.g. a unit-calculator with one URL per unit pair).
 **Site status:** The devstackio site is not live yet, so there are no existing indexed flat URLs to preserve — no 301 redirects are needed when adopting nested category URLs.
+
+> **Implementation note (2026-12-11):** Parts of this plan have shipped since it was
+> prepared: tool pages use nested `tools/<category>/<id>.html` URLs, five companion
+> `*-formula` pages exist and are linked from their tools, and the toolkit no longer
+> renders visible breadcrumbs (the JSON-LD `BreadcrumbList` remains). Treat the plan
+> as the original review document; check the repository before treating any item as
+> still outstanding.
 
 ---
 

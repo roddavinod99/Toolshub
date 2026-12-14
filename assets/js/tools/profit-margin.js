@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Profit Margin Calculator
+   DevstackIO Tools — Profit Margin Calculator
    Three ways to read the same deal: cost and price give the margin, cost and
    a target margin give the price, price and a target margin give the cost.
    ========================================================================== */

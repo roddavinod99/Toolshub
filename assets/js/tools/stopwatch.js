@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Stopwatch
+   DevstackIO Tools — Stopwatch
    Counts elapsed time up, with laps that split the run into parts. The
    elapsed time comes from performance.now(), the monotonic clock, so it
    does not jump when the system clock is changed and it does not drift.

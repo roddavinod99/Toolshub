@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Accessible Palette Audit
+   DevstackIO Tools — Accessible Palette Audit
    Bulk WCAG contrast checking for entire color systems — text, UI, and graphics.
    Export pass/fail report with remediation guidance.
    ========================================================================== */

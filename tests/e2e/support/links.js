@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — E2E link checking helpers
+   DevstackIO Tools — E2E link checking helpers
    A page can list 180+ links. Checking them one at a time with an await in a
    loop spends the 30s test budget on round-trip latency rather than on
    finding broken links, so the checks run a small pool of workers instead.

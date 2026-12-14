@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Pokédex Lookup
+   DevstackIO Tools — Pokédex Lookup
    Pokémon data by name or Pokédex number. The data comes from
    /api/pokemon on this site's own server, which calls the PokéAPI.
    ========================================================================== */

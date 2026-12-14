@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — percentage calculator
+   DevstackIO Tools — percentage calculator
    Rebuilt from scratch. Six percentage questions: a share of a value, a value
    as a share of a total, percentage change between two values, adding or
    removing a percentage, and reversing a percentage increase or decrease to

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — CSP Evaluator
+   DevstackIO Tools — CSP Evaluator
    Analyze Content Security Policy headers for security gaps, unsafe directives,
    and best practices. Evaluate CSP headers for security compliance.
    ========================================================================== */

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — package-site.js
+   DevstackIO Tools — package-site.js
    Builds the deployable dist/ artifact: the site, and nothing else.
    Asset URLs are not fingerprinted, so dist/ is a faithful mirror of the
    source tree (no hashing, no rewrite).

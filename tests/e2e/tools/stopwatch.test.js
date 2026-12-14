@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — E2E: Stopwatch
+   DevstackIO Tools — E2E: Stopwatch
    A stopwatch has to count up accurately, freeze when stopped, split the
    time into laps and start again from zero.
    ========================================================================== */

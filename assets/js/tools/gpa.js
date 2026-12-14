@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — GPA Calculator
+   DevstackIO Tools — GPA Calculator
    Works out a grade point average from a list of courses, weighting each
    grade by its credits. Three scales are offered: the 4.0 scale, the 4.3
    scale with plus and minus, and the 5.0 scale. Everything runs in this

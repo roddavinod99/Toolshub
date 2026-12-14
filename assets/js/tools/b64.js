@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Base64 encode and decode
+   DevstackIO Tools — Base64 encode and decode
    Standard and URL-safe, both directions, with a validator that explains
    what is wrong instead of throwing.
    ========================================================================== */

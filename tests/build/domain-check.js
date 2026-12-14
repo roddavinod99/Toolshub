@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — domain-check.js
+   DevstackIO Tools — domain-check.js
    Performs a DNS resolution check for www.devstackio.com so `npm run
    domain:check` verifies the domain resolves before deploy. Network access
    is required; if the lookup fails the command exits non-zero.

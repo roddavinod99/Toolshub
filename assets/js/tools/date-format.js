@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — date format converter
+   DevstackIO Tools — date format converter
    One parsed date, read as ISO, RFC 2822, US, long, medium, short, Unix
    time, ISO week, day of year and a custom token pattern.
    ========================================================================== */

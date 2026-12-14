@@ -1,4 +1,4 @@
-# Devstackio Tools — agent notes
+# DevstackIO Tools — agent notes
 
 Hybrid static + API server of free browser tools (calculators, converters, networking, security, text, image, developer, color, generators). Static HTML/CSS/JS is served by `server.js`, which also proxies public API calls through `/api/*`. Marketing/legal pages live at the repo root; each tool page lives at `tools/<category>/<id>.html` (the category page itself, which lists the tools, is `tools/<category>.html`); shared JS/CSS live in `assets/js` and `assets/css`; API routes live in `server.js`.
 

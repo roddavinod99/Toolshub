@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — E2E tests: XSS / injection prevention
+   DevstackIO Tools — E2E tests: XSS / injection prevention
    Enterprise-grade: untrusted data must never execute as markup or script.
    ========================================================================== */
 

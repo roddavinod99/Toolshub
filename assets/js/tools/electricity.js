@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Electricity Cost Calculator
+   DevstackIO Tools — Electricity Cost Calculator
    Energy in kilowatt-hours from power and time, then the cost at a rate.
    Formula checked against the US Energy Information Administration:
    kWh = watts x hours / 1000, and cost = kWh x price per kWh.

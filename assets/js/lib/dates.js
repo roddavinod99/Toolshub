@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — date library  (global: TDA)
+   DevstackIO Tools — date library  (global: TDA)
    Parsing, arithmetic, formatting and calendar facts shared by the date
    tools. Plain script, no modules, so tool pages work from file:// too.
 

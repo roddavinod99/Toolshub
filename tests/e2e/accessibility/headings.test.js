@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — E2E tests: Accessibility — heading hierarchy
+   DevstackIO Tools — E2E tests: Accessibility — heading hierarchy
    Enterprise-grade: every page must have exactly one h1 and no skipped levels
    within <main>.
    Representative rendered pages; authored heading presence is checked

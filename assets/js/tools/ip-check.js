@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — IP address validator
+   DevstackIO Tools — IP address validator
    Strict IPv4 (dotted quad, no leading zeros) and full RFC 4291 IPv6 with
    "::" compression and an embedded IPv4 tail, plus scope classification.
    ========================================================================== */

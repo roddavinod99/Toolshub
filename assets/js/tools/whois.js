@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — WHOIS lookup
+   DevstackIO Tools — WHOIS lookup
    An opt-in RDAP lookup through this site's server, plus a local parser
    so a copied RDAP document can be read without asking anyone.
    ========================================================================== */

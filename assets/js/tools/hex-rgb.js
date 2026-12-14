@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — HEX / RGB / HSL converter
+   DevstackIO Tools — HEX / RGB / HSL converter
    Convert between every notation a designer meets: HEX, RGB, HSL, HSV, CMYK,
    OKLab, OKLCH and Lab, with contrast readouts and a tint/shade ladder.
    ========================================================================== */

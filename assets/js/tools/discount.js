@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — discount and tax
+   DevstackIO Tools — discount and tax
    A percentage discount and a fixed discount, then tax on what is left.
    ========================================================================== */
 

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Unit tests: page codemod
+   DevstackIO Tools — Unit tests: page codemod
    tests/build/codemod-pages.js rewrites the hand-authored HTML pages for the
    frontend-review plan: one inline theme script per page, one brand and one
    locale, no dead static nav, a theme-color meta. Every transform is held to
@@ -240,7 +240,7 @@ const BRAND_PAGE = [
   '<meta name="description" content="The page you requested is not on the devstackio tools bench.">',
   '<link rel="canonical" href="https://www.devstackio.com/about.html">',
   '<meta property="og:title" content="About — devstackio tools">',
-  '<meta property="og:site_name" content="Devstackio Tools">',
+  '<meta property="og:site_name" content="DevstackIO Tools">',
   '<meta name="twitter:title" content="About — devstackio tools">',
   '<script type="application/ld+json">',
   "{",
@@ -258,36 +258,36 @@ const BRAND_PAGE = [
 
 test("brand: the title, og:title and twitter:title carry the capitalised brand", () => {
   const out = brand(BRAND_PAGE);
-  assert.ok(out.includes("<title>About — Devstackio Tools</title>"));
-  assert.ok(out.includes('<meta property="og:title" content="About — Devstackio Tools">'));
-  assert.ok(out.includes('<meta name="twitter:title" content="About — Devstackio Tools">'));
+  assert.ok(out.includes("<title>About — DevstackIO Tools</title>"));
+  assert.ok(out.includes('<meta property="og:title" content="About — DevstackIO Tools">'));
+  assert.ok(out.includes('<meta name="twitter:title" content="About — DevstackIO Tools">'));
 });
 
 test("brand: the home page's brand-first title is capitalised too", () => {
   const html = "<title>devstackio tools — free online calculators and utility tools</title>";
   assert.strictEqual(
     brand(html),
-    "<title>Devstackio Tools — free online calculators and utility tools</title>"
+    "<title>DevstackIO Tools — free online calculators and utility tools</title>"
   );
 });
 
 test("brand: JSON-LD name values are capitalised, with or without a page prefix or a space after the colon", () => {
   const out = brand(BRAND_PAGE);
-  assert.ok(out.includes('"name": "About — Devstackio Tools"'));
-  assert.ok(out.includes('"name": "Devstackio Tools"'));
+  assert.ok(out.includes('"name": "About — DevstackIO Tools"'));
+  assert.ok(out.includes('"name": "DevstackIO Tools"'));
   assert.ok(!out.includes('"name": "devstackio tools"'));
   const tight = brand('<script type="application/ld+json">{"name":"devstackio tools"}</script>');
-  assert.ok(tight.includes('"name":"Devstackio Tools"'));
+  assert.ok(tight.includes('"name":"DevstackIO Tools"'));
 });
 
 test("brand: meta, og/twitter and JSON-LD descriptions are capitalised too", () => {
   const out = brand(BRAND_PAGE);
   assert.ok(
-    out.includes('content="The page you requested is not on the Devstackio Tools bench."'),
+    out.includes('content="The page you requested is not on the DevstackIO Tools bench."'),
     "meta description still lowercase"
   );
   assert.ok(
-    out.includes('"description": "The page you requested is not on the Devstackio Tools bench."'),
+    out.includes('"description": "The page you requested is not on the DevstackIO Tools bench."'),
     "JSON-LD description still lowercase"
   );
   assert.ok(!/devstackio tools/.test(out.split("<body>")[0]), "a lowercase brand survives in the head");
@@ -295,13 +295,13 @@ test("brand: meta, og/twitter and JSON-LD descriptions are capitalised too", () 
 
 test("brand: visible body prose is capitalised — one brand everywhere", () => {
   const out = brand(BRAND_PAGE);
-  assert.ok(out.includes("<h1>About Devstackio Tools</h1>"), "body prose still lowercase");
+  assert.ok(out.includes("<h1>About DevstackIO Tools</h1>"), "body prose still lowercase");
   assert.ok(!out.includes("devstackio tools"), "a lowercase brand survives somewhere on the page");
 });
 
 test("brand: the already-correct site name is not touched", () => {
   const out = brand(BRAND_PAGE);
-  assert.ok(out.includes('<meta property="og:site_name" content="Devstackio Tools">'));
+  assert.ok(out.includes('<meta property="og:site_name" content="DevstackIO Tools">'));
   assert.strictEqual(count(out, 'og:site_name'), 1);
 });
 
@@ -318,7 +318,7 @@ test("brand: prose in every element, and human-readable attributes, are capitali
   ].join("\n");
   const out = brand(html);
   assert.ok(!out.includes("devstackio tools"), "a lowercase brand survives");
-  assert.strictEqual(count(out, "Devstackio Tools"), 7, "seven capitalised: p, li, h2, alt, aria-label, title×2");
+  assert.strictEqual(count(out, "DevstackIO Tools"), 7, "seven capitalised: p, li, h2, alt, aria-label, title×2");
   assert.ok(out.includes('src="/logo.svg"'), "src untouched");
   assert.ok(out.includes('href="/about.html"'), "href untouched");
 });
