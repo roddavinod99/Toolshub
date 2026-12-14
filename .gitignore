@@ -55,4 +55,15 @@ playwright-report/
 
 # Demo
 Demo/
-.superpowers/
+
+# Lighthouse test output (per-device report directories)
+lighthouse-reports/
+
+# Session notes and agent transcripts (internal, never commit)
+session-*.md
+
+# Internal notes and plans (per AGENTS.md packaging rules: does not ship).
+# Already-tracked docs files remain tracked; this only prevents new scratch
+# notes from being accidentally staged.
+docs/
+research/
