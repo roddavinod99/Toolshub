@@ -76,7 +76,8 @@ environment is configured with:
    `express`, walks every sitemap URL and checks the retired-URL 404 list.
 3. Builds one archive — `public/` (the packaged `dist/`), `server.js`,
    `package.json`, `package-lock.json` — plus its SHA-256 checksum file.
-4. Uploads the archive, the checksum and `deploy/release.sh` over SSH to
+4. Checks the running origin CSP over SSH (see below), then uploads the
+   archive, the checksum and `deploy/release.sh` over SSH to
    `/home/deploy/incoming/<release-id>/` on the VM.
 5. Runs `deploy/release.sh` as the unprivileged `deploy` account. The script
    validates the release id, verifies the checksum, asks the privileged helper
@@ -330,6 +331,36 @@ the moment the helper swaps the symlink — no purge, and nothing stale in a
 visitor's browser either. If the cache rule is ever edited, re-check
 `cf-cache-status` on a response: `BYPASS` or `REVALIDATED` is correct, `HIT`
 with a growing `Age` is not.
+
+## Updating the origin CSP
+
+Before upload, the workflow requests the resizer from Caddy on VM loopback
+and compares its enforced policy to `deploy/Caddyfile`. This catches a missed
+reload without relying on Cloudflare. The deploy account cannot install config.
+The check requires a working origin with the resizer already published.
+
+For a policy change, an operator should first compare the approved commit's
+`deploy/Caddyfile` with `/etc/caddy/Caddyfile`. Preserve any host-specific
+settings. For image uploads, add `blob:` to `img-src` and set `worker-src 'self';`
+as in the repository. Keep the existing script restrictions.
+
+On the VM, back up the current file, edit, then validate before reloading:
+
+```sh
+backup="/etc/caddy/Caddyfile.bak.$(date +%s)"
+sudo cp -a /etc/caddy/Caddyfile "$backup" && sudoedit /etc/caddy/Caddyfile
+sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
+curl -q -kfsS --noproxy '*' --max-time 10 --resolve www.devstackio.com:443:127.0.0.1 \
+  -D - -o /dev/null https://www.devstackio.com/tools/image/resize.html | grep -i '^content-security-policy:'
+```
+
+Use `-k` only for this loopback check with the Cloudflare Origin CA certificate.
+Check the public page in a fresh browser too: load a PNG in Resize and
+Compress, verify the source dimensions and export an image. If the origin
+matches but the public policy differs, inspect edge response rules.
+If validation, reload or service checks fail, restore the backup in the same
+shell with `sudo cp -a "$backup" /etc/caddy/Caddyfile`, validate and reload
+again. Retry the deployment once the origin serves the expected policy.
 
 ## Verifying a release
 

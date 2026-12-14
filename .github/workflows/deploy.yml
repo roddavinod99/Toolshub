@@ -114,7 +114,7 @@ jobs:
           chmod 600 ~/.ssh/known_hosts
           ssh-keygen -lf ~/.ssh/known_hosts
 
-      - name: Upload the release
+      - name: Verify origin CSP and upload the release
         run: |
           set -euo pipefail
           common=(-i "$HOME/.ssh/deploy_key"
@@ -123,6 +123,10 @@ jobs:
                   -o IdentitiesOnly=yes
                   -o BatchMode=yes
                   -o ConnectTimeout=20)
+          # Loopback only: the VM uses an Origin CA certificate and the edge adds nonces.
+          ssh "${common[@]}" -p "$DEPLOY_PORT" "$DEPLOY_USER@$DEPLOY_HOST" \
+            'curl -q -kfsS --noproxy "*" --max-time 10 --resolve www.devstackio.com:443:127.0.0.1 -D - -o /dev/null https://www.devstackio.com/tools/image/resize.html' \
+            | node deploy/check-origin-csp.js
           ssh "${common[@]}" -p "$DEPLOY_PORT" "$DEPLOY_USER@$DEPLOY_HOST" \
             "mkdir -p /home/deploy/incoming/$RELEASE_SHA"
           scp "${common[@]}" -P "$DEPLOY_PORT" \
