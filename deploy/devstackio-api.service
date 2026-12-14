@@ -9,7 +9,7 @@
 #   sudo useradd --system --home /srv/devstackio --shell /usr/sbin/nologin devstackio
 #   sudo cp deploy/devstackio-api.service /etc/systemd/system/
 #   sudo systemctl daemon-reload
-#   sudo systemctl enable --now devstackio-api
+#   sudo systemctl enable devstackio-api
 #
 # The release directory must be readable by the devstackio user:
 #   sudo chown -R root:devstackio /srv/devstackio/releases/<release-id>
@@ -20,7 +20,6 @@
 
 [Unit]
 Description=Devstackio Tools API proxy (server.js)
-Documentation=file:///srv/devstackio/current/deploy/README.md
 After=network-online.target
 Wants=network-online.target
 
@@ -32,6 +31,7 @@ User=devstackio
 Group=devstackio
 WorkingDirectory=/srv/devstackio/current
 Environment=NODE_ENV=production
+Environment=STATIC_ROOT=public
 Environment=PORT=9876
 # NAGER_API is left at the server's default (https://date.nager.at/api/v4).
 # Set it here only to point the holidays tool at a different upstream.

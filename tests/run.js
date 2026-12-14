@@ -70,7 +70,7 @@ async function startServer() {
   try {
     const out = execFileSync(process.execPath, [
       "--test",
-      path.join(root, "tests/unit")
+      "tests/unit/**/*.test.js"
     ], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
     log(out.trim());
   } catch (e) {
@@ -91,8 +91,9 @@ async function startServer() {
       playwrightCli,
       "test",
       "--config",
-      path.join(root, "tests/e2e/playwright.config.js")
-    ], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+      path.join(root, "tests/e2e/playwright.config.js"),
+      ...process.argv.slice(2)
+    ], { cwd: root, env: { ...process.env, TEST_BASE_URL: BASE }, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
     log(out.trim());
   } catch (e) {
     failures++;

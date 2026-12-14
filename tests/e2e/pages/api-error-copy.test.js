@@ -9,16 +9,6 @@ test("currency errors explain missing conversion inputs", async ({ page }) => {
   await expect(page.locator("#cl-error-text")).toContainText("amount and both currencies");
 });
 
-test("weather errors explain missing coordinates", async ({ page }) => {
-  await page.route("**/api/weather?**", (route) =>
-    route.fulfill({ status: 400, json: { error: "missing_coordinates" } }));
-  await page.goto("/tools/calculators/weather-live.html");
-  await page.locator("#wx-lat").fill("51");
-  await page.locator("#wx-lon").fill("0");
-  await page.locator("#wx-lookup").click();
-  await expect(page.locator("#wx-error-text")).toContainText("latitude and longitude");
-});
-
 test("holiday errors explain missing country or year", async ({ page }) => {
   await page.route("**/api/countries", (route) =>
     route.fulfill({ json: [{ countryCode: "US", name: "United States" }] }));

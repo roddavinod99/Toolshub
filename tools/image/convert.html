@@ -6,20 +6,20 @@
 <script src="../../assets/js/consent.js" defer></script>
 <script src="../../assets/js/analytics.js" defer></script>
 <title>Image Format Converter — Devstackio Tools</title>
-<meta name="description" content="Convert between PNG, JPEG, WebP, AVIF and GIF, with quality and transparency controls. Batch convert images with format-specific options.">
+<meta name="description" content="Convert one image to PNG, JPEG, WebP, GIF, AVIF or TIFF. Resize locally and confirm before any server conversion.">
 
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#111111">
 <link rel="canonical" href="https://www.devstackio.com/tools/image/convert.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Image Format Converter — Devstackio Tools">
-<meta property="og:description" content="Convert between PNG, JPEG, WebP, AVIF and GIF, with quality and transparency controls. Batch convert images with format-specific options.">
+<meta property="og:description" content="Convert one image to PNG, JPEG, WebP, GIF, AVIF or TIFF. Resize locally and confirm before any server conversion.">
 <meta property="og:url" content="https://www.devstackio.com/tools/image/convert.html">
 <meta property="og:site_name" content="Devstackio Tools">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Image Format Converter — Devstackio Tools">
-<meta name="twitter:description" content="Convert between PNG, JPEG, WebP, AVIF and GIF, with quality and transparency controls. Batch convert images with format-specific options.">
+<meta name="twitter:description" content="Convert one image to PNG, JPEG, WebP, GIF, AVIF or TIFF. Resize locally and confirm before any server conversion.">
 <link rel="preload" href="../../assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/base.css">
 <link rel="stylesheet" href="../../assets/css/tool.css">
@@ -38,7 +38,7 @@
   } catch (e) {}
 </script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'><rect width='22' height='22' rx='4' fill='%23111111'/><rect x='4' y='4' width='6' height='6' rx='1.5' fill='%23f77f00'/><rect x='12' y='4' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='4' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/><rect x='12' y='12' width='6' height='6' rx='1.5' fill='%234b5050'/></svg>">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.devstackio.com/tools/image/convert.html","name":"Image Format Converter","description":"Convert between PNG, JPEG, WebP, AVIF and GIF, with quality and transparency controls. Batch convert images with format-specific options.","url":"https://www.devstackio.com/tools/image/convert.html","inLanguage":"en-GB","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Devstackio Tools","url":"https://www.devstackio.com"},"mainEntity":{"@type":"SoftwareApplication","@id":"https://www.devstackio.com/tools/image/convert.html#app"},"breadcrumb":{"@type":"BreadcrumbList","@id":"https://www.devstackio.com/tools/image/convert.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.devstackio.com/"},{"@type":"ListItem","position":2,"name":"Image","item":"https://www.devstackio.com/tools/image.html"},{"@type":"ListItem","position":3,"name":"Image Format Converter","item":"https://www.devstackio.com/tools/image/convert.html"}]}},{"@type":"SoftwareApplication","@id":"https://www.devstackio.com/tools/image/convert.html#app","name":"Image Format Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.devstackio.com/tools/image/convert.html","name":"Image Format Converter","description":"Convert one image to PNG, JPEG, WebP, GIF, AVIF or TIFF. Resize locally and confirm before any server conversion.","url":"https://www.devstackio.com/tools/image/convert.html","inLanguage":"en-GB","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Devstackio Tools","url":"https://www.devstackio.com"},"mainEntity":{"@type":"SoftwareApplication","@id":"https://www.devstackio.com/tools/image/convert.html#app"},"breadcrumb":{"@type":"BreadcrumbList","@id":"https://www.devstackio.com/tools/image/convert.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.devstackio.com/"},{"@type":"ListItem","position":2,"name":"Image","item":"https://www.devstackio.com/tools/image.html"},{"@type":"ListItem","position":3,"name":"Image Format Converter","item":"https://www.devstackio.com/tools/image/convert.html"}]}},{"@type":"SoftwareApplication","@id":"https://www.devstackio.com/tools/image/convert.html#app","name":"Image Format Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}]}</script>
 </head>
 <body data-root="../../" data-tool="convert" data-cat="image">
 
@@ -48,8 +48,8 @@
 <main class="tool-page" id="tool-page">
   <header class="tool-static" id="tool-static">
     <h1 class="tool-static-title">Image Format Converter</h1>
-    <p class="tool-static-lede">Convert between PNG, JPEG, WebP, AVIF and GIF, with quality and transparency controls. Batch convert images with format-specific options.</p>
-    <p class="tool-static-how">How it works: the image is processed in this tab where the browser can encode the chosen format. Formats this browser cannot encode are uploaded to our server for conversion and deleted right after the result is sent back.</p>
+    <p class="tool-static-lede">Convert one image to PNG, JPEG, WebP, GIF, AVIF or TIFF. Resize locally and confirm before any server conversion.</p>
+    <p class="tool-static-how">Choose a picture and one output format, then press Convert. If your browser cannot encode it, choose Upload and convert to send a PNG copy to our server, or cancel to keep it local.</p>
   </header>
   
   <div id="tool-root"></div>
@@ -59,7 +59,7 @@
 
 <noscript>
   <div class="wrap" style="padding-block:40px;color:var(--ink-dim)">
-    This tool runs entirely in your browser, so it needs JavaScript enabled.
+    Enable JavaScript to preview and convert your image.
   </div>
 </noscript>
 

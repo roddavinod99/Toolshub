@@ -250,12 +250,44 @@ test("API routes return named errors for missing parameters without calling upst
   t.after(() => child.kill());
   for (const [route, error] of [
     ["/api/convert?from=USD&to=EUR", "missing_conversion_parameters"],
-    ["/api/weather?latitude=12", "missing_coordinates"],
     ["/api/holidays?country=US", "missing_holiday_parameters"],
   ]) {
     const response = await fetch(`http://127.0.0.1:${SERVER_PORT}${route}`);
     assert.strictEqual(response.status, 400, route);
     assert.deepStrictEqual(await response.json(), { error }, route);
+  }
+});
+
+test("weather is unavailable even by direct URL", async (t) => {
+  const child = await startServer();
+  t.after(() => child.kill());
+  for (const url of ["/api/weather", "/tools/calculators/weather-live.html", "/assets/js/tools/weather-live.js"]) {
+    const response = await fetch(`http://127.0.0.1:${SERVER_PORT}${url}`);
+    assert.strictEqual(response.status, 404, url);
+  }
+  assert.doesNotMatch(fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8"), /weather-live/);
+});
+
+test("image API rejects HEIC and produces decodable supported formats", async (t) => {
+  const sharp = require("sharp");
+  const child = await startServer();
+  t.after(() => child.kill());
+  const png = await sharp({ create: { width: 20, height: 10, channels: 3, background: "red" } }).png().toBuffer();
+  for (const format of ["heic", "png", "jpeg", "webp", "gif", "avif", "tiff"]) {
+    const body = new FormData();
+    body.append("file", new Blob([png], { type: "image/png" }), "source.png");
+    body.append("format", `image/${format}`);
+    const response = await fetch(`http://127.0.0.1:${SERVER_PORT}/api/convert`, { method: "POST", body });
+    if (format === "heic") {
+      assert.strictEqual(response.status, 400);
+      assert.deepStrictEqual(await response.json(), { error: "unsupported_format" });
+      continue;
+    }
+    assert.strictEqual(response.status, 200, format);
+    assert.strictEqual(response.headers.get("content-type"), `image/${format}`);
+    const meta = await sharp(Buffer.from(await response.arrayBuffer())).metadata();
+    assert.strictEqual(meta.format, format === "avif" ? "heif" : format);
+    assert.deepStrictEqual([meta.width, meta.height], [20, 10]);
   }
 });
 

@@ -88,15 +88,11 @@ if (missingScripts === 0) {
    the agent ledgers, the CodeGraph index, the Playwright artefacts and
    the internal notes must all stay out. */
 const expectedRoot = [
-  ".dockerignore",
-  "Dockerfile",
   "LICENSE",
   "ads.txt",
   "assets",
   "llms.txt",
-  "package.json",
   "robots.txt",
-  "server.js",
   "sitemap.xml",
   "tools"
 ];
@@ -126,6 +122,9 @@ function walk(dir) {
 }
 
 const shipped = walk(DIST);
+for (const retired of ["tools/calculators/weather-live.html", "assets/js/tools/weather-live.js"]) {
+  if (fs.existsSync(path.join(DIST, retired))) fail("retired file shipped: " + retired);
+}
 const strayLogs = shipped.filter((f) => f.endsWith(".log"));
 if (strayLogs.length > 0) {
   fail(strayLogs.length + " log file(s) shipped in dist/, e.g. " + strayLogs[0]);

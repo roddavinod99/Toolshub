@@ -349,62 +349,6 @@ app.get("/api/latest-rates", async (req, res) => {
   }
 });
 
-/* Weather — Open-Meteo (no key; proxied because it does not send CORS) */
-const WEATHER_CURRENT = [
-  "temperature_2m",
-  "apparent_temperature",
-  "relative_humidity_2m",
-  "precipitation",
-  "weather_code",
-  "wind_speed_10m"
-];
-const WEATHER_HOURLY = WEATHER_CURRENT;
-const WEATHER_DAILY = [
-  "weather_code",
-  "temperature_2m_max",
-  "temperature_2m_min",
-  "sunrise",
-  "sunset"
-];
-
-app.get("/api/weather", async (req, res) => {
-  const { latitude, longitude, hourly, daily, timezone } = req.query;
-  const lat = Number(latitude);
-  const lon = Number(longitude);
-  if (!latitude || !longitude || !isFinite(lat) || !isFinite(lon)) {
-    return res.status(400).json({ error: "missing_coordinates" });
-  }
-  if (lat < -90 || lat > 90 || lon < -180 || lon > 180) {
-    return res.status(400).json({ error: "coordinates_out_of_range" });
-  }
-  /* The variable lists are allow-listed: the proxy forwards a fixed set of
-     Open-Meteo variables, so it cannot be used to ask upstream for
-     anything else. */
-  const pick = (value, allowed, fallback) => {
-    if (!value) return fallback;
-    const wanted = String(value)
-      .split(",")
-      .map((v) => v.trim())
-      .filter((v) => allowed.includes(v));
-    return wanted.length ? wanted.join(",") : fallback;
-  };
-  const params = new URLSearchParams({
-    latitude: String(lat),
-    longitude: String(lon),
-    current: WEATHER_CURRENT.join(","),
-    hourly: pick(hourly, WEATHER_HOURLY, WEATHER_HOURLY.join(",")),
-    daily: pick(daily, WEATHER_DAILY, WEATHER_DAILY.join(",")),
-    timezone: timezone === "UTC" ? "UTC" : "auto"
-  });
-  try {
-    const r = await fetchWithTimeout(`https://api.open-meteo.com/v1/forecast?${params}`);
-    if (!r.ok) throw new Error("weather failed");
-    res.json(await r.json());
-  } catch (e) {
-    res.status(502).json({ error: "weather_unavailable" });
-  }
-});
-
 /* Public holidays — Nager.Date (no key).
    The v4 community API is the supported one; v3 is retired on 2027-01-31.
    v4 reports nationalHoliday and subdivisionCodes where v3 reported global
@@ -463,8 +407,7 @@ const CONVERT_FORMATS = {
   "image/webp": { ext: "webp", options: { quality: 92, lossless: false } },
   "image/gif": { ext: "gif", options: {} },
   "image/avif": { ext: "avif", options: { quality: 50, lossless: false } },
-  "image/tiff": { ext: "tiff", options: { quality: 90 } },
-  "image/heic": { ext: "heic", options: { quality: 90 } }
+  "image/tiff": { ext: "tiff", options: { compression: "lzw" } }
 };
 
 app.post("/api/convert", async (req, res) => {
@@ -506,10 +449,10 @@ app.post("/api/convert", async (req, res) => {
       return res.status(400).json({ error: "no_file_uploaded" });
     }
 
-    const formatConfig = CONVERT_FORMATS[targetFormat];
-    if (!formatConfig) {
+    if (!Object.hasOwn(CONVERT_FORMATS, targetFormat)) {
       return res.status(400).json({ error: "unsupported_format" });
     }
+    const formatConfig = CONVERT_FORMATS[targetFormat];
 
     try {
       let pipeline = sharp(fileBuffer, { failOnError: false });

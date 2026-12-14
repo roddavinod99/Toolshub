@@ -8,12 +8,16 @@
 
   var PROJ4 = window.proj4;
 
-  // UTM zone calculation using explicit proj4 strings
+  function utmProjection(zone, hemisphere) {
+    return "+proj=utm +zone=" + zone + (hemisphere === "S" ? " +south" : "") +
+      " +datum=WGS84 +units=m +no_defs";
+  }
+
   function latLngToUtm(lat, lng) {
-    var zone = Math.floor((lng + 180) / 6) + 1;
+    var zone = Math.min(60, Math.floor((lng + 180) / 6) + 1);
     var hemisphere = lat >= 0 ? "N" : "S";
     var epsg = (lat >= 0 ? 32600 : 32700) + zone;
-    var utmProj = '+proj=utm +zone=' + zone + ' +datum=WGS84 +units=m +no_defs';
+    var utmProj = utmProjection(zone, hemisphere);
     var proj = PROJ4("EPSG:4326", utmProj, [lng, lat]);
     return {
       zone: zone,
@@ -25,7 +29,7 @@
   }
 
   function utmToLatLng(zone, hemisphere, easting, northing) {
-    var utmProj = '+proj=utm +zone=' + zone + ' +datum=WGS84 +units=m +no_defs';
+    var utmProj = utmProjection(zone, hemisphere);
     var proj = PROJ4(utmProj, "EPSG:4326", [easting, northing]);
     return { lat: proj[1], lng: proj[0] };
   }
@@ -233,10 +237,11 @@
   function parseUtm(str) {
     str = str.trim().toUpperCase();
     var match = str.match(/^(\d{1,2})([NS])\s+(\d+)\s+(\d+)$/);
-    if (match) {
+    if (match && Number(match[1]) >= 1 && Number(match[1]) <= 60) {
       return {
         zone: parseInt(match[1]),
         hemisphere: match[2],
+        epsg: (match[2] === "S" ? 32700 : 32600) + Number(match[1]),
         easting: parseInt(match[3]),
         northing: parseInt(match[4])
       };
@@ -253,7 +258,8 @@
   }
 
   function parseOsgb(str) {
-    str = str.trim().toUpperCase().replace(/\s+/g, "");
+    str = str.trim().toUpperCase();
+    if (/^[A-Z]{2}/.test(str)) str = str.replace(/\s+/g, "");
     if (str.length >= 2) {
       // Check if it's a grid reference (letters + numbers)
       if (/^[A-Z]{2}\d+$/.test(str)) {
@@ -261,7 +267,7 @@
       }
       // Check if it's easting/northing numbers
       var parts = str.split(/[,\s]+/);
-      if (parts.length === 2) {
+      if (parts.length === 2 && parts.every(function (part) { return /^\d+$/.test(part); })) {
         var e = parseInt(parts[0]);
         var n = parseInt(parts[1]);
         if (!isNaN(e) && !isNaN(n) && e >= 0 && e <= 700000 && n >= 0 && n <= 1300000) {
@@ -316,6 +322,17 @@
       var mgrs = null;
       var osgb = null;
 
+      // Small decimal pairs are degrees, not British grid metres.
+      var pair = val.split(/[,\s]+/).map(Number);
+      if (pair.length === 2 && pair.every(Number.isFinite) &&
+          Math.abs(pair[0]) <= 360 && Math.abs(pair[1]) <= 360 &&
+          (Math.abs(pair[0]) > 90 || Math.abs(pair[1]) > 180)) {
+        status.textContent = Math.abs(pair[0]) > 90 ?
+          "Latitude must be between −90 and 90." : "Longitude must be between −180 and 180.";
+        output.innerHTML = "";
+        document.getElementById("coord-copy-all").disabled = true;
+        return;
+      }
       // Try parsing as lat/lng
       latLng = parseLatLng(val);
 
@@ -429,7 +446,7 @@
     "<ul>" +
     "<li><b>Lat/Lng:</b> <code>51.5074, -0.1278</code> or <code>51.5074 -0.1278</code></li>" +
     "<li><b>DMS:</b> <code>51° 30' 27\" N, 0° 7' 40\" W</code></li>" +
-    "<li><b>UTM:</b> <code>30U 400000 5700000</code> (zone + hemisphere + easting + northing)</li>" +
+    "<li><b>UTM:</b> <code>30N 400000 5700000</code> (zone + hemisphere + easting + northing)</li>" +
     "<li><b>MGRS:</b> <code>30UWL1234567890</code> or <code>30U WL 12345 67890</code></li>" +
     "<li><b>OSGB:</b> <code>TQ 30000 80000</code> or <code>530000 180000</code> (easting, northing)</li>" +
     "</ul>" +

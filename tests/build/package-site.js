@@ -13,8 +13,8 @@ const path = require("path");
 const ROOT = path.resolve(__dirname, "..", "..");
 const DIST = path.join(ROOT, "dist");
 
-/* What ships from the repository root: the asset and tool trees, every
-   page, the server that proxies /api/*, and the deployment files.
+/* Only public files ship in dist/. The server and manifests are staged
+   separately in the parent of the document root.
 
    This is an allow-list on purpose. A deny-list cannot keep up with
    whatever lands in the root: the agent ledgers, the CodeGraph index,
@@ -28,10 +28,6 @@ const SHIP_FILES = [
   /^sitemap\.xml$/,
   /^llms\.txt$/,
   /^ads\.txt$/,
-  /^server\.js$/,
-  /^package\.json$/,
-  /^Dockerfile$/,
-  /^\.dockerignore$/,
   /^LICENSE$/
 ];
 

@@ -170,37 +170,3 @@ test("WHOIS lookup sends the target to the same-origin RDAP API", async ({ page 
   await expect(page.locator("#who-status")).toHaveText("looked up");
   await expect(page.locator("#who-result")).toContainText("EXAMPLE.COM");
 });
-
-test("weather tool shows the API's location-local time and time zone", async ({ page }) => {
-  await page.route("**/api/weather?*", (route) => route.fulfill({
-    status: 200,
-    contentType: "application/json",
-    body: JSON.stringify({
-      timezone: "Asia/Kolkata",
-      latitude: 28.6139,
-      longitude: 77.209,
-      current: {
-        time: "2026-12-12T23:30",
-        temperature_2m: 14,
-        apparent_temperature: 13,
-        relative_humidity_2m: 40,
-        wind_speed_10m: 5,
-        precipitation: 0,
-        weather_code: 1,
-      },
-      daily: {
-        time: ["2026-12-13"],
-        weather_code: [1],
-        temperature_2m_min: [10],
-        temperature_2m_max: [20],
-        sunrise: ["2026-12-13T06:00"],
-        sunset: ["2026-12-13T18:00"],
-      },
-    }),
-  }));
-
-  await page.goto(BASE_URL + "/tools/calculators/weather-live.html");
-  await expect(page.locator("#wx-time")).toHaveText("23:30 (Asia/Kolkata)");
-  await expect(page.locator("#wx-days")).toContainText("06:00");
-  await expect(page.locator("#wx-days")).toContainText("18:00");
-});

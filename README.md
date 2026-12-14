@@ -36,7 +36,7 @@ Open <http://127.0.0.1:9876/>. `server.js` serves the pages and assets as well a
 | `npm run package` | Build the allow-listed `dist/` release |
 | `npm run package:check` | Verify the release contents |
 
-The release serves the contents of `dist/`, **not** the repository checkout. Repository documentation, test fixtures and secrets do not belong in the release; see [the deployment runbook](deploy/README.md) before changing production.
+`dist/` contains public files only. Stage it as `public/` alongside `server.js`, `package.json` and `package-lock.json` from the same snapshot. Install production dependencies in the parent as described in [the deployment runbook](deploy/README.md).
 
 ## Participate and get help
 

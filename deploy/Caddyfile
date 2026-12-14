@@ -1,5 +1,5 @@
 www.devstackio.com {
-	root * /srv/devstackio/current
+	root * /srv/devstackio/current/public
 	encode zstd gzip
 	header {
 		# Security basics
@@ -23,7 +23,7 @@ www.devstackio.com {
 		# https://developers.google.com/tag-platform/security/guides/csp
 		Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-/iaDCmZGPPwohhSdaBwVE1B03CMtktrOsRzz8yWuPlI=' 'sha256-v2IIddgLF2NG4zgypsJxP4Vyk8BPqlj06psCVBRZAyM=' 'sha256-cvueF907LKB4SfafPy6N8DWpph9G/zIpdR+bkHlgPys=' 'sha256-RGIiueDtvL7aFLwrTo8K0SBXUTeV5ikLiMUD7Y+goyU=' 'sha256-oDy8xNhfdBDcj0Cd3mR540qrp4yHCCVMikwniSssc0A=' 'sha256-eSUKqZ1KYh2bD+gCGX1RRxmaOuBE2oT0qotu/PI+1RI=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://raw.githubusercontent.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; font-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"
 	}
-	# Block operational/build metadata files shipped in the release directory.
+	# Defence in depth if the release is staged incorrectly.
 	@internal path /server.js /package.json /package-lock.json /Dockerfile /.dockerignore
 	respond @internal 404
 	# The API proxy. server.js answers /api/* on the loopback interface;
