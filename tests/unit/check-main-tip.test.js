@@ -22,6 +22,9 @@ test("tip guard refuses a stale or unavailable main ref and accepts only its exa
 test "$1" = ls-remote && test "$2" = origin && test "$3" = refs/heads/main || exit 5
 printf '%s\\trefs/heads/main\\n' "$TIP"
 `);
+    /* Without the exec bit a POSIX shell skips this stub and runs the real
+       git, so CI asked GitHub for the live tip instead of the fixture's. */
+    fs.chmodSync(git, 0o755);
     const run = (tip, sha = expected) => spawnSync(bash,
       ["-c", 'PATH="$1:$PATH" TIP="$2" bash "$3" "$4"', "bash",
         unix(root), tip, unix(script), sha], { encoding: "utf8" });

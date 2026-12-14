@@ -22,7 +22,16 @@ function fixture() {
   const bin = path.join(root, "bin");
   fs.mkdirSync(bin);
   fs.mkdirSync(path.join(root, "releases"));
-  fs.writeFileSync(path.join(bin, "sudo"), `#!/bin/sh
+  /* The stubs must be executable. A POSIX shell that finds a non-executable
+     file in PATH keeps searching and runs the real command further along, so
+     an unset mode silently ran the runner's sudo and systemctl in CI. MSYS/Git
+     Bash has no exec bit to set, so this only fails on Linux. */
+  const stub = (name, body) => {
+    const file = path.join(bin, name);
+    fs.writeFileSync(file, body);
+    fs.chmodSync(file, 0o755);
+  };
+  stub("sudo", `#!/bin/sh
 echo restart >> "$DEPLOY_ROOT/restarts"
 if test -f "$DEPLOY_ROOT/fail-once"; then
   rm "$DEPLOY_ROOT/fail-once"
@@ -30,7 +39,7 @@ if test -f "$DEPLOY_ROOT/fail-once"; then
 fi
 exit 0
 `);
-  fs.writeFileSync(path.join(bin, "curl"), `#!/bin/sh
+  stub("curl", `#!/bin/sh
 if test -f "$DEPLOY_ROOT/fail-health"; then exit 22; fi
 exit 0
 `);
