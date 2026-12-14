@@ -86,6 +86,14 @@ environment is configured with:
    then calls the helper's `publish`.
 6. Uploads the bundle and checksum as a workflow artifact.
 
+`deploy/build-release.sh`, `install-release.sh`, `activate.sh` and
+`check-main-tip.sh` are a second, self-contained release path kept from the
+Oracle work: artifact handoff, a re-check of the `main` tip before activation,
+and rollback when the post-activation check fails. **No workflow invokes them** —
+`deploy.yml` above is the live pipeline, and the two must not be used together.
+They are covered by `tests/unit/release-*.test.js` and `check-main-tip.test.js`;
+either wire one in and delete the other, or delete these.
+
 **There is no "is the public site answering?" step.** The public hostname is
 behind Cloudflare, which caches responses and runs its own bot protection: a
 cached response from a previous release, a deliberate maintenance page, or a bot
@@ -149,6 +157,10 @@ The helper enforces the rules that matter:
   the world except for `public/`, and then asserted: `caddy` can read
   `public/index.html`, `devstackio` can read `server.js`, and `devstackio`
   **cannot** write `node_modules`.
+- The private runtime stays unreadable to Caddy, which must never be able to
+  serve it. After activation, both must print nothing (a failure exits non-zero):
+  `sudo -u caddy test ! -r /srv/devstackio/current/server.js` and
+  `sudo -u caddy test ! -r /srv/devstackio/current/node_modules/express/package.json`.
 - `caddy validate` must pass before anything goes live.
 - The previous release is recorded before the symlink swap, the API service is
   restarted (it reads `server.js` from `current` at start), and a service that
@@ -163,6 +175,15 @@ Neither service account can write the release tree or either parent directory.
   (TCP 22) to the operator's source IP. Confirm public subnet routing through
   an Internet Gateway. Do not expose any development/test port — including
   9876.
+- **SSH ingress must allow the deploy job's source.** `.github/workflows/deploy.yml`
+  runs on a GitHub-hosted runner, whose outbound IP changes with every assignment.
+  A rule that allows only the operator's IP blocks the workflow. GitHub advises
+  against allowlisting its published Actions ranges. Either move the deploy job
+  to a larger runner with a static egress IP (change `runs-on` and allow only
+  that IP) or explicitly accept TCP 22 ingress from hosted runners — key-only,
+  `deploy` account only, no root login, Fail2ban enabled. Do not broaden the
+  OCI or guest firewall silently; an unreviewed world-open port 22 is worse
+  than a manual deploy.
 - Point `www.devstackio.com` at the stable public IP. `devstackio.com` is a
   CNAME to `www.devstackio.com`, and the origin redirects the apex to the
   canonical host. `tools.devstackio.com` does not resolve and is not in use.

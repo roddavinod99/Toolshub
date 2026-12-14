@@ -16,10 +16,9 @@ const net = require("net");
 const fetch = require("node-fetch");
 const sharp = require("sharp");
 
-/* The directory the static site is served from. It is the repository root in
-   a source checkout and when systemd runs server.js from the release
-   symlink. The Docker image keeps the packaged release in /app/dist, so it
-   sets STATIC_ROOT to that directory. */
+/* The source checkout serves its own root; production systemd points
+   STATIC_ROOT at current/public because the API entrypoint lives privately
+   beside it. Docker likewise points STATIC_ROOT at /app/dist. */
 const root = path.resolve(process.env.STATIC_ROOT || __dirname);
 const PORT = Number(process.env.PORT || 9876);
 
