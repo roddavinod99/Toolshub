@@ -141,20 +141,16 @@ jobs:
           ssh "${common[@]}" -p "$DEPLOY_PORT" "$DEPLOY_USER@$DEPLOY_HOST" \
             "bash /home/deploy/incoming/$RELEASE_SHA/release.sh $RELEASE_SHA /home/deploy/incoming/$RELEASE_SHA/release-$RELEASE_SHA.tar.gz /home/deploy/incoming/$RELEASE_SHA/release-$RELEASE_SHA.tar.gz.sha256"
 
-      - name: Verify the live site
-        run: |
-          set -euo pipefail
-          for path in / /robots.txt /sitemap.xml /tools/calculators/simple-calc.html /api/health; do
-            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 "https://www.devstackio.com$path")
-            echo "https://www.devstackio.com$path -> $code"
-            [ "$code" = 200 ] || exit 1
-          done
-          # The release internals must not be reachable from the internet.
-          for path in /package.json /package-lock.json /server.js; do
-            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 "https://www.devstackio.com$path")
-            echo "https://www.devstackio.com$path -> $code"
-            [ "$code" = 404 ] || exit 1
-          done
+      # There is deliberately no "is the public site answering?" step here.
+      # The public hostname is behind Cloudflare, which caches responses and
+      # runs its own bot protection: a cached response from a previous
+      # release, a deliberate maintenance page, or a bot challenge (which
+      # answers 403) would all fail a check that expects 200 and would
+      # report a release that is actually live as a failed deployment.
+      # The release itself is proven by the privileged helper, which validates
+      # the Caddy configuration, asserts the permissions of the published
+      # tree, restarts the API and rolls back automatically if the service
+      # does not come up.
 
       - name: Preserve the release artifact
         # Only when a bundle was actually built, so an earlier failure keeps

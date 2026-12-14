@@ -36,6 +36,22 @@ www.devstackio.com {
 	# Defence in depth if the release is staged incorrectly.
 	@internal path /server.js /package.json /package-lock.json /Dockerfile /.dockerignore
 	respond @internal 404
+	# Cache policy. The asset URLs are not fingerprinted, so a cached copy of a
+	# page and a cached copy of its script can come from different releases and
+	# disagree. The browser therefore always revalidates an asset, and an HTML
+	# document is never stored at all. Cloudflare's cache rules for this host
+	# are set to respect the origin, so these headers also decide what the
+	# edge caches: without them Cloudflare injects its own one-hour
+	# Cache-Control and keeps serving the previous release.
+	#
+	# Both rules carry a matcher. Caddy sorts a catch-all header last, and a
+	# catch-all would overwrite the HTML rule. /api/* is left alone because
+	# server.js sets its own Cache-Control on those responses.
+	@html path *.html / /index.html
+	header @html Cache-Control "no-store"
+
+	@static not path *.html / /index.html /api/*
+	header @static Cache-Control "public, max-age=0, must-revalidate"
 	# The API proxy. server.js answers /api/* on the loopback interface;
 	# Caddy forwards those requests to it and serves everything else from
 	# the release directory. reverse_proxy is ordered before file_server in

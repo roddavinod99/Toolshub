@@ -84,10 +84,18 @@ environment is configured with:
    `npm ci --omit=dev --ignore-scripts`, proves every dependency resolves
    inside the release and that the native modules load on this architecture,
    then calls the helper's `publish`.
-6. Verifies the live site from the runner: `/`, `/robots.txt`, `/sitemap.xml`,
-   one tool page and `/api/health` must answer `200`; `/package.json`,
-   `/package-lock.json` and `/server.js` must answer `404`.
-7. Uploads the bundle and checksum as a workflow artifact.
+6. Uploads the bundle and checksum as a workflow artifact.
+
+**There is no "is the public site answering?" step.** The public hostname is
+behind Cloudflare, which caches responses and runs its own bot protection: a
+cached response from a previous release, a deliberate maintenance page, or a bot
+challenge (Cloudflare answers **403** to a Managed Challenge) would each fail a
+check that expects `200` and report a release that is actually live as a failed
+deployment. The release itself is proven by the privileged helper, which
+validates the Caddy configuration, asserts the permissions of the published
+tree, restarts the API and rolls back automatically if the service does not come
+up. The site is checked by hand after a deploy — see
+[Verifying a release](#verifying-a-release).
 
 **Secrets** (repository-level, under *Settings → Secrets and variables →
 Actions*):
@@ -255,6 +263,82 @@ Still recommended, and safe to add:
    Cloudflare IP ranges only (obtain from
    https://www.cloudflare.com/ips/). This ensures all traffic passes through
    Cloudflare and bypassing the proxy is not possible.
+
+## Caching: nothing is served stale
+
+The asset URLs are **not** fingerprinted — `assets/js/tools/simple-calc.js` is
+the same path in every release. A cached copy of a page and a cached copy of
+its script can therefore come from different releases and disagree, and a
+release that has been published can keep being answered by the copy the edge
+cached before it. That is not hypothetical: the first deploy was live on the
+origin while `https://www.devstackio.com/` still returned the `404` the edge
+had cached an hour earlier, because the zone's cache rule pinned the whole
+hostname to a two-hour edge TTL.
+
+Two settings keep this from happening, and **both are required** — the origin
+decides what may be cached, and Cloudflare obeys.
+
+**Origin** (`deploy/Caddyfile`, installed on the VM):
+
+| Response | `Cache-Control` |
+| --- | --- |
+| HTML documents (`/`, `*.html`) | `no-store` |
+| Everything else the origin serves (`*.js`, `*.css`, `*.woff2`, `robots.txt`, …) | `public, max-age=0, must-revalidate` |
+| `/api/*` | set by `server.js` itself (`no-store`) |
+
+Both Caddy rules carry a matcher. Caddy sorts a catch-all `header` last and a
+catch-all would overwrite the HTML rule, and `/api/*` is excluded so
+`server.js` keeps sole ownership of its own header.
+
+**Cloudflare** (*Caching → Configuration* and *Caching → Cache Rules*):
+
+- **Browser Cache TTL** must be **Respect Existing Headers**. Anything else
+  makes Cloudflare inject its own `Cache-Control: max-age=3600` into responses
+  that do not carry one, which puts the same one-hour stale copy into every
+  visitor's browser. Purging the edge does not touch the browser's copy.
+- A cache rule for `Hostname equals www.devstackio.com` with **Eligible for
+  cache**, **Edge TTL → Use cache-control header if present** and **Browser TTL
+  → Respect origin**. `Use cache-control header if present` makes the edge
+  honour the origin: `no-store` and `max-age=0` are then not cached, while
+  anything the origin later allows explicitly can still be.
+
+With both in place the edge revalidates on every request, so a release is live
+the moment the helper swaps the symlink — no purge, and nothing stale in a
+visitor's browser either. If the cache rule is ever edited, re-check
+`cf-cache-status` on a response: `BYPASS` or `REVALIDATED` is correct, `HIT`
+with a growing `Age` is not.
+
+## Verifying a release
+
+The deploy workflow no longer probes the public site, so verify a release by
+hand when it matters:
+
+```sh
+# The public edge.
+for p in / /robots.txt /sitemap.xml /tools/calculators/simple-calc.html /api/health; do
+  printf '%s -> ' "$p"
+  curl -s -o /dev/null -w '%{http_code}\n' -m 25 "https://www.devstackio.com$p"
+done
+# The release internals must not be reachable from the internet.
+for p in /package.json /package-lock.json /server.js; do
+  printf '%s -> ' "$p"
+  curl -s -o /dev/null -w '%{http_code}\n' -m 25 "https://www.devstackio.com$p"
+done
+```
+
+All the first group must answer `200` and all the second `404`. Then check the
+origin directly, which is authoritative and is not affected by anything at the
+edge:
+
+```sh
+sudo devstackio-release status
+curl -sk -o /dev/null -w '%{http_code}\n' --resolve www.devstackio.com:443:127.0.0.1 https://www.devstackio.com/
+sudo journalctl -u devstackio-api -n 50 --no-pager
+```
+
+`/api/health` must answer `200` with `{"ok":true,...}`. A `403` from the public
+hostname is Cloudflare's bot protection (a Managed Challenge), not the
+origin — check the origin directly before treating it as a deployment failure.
 
 ## Oracle VM hardening
 
