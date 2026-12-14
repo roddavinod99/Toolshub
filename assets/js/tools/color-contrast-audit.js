@@ -104,7 +104,7 @@
         '<div class="pane">' +
           '<div class="pane-h"><b>Results</b></div>' +
           '<div class="pane-b">' +
-            '<div class="out" id="audit-output"></div>' +
+            '<div class="out tbl-wrap" id="audit-output" role="region" aria-label="Contrast results" tabindex="0"></div>' +
           '</div>' +
         '</div>' +
       '</div>'

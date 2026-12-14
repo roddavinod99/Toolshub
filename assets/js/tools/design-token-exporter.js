@@ -313,9 +313,9 @@
         var type = f.type === "color" ? "color" : (f.type === "number" ? "number" : "text");
         var step = f.type === "number" ? ' step="0.01"' : "";
         var min = f.type === "number" ? ' min="0"' : "";
-        var unit = f.unit ? ' <span class="hint" style="margin-left:8px">' + f.unit + '</span>' : "";
+        var unit = f.unit ? " (" + esc(f.unit) + ")" : "";
         categoryHtml += '<div class="grid2" style="margin-top:8px">' +
-          '<div class="field" style="flex:1"><label class="lbl" for="dte-' + cat.id + '-' + f.key + '"><span>' + f.label + '</span></label><input class="inp" id="dte-' + cat.id + '-' + f.key + '" type="' + type + '"' + step + min + ' value="' + esc(f.default) + '"' + unit + '></div>' +
+          '<div class="field" style="flex:1"><label class="lbl" for="dte-' + cat.id + '-' + f.key + '"><span>' + f.label + unit + '</span></label><input class="inp" id="dte-' + cat.id + '-' + f.key + '" type="' + type + '"' + step + min + ' value="' + esc(f.default) + '"></div>' +
           '</div>';
       });
     });

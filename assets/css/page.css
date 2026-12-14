@@ -60,7 +60,6 @@
   margin-top: 44px;
   margin-bottom: 12px;
   color: var(--ink);
-  scroll-margin-top: 76px;
 }
 
 .page-body h3 {
@@ -68,7 +67,6 @@
   margin-top: 30px;
   margin-bottom: 8px;
   color: var(--ink-mid);
-  scroll-margin-top: 76px;
 }
 
 .page-body p {
@@ -80,6 +78,13 @@
    .page-body but need the full width, so this is opt-in rather than global. */
 .page-body.prose {
   max-width: calc(72ch + 2 * var(--gutter));
+  overflow-wrap: anywhere;
+}
+
+.prose a:not(.btn) {
+  color: var(--signal-text);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 .page-body ul,
@@ -138,6 +143,7 @@
 /* ------------------------------------------------------------ search page */
 
 .sr-count {
+  overflow-wrap: anywhere;
   margin-top: 6px;
   font-family: var(--ff-mono);
   font-size: var(--step--2);
@@ -165,6 +171,7 @@
 }
 
 .sr-item {
+  overflow-wrap: anywhere;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;

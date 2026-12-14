@@ -6,8 +6,7 @@
 /* ------------------------------------------------------------------ hero */
 
 .hero {
-  padding-block: clamp(44px, 7vw, 92px) clamp(36px, 4vw, 52px);
-  padding-top: 20px;
+  padding-block: 20px clamp(36px, 4vw, 52px);
 }
 
 .hero-stat {
@@ -34,10 +33,6 @@
   background: var(--rule-strong);
   display: inline-block;
   margin-inline: 2px;
-}
-
-.hero-progress {
-  margin-top: 0px;
 }
 
 .hero h1 {
@@ -181,6 +176,7 @@
 /* --------------------------------------------------------------- sections */
 
 .idx {
+  container-type: inline-size;
   padding-bottom: clamp(48px, 7vw, 88px);
 }
 
@@ -211,13 +207,11 @@
   gap: 18px;
   padding: 20px 10px 20px 12px;
   border-bottom: var(--hairline);
-  transition: background var(--t-fast) var(--ease),
-    padding-left var(--t-fast) var(--ease);
+  transition: background var(--t-fast) var(--ease);
 }
 
 .cat-row:hover {
   background: var(--panel-2);
-  padding-left: 18px;
 }
 
 .cat-row:focus-visible {
@@ -363,7 +357,9 @@
 .cat-arrow {
   color: var(--ink-faint);
   font-size: var(--step--1);
-  transition: transform var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  transition:
+    transform var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
 }
 
 .cat-row:hover .cat-arrow {
@@ -437,6 +433,12 @@
   color: var(--ink-dim);
 }
 
+.note a {
+  color: var(--signal-text);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 /* ------------------------------------------------------------- responsive */
 
 @media (max-width: 900px) {
@@ -467,7 +469,11 @@
   }
 }
 
-@media (max-width: 620px) {
+@container (max-width: 36rem) {
+  .idx-head {
+    flex-wrap: wrap;
+  }
+
   .cat-row {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 6px 12px;
@@ -524,12 +530,6 @@
 @media (max-width: 620px) {
   .hero-actions {
     flex-direction: column;
-  }
-
-  /* The heading, the browse button and the tool count do not fit on one
-     line at this width, so the count moves to a line of its own. */
-  .idx-head {
-    flex-wrap: wrap;
   }
 
   .hero-actions .btn {

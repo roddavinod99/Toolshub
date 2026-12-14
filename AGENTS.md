@@ -1,5 +1,11 @@
 # DevstackIO Tools — agent notes
 
+## Project filesystem boundary
+
+Work only inside the repository containing this file. Never list, search, read, copy, create, edit, move or delete files outside this root, including sibling projects, other worktrees and global configuration. Keep temporary files and generated output inside the repository.
+
+Apply this boundary to every tool, including shell commands, scripts, MCP servers and CodeGraph. Check resolved paths, including symlinks and junctions. If a target is outside the repository or its scope is unclear, stop and explain the blocker. Never bypass the restriction through another tool. Public documentation lookups are still allowed.
+
 Hybrid static + API server of free browser tools (calculators, converters, networking, security, text, image, developer, color, generators). Static HTML/CSS/JS is served by `server.js`, which also proxies public API calls through `/api/*`. Marketing/legal pages live at the repo root; each tool page lives at `tools/<category>/<id>.html` (the category page itself, which lists the tools, is `tools/<category>.html`); shared JS/CSS live in `assets/js` and `assets/css`; API routes live in `server.js`.
 
 ## NON-NEGOTIABLE ENGINEERING PRINCIPLE
@@ -24,7 +30,17 @@ When something works, verify that it works securely, efficiently and reliably.
 
 Never confuse completing a task with completing it correctly.
 
-Use mcps that are available and verify if the project is built as intended.
+### MCP tools in any project session
+
+Use the relevant connected tools on demand. Discover the current tool names and arguments with Code Mode `search({ namespace: "server-name" })`; use directly exposed tools as listed. Check `/mcps` or `opencode mcp list` if a server is missing. Report unavailable checks rather than guessing results or changing global settings.
+
+- `codegraph`: inspect project symbols and callers first. `filesystem`: confirm the allowed root before batch reads. Use native patch for changes and respect read-only agent roles.
+- `context7`: library and framework docs. `mdn`: web standards and browser compatibility. `web-search`: find current sources, then verify against official docs. Consult `ai-resources.yaml` for project references.
+- `playwright`: isolated browser checks. `chrome-devtools`: console, network and performance diagnostics. `browse`: user-authorized browser sessions only. `pagespeed`: public URL audits.
+- `cloudflare-cli` and `cloudflare-pro`: inspect this site's configuration. Require explicit confirmation of the exact operation, zone and profile before any change.
+- `sequential-thinking`: optional for complex troubleshooting. Verify conclusions with tests or observations.
+
+Do not configure or use MCP connections to the project's hosting server. Never use MCP tools to bypass agent permissions or the project boundary. Never send secrets or private project files to external services.
 
 **The standard is production-quality engineering, not merely code that passes a build.**
 

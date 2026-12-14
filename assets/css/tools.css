@@ -2,6 +2,11 @@
    DevstackIO Tools — category and tool page shell
    ========================================================================== */
 
+/* The footer mounts before the category list. Keep it below the fold while loading. */
+body[data-cat] main {
+  min-block-size: calc(100vh - var(--header-height));
+}
+
 .cat-page {
   padding-bottom: clamp(48px, 7vw, 88px);
 }
@@ -180,7 +185,7 @@
   gap: 20px;
   padding: 15px 12px;
   border-bottom: var(--hairline);
-  scroll-margin-top: 76px;
+  overflow-wrap: anywhere;
 }
 
 /* only the rows that are actually links get a hover, so a queued tool does not
@@ -237,6 +242,7 @@ a.tool:focus-visible {
 }
 
 .tool-empty {
+  overflow-wrap: anywhere;
   padding: 44px 12px;
   color: var(--ink-dim);
   font-size: var(--step--1);

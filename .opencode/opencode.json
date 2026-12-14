@@ -1,0 +1,21 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "filesystem": {
+        "type": "local",
+        "command": ["npx", "-y", "@modelcontextprotocol/server-filesystem@2.4.3", "."],
+        "pool": false
+      }
+    }
+  },
+  "policies": [
+    { "action": "tool.use", "resource": "external_directory:*", "effect": "deny" },
+    { "action": "tool.use", "resource": "filesystem_*:*", "effect": "deny" },
+    { "action": "tool.use", "resource": "filesystem_list_*:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "filesystem_read_*:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "filesystem_get_file_info:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "filesystem_directory_tree:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "filesystem_search_files:*", "effect": "allow" }
+  ]
+}
