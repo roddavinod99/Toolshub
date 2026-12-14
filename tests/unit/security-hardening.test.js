@@ -289,3 +289,18 @@ test("the dev server serves .mjs as JavaScript so the module worker can load", a
   assert.strictEqual(res.status, 200);
   assert.match(res.headers.get("content-type") || "", /javascript/);
 });
+
+test("the E2E server types .mjs as JavaScript, as Caddy does", async (t) => {
+  const { createServer } = require(path.join(ROOT, "tests", "utils", "server.js"));
+  const port = 19887;
+  const server = await createServer(port);
+  t.after(() => server.close());
+
+  const res = await fetch(`http://127.0.0.1:${port}/assets/js/vendor/pdfjs/pdf.mjs`);
+  assert.strictEqual(res.status, 200);
+  assert.match(
+    res.headers.get("content-type") || "",
+    /javascript/,
+    "a module script served as octet-stream is refused, so the E2E run would fail on code that works in production"
+  );
+});

@@ -15,6 +15,11 @@ const root = path.resolve(__dirname, "..", "..");
 const TYPES = {
   ".html": "text/html; charset=utf-8",
   ".js": "application/javascript; charset=utf-8",
+  /* A module script is refused unless it arrives with a JavaScript MIME type,
+     and pdf.js is an ES module. Caddy and Go's mime table already send
+     text/javascript for .mjs; this server has to match them or the E2E run
+     fails on code that works in production. */
+  ".mjs": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".svg": "image/svg+xml",
