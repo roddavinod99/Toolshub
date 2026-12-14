@@ -99,7 +99,7 @@ Every tool page is a shell; the shared runtime in `assets/js/toolkit.js` owns th
 
 ## Deploy
 
-See `deploy/README.md`: Oracle VM + Caddy. CI checks the site, builds and validates `dist/`, then bundles it with production dependencies. A separately approved `production` job installs `releases/<sha>`, atomically switches `current`, restarts the API, and checks public responses. VM/GitHub setup and SSH ingress policy still require the owner's approval. Verify `/package-lock.json` returns 404 and `/api/health` returns 200 on the published release.
+See `deploy/README.md`: Oracle VM + Caddy. CI checks the site, builds and validates `dist/`. On a successful CI run for a `main` commit, `.github/workflows/deploy.yml` rebuilds the archive, ships `public/` plus private `server.js`/`package.json`/`package-lock.json`, and `deploy/release.sh` installs `releases/<sha>`, atomically switches `current`, restarts the API and rolls back if the service fails to start. The job deliberately does **not** check the public host after activation: Cloudflare caches and bot-challenges, so a live release would be reported as failed. VM/GitHub setup and SSH ingress policy still require the owner's approval. Verify `/package-lock.json` returns 404 and `/api/health` returns 200 on the published release.
 
 **Runtime.** Node 24 or 26 (`"engines": { "node": ">=24" }` in `package.json`; Node 20 reached end of life in April 2026). `playwright` is a dev dependency — a production install (`npm ci --omit=dev`) does not pull it or its browser download.
 
