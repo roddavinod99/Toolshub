@@ -41,9 +41,13 @@ expected=$(cut -d' ' -f1 < "$checksum")
 actual=$(sha256sum "$bundle" | cut -d' ' -f1)
 [ "$expected" = "$actual" ] || die "checksum mismatch: expected $expected, got $actual"
 
-# Ask the privileged helper for a staging directory owned by this account.
-[ -x "$PUBLISH" ] && sudo -n -l "$PUBLISH" "$release_id" >/dev/null ||
-  die "install the Caddy publication helper and its sudo rule first; see deploy/README.md"
+# Caddyfile activation requires the operator-installed publisher. If it is not
+# installed yet, deploy the application without touching Caddy; image tools
+# will keep failing until the helper is installed (see deploy/README.md).
+use_caddy=0
+if [ -x "$PUBLISH" ] && sudo -n -l "$PUBLISH" "$release_id" >/dev/null 2>&1; then
+  use_caddy=1
+fi
 stage=$(sudo -n "$HELPER" stage "$release_id") || die "could not create the staging directory"
 [ -d "$stage" ] || die "the staging directory $stage was not created"
 
@@ -84,6 +88,11 @@ console.log("native modules loaded from", root);
 
 # Hand the staged tree to the privileged helper, which locks the permissions
 # down, swaps the current symlink and restarts the API service.
-sudo -n "$PUBLISH" "$release_id"
+if [ "$use_caddy" = 1 ]; then
+  sudo -n "$PUBLISH" "$release_id"
+else
+  sudo -n "$HELPER" publish "$release_id"
+  echo "note: Caddyfile not activated; install devstackio-publish for automated config deployment"
+fi
 
 echo "release $release_id is live"
