@@ -243,3 +243,49 @@ test("tool scripts do not contain no-op HTML escaping or allow-same-origin previ
     "markdown-preview.js iframe must not enable allow-same-origin"
   );
 });
+
+test("production CSP allows the blob: images and same-origin worker the tools use", () => {
+  const caddy = fs.readFileSync(path.join(ROOT, "deploy", "Caddyfile"), "utf8");
+  const csp = /Content-Security-Policy\s+"([^"]+)"/.exec(caddy)[1];
+  const imgSrc = /img-src\s+([^;]+)/.exec(csp)[1];
+
+  /* Every image tool points an <img> at URL.createObjectURL(file). A blob:
+     URL's scheme is "blob", so 'self' does not match it: the scheme must be
+     listed or the tool reports the reader's file as undecodable. */
+  assert.match(imgSrc, /(^|\s)blob:(\s|$)/, "img-src must allow blob:");
+  assert.match(imgSrc, /(^|\s)data:(\s|$)/, "img-src must keep data:");
+  assert.match(csp, /worker-src 'self'/, "worker-src must be declared for the pdf.js worker");
+  assert.ok(
+    !/script-src[^;]*https?:\/\/(cdnjs|cdn\.jsdelivr|unpkg)/.test(csp),
+    "script-src must not allow a third-party script CDN"
+  );
+});
+
+test("browser libraries are vendored, never loaded from a third-party host", () => {
+  const jsDir = path.join(ROOT, "assets", "js");
+  const remote = [];
+  for (const rel of fs.readdirSync(jsDir, { recursive: true })) {
+    const file = String(rel).replace(/\\/g, "/");
+    if (!file.endsWith(".js") || file.startsWith("vendor/")) continue;
+    const src = fs.readFileSync(path.join(jsDir, rel), "utf8");
+    /* the consent-gated analytics tag is the only sanctioned remote script */
+    const remoteLoad = /\.src\s*=\s*["']https?:\/\/(?!www\.googletagmanager\.com)|import\(\s*["']https?:\/\//;
+    if (remoteLoad.test(src)) remote.push(file);
+  }
+  assert.deepStrictEqual(remote, [], "no page script may load a remote script or module");
+
+  const vendor = path.join(jsDir, "vendor", "pdfjs");
+  for (const file of ["pdf.mjs", "pdf.worker.mjs", "LICENSE"]) {
+    assert.ok(fs.existsSync(path.join(vendor, file)), "vendored pdf.js is missing " + file);
+  }
+});
+
+test("the dev server serves .mjs as JavaScript so the module worker can load", async (t) => {
+  const port = 19886;
+  const child = await startTestServer(port);
+  t.after(() => child.kill());
+
+  const res = await fetch(`http://127.0.0.1:${port}/assets/js/vendor/pdfjs/pdf.mjs`);
+  assert.strictEqual(res.status, 200);
+  assert.match(res.headers.get("content-type") || "", /javascript/);
+});

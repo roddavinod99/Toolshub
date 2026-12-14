@@ -165,30 +165,25 @@
 
   var pdfjsLib = null;
   var pdfjsLoading = null;
+  /* page count reported by the engine, for when the built-in parser finds none */
+  var layoutPageCount = 0;
+
+  /* The engine is vendored (pdfjs-dist, Apache-2.0) because the production CSP
+     allows no third-party script. Resolved from this script's own URL so the
+     relative path holds whatever page includes it. */
+  var PDFJS_BASE = (function () {
+    var self = document.currentScript && document.currentScript.src;
+    return new URL("../vendor/pdfjs/", self || location.href).href;
+  })();
 
   function loadPdfjs() {
     if (pdfjsLib) return Promise.resolve(pdfjsLib);
     if (pdfjsLoading) return pdfjsLoading;
 
-    pdfjsLoading = new Promise(function (resolve, reject) {
-      // Load PDF.js from CDN
-      var script = document.createElement("script");
-      script.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.min.mjs";
-      script.type = "module";
-      script.onload = function () {
-        // PDF.js is loaded as ES module, we need to import it
-        import("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.min.mjs")
-          .then(function (lib) {
-            lib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.worker.min.mjs";
-            pdfjsLib = lib;
-            resolve(lib);
-          })
-          .catch(reject);
-      };
-      script.onerror = function () {
-        reject(new Error("Failed to load PDF.js from CDN"));
-      };
-      document.head.appendChild(script);
+    pdfjsLoading = import(PDFJS_BASE + "pdf.mjs").then(function (lib) {
+      lib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + "pdf.worker.mjs";
+      pdfjsLib = lib;
+      return lib;
     });
 
     return pdfjsLoading;
@@ -200,6 +195,7 @@
     var loadingTask = pdfjsLib.getDocument({ data: bytes });
     var pdf = await loadingTask.promise;
     var numPages = pdf.numPages;
+    layoutPageCount = numPages;
     var allText = [];
 
     for (var pageNum = 1; pageNum <= numPages; pageNum++) {
@@ -315,7 +311,7 @@
       '<div class="field" style="margin-top:12px">' +
       '<div class="lbl"><span>options</span></div>' +
       '<div class="chk" style="margin:0"><label for="pdftext-pages"><input type="checkbox" id="pdftext-pages" checked> separate pages</label></div>' +
-      '<div class="chk" style="margin:0"><label for="pdftext-layout" style="margin-left:14px"><input type="checkbox" id="pdftext-layout"> preserve layout (PDF.js)</label></div>' +
+      '<div class="chk" style="margin:0"><label for="pdftext-layout" style="margin-left:14px"><input type="checkbox" id="pdftext-layout" checked> preserve layout (PDF.js)</label></div>' +
       '</div>' +
       "</div>" +
       "</div>" +
@@ -351,7 +347,7 @@
       pageCount: 0,
       charCount: 0,
       extracted: "",
-      useLayout: false
+      useLayout: true
     };
 
     /* ------------------------------------------------------------- main */
@@ -359,6 +355,7 @@
     async function processPdf(bytes, fileName, fileSize) {
       state.fileName = fileName;
       state.fileSize = fileSize;
+      layoutPageCount = 0;
       el.info.textContent = fileName + " · " + TK.fmt(fileSize, 0) + " bytes";
 
       var pdfStr = bytesToString(bytes);
@@ -419,13 +416,22 @@
       state.pageCount = pages.length;
 
       var allText = "";
+      var layoutFailed = false;
       try {
         if (state.useLayout) {
           // Use PDF.js for layout preservation
-          allText = await extractTextWithLayout(bytes, {
-            separatePages: state.separatePages.checked
-          });
-        } else {
+          try {
+            allText = await extractTextWithLayout(bytes, {
+              separatePages: el.separatePages.checked
+            });
+          } catch (layoutError) {
+            /* Engine unavailable in this browser: the built-in extractor still
+               returns the text, so fall back instead of failing the whole file. */
+            console.error("PDF layout engine unavailable:", layoutError);
+            layoutFailed = true;
+          }
+        }
+        if (!state.useLayout || layoutFailed) {
           // Use legacy regex-based extraction
           var legacyText = [];
           for (var pi = 0; pi < pages.length; pi++) {
@@ -458,7 +464,7 @@
               pageText = pageText.concat(texts);
             }
             var pageStr = pageText.join(" ");
-            if (state.separatePages.checked) {
+            if (el.separatePages.checked) {
               legacyText.push("=== Page " + (pi + 1) + " ===");
               legacyText.push(pageStr);
               legacyText.push("");
@@ -468,6 +474,8 @@
           }
           allText = legacyText.join("\n").replace(/\n{3,}/g, "\n\n").replace(/\n+$/, "");
         }
+        /* the built-in parser misses some producers; the engine knows the count */
+        if (layoutPageCount) state.pageCount = layoutPageCount;
       } catch (e) {
         console.error("PDF processing error:", e);
         TK.toast("PDF processing failed: " + e.message);
@@ -480,7 +488,8 @@
       el.out.textContent = state.extracted;
       el.stat.textContent = state.pageCount + " page" + (state.pageCount === 1 ? "" : "s") +
         " · " + state.charCount + " characters" +
-        (state.useLayout ? " (layout preserved)" : "");
+        (state.useLayout && !layoutFailed ? " (layout preserved)" : "") +
+        (layoutFailed ? " (plain text: layout engine unavailable)" : "");
 
       el.copy.disabled = !state.extracted;
       el.download.disabled = !state.extracted;
