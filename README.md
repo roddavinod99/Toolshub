@@ -1,4 +1,4 @@
-# Devstackio Tools
+# DevstackIO Tools
 
 Source for [devstackio.com](https://www.devstackio.com/), a collection of browser-based calculators and utilities. Most tools process input in the browser; optional live-data tools request third-party data through the site's `/api/*` proxy. This repository is for people with access to the project; the website and this source repository have different access controls.
 

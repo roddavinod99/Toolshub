@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Rent Receipt Generator
+   DevstackIO Tools — Rent Receipt Generator
    The monthly rent receipt an HRA claim asks for: one page per month across
    a range, with the amount in words, the landlord's PAN and a signature line.
    ========================================================================== */

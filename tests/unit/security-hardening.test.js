@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Unit tests: security hardening & CSP integrity
+   DevstackIO Tools — Unit tests: security hardening & CSP integrity
    ========================================================================== */
 
 "use strict";

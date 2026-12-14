@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — printable document sheet
+   DevstackIO Tools — printable document sheet
    Turns a block of HTML into an A4 page that can be sent to the browser's
    print dialogue (where "Save as PDF" is the destination) or downloaded as a
    standalone .html file. One layout, so the print and the download cannot

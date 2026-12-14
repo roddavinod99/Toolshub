@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — document photo engine
+   DevstackIO Tools — document photo engine
    One canvas pipeline behind the passport, PAN, SSC, RRB, NEET and JEE
    photo and signature tools, plus the checker. Each page supplies its own
    preset list; the geometry, the KB targeting and the download are here.

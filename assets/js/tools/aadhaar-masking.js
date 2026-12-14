@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Aadhaar Masking Tool
+   DevstackIO Tools — Aadhaar Masking Tool
    Paints solid rectangles over the parts of an identity document that should
    not travel: the 12-digit number, the QR code, the address. The rectangles
    are burned into the pixels of the exported file, so the hidden text is not

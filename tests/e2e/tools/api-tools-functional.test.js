@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — E2E: Functional tests for API-backed tools
+   DevstackIO Tools — E2E: Functional tests for API-backed tools
    Browser tests with responses mocked at the site's API boundary, plus
    offline tools that process input without an API request.
    ========================================================================== */

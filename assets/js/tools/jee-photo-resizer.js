@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — JEE Photo Resizer
+   DevstackIO Tools — JEE Photo Resizer
    The same NTA upload set as NEET, without the thumb impression. Separate
    page because the search intent is separate; one engine underneath.
    ========================================================================== */

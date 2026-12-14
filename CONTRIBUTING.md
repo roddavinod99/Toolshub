@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping improve Devstackio Tools. This repository is private: only collaborators with access can create issues or pull requests here. Website visitors can use the [contact page](https://www.devstackio.com/contact.html).
+Thanks for helping improve DevstackIO Tools. This repository is private: only collaborators with access can create issues or pull requests here. Website visitors can use the [contact page](https://www.devstackio.com/contact.html).
 
 ## Before you start
 

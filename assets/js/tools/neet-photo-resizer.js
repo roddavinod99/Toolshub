@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — NEET Photo Resizer
+   DevstackIO Tools — NEET Photo Resizer
    The NTA upload set: photograph, signature and thumb impression, each at
    its printed size and inside its KB window.
    ========================================================================== */

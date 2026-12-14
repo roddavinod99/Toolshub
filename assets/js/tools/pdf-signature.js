@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — PDF Digital Signature Validator
+   DevstackIO Tools — PDF Digital Signature Validator
    Answers the only two questions a signed PDF's bytes can answer without a
    certificate authority: does the file still hash to what was signed, and
    what certificate signed it. Trust is reported as unverified, because it is.

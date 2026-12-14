@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — SSC Photo & Signature Resizer
+   DevstackIO Tools — SSC Photo & Signature Resizer
    100 × 120 px photo and 100 × 60 px signature, both with the KB window the
    SSC application enforces on both ends.
    ========================================================================== */

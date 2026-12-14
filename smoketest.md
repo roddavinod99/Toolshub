@@ -1,4 +1,4 @@
-# Devstackio Tools — Test Suite Audit Report
+# DevstackIO Tools — Test Suite Audit Report
 
 **Date:** 2026-12-13  
 **Scope:** Read-only audit of the entire test system  
@@ -143,7 +143,7 @@ jobs:
 | `tool-pages.test.js` | Tool page architecture contract | Live tools have page at `tools/<cat>/<id>.html`, loads toolkit.js, `#tool-root` empty, `data-tool` on body, script calls `TK.mount()`, font-face sources exist, server 404s for missing assets/unknown routes, Cache-Control not immutable, API routes return named errors, currency/holidays proxy behavior with stubs |
 | `tool-page-paths.test.js` | URL path correctness | Pages at nested paths, no flat `tools/<id>.html` duplicates, category pages at `tools/<cat>.html`, canonical/og:url point to nested paths |
 | `analytics.test.js` | GA4 opt-in consent & loader | Consent state (off/default/on/GPC/expired), banner copy, loader loads gtag.js once on grant, not on refusal/GPC/non-prod, consent default denied, cookie sweep on withdrawal, public notices describe opt-in |
-| `brand.test.js` | Brand consistency | Every page `lang="en-GB"`, title carries "Devstackio Tools", og:title/twitter:title match, JSON-LD name/description capitalized, no lowercase brand in prose/attributes, URLs/emails/code untouched |
+| `brand.test.js` | Brand consistency | Every page `lang="en-GB"`, title carries "DevstackIO Tools", og:title/twitter:title match, JSON-LD name/description capitalized, no lowercase brand in prose/attributes, URLs/emails/code untouched |
 | `codemod.test.js` | Page transformation idempotence | Dedupe inline scripts (theme+contrast→one), remove breadcrumb/see-also blocks, brand/locale/theme-color transforms, CLI usage |
 | `css-tokens.test.js` | CSS custom property completeness | Every `var(--x)` without fallback defined in base.css, no dangling references, theme blocks carry needed tokens, high-contrast copies identical, role aliases mirror correctly |
 | `dead-css.test.js` | Dead code removal | home.css declares closing note once (4-col), page.css has no blog selectors, site.js wires no share/progress, no page/script references blog features |

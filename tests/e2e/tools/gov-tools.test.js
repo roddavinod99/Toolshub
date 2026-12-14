@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — E2E: the government workbench
+   DevstackIO Tools — E2E: the government workbench
 
    One spec for the fourteen tools, because seven of them share one engine.
    The photo tools are driven with a real image so the canvas path is

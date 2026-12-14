@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — PAN Card Photo & Signature Resizer
+   DevstackIO Tools — PAN Card Photo & Signature Resizer
    The NSDL/UTIITSL application sizes: a 213 px square photo and a 45 × 20 mm
    signature, both under a KB ceiling.
    ========================================================================== */

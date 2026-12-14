@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Passport Size Photo Maker
+   DevstackIO Tools — Passport Size Photo Maker
    One engine, four passport standards. Decode, crop to the printed frame at
    the chosen resolution, squeeze the JPEG under the upload limit, download.
    ========================================================================== */

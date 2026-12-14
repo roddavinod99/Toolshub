@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Schema.org Vocabulary Updater
+   DevstackIO Tools — Schema.org Vocabulary Updater
    Fetches the latest Schema.org release and generates the SCHEMA_ORG object
    for schema-validator.js
    ========================================================================== */
@@ -88,7 +88,7 @@ function processSchemaOrg(data) {
 function generateSchemaValidator(types) {
   // Start with the existing file header
   let output = `/* ==========================================================================
-   Devstackio Tools — Schema.org Validator
+   DevstackIO Tools — Schema.org Validator
    Validate JSON-LD structured data against Schema.org vocabulary, check
    required properties, and report issues. Validate structured data for SEO.
    ========================================================================== */

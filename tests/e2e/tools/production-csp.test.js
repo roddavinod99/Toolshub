@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — the tools must work under the PRODUCTION CSP
+   DevstackIO Tools — the tools must work under the PRODUCTION CSP
    The dev/test server sends no Content-Security-Policy; only Caddy does, so a
    directive that blocks a feature the tools use is invisible to every other
    test. These tests re-serve each document with the header from the Caddyfile

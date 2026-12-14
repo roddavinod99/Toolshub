@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — Exam Photo & Signature Checker
+   DevstackIO Tools — Exam Photo & Signature Checker
    Reads the file the reader already has, measures it against the rules each
    portal publishes, and names the rule it breaks. Nothing is re-encoded: the
    point is to report, not to fix.

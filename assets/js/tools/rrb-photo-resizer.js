@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — RRB Photo Resizer
+   DevstackIO Tools — RRB Photo Resizer
    The railway recruitment board sizes, photo and signature, with the KB
    ceiling applied by re-encoding rather than by padding.
    ========================================================================== */

@@ -17,7 +17,7 @@ test("every authored page has canonical, social, and parseable structured metada
     if (canonicals.length !== 1 || canonicals[0][1] !== expected) wrong.push(`${rel}: canonical`);
     if (/<meta\b[^>]*\bname="keywords"/i.test(html)) wrong.push(`${rel}: meta keywords`);
     const siteNames = [...html.matchAll(/<meta\b[^>]*\bproperty="og:site_name"[^>]*\bcontent="([^"]+)"/gi)];
-    if (siteNames.length !== 1 || siteNames[0][1] !== "Devstackio Tools") wrong.push(`${rel}: og:site_name`);
+    if (siteNames.length !== 1 || siteNames[0][1] !== "DevstackIO Tools") wrong.push(`${rel}: og:site_name`);
     const jsonLd = [...html.matchAll(/<script\b[^>]*\btype="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
     if (!jsonLd.length) wrong.push(`${rel}: JSON-LD missing`);
     for (const block of jsonLd) {

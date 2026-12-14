@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Devstackio Tools — GST Invoice Generator
+   DevstackIO Tools — GST Invoice Generator
    A tax invoice for an Indian supplier: line items with HSN and rate, the
    CGST/SGST split for a sale inside the state, IGST for a sale across it, a
    rate-wise summary and the amount in words. Prints A4 or saves as a
