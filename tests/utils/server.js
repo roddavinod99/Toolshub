@@ -37,6 +37,10 @@ function createServer(port) {
   return new Promise((resolve, reject) => {
     const server = http.createServer((req, res) => {
       const url = decodeURIComponent((req.url || "/").split("?")[0]);
+      if (url === "/index.html") {
+        res.writeHead(301, { location: "/" });
+        return res.end();
+      }
       let file = path.join(root, url);
       if (url.endsWith("/")) file = path.join(file, "index.html");
 

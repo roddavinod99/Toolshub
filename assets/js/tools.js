@@ -68,19 +68,22 @@
 
     document.title = cat.name + " tools — DevstackIO Tools";
 
-    /* header */
-    document.getElementById("cat-head").innerHTML =
-      '<a class="crumb" href="../all-tools.html">&larr; all tools</a>' +
-      '<div class="cat-head-row">' +
-      '<svg class="cat-head-icon" viewBox="0 0 20 20" aria-hidden="true">' + (TB_ICONS[cat.icon] || "") + "</svg>" +
-      "<div><h1>" + esc(cat.name) + "</h1><p>" + esc(cat.blurb) + "</p></div>" +
-      "</div>" +
-      '<div class="cat-facts">' +
-      "<div><b>" + tools.length + "</b><span>tools here</span></div>" +
-      "<div><b>" + live.length + "</b><span>live</span></div>" +
-      "<div><b>" + wip.length + "</b><span>in build</span></div>" +
-      "<div><b>" + planned.length + "</b><span>queued</span></div>" +
-      "</div>";
+    /* header — the static HTML already carries it for crawlers */
+    var head = document.getElementById("cat-head");
+    if (!head.querySelector("h1")) {
+      head.innerHTML =
+        '<a class="crumb" href="../all-tools.html">&larr; all tools</a>' +
+        '<div class="cat-head-row">' +
+        '<svg class="cat-head-icon" viewBox="0 0 20 20" aria-hidden="true">' + (TB_ICONS[cat.icon] || "") + "</svg>" +
+        "<div><h1>" + esc(cat.name) + "</h1><p>" + esc(cat.blurb) + "</p></div>" +
+        "</div>" +
+        '<div class="cat-facts">' +
+        "<div><b>" + tools.length + "</b><span>tools here</span></div>" +
+        "<div><b>" + live.length + "</b><span>live</span></div>" +
+        "<div><b>" + wip.length + "</b><span>in build</span></div>" +
+        "<div><b>" + planned.length + "</b><span>queued</span></div>" +
+        "</div>";
+    }
 
     /* filter + list */
     var list = document.getElementById("tool-list");
@@ -103,10 +106,12 @@
       if (t.status === "live") {
         return (
           '<a class="tool" href="' + t.cat + "/" + t.id + '.html" ' +
+          'id="' + esc(t.id) + '" data-tool-id="' + esc(t.id) + '" ' +
           'data-status="live">' + inner + "</a>"
         );
       }
-      return '<div class="tool" data-status="' + t.status + '">' + inner + "</div>";
+      return '<div class="tool" id="' + esc(t.id) + '" data-tool-id="' + esc(t.id) +
+        '" data-status="' + t.status + '">' + inner + "</div>";
     }
 
     var groups = [
@@ -179,7 +184,11 @@
       }
     });
 
-    render("");
+    if (list.querySelector(".tool-group") && tools.length) {
+      count.textContent = tools.length + " tools";
+    } else {
+      render("");
+    }
 
     /* deep link from search: highlight the tool we came for */
     if (location.hash.length > 1) {

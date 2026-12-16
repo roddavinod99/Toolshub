@@ -156,7 +156,8 @@
   function renderCats() {
     var host = document.getElementById("cat-list");
 
-    host.innerHTML = TB.categories.map(function (c) {
+    if (host.querySelectorAll(".cat-row").length !== TB.categories.length) {
+      host.innerHTML = TB.categories.map(function (c) {
       var tools = TB.byCat[c.id];
       var live = tools.filter(function (t) { return t.status === "live"; }).length;
       var wip = tools.filter(function (t) { return t.status === "wip"; }).length;
@@ -186,7 +187,8 @@
         '<span class="cat-arrow" aria-hidden="true">→</span>' +
         "</a>"
       );
-    }).join("");
+      }).join("");
+    }
 
     /* staggered entrance — hidden while building so reduced motion shows them
        straight away without a flash-to-zero */

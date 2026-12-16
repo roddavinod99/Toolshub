@@ -92,11 +92,11 @@
 
     host.innerHTML =
       '<div class="wrap masthead-in">' +
-      '<a class="brand" href="' + href("index.html") + '">' + MARK +
+      '<a class="brand" href="/">' + MARK +
       '<span>DevstackIO Tools <em>/ ' + TB.totals.tools + "</em></span></a>" +
       '<nav class="masthead-nav" aria-label="Main navigation">' +
       '<ul class="masthead-nav-list">' +
-      '<li><a href="' + href("index.html") + '">Home</a></li>' +
+      '<li><a href="/">Home</a></li>' +
       '<li><a href="' + href("all-tools.html") + '">All tools</a></li>' +
       '<li><a href="' + href("about.html") + '">About</a></li>' +
       '<li><a href="' + href("contact.html") + '">Contact</a></li>' +

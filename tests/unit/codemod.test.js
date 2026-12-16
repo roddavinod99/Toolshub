@@ -24,6 +24,7 @@ const {
   removeBlock,
   brand,
   themeColor,
+  socialImage,
   transforms,
 } = require(CODEMOD);
 
@@ -445,6 +446,51 @@ test("transforms: every registered transform is idempotent on a page that has ev
     assert.notStrictEqual(once, EVERYTHING, `${name} changes the fixture`);
     assert.strictEqual(fn(once), once, `${name} is idempotent`);
   }
+});
+
+/* ------------------------------------------------------------- socialImage */
+
+const SOCIAL_PAGE = [
+  "<head>",
+  '<meta property="og:title" content="BMI Calculator">',
+  '<meta property="og:locale" content="en_GB">',
+  '<meta name="twitter:card" content="summary">',
+  '<meta name="twitter:title" content="BMI Calculator">',
+  '<meta name="twitter:description" content="Body mass index">',
+  "</head>",
+].join("\n");
+
+test("socialImage: adds one large-image card and swaps the old card type", () => {
+  const out = socialImage(SOCIAL_PAGE);
+  assert.strictEqual(count(out, 'property="og:image"'), 1);
+  assert.strictEqual(count(out, 'property="og:image:width" content="1200"'), 1);
+  assert.strictEqual(count(out, 'property="og:image:height" content="630"'), 1);
+  assert.strictEqual(count(out, 'name="twitter:card" content="summary_large_image"'), 1);
+  assert.strictEqual(count(out, 'name="twitter:image"'), 1);
+  assert.strictEqual(count(out, 'name="twitter:card" content="summary"'), 0);
+  assert.ok(out.includes("https://www.devstackio.com/assets/img/og-card.png"));
+});
+
+test("socialImage: replaces older image tags instead of duplicating them", () => {
+  const withOld = SOCIAL_PAGE.replace(
+    "</head>",
+    [
+      '<meta property="og:image" content="https://example.com/old.png">',
+      '<meta name="twitter:image" content="https://example.com/old.png">',
+      '<meta name="twitter:image:alt" content="Old">',
+      "</head>",
+    ].join("\n")
+  );
+  const out = socialImage(withOld);
+  assert.ok(!out.includes("example.com/old.png"));
+  assert.strictEqual(count(out, 'property="og:image"'), 1);
+  assert.strictEqual(count(out, 'name="twitter:image"'), 1);
+  assert.strictEqual(count(out, 'name="twitter:image:alt"'), 1);
+});
+
+test("socialImage: idempotent", () => {
+  const once = socialImage(SOCIAL_PAGE);
+  assert.strictEqual(socialImage(once), once);
 });
 
 /* -------------------------------------------------------------------- CLI */

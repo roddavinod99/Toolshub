@@ -17,6 +17,7 @@
                               titles, descriptions, JSON-LD name/description, prose and
                               human-readable attributes; lang="en-GB"
      theme-color              <meta name="theme-color"> after the color-scheme meta
+     social-image             one Open Graph and X large-image share card on every page
    ========================================================================== */
 
 "use strict";
@@ -291,6 +292,79 @@ function themeColor(html) {
   return html.replace(re, (m, indent) => `${m}${nl}${indent}${THEME_COLOR_TAG}`);
 }
 
+/* ----------------------------------------------------------- socialImage */
+
+const SOCIAL_IMAGE = "https://www.devstackio.com/assets/img/og-card.png";
+const SOCIAL_IMAGE_ALT =
+  "DevstackIO Tools — free online calculators and utility tools";
+
+/* One share card shared by every page. Existing image/card tags are removed
+   and reinserted in a fixed place, so a second run produces identical HTML. */
+function socialImage(html) {
+  const nl = html.includes("\r\n") ? "\r\n" : "\n";
+  const lines = html.split(nl);
+
+  const isMeta = (line, test) => test.test(line);
+  const ogImageRe = /^\s*<meta\b[^>]*\bproperty="og:image(?::(?:width|height|alt))?"[^>]*>\s*$/i;
+  const twCardRe = /^\s*<meta\b[^>]*\bname="twitter:card"[^>]*>\s*$/i;
+  const twImageRe = /^\s*<meta\b[^>]*\bname="twitter:image(?::alt)?"[^>]*>\s*$/i;
+
+  let result = lines.filter(
+    (line) =>
+      !isMeta(line, ogImageRe) &&
+      !isMeta(line, twCardRe) &&
+      !isMeta(line, twImageRe)
+  );
+
+  const findLine = (tests) => {
+    for (const test of tests) {
+      const index = result.findIndex((line) => test.test(line));
+      if (index !== -1) return index;
+    }
+    return -1;
+  };
+  const indentOf = (index) => {
+    const m = /^([ \t]*)/.exec(result[index]);
+    return m ? m[1] : "";
+  };
+  const insertAfter = (anchorIndex, block, fallbackBeforeClose = true) => {
+    if (anchorIndex !== -1) {
+      const indent = indentOf(anchorIndex);
+      result.splice(anchorIndex + 1, 0, ...block.map((line) => indent + line));
+      return;
+    }
+    const close = result.findIndex((line) => /^\s*<\/head>\s*$/i.test(line));
+    if (close !== -1 || fallbackBeforeClose) {
+      result.splice(close === -1 ? result.length : close, 0, ...block);
+    }
+  };
+
+  const ogAnchor = findLine([
+    /^\s*<meta\b[^>]*\bproperty="og:locale"[^>]*>\s*$/i,
+    /^\s*<meta\b[^>]*\bproperty="og:site_name"[^>]*>\s*$/i,
+    /^\s*<meta\b[^>]*\bproperty="og:url"[^>]*>\s*$/i
+  ]);
+  insertAfter(ogAnchor, [
+    `<meta property="og:image" content="${SOCIAL_IMAGE}">`,
+    '<meta property="og:image:width" content="1200">',
+    '<meta property="og:image:height" content="630">',
+    `<meta property="og:image:alt" content="${SOCIAL_IMAGE_ALT}">`,
+    '<meta name="twitter:card" content="summary_large_image">'
+  ]);
+
+  const twAnchor = findLine([
+    /^\s*<meta\b[^>]*\bname="twitter:description"[^>]*>\s*$/i,
+    /^\s*<meta\b[^>]*\bname="twitter:title"[^>]*>\s*$/i,
+    /^\s*<meta\b[^>]*\bname="twitter:card"[^>]*>\s*$/i
+  ]);
+  insertAfter(twAnchor, [
+    `<meta name="twitter:image" content="${SOCIAL_IMAGE}">`,
+    `<meta name="twitter:image:alt" content="${SOCIAL_IMAGE_ALT}">`
+  ]);
+
+  return result.join(nl);
+}
+
 /* ------------------------------------------------------------ transforms */
 
 const transforms = {
@@ -299,6 +373,7 @@ const transforms = {
   "remove-block:see-also": (html) => removeBlock(html, "see-also"),
   brand,
   "theme-color": themeColor,
+  "social-image": socialImage,
 };
 
 function resolveTransform(name, kind) {
@@ -315,6 +390,7 @@ module.exports = {
   removeBlock,
   brand,
   themeColor,
+  socialImage,
   transforms,
   resolveTransform,
 };

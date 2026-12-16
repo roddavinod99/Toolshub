@@ -17,9 +17,15 @@
 <meta property="og:url" content="https://www.devstackio.com/tools/character.html">
 <meta property="og:site_name" content="DevstackIO Tools">
 <meta property="og:locale" content="en_GB">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://www.devstackio.com/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DevstackIO Tools — free online calculators and utility tools">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Character tools — DevstackIO Tools">
 <meta name="twitter:description" content="Unicode, code points, glyphs, blocks and invisible marks.">
+<meta name="twitter:image" content="https://www.devstackio.com/assets/img/og-card.png">
+<meta name="twitter:image:alt" content="DevstackIO Tools — free online calculators and utility tools">
 <link rel="preload" href="../assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/tools.css">
@@ -44,10 +50,34 @@
 <header class="masthead" id="masthead"></header>
 
 <main id="main">
-  <div class="wrap cat-head" id="cat-head"></div>
+  <div class="wrap cat-head" id="cat-head"><!-- gen:cat-head:start -->
+    <a class="crumb" href="../all-tools.html">&larr; all tools</a>
+    <div class="cat-head-row">
+      <svg class="cat-head-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M7.3 12.8 10 6.4l2.7 6.4M8.3 10.5h3.4"/></svg>
+      <div><h1>Character</h1><p>Unicode, code points, glyphs, blocks and invisible marks.</p></div>
+    </div>
+    <div class="cat-facts">
+      <div><b>8</b><span>tools here</span></div>
+      <div><b>8</b><span>live</span></div>
+      <div><b>0</b><span>in build</span></div>
+      <div><b>0</b><span>queued</span></div>
+    </div>
+<!-- gen:cat-head:end --></div>
   <div class="wrap cat-page">
     <div class="tool-bar" id="tool-bar"></div>
-    <div id="tool-list"></div>
+    <div id="tool-list"><!-- gen:tool-list:start -->
+    <div class="tool-group">
+      <h2 class="tool-group-name">Ready to use — 8</h2>
+      <a class="tool" href="character/unicode.html" id="unicode" data-tool-id="unicode" data-status="live"><div><div class="tool-name">Unicode Character Inspector</div><div class="tool-desc">Code point, block, decimal and UTF-16 pair for any character.</div><div class="tool-keys">codepoint <i>/</i> hex <i>/</i> emoji <i>/</i> utf <i>/</i> inspector</div></div><span class="tag tag--live">live</span></a>
+      <a class="tool" href="character/ascii.html" id="ascii" data-tool-id="ascii" data-status="live"><div><div class="tool-name">ASCII Table</div><div class="tool-desc">Printable and control characters, decimal, hex and octal.</div><div class="tool-keys">table <i>/</i> codes <i>/</i> control <i>/</i> octal <i>/</i> reference</div></div><span class="tag tag--live">live</span></a>
+      <a class="tool" href="character/emoji.html" id="emoji" data-tool-id="emoji" data-status="live"><div><div class="tool-name">Emoji &amp; Symbol Picker</div><div class="tool-desc">Search by name across emoji, punctuation, arrows and symbols.</div><div class="tool-keys">picker <i>/</i> search <i>/</i> symbols <i>/</i> arrows <i>/</i> copy</div></div><span class="tag tag--live">live</span></a>
+      <a class="tool" href="character/entities.html" id="entities" data-tool-id="entities" data-status="live"><div><div class="tool-name">HTML Entity Encoder</div><div class="tool-desc">Escape text for HTML, XML, JS or a URL and back again.</div><div class="tool-keys">escape <i>/</i> ampersand <i>/</i> nbsp <i>/</i> entities <i>/</i> encode</div></div><span class="tag tag--live">live</span></a>
+      <a class="tool" href="character/invisible.html" id="invisible" data-tool-id="invisible" data-status="live"><div><div class="tool-name">Invisible Character Detector</div><div class="tool-desc">Find zero-width and direction marks hiding in pasted text.</div><div class="tool-keys">zero width <i>/</i> homoglyph <i>/</i> hidden <i>/</i> bom <i>/</i> rtl <i>/</i> spoof</div></div><span class="tag tag--live">live</span></a>
+      <a class="tool" href="character/morse.html" id="morse" data-tool-id="morse" data-status="live"><div><div class="tool-name">Morse Code Translator</div><div class="tool-desc">Encode and decode Morse, with sound playback on each symbol.</div><div class="tool-keys">dots <i>/</i> dashes <i>/</i> sos <i>/</i> radio <i>/</i> telegraph</div></div><span class="tag tag--live">live</span></a>
+      <a class="tool" href="character/fonts.html" id="fonts" data-tool-id="fonts" data-status="live"><div><div class="tool-name">Font &amp; Glyph Tester</div><div class="tool-desc">Preview a string across installed fonts and check glyph coverage.</div><div class="tool-keys">typography <i>/</i> coverage <i>/</i> preview <i>/</i> typeface</div></div><span class="tag tag--live">live</span></a>
+      <a class="tool" href="character/ascii-art-generator.html" id="ascii-art-generator" data-tool-id="ascii-art-generator" data-status="live"><div><div class="tool-name">ASCII Art Generator</div><div class="tool-desc">Convert text into ASCII art using a built-in block font.</div><div class="tool-keys">ascii <i>/</i> art <i>/</i> text <i>/</i> generator <i>/</i> font <i>/</i> banner</div></div><span class="tag tag--live">live</span></a>
+    </div>
+<!-- gen:tool-list:end --></div>
   </div>
 </main>
 
@@ -55,7 +85,7 @@
 
 <noscript>
   <div class="wrap" style="padding-block:40px;color:var(--ink-dim)">
-    DevstackIO Tools builds its tool index in the browser, so it needs JavaScript enabled.
+    Some interactive features, including search and filtering, need JavaScript. The page content stays readable without it.
   </div>
 </noscript>
 

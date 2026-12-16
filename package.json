@@ -11,6 +11,7 @@
     "load:local": "node tests/performance/release.js --load",
     "build": "node tests/build/gen-pages.js",
     "categories": "node tests/build/gen-categories.js",
+    "indexes": "node tests/build/gen-indexes.js --write",
     "sitemap": "node tests/build/gen-sitemap.js",
     "package": "node tests/build/package-site.js",
     "package:check": "node tests/build/package-site-check.js",

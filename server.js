@@ -1118,6 +1118,10 @@ app.use((req, res, next) => {
   next();
 });
 
+/* The home page has one canonical URL. Redirect /index.html before the
+   static handler so the duplicate path never answers with a 200. */
+app.get("/index.html", (_req, res) => res.redirect(301, "/"));
+
 app.use(express.static(root, { dotfiles: "ignore" }));
 
 /* Fallback for anything not served above.
