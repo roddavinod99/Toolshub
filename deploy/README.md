@@ -310,9 +310,19 @@ decides what may be cached, and Cloudflare obeys.
 
 | Response | `Cache-Control` |
 | --- | --- |
-| HTML documents (`/`, `*.html`) | `no-store` |
+| HTML documents (`/`, `*.html`) | `no-store, no-transform` |
 | Everything else the origin serves (`*.js`, `*.css`, `*.woff2`, `robots.txt`, …) | `public, max-age=0, must-revalidate` |
 | `/api/*` | set by `server.js` itself (`no-store`) |
+
+`no-transform` prevents Cloudflare from injecting JavaScript Detections into
+hash-protected HTML. Leave Bot Fight Mode enabled, but do not require a JS
+detection result for these requests. Disable automatic tag and RUM injection;
+the site's own analytics loader waits for consent.
+
+The service worker explicitly caches only the public shell for offline use.
+It checks the network first, skips APIs and query strings, and never substitutes
+the homepage for a missing page. Bump the shell version in `sw.js` when changing
+the offline snapshot.
 
 Both Caddy rules carry a matcher. Caddy sorts a catch-all `header` last and a
 catch-all would overwrite the HTML rule, and `/api/*` is excluded so

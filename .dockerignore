@@ -21,6 +21,8 @@
 !assets
 !tools
 !*.html
+!manifest.json
+!sw.js
 !robots.txt
 !sitemap.xml
 !llms.txt

@@ -205,6 +205,7 @@ test("Caddyfile CSP removes script-src unsafe-inline and hashes every inline scr
   const scriptSrcMatch = /script-src\s+([^;]+)/.exec(csp);
   assert.ok(scriptSrcMatch, "CSP must declare script-src");
   const scriptSrc = scriptSrcMatch[1];
+  const unused = new Set(scriptSrc.match(/'sha256-[^']+'/g));
 
   assert.ok(!scriptSrc.includes("'unsafe-inline'"), "script-src must not allow 'unsafe-inline'");
   assert.ok(csp.includes("object-src 'none'"), "CSP must declare object-src 'none'");
@@ -221,8 +222,10 @@ test("Caddyfile CSP removes script-src unsafe-inline and hashes every inline scr
         scriptSrc.includes(`'sha256-${hash}'`),
         `Caddyfile script-src is missing hash 'sha256-${hash}' for ${rel}`
       );
+      unused.delete(`'sha256-${hash}'`);
     }
   }
+  assert.deepEqual([...unused], [], "Only authored inline scripts may be approved");
 });
 
 test("tool scripts do not contain no-op HTML escaping or allow-same-origin preview sandbox", () => {

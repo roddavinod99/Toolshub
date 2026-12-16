@@ -92,6 +92,8 @@ const expectedRoot = [
   "ads.txt",
   "assets",
   "llms.txt",
+  "manifest.json",
+  "sw.js",
   "robots.txt",
   "sitemap.xml",
   "tools"

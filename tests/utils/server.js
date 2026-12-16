@@ -62,7 +62,7 @@ function createServer(port) {
         const ext = path.extname(resolved).toLowerCase();
         res.writeHead(200, {
           "content-type": TYPES[ext] || "application/octet-stream",
-          "cache-control": "no-store"
+          "cache-control": ext === ".html" ? "no-store, no-transform" : "no-store"
         });
         res.end(buf);
       });

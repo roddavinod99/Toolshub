@@ -29,7 +29,7 @@ RUN npm ci --ignore-scripts && npm cache clean --force
 COPY assets/ assets/
 COPY tools/ tools/
 COPY *.html ./
-COPY robots.txt sitemap.xml llms.txt ads.txt server.js LICENSE ./
+COPY manifest.json sw.js robots.txt sitemap.xml llms.txt ads.txt server.js LICENSE ./
 COPY tests/build/package-site.js tests/build/package-site.js
 
 # Produce dist/ — the site, and nothing else (tests/build/package-site.js).

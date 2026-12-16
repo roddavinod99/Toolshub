@@ -1113,7 +1113,7 @@ app.use((req, res, next) => {
   if (ext === ".js" || ext === ".css" || ext === ".woff2") {
     res.set("Cache-Control", "public, max-age=0, must-revalidate");
   } else if (ext === ".html" || !ext) {
-    res.set("Cache-Control", "no-store");
+    res.set("Cache-Control", "no-store, no-transform");
   }
   next();
 });

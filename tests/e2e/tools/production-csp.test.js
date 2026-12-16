@@ -91,6 +91,21 @@ async function withProductionCsp(page) {
   return violations;
 }
 
+test("the public shell installs under production CSP and loads offline", async ({ page, context }) => {
+  const violations = await withProductionCsp(page);
+  const response = await page.goto("/");
+  expect(response.headers()["cache-control"]).toContain("no-transform");
+  await page.waitForFunction(async () => !!(await navigator.serviceWorker.getRegistration())?.active, null, { timeout: 10000 });
+  await page.evaluate(async () => navigator.serviceWorker.ready.then(() => true));
+  await page.unrouteAll();
+  await context.setOffline(true);
+  const offline = await page.reload();
+  expect(offline.fromServiceWorker()).toBe(true);
+  await expect(page.locator("h1").first()).toBeVisible();
+  expect(await page.evaluate(() => typeof window.TB_esc)).toBe("function");
+  expect(violations).toEqual([]);
+});
+
 test("image tools decode an upload under the production CSP", async ({ page }) => {
   test.setTimeout(120_000);
   const violations = await withProductionCsp(page);

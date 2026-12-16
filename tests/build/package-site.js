@@ -24,6 +24,8 @@ const DIST = path.join(ROOT, "dist");
 const SHIP_DIRS = ["assets", "tools"];
 const SHIP_FILES = [
   /\.html$/, // every page, at the root and in the category folders
+  /^manifest\.json$/,
+  /^sw\.js$/,
   /^robots\.txt$/,
   /^sitemap\.xml$/,
   /^llms\.txt$/,
