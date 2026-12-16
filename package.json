@@ -46,7 +46,7 @@
   },
   "devDependencies": {
     "@lhci/cli": "0.17.0",
-    "@playwright/test": "^1.65.2",
+    "@playwright/test": "^1.66.0",
     "playwright": "^1.65.2",
     "prettier": "^3.10.2",
     "stylelint": "^18.2.0"
