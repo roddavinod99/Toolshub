@@ -6,6 +6,11 @@
         "type": "local",
         "command": ["npx", "-y", "@modelcontextprotocol/server-filesystem@2.4.3", "."],
         "pool": false
+      },
+      "eslint-mcp": {
+        "type": "local",
+        "command": ["npx", "@eslint/mcp@latest"],
+        "pool": false
       }
     }
   },

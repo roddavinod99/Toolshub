@@ -43,7 +43,7 @@ test("homepage renders all category cards", async ({ page }) => {
 
 test("homepage has a working search input", async ({ page }) => {
   await page.goto(BASE_URL + "/");
-  const search = page.locator("#q, input[type=search]");
+  const search = page.locator("#q");
   await expect(search).toBeVisible();
   await search.fill("age");
   await expect(search).toHaveValue("age");

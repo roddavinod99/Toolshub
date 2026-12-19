@@ -16,7 +16,7 @@ test("mobile drawer builds live links once and returns focus on escape", async (
   await expect(links).toHaveCount(live);
   await links.first().click();
   await expect(page.locator("#tool-root")).not.toBeEmpty();
-  await expect(page.getByRole("link", { name: "Terms and Conditions", exact: true })).toHaveJSProperty(
+  await expect(page.getByRole("link", { name: "Terms of Use", exact: true })).toHaveJSProperty(
     "href", new URL("/terms.html", page.url()).href
   );
 });

@@ -314,7 +314,7 @@ The test suite is **architecturally sound** — clear separation of unit/E2E, go
 **Recommended next steps (in priority order):**
 
 1. **Parameterize `tools.test.js` over `TB.tools.filter(t => t.status === 'live')`** — every live tool gets smoke coverage automatically
-2. **Add functional E2E for the 10 API-backed tools** (currency-live, weather-live, holidays-live, whois, rdap, pokemon-api, ip-lookup-offline, vat-validator, iban-validator, coordinate-converter) using local stubs
+2. **Add functional E2E for the 9 API-backed tools** (currency-live, weather-live, holidays-live, whois, rdap, pokemon-api, vat-validator, iban-validator, coordinate-converter) using local stubs
 3. **Extend accessibility parameterization to all pages** — replace hardcoded PAGES arrays with registry-derived lists
 4. **Add Firefox + WebKit projects to Playwright config** — run in CI with `--workers=1` to manage resource pressure
 5. **Add visual regression for 5 critical pages** — homepage, category, calculator, formatter, generator

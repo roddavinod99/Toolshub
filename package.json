@@ -3,7 +3,12 @@
   "version": "1.0.0",
   "description": "A bench of free calculators, networking, security, text, character, image, developer and colour tools. Most run in the browser; a few use a small API proxy.",
   "scripts": {
+    "lint": "eslint assets/js/ server.js",
     "lint:css": "stylelint \"assets/css/*.css\"",
+    "type-check": "tsc --noEmit",
+    "dep-cruise": "dependency-cruiser --config .dependency-cruiser.js assets/js server.js scripts tests",
+    "arch:validate": "node scripts/architecture-validate.js",
+    "arch:baseline": "node scripts/architecture-validate.js --baseline",
     "format:css": "prettier --check \"assets/css/*.css\"",
     "dev": "node server.js",
     "lighthouse": "node tests/performance/lighthouse.js",
@@ -45,10 +50,15 @@
     "sharp": "^0.35.6"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@lhci/cli": "0.17.0",
     "@playwright/test": "^1.65.2",
+    "dependency-cruiser": "^18.9.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
     "playwright": "^1.65.2",
     "prettier": "^3.10.2",
-    "stylelint": "^18.2.0"
+    "stylelint": "^18.2.0",
+    "typescript": "^7.1.2"
   }
 }

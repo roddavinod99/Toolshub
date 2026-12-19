@@ -43,7 +43,7 @@ test("the static lede states the registry's category and tool counts", () => {
 
 test("home.js writes the lede from TB.totals in the same sentence shape", () => {
   const start = homeJs.indexOf("function renderStat()");
-  const end = homeJs.indexOf("/* ----------------------------------------------------------- live bench */");
+  const end = homeJs.indexOf("function renderFeatured");
   assert.ok(start !== -1 && end > start, "renderStat not found");
   const body = homeJs.slice(start, end);
 
@@ -62,12 +62,18 @@ test("home.js writes the lede from TB.totals in the same sentence shape", () => 
 
 test("the lede is set inside renderStat, which runs on tb:ready", () => {
   const start = homeJs.indexOf("function renderStat()");
-  const end = homeJs.indexOf("/* ----------------------------------------------------------- live bench */");
+  const end = homeJs.indexOf("function renderFeatured");
   assert.ok(start !== -1 && end > start, "renderStat not found");
   assert.ok(
     homeJs.slice(start, end).includes('getElementById("cats-lede")'),
     "the lede is not set in renderStat"
   );
+});
+
+test("home.js parses as a script", () => {
+  /* home.js is only string-matched by the tests above; a syntax error in it
+     silently kills the hero search mount while every copy test stays green. */
+  assert.doesNotThrow(() => new vm.Script(homeJs));
 });
 
 test("homepage copy has no 'tools stays open' typo", () => {

@@ -8,19 +8,6 @@
 (function () {
   "use strict";
 
-  var PAGE_SIZES = {
-    a4: { w: 595.28, h: 841.89 },   /* A4 in points (1/72 inch) */
-    letter: { w: 612, h: 792 },     /* US Letter in points */
-    auto: { w: 0, h: 0 }            /* fit to image */
-  };
-
-  var MARGINS = {
-    none: 0,
-    small: 36,   /* 0.5 inch */
-    medium: 72,  /* 1 inch */
-    large: 108   /* 1.5 inch */
-  };
-
   /* ---------------------------------------------------------------- load */
 
   function loadImage(file) {
@@ -50,160 +37,6 @@
     var bin = atob(b64);
     var bytes = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return bytes;
-  }
-
-  /* ------------------------------------------------------------- pdf */
-
-  function escapePdfString(s) {
-    return "(" + String(s).replace(/[\\\n\r\t()]/g, function (c) {
-      return "\\" + { "\\": "\\", "\n": "n", "\r": "r", "\t": "t", "(": "(", ")": ")" }[c];
-    }) + ")";
-  }
-
-  function buildPdf(images, pageSizeKey, orientation, marginKey) {
-    /* images: [{ img, name, jpegBytes }] */
-    var pageSize = PAGE_SIZES[pageSizeKey];
-    var margin = MARGINS[marginKey];
-    var portrait = orientation === "portrait";
-
-    var objects = [];
-    var xrefOffsets = [];
-
-    function addObject(content) {
-      var objNum = objects.length + 1;
-      var header = objNum + " 0 obj\n";
-      var tail = "\nendobj\n";
-      var full = header + content + tail;
-      objects.push(full);
-      return objNum;
-    }
-
-    function streamObject(dict, data) {
-      var objNum = addObject(dict + "\nstream\n" +
-        new TextDecoder("latin1").decode(data) + "\nendstream\nendobj");
-      return objNum;
-    }
-
-    /* Build image XObject objects. */
-    var imageObjs = [];
-    images.forEach(function (img) {
-      var jpeg = img.jpegBytes;
-      var dict =
-        "/Type /XObject\n" +
-        "/Subtype /Image\n" +
-        "/Width " + img.img.naturalWidth + "\n" +
-        "/Height " + img.img.naturalHeight + "\n" +
-        "/ColorSpace /DeviceRGB\n" +
-        "/BitsPerComponent 8\n" +
-        "/Filter /DCTDecode\n" +
-        "/Length " + jpeg.length;
-      var objNum = streamObject(dict, jpeg);
-      imageObjs.push(objNum);
-    });
-
-    /* Build page objects. */
-    var pageObjs = [];
-    images.forEach(function (_, i) {
-      var imgW = images[i].img.naturalWidth;
-      var imgH = images[i].img.naturalHeight;
-
-      var pw, ph;
-      if (pageSizeKey === "auto") {
-        pw = imgW;
-        ph = imgH;
-      } else {
-        pw = pageSize.w;
-        ph = pageSize.h;
-        if (!portrait) { var t = pw; pw = ph; ph = t; }
-      }
-
-      /* Scale image to fit within margins. */
-      var usableW = pw - 2 * margin;
-      var usableH = ph - 2 * margin;
-      var scale = Math.min(usableW / imgW, usableH / imgH, 1);
-      var dispW = imgW * scale;
-      var dispH = imgH * scale;
-      var dx = margin + (usableW - dispW) / 2;
-      var dy = ph - margin - dispH; /* PDF y is from bottom */
-
-      var content =
-        "BT\n" +
-        "/F1 12 Tf\n" +
-        "1 0 0 1 " + dx + " " + dy + " Tm\n" +
-        "[" + escapePdfString(images[i].name) + "] TJ\n" +
-        "ET\n" +
-        "q " + dispW + " 0 0 " + dispH + " " + dx + " " + dy + " cm " +
-        "/Im" + (i + 1) + " Do Q\n";
-
-      var contentObjNum = streamObject(content, toBytes(content));
-      var pageDict =
-        "/Type /Page\n" +
-        "/Parent " + (images.length + 1) + " 0 R\n" +
-        "/MediaBox [0 0 " + pw + " " + ph + "]\n" +
-        "/Contents " + contentObjNum + " 0 R\n" +
-        "/Resources << /ProcSet [/PDF /Text /ImageB /ImageC /ImageI] " +
-        "/XObject << /Im" + (i + 1) + " " + imageObjs[i] + " 0 R >> " +
-        "/Font << /F1 " + (images.length * 2 + 3) + " 0 R >> >>";
-      var pageObjNum = addObject(pageDict);
-      pageObjs.push(pageObjNum);
-    });
-
-    /* Pages object (page tree). */
-    var kids = pageObjs.map(function (p) { return p + " 0 R"; }).join(" ");
-    var pagesDict =
-      "/Type /Pages\n" +
-      "/Kids [" + kids + "]\n" +
-      "/Count " + pageObjs.length + "\n" +
-      "/Resources << /ProcSet [/PDF /Text /ImageB /ImageC /ImageI] " +
-      "/XObject << " +
-      imageObjs.map(function (o, i) { return "/Im" + (i + 1) + " " + o + " 0 R"; }).join(" ") +
-      " >> >>";
-    var pagesObjNum = addObject(pagesDict);
-
-    /* Font object (simple placeholder). */
-    var fontDict =
-      "/Type /Font\n" +
-      "/Subtype /Type1\n" +
-      "/BaseFont /Helvetica";
-    var fontObjNum = addObject(fontDict);
-
-    /* Catalog object. */
-    var catalogDict =
-      "/Type /Catalog\n" +
-      "/Pages " + pagesObjNum + " 0 R";
-    var catalogObjNum = addObject(catalogDict);
-
-    /* Assemble PDF. */
-    var pdf = "%PDF-1.4\n";
-    xrefOffsets.push(0);
-    var xrefTable = "xref\n0 " + (objects.length + 1) + "\n";
-    xrefTable += "0000000000 65535 f \n";
-
-    var pos = pdf.length;
-    objects.forEach(function (obj, i) {
-      var padded = ("0000000000" + pos).slice(-10) + " 00000 n \n";
-      xrefTable += padded;
-      pdf += obj;
-      pos += obj.length;
-    });
-
-    var xrefStart = pdf.length;
-    pdf += xrefTable;
-    pdf += "trailer\n";
-    pdf += "<< /Size " + (objects.length + 1) + "\n";
-    pdf += "/Root " + catalogObjNum + " 0 R\n";
-    pdf += ">>\n";
-    pdf += "startxref\n";
-    pdf += xrefStart + "\n";
-    pdf += "%%EOF\n";
-
-    return toBytes(pdf);
-  }
-
-  function toBytes(str) {
-    var bytes = new Uint8Array(str.length);
-    for (var i = 0; i < str.length; i++) bytes[i] = str.charCodeAt(i);
     return bytes;
   }
 
@@ -294,17 +127,27 @@
       });
     }
 
+    var thumbUrls = [];
+
     function renderList() {
+      thumbUrls.forEach(function (u) { URL.revokeObjectURL(u); });
+      thumbUrls = [];
       var html = "";
       state.images.forEach(function (img, i) {
-        var url = URL.createObjectURL(new Blob([img.jpegBytes], { type: "image/jpeg" }));
+        /* Keep the preview blob URLs alive until the next render; revoking
+           them immediately stops the browser from ever loading the preview. */
+        var url = "";
+        if (img.jpegBytes) {
+          url = URL.createObjectURL(new Blob([img.jpegBytes], { type: "image/jpeg" }));
+          thumbUrls.push(url);
+        }
         html +=
           '<div style="border:1px solid var(--rule);border-radius:var(--radius);' +
           'background:var(--panel-2);padding:8px;display:flex;align-items:center;gap:8px;margin-bottom:6px">' +
-          '<img src="' + url + '" style="width:40px;height:40px;object-fit:cover;border-radius:3px">' +
+          '<img src="' + url + '" alt="" style="width:40px;height:40px;object-fit:cover;border-radius:3px">' +
           '<div style="flex:1;min-width:0">' +
           '<div style="font-family:var(--ff-mono);font-size:var(--step--2);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' +
-          img.name + "</div>" +
+          TK.esc(img.name) + "</div>" +
           '<div style="font-family:var(--ff-mono);font-size:var(--step--2);color:var(--ink-faint)">' +
           TK.fmt(img.size, 0) + " bytes · " + img.img.naturalWidth + "×" + img.img.naturalHeight +
           "</div>" +
@@ -317,7 +160,6 @@
           '<button type="button" data-remove="' + i + '" class="btn btn--quiet btn--sm" style="padding:3px 6px">✕</button>' +
           '</div>' +
           '</div>';
-        URL.revokeObjectURL(url);
       });
       el.list.innerHTML = html;
       el.count.textContent = state.images.length + " image" + (state.images.length === 1 ? "" : "s");
@@ -325,29 +167,70 @@
 
     function buildAndRender() {
       if (state.images.length === 0) {
+        renderList();
         el.stats.innerHTML = "";
         el.stat.textContent = "—";
         el.download.disabled = true;
         return;
       }
 
-      /* Convert images to JPEG bytes. */
-      var pending = state.images.length;
-      var done = 0;
-      var hasError = false;
-      state.images.forEach(function (img, i) {
-        var bytes = imageToJpegBytes(img.img, 0.92);
-        state.images[i].jpegBytes = bytes;
-        done++;
-        if (done === pending && !hasError) {
-          renderPdf();
+      /* Convert any image that has not been encoded to JPEG bytes yet, then
+         paint the preview list and build the PDF from those same bytes. */
+      state.images.forEach(function (item) {
+        if (!item.jpegBytes) {
+          item.jpegBytes = imageToJpegBytes(item.img, 0.92);
         }
+      });
+      renderList();
+      renderPdf();
+    }
+
+    /* Load one batch of images (Files or Promises of Files) and append them
+       in selection order, whether some of the files fail to decode or not. */
+    function addFiles(items) {
+      var list = Array.prototype.slice.call(items);
+      if (list.length === 0) return;
+      var results = new Array(list.length);
+      var loaded = 0;
+      function done() {
+        loaded++;
+        if (loaded < list.length) return;
+        results.forEach(function (result) {
+          if (result) state.images.push(result);
+        });
+        buildAndRender();
+      }
+      list.forEach(function (item, i) {
+        Promise.resolve(item).then(function (file) {
+          return loadImage(file);
+        }).then(function (result) {
+          results[i] = result;
+          URL.revokeObjectURL(result.url);
+          done();
+        }, function (e) {
+          TK.toast(e && e.message ? e.message : "Could not open an image.");
+          done();
+        });
       });
     }
 
     function renderPdf() {
       try {
-        var pdfBytes = buildPdf(state.images, state.pageSize, state.orientation, state.margins);
+        var pdfBytes = TPDF.build(
+          state.images.map(function (item) {
+            return {
+              width: item.img.naturalWidth,
+              height: item.img.naturalHeight,
+              name: item.name,
+              jpegBytes: item.jpegBytes
+            };
+          }),
+          {
+            pageSize: state.pageSize,
+            orientation: state.orientation,
+            margin: state.margins
+          }
+        );
         var totalBytes = pdfBytes.length;
         var pageSizeLabel = state.pageSize === "auto" ? "auto-fit" : state.pageSize.toUpperCase();
 
@@ -387,6 +270,10 @@
           }
         };
       } catch (e) {
+        el.stats.innerHTML = "";
+        el.stat.textContent = "—";
+        el.download.disabled = true;
+        el.download.onclick = null;
         TK.toast("PDF build failed: " + e.message);
       }
     }
@@ -396,30 +283,7 @@
     el.fileInput.addEventListener("change", function () {
       var files = this.files;
       if (!files || files.length === 0) return;
-      var pending = files.length;
-      var loaded = 0;
-      var hasError = false;
-      for (var i = 0; i < files.length; i++) {
-        (function (file) {
-          loadImage(file).then(function (result) {
-            state.images.push(result);
-            loaded++;
-            if (loaded === pending && !hasError) {
-              renderList();
-              buildAndRender();
-            }
-            URL.revokeObjectURL(result.url);
-          }, function (e) {
-            hasError = true;
-            loaded++;
-            TK.toast(e.message);
-            if (loaded === pending) {
-              renderList();
-              buildAndRender();
-            }
-          });
-        })(files[i]);
-      }
+      addFiles(files);
     });
 
     /* Open multiple images from disk via File System Access API (Chromium). */
@@ -438,30 +302,7 @@
         multiple: true
       }).then(function (handles) {
         if (!handles.length) return;
-        var pending = handles.length;
-        var loaded = 0;
-        var hasError = false;
-        handles.forEach(function (handle) {
-          handle.getFile().then(function (file) {
-            loadImage(file).then(function (result) {
-              state.images.push(result);
-              loaded++;
-              if (loaded === pending && !hasError) {
-                renderList();
-                buildAndRender();
-              }
-              URL.revokeObjectURL(result.url);
-            }, function (e) {
-              hasError = true;
-              loaded++;
-              TK.toast(e.message);
-              if (loaded === pending) {
-                renderList();
-                buildAndRender();
-              }
-            });
-          });
-        });
+        addFiles(handles.map(function (handle) { return handle.getFile(); }));
       }).catch(function (err) {
         if (err.name !== "AbortError") TK.toast("Could not open files: " + err.message);
       });
@@ -475,7 +316,6 @@
       var idx = Number(btn.getAttribute("data-idx"));
       if (btn.hasAttribute("data-remove")) {
         state.images.splice(idx, 1);
-        renderList();
         buildAndRender();
         return;
       }
@@ -485,7 +325,6 @@
         if (newIdx >= 0 && newIdx < state.images.length) {
           var item = state.images.splice(idx, 1)[0];
           state.images.splice(newIdx, 0, item);
-          renderList();
           buildAndRender();
         }
         return;
@@ -497,7 +336,7 @@
       if (!btn) return;
       state.pageSize = btn.getAttribute("data-size");
       segUpdate(el.pageSize, "data-size", state.pageSize);
-      buildAndRender();
+      renderPdf();
     });
 
     el.orientation.addEventListener("click", function (e) {
@@ -505,7 +344,7 @@
       if (!btn) return;
       state.orientation = btn.getAttribute("data-orient");
       segUpdate(el.orientation, "data-orient", state.orientation);
-      buildAndRender();
+      renderPdf();
     });
 
     el.margins.addEventListener("click", function (e) {
@@ -513,7 +352,7 @@
       if (!btn) return;
       state.margins = btn.getAttribute("data-margin");
       segUpdate(el.margins, "data-margin", state.margins);
-      buildAndRender();
+      renderPdf();
     });
 
     el.clear.addEventListener("click", function () {
@@ -523,6 +362,7 @@
       el.stats.innerHTML = "";
       el.stat.textContent = "—";
       el.download.disabled = true;
+      el.download.onclick = null;
     });
 
     /* Initialise */

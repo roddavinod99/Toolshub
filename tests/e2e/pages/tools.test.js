@@ -145,14 +145,6 @@ test("code formatter preserves JavaScript, CSS, and HTML meaning", async ({ page
   expect(htmlText).toBe("hello world");
 });
 
-test("offline IP lookup finds an embedded address", async ({ page }) => {
-  await page.goto("/tools/networking/ip-lookup-offline.html");
-  await page.locator("#ip-input").fill("127.0.0.1", { timeout: 5000 });
-  await page.locator("#ip-lookup").click();
-  await expect(page.locator("#ip-status")).toHaveText("Lookup complete");
-  await expect(page.locator("#ip-output")).toContainText("Loopback");
-});
-
 test("WHOIS lookup sends the target to the same-origin RDAP API", async ({ page }) => {
   await page.route("**/api/rdap?*", async (route) => {
     const url = new URL(route.request().url());

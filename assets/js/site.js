@@ -93,7 +93,7 @@
     host.innerHTML =
       '<div class="wrap masthead-in">' +
       '<a class="brand" href="/">' + MARK +
-      '<span>DevstackIO Tools <em>/ ' + TB.totals.tools + "</em></span></a>" +
+      '<span>DevstackIO <span class="brand-tools">Tools</span></span></a>' +
       '<nav class="masthead-nav" aria-label="Main navigation">' +
       '<ul class="masthead-nav-list">' +
       '<li><a href="/">Home</a></li>' +
@@ -134,54 +134,33 @@
     var html =
       '<div class="wrap footer-in">' +
       '<div class="footer-brand"><h2>DevstackIO Tools</h2>' +
-      "<p>Most tools process inputs in this browser tab. Network-enabled " +
-      "lookups are described in our Privacy Policy.</p></div>" +
-      '<nav aria-labelledby="footer-benches"><h2 id="footer-benches">Benches</h2><ul class="footer-cols">';
+      "<p>Free browser-based calculators, converters and utilities. Most run locally in your browser.</p></div>" +
+      '<nav aria-labelledby="footer-benches"><h2 id="footer-benches">Tools</h2><ul class="footer-cols">';
 
     TB.categories.forEach(function (c) {
       html +=
-        '<li><a href="' + href("tools/" + c.id + ".html") + '">' + esc(c.name) +
-        ' <span class="muted mono">' + c.count + "</span></a></li>";
+        '<li><a href="' + href("tools/" + c.id + ".html") + '">' + esc(c.name) + "</a></li>";
     });
 
     html +=
       "</ul></nav>" +
-      '<div><h2>Keys</h2><ul class="footer-keys">' +
-      "<li><kbd>/</kbd><span>jump to search</span></li>" +
-      "<li><kbd>Ctrl</kbd><kbd>K</kbd><span>search anywhere</span></li>" +
-      "<li><kbd>f</kbd><span>filter a bench</span></li>" +
-      "<li><kbd>esc</kbd><span>close results</span></li>" +
-      "<li><span>turn the single-key shortcuts off with the keys button</span></li>" +
-      "</ul></div>" +
-      '<nav aria-labelledby="footer-site"><h2 id="footer-site">Site</h2><ul>' +
+      '<nav aria-labelledby="footer-resources"><h2 id="footer-resources">Resources</h2><ul>' +
       '<li><a href="' + href("all-tools.html") + '">All tools</a></li>' +
       '<li><a href="' + href("search.html") + '">Search</a></li>' +
       '<li><a href="' + href("about.html") + '">About</a></li>' +
       '<li><a href="' + href("contact.html") + '">Contact</a></li>' +
-      '<li><a href="https://www.devstackio.com" target="_blank" rel="noopener">devstackio.com</a></li>' +
-      "</ul></nav>" +
-      '<nav aria-labelledby="footer-link-us"><h2 id="footer-link-us">Link to Us</h2><ul>' +
-      "<li>Help others find DevstackIO Tools. Link to us:</li>" +
-      '<li><code>&lt;a href="https://www.devstackio.com/"&gt;DevstackIO Tools&lt;/a&gt;</code></li>' +
-      '<li><a href="mailto:?subject=Recommend+DevstackIO+Tools&amp;body=Check+out+https%3A%2F%2Fwww.devstackio.com%2F+for+free+online+calculators+and+tools.">Recommend Site</a></li>' +
-      "</ul></nav>" +
+      '</ul></nav>' +
       '<nav aria-labelledby="footer-legal"><h2 id="footer-legal">Legal</h2><ul>' +
       '<li><a href="' + href("privacy.html") + '">Privacy Policy</a></li>' +
       '<li><a href="' + href("cookies.html") + '">Cookie Notice</a></li>' +
       '<li><a href="' + href("terms.html") + '">Terms of Use</a></li>' +
-      '<li><a href="' + href("disclosures.html") + '">Disclosures</a></li>' +
       '<li><a href="' + href("accessibility.html") + '">Accessibility</a></li>' +
-      '<li><a href="' + href("do-not-sell.html") + '">Do Not Sell or Share My Personal Information</a></li>' +
       "</ul></nav>" +
       "</div>";
 
     html +=
       '<div class="wrap footer-base">' +
-      "<span>" + TB.totals.tools + " tools &middot; " + TB.totals.categories +
-      " categories &middot; " + TB.totals.live + " live</span>" +
-      '<span>network lookups may contact third parties when requested</span>' +
-      '<span>GA4 runs on the production host</span>' +
-      '<span>By using the tools on this website, you agree to our <a href="' + href("terms.html") + '">Terms and Conditions</a>.</span>' +
+      '<span>' + TB.totals.tools + " tools &middot; " + TB.totals.categories + " categories</span>" +
       '<span><button class="btn btn--quiet" id="tb-consent-control" type="button" aria-label="Change cookie choices">Change cookie choices</button></span>' +
       "</div>";
 
@@ -635,6 +614,7 @@
           '<div class="results-empty">No tool matches <b>' + esc(q) +
           "</b>. Try a shorter word, or a category like security or color.</div>";
         open(true);
+        positionResults();
         return;
       }
 
@@ -669,8 +649,39 @@
         });
       });
 
-      setActive(-1);
+      /* Open first so the panel has a measurable height, then place it. */
       open(true);
+      positionResults();
+
+      setActive(-1);
+    }
+
+    /* Place the results panel on whichever side of the search field has
+       room, and cap its height to that space. The consent banner is fixed
+       at the bottom of the viewport, so space below the field ends where
+       the banner begins. Capping matters most when the panel flips above:
+       an uncapped panel grows past the top of the viewport and its first
+       results are clipped out of sight. */
+    function positionResults() {
+      var banner = document.getElementById("consent-banner");
+      var bannerHeight = banner && !banner.hidden &&
+        getComputedStyle(banner).display !== "none" ? banner.offsetHeight : 0;
+
+      out.classList.remove("results--above");
+      out.style.maxHeight = "";
+
+      var rect = input.getBoundingClientRect();
+      var gap = 6;
+      var panelHeight = Math.max(out.scrollHeight, out.offsetHeight) || 260;
+      var spaceBelow = window.innerHeight - rect.bottom - gap - bannerHeight;
+      var spaceAbove = rect.top - gap;
+
+      if (spaceBelow < panelHeight && spaceAbove > spaceBelow) {
+        out.classList.add("results--above");
+        out.style.maxHeight = Math.max(spaceAbove, 96) + "px";
+      } else if (bannerHeight && spaceBelow < panelHeight) {
+        out.style.maxHeight = Math.max(spaceBelow, 96) + "px";
+      }
     }
 
     input.addEventListener("input", function () {
@@ -737,6 +748,19 @@
     input.addEventListener("focus", function () {
       if (input.value.trim()) render(input.value.trim().toLowerCase());
     });
+
+    /* Reposition the results panel when the viewport changes — for example
+       when the consent banner is dismissed, the mobile keyboard appears or
+       disappears, or the reader rotates the device. */
+    window.addEventListener("resize", function () {
+      if (form.getAttribute("data-open") === "true") positionResults();
+    });
+
+    /* Reposition when the consent banner appears or disappears, so results
+       are never hidden behind it. */
+    document.addEventListener("tb:consent-banner", function () {
+      if (form.getAttribute("data-open") === "true") positionResults();
+    });
   }
 
   /* --------------------------------------------------------------- tools sidebar */
@@ -757,29 +781,97 @@
       '<h2 id="tb-sidebar-title">All tools</h2>' +
       '<button class="tb-sidebar-close" id="tb-sidebar-close" type="button" aria-label="Close tools list">&times;</button>' +
       '</div>' +
+      '<div class="tb-sidebar-filter">' +
+      '<label for="tb-sidebar-filter-input">Filter tools</label>' +
+      '<input id="tb-sidebar-filter-input" type="search" autocomplete="off" ' +
+      'spellcheck="false" placeholder="Filter by name or category" ' +
+      'aria-controls="tb-sidebar-list">' +
+      '</div>' +
       '<ul class="tb-sidebar-list" id="tb-sidebar-list">';
 
     function populateDrawer() {
       var list = document.getElementById("tb-sidebar-list");
       if (list.firstChild) return;
+
+      /* The category of the page being read starts expanded, so its tools
+         are one tap away; elsewhere the first group opens. */
+      var pathMatch = /\/tools\/([a-z0-9-]+)(?:\/|\.html)/.exec(location.pathname);
+      var currentCat = pathMatch && TB.catMap[pathMatch[1]] ? pathMatch[1] : "";
+      if (!currentCat) currentCat = TB.categories[0] ? TB.categories[0].id : "";
+
       var html = "";
+      var groupIndex = 0;
       TB.categories.forEach(function (cat) {
         var catTools = TB.byCat[cat.id].filter(function (t) {
           return t.status === "live";
         });
         if (!catTools.length) return;
-        html += '<li class="tb-sidebar-cat">' + esc(cat.name) +
-          ' <span class="tb-sidebar-count">' + catTools.length + "</span></li>";
+        var open = cat.id === currentCat;
+        var btnId = "tb-catbtn-" + groupIndex;
+        var subId = "tb-group-" + groupIndex;
+        html += '<li class="tb-sidebar-group" data-default-open="' + open + '">' +
+          '<button type="button" class="tb-sidebar-cat" id="' + btnId + '" ' +
+          'aria-expanded="' + open + '" aria-controls="' + subId + '">' +
+          "<span>" + esc(cat.name) + "</span>" +
+          '<span class="tb-sidebar-count">' + catTools.length + "</span></button>" +
+          '<ul class="tb-sidebar-sub" id="' + subId + '"' + (open ? "" : " hidden") + ">";
         catTools.forEach(function (t) {
-          html += '<li class="tb-sidebar-tool"><a href="' +
-            href("tools/" + t.cat + "/" + t.id + ".html") +
-            '">' + esc(t.name) + "</a></li>";
+          var rel = "tools/" + t.cat + "/" + t.id + ".html";
+          var isCurrent = location.pathname.indexOf("/" + rel) !== -1;
+          var searchText = esc((t.name + " " + cat.name + " " + (t.keys || []).join(" ")).toLowerCase());
+          html += '<li class="tb-sidebar-tool"><a href="' + href(rel) + '" data-search="' +
+            searchText + '"' + (isCurrent ? ' class="is-current" aria-current="page"' : "") +
+            ">" + esc(t.name) + "</a></li>";
         });
+        html += "</ul></li>";
+        groupIndex++;
       });
       list.innerHTML = html;
+
+      /* collapsible groups */
+      list.querySelectorAll(".tb-sidebar-cat").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var sub = document.getElementById(btn.getAttribute("aria-controls"));
+          if (!sub) return;
+          var openNow = btn.getAttribute("aria-expanded") === "true";
+          btn.setAttribute("aria-expanded", openNow ? "false" : "true");
+          sub.hidden = openNow;
+        });
+      });
+
+      /* filter: matching groups open, others close; clearing the filter
+         restores the default open group */
+      var filter = document.getElementById("tb-sidebar-filter-input");
+      var empty = document.getElementById("tb-sidebar-empty");
+      if (filter) {
+        filter.addEventListener("input", function () {
+          var q = filter.value.trim().toLowerCase();
+          var anyVisible = false;
+          list.querySelectorAll(".tb-sidebar-group").forEach(function (group) {
+            var btn = group.querySelector(".tb-sidebar-cat");
+            var sub = group.querySelector(".tb-sidebar-sub");
+            var groupVisible = false;
+            sub.querySelectorAll(".tb-sidebar-tool").forEach(function (li) {
+              var link = li.querySelector("a");
+              var match = !q || (link && (link.getAttribute("data-search") || "").indexOf(q) !== -1);
+              li.hidden = !match;
+              if (match) groupVisible = true;
+            });
+            group.style.display = groupVisible ? "" : "none";
+            if (groupVisible) anyVisible = true;
+            var openNow = q ? groupVisible : group.getAttribute("data-default-open") === "true";
+            if (btn) btn.setAttribute("aria-expanded", openNow ? "true" : "false");
+            sub.hidden = !openNow;
+          });
+          if (empty) empty.hidden = anyVisible;
+        });
+      }
     }
 
-    html += "</ul></div>";
+    html += "</ul>" +
+      '<p class="tb-sidebar-empty" id="tb-sidebar-empty" hidden>No tools match your filter.</p>' +
+      '<div class="tb-sidebar-foot"><a href="' + href("all-tools.html") + '">Browse all tools →</a></div>' +
+      "</div>";
     html += '<div class="tb-sidebar-overlay" id="tb-sidebar-overlay"></div>';
 
     document.body.insertAdjacentHTML("afterbegin", html);
@@ -868,7 +960,13 @@
         return;
       }
       if (e.key !== "Tab") return;
-      var items = sidebar.querySelectorAll("a[href], button:not([disabled])");
+      /* Collapsed groups and filtered-out tools stay in the DOM but must
+         not join the tab cycle, so only rendered targets are trapped. */
+      var items = Array.prototype.slice.call(
+        sidebar.querySelectorAll("a[href], button:not([disabled]), input:not([disabled])")
+      ).filter(function (el) {
+        return el.getClientRects().length > 0;
+      });
       if (!items.length) return;
       var first = items[0];
       var last = items[items.length - 1];

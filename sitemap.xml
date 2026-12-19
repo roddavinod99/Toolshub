@@ -21,7 +21,15 @@
   <url><loc>https://www.devstackio.com/tools/converters.html</loc><lastmod>2026-11-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.devstackio.com/tools/generators.html</loc><lastmod>2026-11-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.devstackio.com/tools/web.html</loc><lastmod>2026-11-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.devstackio.com/tools/productivity.html</loc><lastmod>2026-11-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.devstackio.com/tools/pdf.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.devstackio.com/tools/pdf/merge-pdf.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.devstackio.com/tools/pdf/split-pdf.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.devstackio.com/tools/pdf/remove-pages.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.devstackio.com/tools/pdf/extract-pages.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.devstackio.com/tools/pdf/rotate-pdf.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.devstackio.com/tools/pdf/unlock-pdf.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.devstackio.com/tools/pdf/protect-pdf.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.devstackio.com/tools/productivity.html</loc><lastmod>2026-11-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.devstackio.com/tools/calculators/bmi.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.devstackio.com/tools/calculators/bmi-formula.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.devstackio.com/tools/calculators/emi.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -82,7 +90,6 @@
   <url><loc>https://www.devstackio.com/tools/networking/rssi.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.devstackio.com/tools/networking/ipv6.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.devstackio.com/tools/networking/ip-convert.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.devstackio.com/tools/networking/ip-lookup-offline.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.devstackio.com/tools/security/ssl-certificate-viewer.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.devstackio.com/tools/security/pw-gen.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.devstackio.com/tools/security/pw-strength.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>

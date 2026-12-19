@@ -85,6 +85,25 @@ resources:
     google_analytics: https://developers.google.com/analytics/devguides/collection/ga4
     google_tag: https://developers.google.com/tag-platform/gtagjs/reference
     consent_mode: https://developers.google.com/tag-platform/security/guides/consent
+    search_helpful_content: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+    search_spam_policies: https://developers.google.com/search/docs/essentials/spam-policies
+    javascript_seo: https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+    search_console_performance: https://support.google.com/webmasters/answer/7576553
+    core_web_vitals: https://web.dev/articles/vitals
+    adsense_readiness: https://support.google.com/adsense/answer/7299563
+    adsense_policies: https://support.google.com/adsense/answer/48182
+    adsense_placement: https://support.google.com/adsense/answer/1346295
+    adsense_ads_txt: https://support.google.com/adsense/answer/7532444
+    adsense_csp: https://support.google.com/adsense/answer/16283098
+    adsense_cmp: https://support.google.com/adsense/answer/13554116
+    google_eu_consent: https://www.google.com/about/company/user-consent-policy/
+    adsense_page_rpm: https://support.google.com/adsense/answer/112030
+    # Upgrade evaluation only; these references do not select new dependencies.
+    astro_islands: https://docs.astro.build/en/concepts/islands/
+    astro_content_collections: https://docs.astro.build/en/guides/content-collections/
+    typescript: https://www.typescriptlang.org/docs/
+    express_support: https://expressjs.com/en/support/
+    express_5_migration: https://expressjs.com/en/guide/migrating-5/
   selected_architecture:
     cube_css: https://cube.fyi/
     css_guidelines: https://cssguidelin.es/
@@ -117,6 +136,8 @@ resources:
     axe_core: https://github.com/dequelabs/axe-core
     lighthouse: https://developer.chrome.com/docs/lighthouse/
     github_actions: https://docs.github.com/en/actions
+    pagespeed_insights: https://pagespeed.web.dev/
+    crux: https://developer.chrome.com/docs/crux/
 routing:
   html: [official_documentation.mdn_html, standards.accessibility]
   javascript: [official_documentation.mdn_javascript, official_documentation.mdn_dom, official_documentation.mdn_web_apis]
@@ -138,6 +159,14 @@ routing:
   deployment: [official_documentation.oracle_compute, official_documentation.systemd, official_documentation.caddy, official_documentation.cloudflare, quality_tools.github_actions]
   seo: [official_documentation.search_central, official_documentation.schema_org, official_documentation.structured_data, official_documentation.sitemaps]
   analytics: [official_documentation.google_analytics, official_documentation.google_tag, official_documentation.consent_mode]
+  organic_search: [official_documentation.search_helpful_content, official_documentation.search_spam_policies, official_documentation.javascript_seo, official_documentation.search_console_performance]
+  web_performance: [official_documentation.core_web_vitals, quality_tools.pagespeed_insights, quality_tools.crux, quality_tools.lighthouse_ci]
+  adsense: [official_documentation.adsense_readiness, official_documentation.adsense_policies, official_documentation.adsense_placement, official_documentation.adsense_ads_txt]
+  advertising_consent: [official_documentation.google_eu_consent, official_documentation.adsense_cmp, official_documentation.consent_mode]
+  advertising_csp: [official_documentation.adsense_csp, official_documentation.mdn_csp, official_documentation.caddy]
+  ad_revenue: [official_documentation.adsense_page_rpm, official_documentation.google_analytics, official_documentation.search_console_performance]
+  frontend_stack_evaluation: [official_documentation.astro_islands, official_documentation.astro_content_collections, official_documentation.typescript]
+  express_upgrade: [official_documentation.express_support, official_documentation.express_5_migration]
   css_architecture: [official_documentation.google_modern_web, official_documentation.mdn_organizing, selected_architecture.cube_css, selected_architecture.css_guidelines]
   css_properties: [official_documentation.mdn_css, standards.css, official_documentation.browser_compatibility]
   responsive_layout: [official_documentation.mdn_layout, official_documentation.mdn_responsive, selected_architecture.every_layout]

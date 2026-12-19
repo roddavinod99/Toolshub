@@ -155,7 +155,17 @@ body[data-cat] main {
   margin-top: 8px;
 }
 
+/* Ensure the h2 header spans the full grid width and doesn't act as a grid item.
+   This is set on .tool-group-name above, but this safety rule prevents the
+   header from shifting if grid properties are overridden elsewhere. */
+.tool-group > .tool-group-name {
+  grid-column: 1 / -1;
+}
+
 .tool-group-name {
+  /* Span the full width of the tool grid; without this the h2 is a grid
+     item and appears beside the first card instead of above all of them. */
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
   gap: 8px;

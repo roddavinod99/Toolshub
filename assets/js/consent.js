@@ -80,13 +80,13 @@
       sweepCookies();
     }
     var banner = document.getElementById("consent-banner");
-    if (banner) {
-      var returnFocus = banner.contains(document.activeElement);
-      banner.remove();
-      var settings = document.getElementById("tb-consent-control");
-      if (returnFocus && settings) settings.focus();
-    }
+    if (banner) banner.remove();
     listeners.forEach(function (listener) { listener(allowed()); });
+    if (typeof document !== "undefined" && typeof CustomEvent !== "undefined") {
+      document.body.dispatchEvent(new CustomEvent("tb:consent-banner", {
+        bubbles: true, detail: { visible: false }
+      }));
+    }
   }
 
   function showChoices() {
@@ -113,6 +113,11 @@
     banner.querySelector("#cb-accept").addEventListener("click", function () { update(true); });
     /* Deliberately no auto-focus: the skip link must be the first tab stop
        on a first visit, so the banner does not steal focus. */
+    if (typeof document !== "undefined" && typeof CustomEvent !== "undefined") {
+      document.body.dispatchEvent(new CustomEvent("tb:consent-banner", {
+        bubbles: true, detail: { visible: true }
+      }));
+    }
   }
 
   window.TB_PRIVACY = {

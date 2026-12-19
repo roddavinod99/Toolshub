@@ -2,10 +2,10 @@
 const fs = require("node:fs");
 const rows = require("../../lighthouse-reports/mobile-tools.json");
 const words = s => new Set(s.split(" "));
-const api = words("currency-live holidays-live whois pokemon-api ip-lookup-offline vat-validator iban-validator coordinate-converter");
+const api = words("currency-live holidays-live whois pokemon-api vat-validator iban-validator coordinate-converter");
 const gov = words("passport-photo ssc-photo-resizer exam-photo-checker aadhaar-masking gst-invoice rent-receipt govt-exam-age ifsc-finder pin-code-finder pdf-signature");
 const own = words("simple-calc gpa ohms-law timer stopwatch json-fmt currency-converter");
-const invalid = words("simple-calc gpa ohms-law timer holidays-live whois vat-validator iban-validator ip-lookup-offline coordinate-converter ifsc-finder gst-invoice exam-photo-checker passport-photo");
+const invalid = words("simple-calc gpa ohms-law timer holidays-live whois vat-validator iban-validator coordinate-converter ifsc-finder gst-invoice exam-photo-checker passport-photo");
 const math = words("simple-calc gpa ohms-law coordinate-converter gst-invoice govt-exam-age currency-converter");
 const integration = words("convert pdf-signature currency-live currency-converter holidays-live ifsc-finder pin-code-finder");
 const mocked = words("whois pokemon-api");

@@ -157,86 +157,90 @@
   }
 
   function zipBlob(files) {
-    /* Minimal ZIP writer: stores each file uncompressed with a local file
-       header and a central directory. Good enough for bulk QR downloads. */
-    var cd = [];
-    var offset = 0;
-    var parts = [];
+    /* Minimal ZIP writer: stores each file uncompressed with valid local
+       file headers, central directory records and an EOCD record. All
+       lengths and offsets are byte counts, and file bytes are copied as
+       bytes, never through a text encoding. Good enough for bulk QR
+       downloads (each PNG is well under 4 GiB). */
+    function u16(value) { return [value & 0xff, (value >> 8) & 0xff]; }
+    function u32(value) {
+      return [value & 0xff, (value >> 8) & 0xff, (value >> 16) & 0xff, (value >>> 24) & 0xff];
+    }
+    function concatBytes(parts) {
+      var length = 0;
+      var i;
+      for (i = 0; i < parts.length; i++) length += parts[i].length;
+      var out = new Uint8Array(length);
+      var at = 0;
+      for (i = 0; i < parts.length; i++) {
+        out.set(parts[i], at);
+        at += parts[i].length;
+      }
+      return out;
+    }
+
+    var localParts = [];
+    var centralParts = [];
+    var centralSize = 0;
+    var localSize = 0;
+
     for (var i = 0; i < files.length; i++) {
       var f = files[i];
       var data = f.data;
       var nameBytes = [];
-      for (var j = 0; j < f.name.length; j++) nameBytes.push(f.name.charCodeAt(j));
+      for (var j = 0; j < f.name.length; j++) nameBytes.push(f.name.charCodeAt(j) & 0xff);
+      nameBytes = new Uint8Array(nameBytes);
       var nameLen = nameBytes.length;
-      var extraLen = 0;
-      var flag = 0;
-      var method = 0; /* stored */
       var crc = crc32(data);
-      var modTime = 0;
-      var modDate = 0;
-      var header = [
-        0x50, 0x4b, 0x03, 0x04, /* signature */
-        0x14, 0x00,             /* version needed */
-        flag & 0xff, (flag >> 8) & 0xff,
-        method & 0xff, (method >> 8) & 0xff,
-        modTime & 0xff, (modTime >> 8) & 0xff,
-        modDate & 0xff, (modDate >> 8) & 0xff,
-        crc & 0xff, (crc >> 8) & 0xff, (crc >> 16) & 0xff, (crc >> 24) & 0xff,
-        data.length & 0xff, (data.length >> 8) & 0xff, (data.length >> 16) & 0xff, (data.length >> 24) & 0xff,
-        nameLen & 0xff, (nameLen >> 8) & 0xff,
-        extraLen & 0xff, (extraLen >> 8) & 0xff
-      ];
-      parts.push(new TextDecoder("latin1").decode(new Uint8Array(header)));
-      parts.push(new TextDecoder("latin1").decode(new Uint8Array(nameBytes)));
-      parts.push(new TextDecoder("latin1").decode(data));
-      cd.push({
-        name: f.name,
-        nameLen: nameLen,
-        dataLen: data.length,
-        crc: crc,
-        offset: offset
-      });
-      offset += header.length + nameLen + data.length;
+
+      var header = new Uint8Array([].concat(
+        [0x50, 0x4b, 0x03, 0x04], /* local file header signature */
+        u16(20),                  /* version needed to extract (2.0) */
+        u16(0),                   /* general purpose flags */
+        u16(0),                   /* compression method: stored */
+        u16(0), u16(0),           /* last mod time, date */
+        u32(crc),
+        u32(data.length),         /* compressed size */
+        u32(data.length),         /* uncompressed size */
+        u16(nameLen),
+        u16(0)                    /* extra field length */
+      ));
+      localParts.push(header, nameBytes, data);
+
+      var central = new Uint8Array([].concat(
+        [0x50, 0x4b, 0x01, 0x02], /* central directory signature */
+        u16(20),                  /* version made by (2.0) */
+        u16(20),                  /* version needed to extract (2.0) */
+        u16(0),                   /* general purpose flags */
+        u16(0),                   /* compression method: stored */
+        u16(0), u16(0),           /* last mod time, date */
+        u32(crc),
+        u32(data.length),         /* compressed size */
+        u32(data.length),         /* uncompressed size */
+        u16(nameLen),
+        u16(0),                   /* extra field length */
+        u16(0),                   /* file comment length */
+        u16(0),                   /* disk number start */
+        u16(0),                   /* internal file attributes */
+        u32(0),                   /* external file attributes */
+        u32(localSize)            /* offset of local header */
+      ));
+      centralParts.push(central, nameBytes);
+      centralSize += central.length + nameLen;
+      localSize += header.length + nameLen + data.length;
     }
-    var cdOffset = offset;
-    var cdBytes = [];
-    for (var i = 0; i < cd.length; i++) {
-      var f = cd[i];
-      var nameBytes = [];
-      for (var j = 0; j < f.name.length; j++) nameBytes.push(f.name.charCodeAt(j));
-      var nameLen = f.nameLen;
-      var central = [
-        0x50, 0x4b, 0x01, 0x02,
-        0x1e, 0x03, 0x14, 0x00,
-        0x00, 0x00, 0x00, 0x00,
-        0x00, 0x00,
-        f.crc & 0xff, (f.crc >> 8) & 0xff, (f.crc >> 16) & 0xff, (f.crc >> 24) & 0xff,
-        f.dataLen & 0xff, (f.dataLen >> 8) & 0xff, (f.dataLen >> 16) & 0xff, (f.dataLen >> 24) & 0xff,
-        nameLen & 0xff, (nameLen >> 8) & 0xff,
-        0x00, 0x00,
-        0x00, 0x00,
-        0x00, 0x00,
-        f.offset & 0xff, (f.offset >> 8) & 0xff, (f.offset >> 16) & 0xff, (f.offset >> 24) & 0xff
-      ];
-      cdBytes.push(new TextDecoder("latin1").decode(new Uint8Array(central)));
-      cdBytes.push(new TextDecoder("latin1").decode(new Uint8Array(nameBytes)));
-    }
-    var eocd = [
-      0x50, 0x4b, 0x05, 0x06,
-      0x00, 0x00, 0x00, 0x00,
-      cd.length & 0xff, (cd.length >> 8) & 0xff,
-      cd.length & 0xff, (cd.length >> 8) & 0xff,
-      cdBytes.join("").length & 0xff, (cdBytes.join("").length >> 8) & 0xff, (cdBytes.join("").length >> 16) & 0xff, (cdBytes.join("").length >> 24) & 0xff,
-      cdOffset & 0xff, (cdOffset >> 8) & 0xff, (cdOffset >> 16) & 0xff, (cdOffset >> 24) & 0xff,
-      0x00, 0x00
-    ];
-    parts.push(new TextDecoder("latin1").decode(new Uint8Array(eocd)));
-    var out = [];
-    for (var i = 0; i < parts.length; i++) {
-      for (var j = 0; j < parts[i].length; j++) out.push(parts[i].charCodeAt(j));
-    }
-    for (var i = 0; i < cdBytes.join("").length; i++) out.push(cdBytes.join("").charCodeAt(i));
-    return new Uint8Array(out);
+
+    var centralOffset = localSize;
+    var eocd = new Uint8Array([].concat(
+      [0x50, 0x4b, 0x05, 0x06],  /* end of central directory signature */
+      u16(0), u16(0),             /* number of this disk, disk with CD */
+      u16(files.length), u16(files.length), /* entries on disk, total entries */
+      u32(centralSize),
+      u32(centralOffset),
+      u16(0)                      /* comment length */
+    ));
+    centralParts.push(eocd);
+    return concatBytes(localParts.concat(centralParts));
   }
 
   function crc32(data) {
@@ -2030,6 +2034,7 @@
       if (lines.length === 0) return TK.toast("Add at least one value.");
       var files = [];
       var count = 0;
+      var expected = 0;
       for (var i = 0; i < lines.length; i++) {
         var content = lines[i];
         var qr;
@@ -2047,16 +2052,26 @@
         var bg = el.bg.value;
         var c = document.createElement("canvas");
         paintCanvas(c, qr, sz, qt, fg, bg, null);
-        c.toBlob(function (blob, idx) {
-          files[idx] = { name: "qr-" + (idx + 1) + ".png", data: null };
-          var reader = new FileReader();
-          reader.onload = function () { files[idx].data = new Uint8Array(reader.result); count++; if (count === lines.length) finishZip(); };
-          reader.readAsArrayBuffer(blob);
-        }, "image/png", i);
+        var slot = expected++;
+        /* toBlob's callback receives only the blob, so the slot index has to
+           be captured by a closure rather than passed as a third argument. */
+        c.toBlob((function (idx) {
+          return function (blob) {
+            files[idx] = { name: "qr-" + (idx + 1) + ".png", data: null };
+            var reader = new FileReader();
+            reader.onload = function () {
+              files[idx].data = new Uint8Array(reader.result);
+              count++;
+              if (count === expected) finishZip();
+            };
+            reader.readAsArrayBuffer(blob);
+          };
+        })(slot), "image/png");
       }
+      if (expected === 0) return TK.toast("Could not generate any QR codes.");
       function finishZip() {
         var zip = zipBlob(files);
-        downloadBlob(new Blob([zip]), "qrcodes.zip");
+        downloadBlob(new Blob([zip], { type: "application/zip" }), "qrcodes.zip");
       }
     });
 

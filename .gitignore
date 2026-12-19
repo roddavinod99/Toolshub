@@ -34,6 +34,7 @@ opencode.jsonc
 # Nothing here belongs in the repository — and the package step must not
 # ship them either.
 .superpowers/
+superpowers/
 
 # per-machine editor/agent settings. The rest of .claude/ is tracked
 # project content.
@@ -69,3 +70,16 @@ docs/
 research/
 SSH/
 Temp/
+
+# Agent skills: per AGENTS.md these do not ship. Already-tracked files stay
+# tracked; this only prevents new skill files from being accidentally staged.
+.agents/
+
+# Architecture scratch artifacts (generated baselines and backups).
+.architecture-backup/
+.architecture-baseline.json
+
+# Scratch test and command-output files.
+test.txt
+test-write.txt
+cmd-test.txt

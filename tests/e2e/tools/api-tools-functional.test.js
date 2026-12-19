@@ -298,33 +298,6 @@ test.describe("pokemon-api", () => {
 });
 
 /* --------------------------------------------------------------------------
-   IP Lookup (Offline)
-   ------------------------------------------------------------------------ */
-test.describe("ip-lookup-offline", () => {
-  test.beforeEach(async ({ page }) => {
-    await page.route("**/geoip-sample.js", route => route.fulfill({
-      contentType: "application/javascript",
-      body: 'window.TB_GEOIP = [{start: 0x08080800, end: 0x080808ff, country_code: "US", asn: 15169, asn_name: "Google LLC"}];',
-    }));
-    await page.goto(BASE_URL + "/tools/networking/ip-lookup-offline.html");
-  });
-
-  test("looks up an IP address and shows country, ASN, network", async ({ page }) => {
-    await page.fill("#ip-input", "8.8.8.8");
-    await page.click("#ip-lookup");
-    await page.waitForTimeout(500);
-
-    await expect(page.locator("#ip-output dd")).toHaveText(["US", "AS15169", "Google LLC", "8.8.8.0 - 8.8.8.255"]);
-  });
-
-  test("validates IP address format", async ({ page }) => {
-    await page.fill("#ip-input", "not-an-ip");
-    await page.click("#ip-lookup");
-    await expect(page.locator("#ip-output")).toContainText("Invalid IP address format");
-  });
-});
-
-/* --------------------------------------------------------------------------
    EU VAT Number Validator
    ------------------------------------------------------------------------ */
 test.describe("vat-validator", () => {

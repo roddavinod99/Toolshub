@@ -67,39 +67,38 @@ function row(t, href) {
 }
 
 function homeCard(c, data) {
-  const tools = data.TB.byCat[c.id] || [];
-  const live = tools.filter((t) => t.status === "live").length;
-  const wip = tools.filter((t) => t.status === "wip").length;
-  const planned = tools.filter((t) => t.status === "planned").length;
-
-  let segs = "";
-  if (live) segs += `<i data-status="live" style="flex:${live}"></i>`;
-  if (wip) segs += `<i data-status="wip" style="flex:${wip}"></i>`;
-  if (planned) segs += `<i data-status="planned" style="flex:${planned}"></i>`;
-
-  const legend =
-    '<span class="cat-legend">' +
-    `<b data-status="live">${live}</b> live` +
-    (wip ? ` <b data-status="wip">${wip}</b> build` : "") +
-    (planned ? ` <b>${planned}</b> queued` : "") +
-    "</span>";
-
   return (
     `<a class="cat-row" href="tools/${c.id}.html">` +
-    `<span class="cat-code">${esc(c.code)}</span>` +
-    '<span class="cat-name">' +
+    '<span class="cat-icon-wrap">' +
     `<svg class="cat-icon" viewBox="0 0 20 20" aria-hidden="true">${icon(data, c.icon)}</svg>` +
+    "</span>" +
+    '<span class="cat-name">' +
     `<span><h3>${esc(c.name)}</h3><p>${esc(c.blurb)}</p></span>` +
     "</span>" +
     `<span class="cat-count"><b>${c.count}</b> tools</span>` +
-    `<span class="cat-progress"><span class="cat-bar">${segs}</span>${legend}</span>` +
-    '<span class="cat-arrow" aria-hidden="true">→</span>' +
+    '<span class="cat-cta">Explore <span aria-hidden="true">→</span></span>' +
     "</a>"
   );
 }
 
 function homeHtml(data) {
   return data.TB.categories.map((c) => `    ${homeCard(c, data)}`).join("\n");
+}
+
+const FEATURED_IDS = ["json-fmt", "compress", "emi", "pw-gen", "csv-json", "resize"];
+
+function featuredHtml(data) {
+  const featured = FEATURED_IDS.map((id) => data.TB.byId[id]).filter((t) => t && t.status === "live");
+  if (!featured.length) return "";
+  return featured.map((t) => {
+    const cat = data.TB.catMap[t.cat] || {};
+    const icon = data.icons[cat.icon] || "";
+    return `    <a class="feature-card" href="tools/${t.cat}/${t.id}.html">` +
+      `<div class="feature-icon"><svg class="cat-icon" viewBox="0 0 20 20" aria-hidden="true">${icon}</svg></div>` +
+      `    <h3>${esc(t.name)}</h3>` +
+      `    <p>${esc(t.desc)}</p>` +
+      "  </a>";
+  }).join("\n");
 }
 
 function categoryHead(cat, tools, data) {
@@ -173,7 +172,9 @@ function injectBlock(html, id, inner) {
 function buildPage(rel, html, data) {
   const normalized = rel.replace(/\\/g, "/");
   if (normalized === "index.html") {
-    return injectBlock(html, "cat-list", homeHtml(data));
+    html = injectBlock(html, "cat-list", homeHtml(data));
+    html = injectBlock(html, "featured-list", featuredHtml(data));
+    return html;
   }
   if (normalized === "all-tools.html") {
     return injectBlock(html, "all-list", allToolsHtml(data));

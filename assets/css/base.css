@@ -832,11 +832,18 @@ code {
 /* ---------------------------------------------------------------- header */
 
 .masthead {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  /* site.js fills the masthead after first paint; reserve its height so the
-     page below cannot be pushed down later and register as layout shift. */
+  /* Use relative positioning for standard block flow; sticky positioning
+     can cause the main content to render beside or overlapping the header
+     depending on viewport and scroll state. The masthead height is still
+     reserved via scroll-padding in base.css html { scroll-padding-block-start }.*/
+  position: relative;
+  top: auto;
+  z-index: auto;
+  /* Constrain masthead to the same wrap width as page content so the header
+     background aligns with tool-page and other content below it. */
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
   min-height: var(--header-height);
   background: color-mix(in srgb, var(--panel) 88%, transparent);
   backdrop-filter: blur(14px) saturate(140%);

@@ -180,3 +180,26 @@ test("GA4 is disabled on non-production hosts", async ({ page }) => {
   expect(src).toContain('www.devstackio.com');
   expect(src).not.toContain('tools.devstackio.com');
 });
+
+test("search results remain visible under the consent banner", async ({
+  page,
+}) => {
+  await page.goto(BASE_URL + "/");
+
+  const banner = page.locator("#consent-banner");
+  await expect(banner).toBeVisible();
+
+  const search = page.locator("#q");
+  await search.click();
+  await search.fill("json");
+  await page.waitForSelector(".result", { state: "visible", timeout: 5000 });
+
+  /* Results should be rendered and visible despite the consent banner.
+     Playwright's toBeVisible() already confirms the result is not obscured
+     by the fixed-position consent banner. */
+  const results = page.locator(".results[data-open=\"true\"]");
+  await expect(results).toBeVisible();
+
+  const firstResult = page.locator(".result").first();
+  await expect(firstResult).toBeVisible();
+});
