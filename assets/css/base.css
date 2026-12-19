@@ -276,7 +276,7 @@
   --t-mid: 220ms;
 
   /* layout */
-  --wrap: 1180px;
+  --wrap: clamp(1180px, 90vw, 1600px);
   --gutter: 24px;
   --header-height: 61px;
 }
@@ -953,7 +953,7 @@ code {
   align-items: center;
   gap: 9px;
   background: var(--panel-2);
-  border: var(--hairline);
+  border: 1px solid var(--rule-strong);
   border-radius: var(--radius);
   padding: 0 10px;
   height: 36px;
@@ -963,12 +963,13 @@ code {
 }
 
 .search-field:hover {
-  border-color: var(--rule-strong);
+  border-color: var(--signal-line);
 }
 
 .search-field:focus-within {
-  border-color: var(--signal-line);
+  border-color: var(--signal);
   background: var(--panel-3);
+  box-shadow: 0 0 0 3px var(--signal-soft);
 }
 
 .search svg {
@@ -981,15 +982,22 @@ code {
 /* the sized-up variant: the homepage hero and the search page both use it,
    so it belongs with the component rather than in home.css */
 .search--big {
-  max-width: 620px;
+  max-width: 720px;
   margin-top: 34px;
   justify-self: start;
 }
 
 .search--big .search-field {
-  height: 54px;
+  height: 60px;
   padding-inline: 16px;
   gap: 12px;
+  border-width: 2px;
+}
+
+@media (max-width: 620px) {
+  .search--big .search-field {
+    height: 52px;
+  }
 }
 
 .search--big .search-field svg {
@@ -1382,10 +1390,44 @@ html:not([data-theme="light"]) .icon-sun {
   }
 }
 
+/* Improve masthead navigation spacing on large desktop screens */
+@media (min-width: 1440px) {
+  .masthead-nav-list {
+    gap: 8px;
+  }
+  
+  .masthead-nav-list a {
+    padding: 8px 12px;
+  }
+}
+
+/* Improve footer layout on large desktop screens */
+@media (min-width: 1440px) {
+  .footer-in {
+    grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, 1fr));
+    gap: 48px;
+  }
+  
+  .footer-cols {
+    column-count: 3;
+    column-gap: 28px;
+  }
+  
+  .footer {
+    padding-block: 56px 72px;
+  }
+}
+
+/* Improve search width on large desktop screens */
+@media (min-width: 1440px) {
+  #head-search {
+    max-width: 600px;
+  }
+}
+
 /* Match the available space in text units, including at enlarged font sizes. */
 @container (max-width: 36rem) {
-  .theme-btn span,
-  .brand em {
+  .theme-btn span {
     display: none;
   }
 
@@ -1395,20 +1437,41 @@ html:not([data-theme="light"]) .icon-sun {
   }
 }
 
-/* The narrowest phones cannot hold the wordmark and the buttons on one
-   row. The mark stays; the name stays in the accessibility tree, so the
-   home link still announces what it is. */
-@container (max-width: 23rem) {
-  .brand span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-    border: 0;
+/* On narrow phones the full wordmark plus the toggle and three icon-only
+   buttons overflow one row, so the trailing word drops and the name reads
+   "DevstackIO" beside the mark. The heading text itself stays visible at
+   every width down to 320px instead of disappearing entirely. */
+@container (max-width: 26rem) {
+  .brand-tools {
+    display: none;
+  }
+
+  .brand {
+    gap: 6px;
+    padding-right: 2px;
+    font-size: var(--step--1);
+  }
+
+  .brand-mark {
+    width: 19px;
+    height: 19px;
+  }
+
+  .masthead-in {
+    gap: 8px;
+  }
+
+  .masthead-actions {
+    gap: 6px;
+  }
+
+  .theme-btn {
+    min-inline-size: 32px;
+    padding-inline: 4px;
+  }
+
+  .tb-sidebar-toggle {
+    padding-inline: 7px;
   }
 }
 
@@ -1514,24 +1577,96 @@ html.tb-no-scroll {
   color: var(--ink);
 }
 
+.tb-sidebar-filter {
+  display: grid;
+  gap: 6px;
+  padding: 12px var(--gutter);
+  border-bottom: var(--hairline);
+}
+
+.tb-sidebar-filter label {
+  font-family: var(--ff-mono);
+  font-size: var(--step--2);
+  color: var(--ink-faint);
+}
+
+.tb-sidebar-filter input {
+  width: 100%;
+  height: 38px;
+  padding: 0 10px;
+  background: var(--panel);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--step--1);
+}
+
+.tb-sidebar-filter input:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 1px;
+}
+
 .tb-sidebar-list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.tb-sidebar-cat {
+.tb-sidebar-group {
   margin: 0;
-  padding: 10px var(--gutter) 6px;
-  font-family: var(--ff-mono);
-  font-size: var(--step--2);
-  color: var(--ink-faint);
-  border-top: var(--hairline);
-  cursor: default;
 }
 
-.tb-sidebar-cat:first-child {
+/* category headings are buttons: collapsible groups keep the drawer to
+   one screenful of categories instead of ~200 stacked links */
+.tb-sidebar-cat {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 10px var(--gutter);
+  background: none;
+  border: none;
+  border-top: var(--hairline);
+  font-family: var(--ff-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  text-align: left;
+  cursor: pointer;
+}
+
+.tb-sidebar-group:first-child .tb-sidebar-cat {
   border-top: none;
+}
+
+.tb-sidebar-cat:hover {
+  color: var(--ink);
+  background: var(--panel-3);
+}
+
+.tb-sidebar-cat:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: -2px;
+}
+
+.tb-sidebar-cat::after {
+  content: "▸";
+  margin-left: auto;
+  transition: transform var(--t-fast) var(--ease);
+}
+
+.tb-sidebar-cat[aria-expanded="true"]::after {
+  transform: rotate(90deg);
+}
+
+.tb-sidebar-sub {
+  margin: 0;
+  padding: 0 0 6px;
+  list-style: none;
 }
 
 .tb-sidebar-tool {
@@ -1557,11 +1692,41 @@ html.tb-no-scroll {
   background: var(--signal-soft);
 }
 
+.tb-sidebar-tool a.is-current {
+  background: var(--panel-3);
+  border-left-color: var(--signal);
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .tb-sidebar-count {
-  float: right;
   color: var(--ink-faint);
   font-family: var(--ff-mono);
   font-size: var(--step--2);
+}
+
+.tb-sidebar-empty {
+  margin: 0;
+  padding: 16px var(--gutter);
+  color: var(--ink-dim);
+  font-size: var(--step--1);
+}
+
+.tb-sidebar-foot {
+  padding: 14px var(--gutter);
+  border-top: var(--hairline);
+}
+
+.tb-sidebar-foot a {
+  display: block;
+  padding: 8px 0;
+  color: var(--signal-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tb-sidebar-foot a:hover {
+  text-decoration: underline;
 }
 
 @media (min-width: 900px) {
@@ -1642,27 +1807,27 @@ html.tb-no-scroll {
   right: 0;
   background: var(--panel);
   border-top: 1px solid var(--rule);
-  padding: 16px;
+  padding: 12px;
   z-index: 1000;
-  max-height: 60vh;
+  max-height: 45vh;
   overflow-y: auto;
 }
 
 .consent-inner {
   margin-inline: auto;
-  padding: 12px 16px;
+  padding: 10px 14px;
   max-width: 760px;
   width: 100%;
   color: var(--ink);
 }
 
 .consent-inner h2 {
-  margin: 0 0 10px;
-  font-size: 1.15rem;
+  margin: 0 0 8px;
+  font-size: 1.1rem;
 }
 
 .consent-inner p {
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   font-size: 0.9rem;
   line-height: 1.5;
   color: var(--ink-dim);
@@ -1674,7 +1839,7 @@ html.tb-no-scroll {
 }
 
 .consent-choices {
-  margin: 10px 0 16px;
+  margin: 8px 0 12px;
   display: grid;
   gap: 8px;
 }
@@ -1706,7 +1871,7 @@ html.tb-no-scroll {
 }
 
 .consent-note {
-  margin: 14px 0 0;
+  margin: 10px 0 0;
   font-size: 0.85rem;
   color: var(--ink-dim);
   text-align: center;
@@ -1715,4 +1880,11 @@ html.tb-no-scroll {
 .consent-note a {
   color: var(--ink);
   text-decoration: underline;
+}
+
+/* search results: when the consent banner is visible, flip the panel
+   above the search field so a focused result stays in view */
+.results[data-open="true"].results--above {
+  top: auto;
+  bottom: calc(100% + 6px);
 }

@@ -1,8 +1,8 @@
 /* ==========================================================================
    DevstackIO Tools — homepage
-   Renders the stat rail, the live bench readout, the category index and the
-   build queue. Every number on this page comes from the registry, so the
-   page can never disagree with itself.
+   Renders the stat rail, the category index, featured tools and the search.
+   Every number on this page comes from the registry, so the page can never
+   disagree with itself.
    ========================================================================== */
 
 (function () {
@@ -34,24 +34,43 @@
       t.categories + " workbenches, " + t.tools +
       " tools. Most run locally. Some use a server.";
 
-    /* the bench-wide progress bar */
-    var bar = document.getElementById("hero-progress");
-    if (bar) {
-      var segs = "";
-      if (t.live) segs += '<i data-status="live" style="flex:' + t.live + '"></i>';
-      if (t.wip) segs += '<i data-status="wip" style="flex:' + t.wip + '"></i>';
-      if (t.planned) segs += '<i data-status="planned" style="flex:' + t.planned + '"></i>';
-      bar.innerHTML = segs;
-      bar.setAttribute(
-        "aria-label",
-        t.live + " tools live" + (t.wip ? ", " + t.wip + " in build" : "") +
-        (t.planned ? ", " + t.planned + " queued" : "")
-      );
-    }
-
     /* Browse-all button reflects live count */
     var browse = document.getElementById("browse-all");
     if (browse) browse.textContent = "Browse all " + TB.totals.live + " live tools";
+  }
+
+  /* -------------------------------------------------------- featured tools */
+
+  /* Curated featured tools, resolved from the registry. Kept small so the
+     homepage stays focused on discovery rather than a full directory. */
+  var FEATURED_IDS = ["json-fmt", "compress", "emi", "pw-gen", "csv-json", "resize"];
+
+  function renderFeatured() {
+    var host = document.getElementById("featured-list");
+    if (!host) return;
+
+    var featured = FEATURED_IDS.map(function (id) {
+      return TB.byId[id];
+    }).filter(function (t) {
+      return t && t.status === "live";
+    });
+
+    if (!featured.length) {
+      host.style.display = "none";
+      return;
+    }
+
+    host.innerHTML = featured.map(function (t) {
+      var cat = TB.catMap[t.cat] || {};
+      var icon = TB_ICONS[cat.icon] || "";
+      return (
+        '<a class="feature-card" href="tools/' + t.cat + "/" + t.id + '.html">' +
+        '<div class="feature-icon"><svg class="cat-icon" viewBox="0 0 20 20" aria-hidden="true">' + icon + "</svg></div>" +
+        '<h3>' + esc(t.name) + "</h3>" +
+        '<p>' + esc(t.desc) + "</p>" +
+        "</a>"
+      );
+    }).join("");
   }
 
   /* ----------------------------------------------------------- live bench */
@@ -93,7 +112,7 @@
       utc: now.toISOString().slice(11, 19),
       tz: tzOffset(),
       online: navigator.onLine ? "online" : "offline",
-      view: window.innerWidth + "×" + window.innerHeight,
+      view: document.documentElement.clientWidth + "×" + document.documentElement.clientHeight,
       dpr: window.devicePixelRatio.toFixed(2) + "×",
       lang: (navigator.language || "—"),
       digest: "0x" + fnv1a("DevstackIO Tools:" + now.getTime())
@@ -127,6 +146,37 @@
     window.addEventListener("online", setLive);
     window.addEventListener("offline", setLive);
 
+    /* collapsible bench: start collapsed, expand on toggle. The readouts
+       only repaint while expanded, so a collapsed bench costs no timers. */
+    var section = document.getElementById("bench-section");
+    var toggle = document.getElementById("bench-toggle");
+    var expanded = false;
+
+    function paintBench() {
+      var v = readBench();
+      CELLS.forEach(function (c) {
+        var node = grid.querySelector('[data-cell="' + c.id + '"]');
+        if (node) node.textContent = v[c.id];
+      });
+    }
+
+    if (section && toggle) {
+      section.classList.add("bench-collapsed");
+
+      toggle.addEventListener("click", function () {
+        expanded = !expanded;
+        toggle.setAttribute("aria-pressed", expanded ? "true" : "false");
+        toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+        toggle.textContent = expanded ? "Hide details" : "Show details";
+        if (expanded) {
+          section.classList.remove("bench-collapsed");
+          paintBench();
+        } else {
+          section.classList.add("bench-collapsed");
+        }
+      });
+    }
+
     // one orchestrated reveal; reading motion preference must not stop the
     // readouts below it, or a reduced-motion visitor gets a frozen bench
     if (!reduce) {
@@ -143,11 +193,7 @@
     }
 
     setInterval(function () {
-      var v = readBench();
-      CELLS.forEach(function (c) {
-        var node = grid.querySelector('[data-cell="' + c.id + '"]');
-        if (node) node.textContent = v[c.id];
-      });
+      if (expanded) paintBench();
     }, 1000);
   }
 
@@ -158,33 +204,16 @@
 
     if (host.querySelectorAll(".cat-row").length !== TB.categories.length) {
       host.innerHTML = TB.categories.map(function (c) {
-      var tools = TB.byCat[c.id];
-      var live = tools.filter(function (t) { return t.status === "live"; }).length;
-      var wip = tools.filter(function (t) { return t.status === "wip"; }).length;
-      var planned = tools.filter(function (t) { return t.status === "planned"; }).length;
-
-      var segs = "";
-      if (live) segs += '<i data-status="live" style="flex:' + live + '"></i>';
-      if (wip) segs += '<i data-status="wip" style="flex:' + wip + '"></i>';
-      if (planned) segs += '<i data-status="planned" style="flex:' + planned + '"></i>';
-
-      var legend =
-        '<span class="cat-legend">' +
-        '<b data-status="live">' + live + "</b> live" +
-        (wip ? ' <b data-status="wip">' + wip + "</b> build" : "") +
-        (planned ? " <b>" + planned + "</b> queued" : "") +
-        "</span>";
-
       return (
         '<a class="cat-row" href="tools/' + c.id + '.html">' +
-        '<span class="cat-code">' + esc(c.code) + "</span>" +
-        '<span class="cat-name">' +
+        '<span class="cat-icon-wrap">' +
         '<svg class="cat-icon" viewBox="0 0 20 20" aria-hidden="true">' + (TB_ICONS[c.icon] || "") + "</svg>" +
+        "</span>" +
+        '<span class="cat-name">' +
         "<span><h3>" + esc(c.name) + "</h3><p>" + esc(c.blurb) + "</p></span>" +
         "</span>" +
         '<span class="cat-count"><b>' + c.count + "</b> tools</span>" +
-        '<span class="cat-progress"><span class="cat-bar">' + segs + "</span>" + legend + "</span>" +
-        '<span class="cat-arrow" aria-hidden="true">→</span>' +
+        '<span class="cat-cta">Explore <span aria-hidden="true">→</span></span>' +
         "</a>"
       );
       }).join("");
@@ -210,8 +239,9 @@
 
   document.body.addEventListener("tb:ready", function () {
     renderStat();
-    renderBench();
+    renderFeatured();
     renderCats();
+    renderBench();
     TB_mountSearch(document.getElementById("hero-search"), true);
     var browse = document.getElementById("browse-all");
     if (browse) browse.textContent = "Browse all " + TB.totals.live + " live tools";
