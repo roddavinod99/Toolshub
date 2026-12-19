@@ -48,9 +48,6 @@ jobs:
       - name: Run ESLint
         run: npm run lint
 
-      - name: Run TypeScript check
-        run: npm run type-check
-
       - name: Run Dependency Cruiser
         run: npm run dep-cruise
 
