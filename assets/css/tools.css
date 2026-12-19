@@ -273,3 +273,29 @@ a.tool:focus-visible {
     justify-self: start;
   }
 }
+
+/* Card Grid Layout for All Tools Page */
+.tool-group { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+  gap: 20px; 
+}
+
+.tool { 
+  display: flex; 
+  flex-direction: column; 
+  padding: 20px; 
+  background: var(--panel-2); 
+  border: var(--hairline); 
+  border-radius: 8px; 
+  transition: 0.2s; 
+  height: 100%; 
+}
+
+.tool:hover { 
+  transform: translateY(-4px); 
+  border-color: var(--signal-line); 
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5); 
+}
+
+.tool-keys { display: none; } /* Reduces visual clutter */
